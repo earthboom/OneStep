@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-17",
+  "case_count": 8,
+  "declared_required_errors": [
+    "Q2",
+    "Q3",
+    "Q6"
+  ],
+  "baseline_expectation_alignment": 8,
+  "forward_expectation_alignment": 8,
+  "verdict_errors": [],
+  "forward_exact_quotes_verified": 32,
+  "original_manuscript_sha256": "cfd63f9cb29831a069bd58b94f453a061c44d76626f1ff71915252a72c48aa7b",
+  "search_unit_tests": {
+    "passed": 36,
+    "total": 36
+  },
+  "retrieval_fixtures": {
+    "new_plausibility": {
+      "passed": 6,
+      "total": 6
+    },
+    "existing_fiction": {
+      "passed": 20,
+      "total": 20
+    },
+    "existing_general": {
+      "passed": 23,
+      "total": 23
+    }
+  },
+  "limitations": [
+    "Expectations are author-constructed editorial labels, not independent human annotations",
+    "Both baseline and forward aligned; accuracy improvement is not demonstrated",
+    "Exact-quote validation is not validation of interpretation",
+    "No external material-conservation test or reader-response experiment",
+    "Original scene not rewritten"
+  ],
+  "canonical_document_check": {
+    "local_links_and_anchors": 183,
+    "errors": 0,
+    "translation_pairs": "present; content not read",
+    "catalog_entries": 67,
+    "catalog_errors": 0,
+    "existing_provenance_warnings": 30
+  },
+  "preserved_manuscripts": {
+    "2026-11-14-night-counter.md": "3c950265d85bf99dc62a0d8b57c5716f86d8aae00936df6ab484c5bf2e1e0846",
+    "2026-11-14-night-counter-revised.md": "c49f669eca58fc4fc294aba624a919051388ac46a9a50a5b39208d7c1bf2b3b4",
+    "2026-11-14-night-counter-revised-v2.md": "1e36e7c1c75f86cfa72bb30bc0b381c5e3eae2289ed866ba3dc34aed7c06ee9c",
+    "2026-11-17-lost-property.md": "cfd63f9cb29831a069bd58b94f453a061c44d76626f1ff71915252a72c48aa7b"
+  }
+}

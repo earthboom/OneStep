@@ -43,6 +43,10 @@ For a fiction request that spans an entire novel, route through [whole-novel des
 
 The fiction paths are available in a full OneStep checkout. In the game-only portable library, use a connected checkout or the working project's available fiction sources.
 
+## Authorization for outward actions
+
+Before creating a team card, publishing a change, posting a comment or sending a message, check that the user's authorization covers this action, destination and timing. Approval to revise a draft covers the draft. Whenever you need to ask for approval, offer a neutral “not yet” choice. If the reply has two plausible readings, hold the outward action and ask which the user means. For example, if both the card title and the code need edits, ask which edit “create after the fix” refers to. Continue independently authorized local work. Honor a clear condition when it is met, and carry out an explicitly approved action once without asking again. The ability to delete a published item does not establish consent to publish it.
+
 ## Completion evidence for any deliverable
 
 Before producing or changing a result, identify its purpose, audience, requested format and language, source material, constraints, acceptance conditions, and how the AI will check the actual final result. Resolve missing intent that materially changes the work; do not add routine permission checkpoints.
@@ -115,6 +119,8 @@ Read the [English agent instructions](../../agents/vegabond-agent.md) if not alr
 - **Clear, simple request:** Do the work, check the requested change, and return the result directly. Skip a kickoff summary and confirmation. For clear, multi-step work, keep the goal, constraints and checks in the working brief and report progress at meaningful checkpoints.
 
 Apply the same judgment when a follow-up or new evidence changes the interpretation. Reuse decisions the user has already settled. When reporting results, give the evidence or remaining gap for each material completion criterion.
+
+For an approval reply about an outward action, apply the [shared authorization rule](../../agents/vegabond-agent.md#authorization-for-outward-actions). If the target or timing is ambiguous, offer “not yet” and resolve that point before calling the outward tool.
 
 Identify the operation separately from domain, medium, and tools. The author's background and the examples here do not limit eligibility. Original inputs and outputs follow the requested language. Never read, search, or load *.kr.md human-only translations; exclude them from retrieval and any authorized delegated work.
 
@@ -466,11 +472,31 @@ Design returns choices and intended effects within this workflow, not a second e
 
 ## Draft or revise
 
+When genre shapes the scene or the author asks for a genre shift, use [From genre to scene](references/genre.md). Carry the design's rule, cost and consequence into what the viewpoint character notices, then choose words, clause rhythm and atmosphere in that character's established voice. For a fusion, show where the two logics affect the same action. Scale this to the requested passage and check it in the manuscript review.
+
+When the author fixes the cast, events and ending, use the [prose-only blend procedure](references/genre.md#blend-genres-with-the-events-held-fixed). Give an existing detail a recognizable function in both genres through wording, rhythm and viewpoint. Preserve the difference between what the narrator imagines and what actually happens.
+
+If one genre keeps reading as decoration for the other, [trace the weaker strand across beats](references/genre.md#when-one-strand-disappears). Use an earlier and a later action the author already supplied to make a change of understanding or an unresolved outcome legible on its own terms.
+
+For a mystery built from fixed evidence, [let the reader test two accounts](references/genre.md#let-the-reader-test-two-accounts) before the narrator settles the question. If the investigation reads as a brief episode, carry the disputed claim through the last interpretive sentence and let the verdict settle what the other genre has at stake.
+
+If the other genre already explains why the reader awaits the result, build the inquiry around what seems inconsistent. When [an absent sign reads as a wish](references/genre.md#when-an-absent-sign-reads-as-a-wish), place the failed prediction beside the empty spot and let it decide which account survives.
+
 Establish genre, audience, realism, viewpoint, tense, narrator reliability and intended uncertainties from the request and relevant sources. Apply the work's baseline and scoped author choices, distinguishing established facts from proposed invention. Read [manuscript review and correction](references/review.md) before judging or revising prose, and apply it to the actual final text before handoff.
 
 - **Create:** Use the design or inline scene purpose, character intent, pressure and change where relevant. Draft action, dialogue and exposition in the requested voice and viewpoint; respect deliberate ambiguity and form. Return discoveries that materially alter the intended sequence or effect to fiction-design without silently rewriting canon.
 - **Revise:** Diagnose at the structural, scene, continuity or sentence level. Repair the earliest established causal problem within the requested scope, preserving facts and effective passages. If it changes linked narrative choices, update that part of the design before dependent rewriting. Use the reference's finding classification and correction loop; more explanation is not automatically improvement.
 - **Research or critique only:** Ground findings in passages and distinguish textual evidence, interpretation and proposed invention. Verify the analysis without rewriting the source or promoting an interpretation to canon.
+
+### Write the reason a turn holds
+
+Use the design's [five narrative judgments](../../knowledge/fiction/K-FIC-RESEARCH-NARRATIVE-NECESSITY.md) at a consequential choice or reveal. Let an existing action, work habit, object or line of dialogue carry the pressure that makes the choice plausible and its world lived-in. Put a competing wish within reach of the character who owes something. Keep a duty distinct from the decision to fulfil it.
+
+On rereading, locate the words that show what caused the event, what let the character recognize it and which consequences now follow under the established rule. If a clue seems to create the very thing it reveals, adjust the timing, subject or verb. Preserve any unresolved feeling and the ending's image or cadence. With fixed events, try moving emphasis within the existing beats before adding explanation. In a requested blind read, ask for the reason for the choice and the cause separately, then collect the ending impression and spontaneous genre reading before showing the brief.
+
+At the point of hesitation, let the character name or notice what each outcome would leave in their hands. In a riddle, let the listener try the ambiguous clue, then give the discriminating clue a payoff in the storyteller's voice; leave the final gesture room to resonate. In workplace fiction, put two views of the same work close together, such as a shift sheet and the words that reach the air. Read back the last image: can a reader still tell whose contribution became visible and who bore the cost, while remaining free to interpret the feeling?
+
+For a riddle that should carry the whole tale, shape the telling around a challenge the listener can take up. Let each candidate answer earn its place through an existing beat. Give the decisive observation a breath before the teller explains it. Try letting the final gesture answer a remaining part of the opening question in its own words or rhythm. Keep the child's or other viewpoint character's stake beside their choice. A genre label in the prose or extra questions with immediate answers can mask whether the form itself is recognizable.
 
 ### Show character through the scene
 
@@ -503,12 +529,24 @@ Before settling consequential design choices, use the craft research guide (`kno
 
 ## Shape the narrative
 
+Use [From genre to scene](../vegabond-fiction/references/genre.md) when a genre choice changes the work. Carry the reader's expectation through a setting rule, a character's available choices and a consequence that can drive the next scene or episode. Give the writer a concrete viewpoint or phrasing cue alongside that choice. For a genre change, identify the canon and voice the author wants preserved before changing dependent plot beats.
+
 Apply the shared [information-needs judgment](../vegabond-scout/references/information-needs.md) to consequential narrative choices, their supporting passages and affected reveals. Recheck omitted conditions without forcing whole-work context onto a local design or promoting a craft guideline to canon.
 
 1. Ground the scope (work, arc or scene), intended audience/genre/effect and preservation conditions in the existing brief. Identify the choice to settle and any material missing context; clarify unresolved intent only when it changes the work. Reuse valid design decisions and context.
 2. Consider the twenty elements below at whole-work scope. For an arc/scene/local revision, select those that affect its function and actual dependencies; identify a material deferred element or unavailable context without inventing an answer. Treat them as connected questions, not twenty required devices, scores or separate skills. A static character, quiet scene, coincidence, ambiguity or open ending can be intentional; justify it against the work rather than forcing change, conflict or closure everywhere.
 3. Connect relevant choices: purpose -> character desire/information/pressure -> choice/event -> consequence or change -> information available to viewpoint character and reader. Arrange scenes, revelations and setups/payoffs accordingly; identify meaningful tradeoffs such as clarity versus suspense or pace versus emotional preparation. Compare alternatives only when they affect the decision; respect discovery writing instead of imposing a fixed plot formula.
 4. Before returning a design or advancing dependent writing, read and apply [evidence-based design review](references/review.md). It owns the trace from consequential choices to setting/manuscript passages, causal and disclosure challenges, element tradeoffs, and affected revisions. The twenty element names are prompts, not proof that the design works. Use the review to repair supported contradictions and expose material gaps without inventing evidence, changing author constraints, or resolving an intended mystery prematurely.
+
+### Design a consequential turn
+
+Use the [five narrative judgments](../../knowledge/fiction/K-FIC-RESEARCH-NARRATIVE-NECESSITY.md) when a choice, cause or ending feels forced. In the existing scene brief, name a live alternative and what the character knows or risks that makes this choice plausible. For verisimilitude, find the ordinary practice this pressure has shaped. For obligation, identify who expects what of whom and how the character could resist. Separately ask what the reader would lose if the scene disappeared.
+
+Trace what creates the situation, what reveals it, and what the character then does. Test necessity by changing one premise: which outcome would cease to follow, and what choice or feeling would still be free? Hand the writer one cue available to the viewpoint character and the image, rhythm or unanswered question the ending should retain. Use only the distinctions that affect this turn.
+
+If readers remember a character waiting but lose the reason, place the concrete stake at the moment when two answers are still possible. For a riddle, decide which observation fits both answers, which one rules an answer out, and where the telling will return to the opening question before the final gesture. For a workplace story, trace whose work gets done, where credit is recorded, and what reaches the audience or customer. Choose an existing object or deadline where the worker's personal loss and the allocation of credit become visible together.
+
+When readers solve a puzzle but call it an episode, try retelling the work with the teller's questions removed. If the same tale still unfolds, give the listener a question whose answer orders the telling. Plan when a candidate can first be ruled out and what the existing final action contributes to the answer. A riddle tale can settle a debt in words and leave the human meaning to a gesture. For a blind check, collect an uninterrupted whole-work genre description from one group and a reasoned answer before the reveal from another.
 
 ### Design choices that reveal character
 
@@ -1407,6 +1445,79 @@ A five-person customer support team piloted a revised routing checklist for one 
 - **Experience statement.** “I drafted the checklist and logged incomplete handoffs during the team's one-week pilot. The team recorded 6 incomplete handoffs out of 60 during the pilot, compared with 12 out of 60 the week before.” The observed change is from 20% to 10%, a decrease of 10 percentage points. Keep the comparison scoped to those weeks. The records establish the difference, and the pilot by itself leaves the cause uncertain.
 - **Motivation.** “I want to help new staff learn support procedures. Having drafted a handoff checklist and tracked missed handoffs during a team pilot, I can bring that approach to the process documentation this role calls for.” An organization-specific reason would need its own evidence.
 
+===== skills/vegabond-fiction/references/genre.md =====
+
+# From genre to scene
+
+Use this guide when genre affects a narrative choice or a passage. Work from the author's brief, canon, viewpoint and existing prose. A clerk can speak plainly in a mythic world, and a space voyage can feel intimate. Keep such choices when they belong to the work.
+
+## Design the pressure
+
+Identify what the reader is invited to anticipate. They might be waiting to discover the price of a wonder, see a debt repaid, or learn whose life an altered law has changed. When the genre is unstated, use the manuscript's own cues and keep uncertain choices provisional. For a local edit, carry forward the established direction.
+
+Give the expectation a cause in the setting. Who controls the resource or recognizes the obligation? What can the viewpoint character know or do, and what will that cost? Trace the rule through a choice, an immediate consequence and, for a serial, the question or payoff that consequence earns. An installment can also close on a settled debt or a changed relationship. For a blend, assign each contributing genre a job and settle how their rules interact when they give different answers. The same method works for genres outside the examples below.
+
+## Write the lived detail
+
+Choose what this person would notice first. Draw nouns, verbs, comparisons and forms of address from their work, relationships and available knowledge. Decide where a sentence should let the reader wait, where a clause should break, and which detail can carry the mood without naming it. In Korean, preserve the speaker's established speech level while varying what they ask, omit or repeat. Let the action set the tempo.
+
+A ferry clerk recognizes a dead woman's name on the last passenger list. Each example gives the clerk a different reason to act.
+
+| Genre | World rule, decision and consequence | Possible narration or dialogue in Korean |
+| --- | --- | --- |
+| Fantasy | The ferryman calls each written name across the river. The clerk smudges her mother's name as he begins to read it aloud. Someone answers to the first syllable. Let a familiar voice carry the wonder and unease. | 사공이 어머니 이름의 첫 자를 불렀다. 내가 다음 글자를 엄지로 뭉갰을 때, 강 건너에서 어머니가 대답했다. |
+| Wuxia | The dead woman's guarantor must surrender a place to the bearer of her tally. Honoring his late teacher's debt leaves the clerk on the bank with her pursuers. Public address and private memory need different registers. | 명부에는 은사의 휘가, 사공의 손에는 반쪽 패가 있었다. 나는 배에서 내렸다. “제 자리로 셈해 주십시오.” |
+| Modern fantasy | A night ferry's municipal reader charges a living guarantor for a dead passenger. When the clerk taps her transit card, the crossing leaves a trace in her ordinary commute. Let the anomaly interrupt a routine action. | 내 카드로 두 사람 몫을 찍었다. 영수증을 접으려는데 뒷면 환승란에 엄마 글씨로 ‘올 때 두부’가 적혀 있었다. |
+| Alternate history | In this invented branch, a new ferry ordinance transfers the power to amend registers from the port office to elected boat crews. The clerk needs a deckhand's seal to restore a name once struck off by the state. Establish the historical baseline, divergence date and spread of the change for the actual work. Check what language and news could reach this clerk by then. | 예전 같으면 관인을 청했을 것이다. 나는 인주를 들고 갑판으로 내려갔다. 오늘 그 이름을 살릴 도장은 노를 쥔 손에 있었다. |
+| SF | A returning passenger's identity record can arrive one crossing ahead of her body. Opening the berth early uses the last reserve of air. Give the clerk an observable clue and let a measurement change the order of actions. | 명부가 먼저 오는 일은 흔했다. 빈 객실의 이산화탄소 수치까지 오르는 일은 처음이었다. 나는 개방 버튼에서 손을 떼고 통화기를 켰다. |
+| Fusion | On an orbital ferry, a disciple can claim the master's seat with her tally, but the carrier weighs the passengers before releasing a lifeboat. The martial obligation determines who can claim the berth, and the engineering limit determines who must step off. Give both constraints a visible part in the decision. | 패를 대자 사부의 자리가 열렸다. 과적 경보는 그대로였다. “사매, 타십시오.” 내가 발판에서 내려오자 경보가 그쳤다. |
+
+## Check design and prose
+
+At design review, remove the genre terms from the outline and retrace the choice. If swapping the system leaves everything unchanged where a material difference was intended, repair the rule, incentive or consequence. With fusion, try removing each contributing rule in turn. At prose review, check that the clue actually available to the viewpoint character distinguishes their chosen action from the alternative. A mechanism promised in the outline can disappear in the draft. Point to the particular word, clause break, sound or omission that carries the intended atmosphere and still sounds like this narrator. For a genre conversion preserve the specified events, relationships and voice, and change only what the new premise actually affects. Make these comparisons during the existing review and return the requested artifact.
+
+### Blend genres with the events held fixed
+
+For a prose-only revision, keep the cast, observable actions, their order, the outcome and any required lines. Pick a detail already on the page that matters to both readings. If one genre recedes, give the reader something to *do* with that detail in the weaker genre while preserving its function in the stronger one.
+
+- **Family mystery.** Put an answerable question beside an observation, then give two motives that fit it. In a ferry scene the father's recording starts before the name is called. Short clauses isolate the timing as evidence. A longer sentence lets that same timing accommodate an innocent wish to keep his child's voice saying his late wife's name. The reader can weigh a suspicion and feel the cost of accusing him. Keep his actual motive open wherever the evidence leaves it open.
+- **Bureaucratic satire and horror.** Let a clerk's clipped tally finish the job on paper. Hold the ensuing silence in a longer comparison from the other end of the microphone. Return to the clerk's vocabulary for the final mark. The pencilled circle can read as a completion mark from this side and a peephole from the imagined other side. Keep the other side inside the narrator's comparison so the ending still contains no reply.
+
+In a blind comparison, ask what the passage suggests and which phrase supports that reading, leaving the possible genres open. Record a reader who recognizes only one strand as a partial result. A reader who finds a line eerie has identified its mood. Count a second genre only when the reader also identifies what that strand does in the passage. These two combinations were tried on one scene. Choose fresh details and test the intended reading in other stories.
+
+#### When one strand disappears
+
+Look at the passage the reader actually cited. If every image resolves into attraction or every threatening beat earns an immediate laugh, doubling the imagery can strengthen the already dominant reading. Give the quieter strand a question of its own and reserve a later, already authorized beat to answer it.
+
+- **Learning inside a romance.** Let attraction affect what the player wants, and let practice change how the player decides. Show the old, inadequate criterion in the narrator's own words. Use the rest to expose an audible difference the player previously missed. Give the newly learned criterion a second job, such as coordinating the release after using it to enter together. Leave room for the crush to matter even if the player has learned something they could use with another partner. During revision, cover the words of affection and check if the reader can say what the player now hears, and where that changes their timing.
+
+  If readers still describe every musical gain as intimacy, check who gets the last interpretive sentence. Give affection its own precise moment early. Let the later passage belong to the apprentice long enough to name an old mistake, recognize its sound and discover a way of practising that will outlast this encounter. The final fixed action can acquire a new musical meaning from the sentence immediately before it. Read those last two sentences together before adding any emotional gloss.
+- **Suspense inside physical comedy.** Establish the particular mistake that could still happen, how soon and what its audible or bodily consequence would be. Let the body be ridiculous in one beat. Keep the possibility of failure alive in the next. An accurate entrance can still leave the release in doubt. Stretch the interval before the decisive action through sensation, syntax or a paragraph break, and let the existing action settle the outcome. During revision, stop just before the resolution. The reader should be able to name what they are waiting to find out after the joke has landed.
+
+Keep the original viewpoint, dialogue and chain of events. Use conditionals for the feared mistake and the established action for the payoff. In a blind retest, hearing the attraction or spotting the physical gag is evidence for one strand. Look separately for a reader's description of learning put to use or an anticipated failure held open and resolved.
+
+#### Let the reader test two accounts
+
+When a mystery recedes into remembrance or social commentary, check whether its question can actually be answered from the scene. A clock in a photograph can establish a moment. Asking how many hours someone worked invites sympathy, but the clock gives the reader no way to choose a duration. Keep that uncertainty where it belongs.
+
+Before the decisive detail comes into view, put two accounts of the same instant within reach. Work out what the reader would expect to see under each. In the darkroom, the paper could be hanging from the roller after the worker let go, or she could still be holding its end. The clock fits both. Show the hand touching the paper precisely enough to decide between them. Break there and cover the narrator's verdict. Can a reader choose an account and point to the detail that rules out its rival? Make the choice matter to the other genre too: the sentence the newspaper can now print determines whose work survives in the record.
+
+For a blind check, collect a free genre description and the passage that shaped the reading before offering any interpretive terms. Score three things separately: the reader's clue-based elimination of an alternative, their spontaneous identification of the story as a mystery, and their account of the companion genre's stakes. A reader can solve the question and still call the piece a portrait of working life.
+
+If readers solve the question but call only the opening a mystery, compare the question on the first page with the last judgment before the fixed ending. Where did the investigation end for them? An entire paragraph of remembrance after the solution can give the story a different destination. Open with a specific disputed claim. Let the first clue provisionally support a tempting reading, then let the decisive detail expose the error. Keep one job for the ending: return to the original claim and identify exactly which part the evidence changes. The companion genre supplies the cost of getting it wrong. A change from “after” to “before” can put the worker back at the press. The final physical action can then close the inquiry. In a blind reading, keep a reader's description of the opening distinct from the genre they choose for the finished piece.
+
+When measuring a score or observing a custom already answers “what happens next?”, give the reader a discrepancy to explain. Find two established facts that seem incompatible and ask how both could hold. In a final, how could a point appear to change sides while neither marble moved? Let the captain test the initial view against a length that stays fixed. Save the explanation of what actually changed for the act of recording the score. Give the opponent a fair point and the puzzle its answer in the same stroke. Keep the discrepancy in the viewpoint character's judgment; a new foul or culprit would change the match.
+
+A missing sign can read as longing. Establish what *both* accounts predict and the exact observation that would distinguish them before the absence occurs. In a folktale, warmth and the first wisp of steam fit both gift and loan. Withhold the answer until the other half fails the gift's prediction, then let the narrator use that absence to explain how the children can eat the entire loaf today and owe the mountain a whole loaf in spring. Test the final pair of sentences together: can the reader recover the opening discrepancy, its explanation, and what the answer costs? Judge this separately from whether a blind reader calls the finished story a mystery.
+
+If the opening paradox earns interest but the rest still reads as a match report or custom, try making the speaker investigate their own mistaken testimony. Give their first account a precise error the reader can locate. Revisit each observation in the speaker's voice: what it warrants, what the speaker wanted it to mean, and which detail separates the two. Let the last judgment locate the first unjustified step and the fixed action accept its cost. Calling the opening a riddle, by itself, tells you little about how the completed story reads.
+
+This approach helped readers recognize a marble final as a judging mystery. In the winter-loaf retest, readers still took the absent steam chiefly as a sign of the mountain's custom or the child's hope. For a folktale, check what readers say the missing sign *rules out* before crediting the revision with stronger deduction; check their whole-story description separately.
+
+##### When an absent sign reads as a wish
+
+When the rule is already clear but a reader remembers how long the child waited, check the sentences on either side of the missing sign. If the first names the reward the child wants and the next explains the child's mistake about warmth, the absence marks a disappointment while the explanation takes place elsewhere. Move the wish to an earlier beat. At the reveal, give the absence a question of its own: which half could prove the debt? Mentally cover each half in turn, without adding an action. Steam on one half fits either account; no steam on the other contradicts what a gift must show. Let the reader test that difference before the teller names the half that gave the answer. In an oral tale the teller can invite a guess, then close by paying off that same challenge. In a blind reading, record explicit exclusion of the gift separately from recognition of a customary sign and from the genre of the whole tale.
+
 ===== skills/vegabond-fiction/references/review.md =====
 
 # Manuscript review and correction
@@ -1414,6 +1525,8 @@ A five-person customer support team piloted a revised routing checklist for one 
 Read this from [vegabond-fiction](../SKILL.md) before judging or revising a manuscript. The [agent instructions](../../../agents/vegabond-agent.md) own common completion and acceptance; [fiction-design](../../vegabond-fiction-design/SKILL.md) owns narrative choices, and this reference owns their assessment in actual text.
 
 ## Review and verify
+
+For genre-sensitive prose, use the [genre passage check](genre.md#check-design-and-prose) on a specific beat and sentence. Assess both the intended atmosphere and the established speaker, including deliberate departures from convention.
 
 Review story-level problems before polishing expression; a short text can combine these in one pass. Apply the following checks to the requested scope and form:
 
@@ -1495,6 +1608,8 @@ For critique-only or research work, verify and correct the findings rather than 
 Apply this before handing off a narrative design or writing dependent scenes. Use the existing brief or design artifact. The [design skill](../SKILL.md) owns narrative choices; [fiction context retrieval](../../vegabond-fiction/SKILL.md#gather-the-relevant-story-context) owns source preparation, and [manuscript review](../../vegabond-fiction/references/review.md) owns assessment and correction of actual prose. Reuse its [editorial finding rules](../../vegabond-fiction/references/review.md#judge-uncertain-findings), including alternative readings and the distinction between error, hypothesis and preference; do not invent a second scoring system.
 
 ## Ground the consequential choices
+
+For a genre-dependent turn, use the [genre design check](../../vegabond-fiction/references/genre.md#check-design-and-prose) to trace which world rule changes the character's options and what carries into the next scene. In a blend, check how each genre contributes to that consequence.
 
 For each consequential choice, connect **choice/intended effect -> source passage and applicable conditions -> supporting interpretation -> proposed placement or change -> manuscript check or unresolved question**. Group linked elements when they share a cause; a row saying only "plausibility checked" is not a judgment. Quote briefly or give a precise source/section/scene location, retaining the relevant work revision and story time. Do not reread all lore for every choice; expand only for an actual dependency, conflict or material gap.
 

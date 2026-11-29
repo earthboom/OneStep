@@ -153,3 +153,7 @@ python -m unittest discover -s skills/vegabond-knowledge/tests -v
 예시: “skills/vegabond-review/SKILL.md를 읽고 이 제안서의 실행 가능성과 문장을 수정 없이 리뷰해줘.” 이 체크아웃에서는 스킬 경로를 직접 읽습니다. 이번 추가는 전역 스킬 설치가 아닙니다.
 
 제작·수정은 분야 스킬 직접 호출을 포함해 **필요한 경우 설계 → 설계 리뷰 → 제작 → 결과물 검증·리뷰 → 전달**을 기본으로 합니다. 작은 변경은 영향받는 최종 검사로 바로 진행하고 설계만 요청하면 전달 전 한 번 검토합니다. [공통 리뷰 시점](skills/vegabond-review/SKILL.md#review-checkpoints)은 기존 분야별 검사를 통합하고 유효한 지식·문제 기록·근거를 재사용합니다. 원인에 맞춰 문제를 고치고 영향받는 작업을 재검사합니다. 이는 AI 작업의 확인 시점이며 통상적인 사용자 승인이나 필수 별도 에이전트를 뜻하지 않습니다.
+
+## 팀 프로젝트에서 개인용으로 사용하기
+
+이전 등록을 사용 중이면 OneStep 체크아웃에서 `python link_project.py --register`를 한 번 실행한다. 이후 “이 프로젝트에 OneStep을 개인용으로 연결해줘”라고 요청하거나 `python link_project.py "My Game" --local`을 실행한다. `--local --check`로 개인 연결을 확인한다. [개인 연결 안내](docs/linked-projects.kr.md)

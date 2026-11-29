@@ -60,11 +60,31 @@ Design returns choices and intended effects within this workflow, not a second e
 
 ## Draft or revise
 
+When genre shapes the scene or the author asks for a genre shift, use [From genre to scene](references/genre.md). Carry the design's rule, cost and consequence into what the viewpoint character notices, then choose words, clause rhythm and atmosphere in that character's established voice. For a fusion, show where the two logics affect the same action. Scale this to the requested passage and check it in the manuscript review.
+
+When the author fixes the cast, events and ending, use the [prose-only blend procedure](references/genre.md#blend-genres-with-the-events-held-fixed). Give an existing detail a recognizable function in both genres through wording, rhythm and viewpoint. Preserve the difference between what the narrator imagines and what actually happens.
+
+If one genre keeps reading as decoration for the other, [trace the weaker strand across beats](references/genre.md#when-one-strand-disappears). Use an earlier and a later action the author already supplied to make a change of understanding or an unresolved outcome legible on its own terms.
+
+For a mystery built from fixed evidence, [let the reader test two accounts](references/genre.md#let-the-reader-test-two-accounts) before the narrator settles the question. If the investigation reads as a brief episode, carry the disputed claim through the last interpretive sentence and let the verdict settle what the other genre has at stake.
+
+If the other genre already explains why the reader awaits the result, build the inquiry around what seems inconsistent. When [an absent sign reads as a wish](references/genre.md#when-an-absent-sign-reads-as-a-wish), place the failed prediction beside the empty spot and let it decide which account survives.
+
 Establish genre, audience, realism, viewpoint, tense, narrator reliability and intended uncertainties from the request and relevant sources. Apply the work's baseline and scoped author choices, distinguishing established facts from proposed invention. Read [manuscript review and correction](references/review.md) before judging or revising prose, and apply it to the actual final text before handoff.
 
 - **Create:** Use the design or inline scene purpose, character intent, pressure and change where relevant. Draft action, dialogue and exposition in the requested voice and viewpoint; respect deliberate ambiguity and form. Return discoveries that materially alter the intended sequence or effect to fiction-design without silently rewriting canon.
 - **Revise:** Diagnose at the structural, scene, continuity or sentence level. Repair the earliest established causal problem within the requested scope, preserving facts and effective passages. If it changes linked narrative choices, update that part of the design before dependent rewriting. Use the reference's finding classification and correction loop; more explanation is not automatically improvement.
 - **Research or critique only:** Ground findings in passages and distinguish textual evidence, interpretation and proposed invention. Verify the analysis without rewriting the source or promoting an interpretation to canon.
+
+### Write the reason a turn holds
+
+Use the design's [five narrative judgments](../../knowledge/fiction/K-FIC-RESEARCH-NARRATIVE-NECESSITY.md) at a consequential choice or reveal. Let an existing action, work habit, object or line of dialogue carry the pressure that makes the choice plausible and its world lived-in. Put a competing wish within reach of the character who owes something. Keep a duty distinct from the decision to fulfil it.
+
+On rereading, locate the words that show what caused the event, what let the character recognize it and which consequences now follow under the established rule. If a clue seems to create the very thing it reveals, adjust the timing, subject or verb. Preserve any unresolved feeling and the ending's image or cadence. With fixed events, try moving emphasis within the existing beats before adding explanation. In a requested blind read, ask for the reason for the choice and the cause separately, then collect the ending impression and spontaneous genre reading before showing the brief.
+
+At the point of hesitation, let the character name or notice what each outcome would leave in their hands. In a riddle, let the listener try the ambiguous clue, then give the discriminating clue a payoff in the storyteller's voice; leave the final gesture room to resonate. In workplace fiction, put two views of the same work close together, such as a shift sheet and the words that reach the air. Read back the last image: can a reader still tell whose contribution became visible and who bore the cost, while remaining free to interpret the feeling?
+
+For a riddle that should carry the whole tale, shape the telling around a challenge the listener can take up. Let each candidate answer earn its place through an existing beat. Give the decisive observation a breath before the teller explains it. Try letting the final gesture answer a remaining part of the opening question in its own words or rhythm. Keep the child's or other viewpoint character's stake beside their choice. A genre label in the prose or extra questions with immediate answers can mask whether the form itself is recognizable.
 
 ### Show character through the scene
 

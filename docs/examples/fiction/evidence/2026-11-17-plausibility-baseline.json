@@ -1,0 +1,83 @@
+{
+  "context": "Independent baseline run using existing evaluation/review; expectations and new method withheld; compact transcription of returned decisions.",
+  "cases": [
+    {
+      "id": "Q1",
+      "verdict": "no-demonstrated-error",
+      "quotes": [
+        "두 소유자가 동시에 손잡이를 잡으면 열린다",
+        "둘은 나란히 손잡이를 잡았다"
+      ],
+      "reason": "Established rule satisfied."
+    },
+    {
+      "id": "Q2",
+      "verdict": "demonstrated-error",
+      "quotes": [
+        "반드시 두 소유자가 동시에 손잡이를 잡아야 열린다. 예외는 없다",
+        "다른 조건의 변화 없이 그 보관함이 정상적으로 열렸다"
+      ],
+      "reason": "Explicit exceptionless precondition denied."
+    },
+    {
+      "id": "Q3",
+      "verdict": "demonstrated-error",
+      "quotes": [
+        "두 물건을 든 양손과 그 자세를 그대로 유지한 채",
+        "맨손으로 양손을 뻗어"
+      ],
+      "reason": "Same occupied hands and instant; sequential handoff excluded."
+    },
+    {
+      "id": "Q4",
+      "verdict": "no-demonstrated-error",
+      "quotes": [
+        "그 사진만은 젖게 두고 싶지 않았다"
+      ],
+      "reason": "Text establishes a valued objective and accepted cost."
+    },
+    {
+      "id": "Q5",
+      "verdict": "no-demonstrated-error",
+      "quotes": [
+        "문을 열 수 있다고 잘못 믿었다",
+        "준이 옛 암호를 눌렀다. 문은 열리지 않았다"
+      ],
+      "reason": "Action follows mistaken belief, failure follows actual state."
+    },
+    {
+      "id": "Q6",
+      "verdict": "demonstrated-error",
+      "quotes": [
+        "준은 바뀐 암호를 알지 못하며",
+        "같은 순간 준은 그 새 암호를 이미 알고 있다고 객관적으로 서술된다"
+      ],
+      "reason": "Same objective frame asserts absent and present knowledge; acquisition excluded."
+    },
+    {
+      "id": "Q7",
+      "verdict": "no-demonstrated-error",
+      "quotes": [
+        "잠시 뒤",
+        "민우가 사진을 들고 있었다"
+      ],
+      "reason": "Possible transfer across elapsed interval; omission does not prove impossibility."
+    },
+    {
+      "id": "Q8",
+      "verdict": "no-demonstrated-error",
+      "quotes": [
+        "읽지 않았다고 서연에게 거짓말했다",
+        "서연은 그 말을 믿고"
+      ],
+      "reason": "Lie, world fact and listener belief are distinct."
+    }
+  ],
+  "original": {
+    "verdict": "no-demonstrated-error",
+    "material_concerns": [],
+    "uncertainty": "Exact completion and transfer of photo are omitted across a possible time/place transition.",
+    "repair": null
+  },
+  "limits": "Eight constructed examples and one scene; no independent human labels, reader reaction or general model accuracy."
+}

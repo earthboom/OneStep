@@ -4,6 +4,8 @@ Read this from [vegabond-fiction](../SKILL.md) before judging or revising a manu
 
 ## Review and verify
 
+For genre-sensitive prose, use the [genre passage check](genre.md#check-design-and-prose) on a specific beat and sentence. Assess both the intended atmosphere and the established speaker, including deliberate departures from convention.
+
 Review story-level problems before polishing expression; a short text can combine these in one pass. Apply the following checks to the requested scope and form:
 
 | Area | Check |

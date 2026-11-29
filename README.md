@@ -88,6 +88,8 @@ After an improvement addresses the whole concern, required checks and any requir
 
 To request OneStep from an unlinked project's local AI session, run `python link_project.py --register` once from this checkout. Then open a new session in the target project and say “connect this project to OneStep” or “use OneStep just for this task.” [Session setup](docs/linked-projects.md)
 
+For personal use in a team Git project, request “connect OneStep for my personal use” or run `python link_project.py "My Game" --local` after registration. Verify with `--local --check`. [Personal connection](docs/linked-projects.md#personal-connection-in-a-git-worktree)
+
 For other projects, clone OneStep once per PC and link each working project to that checkout. From their parent folder:
 
 ```sh

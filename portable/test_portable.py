@@ -153,6 +153,7 @@ class PortableKitTests(unittest.TestCase):
         routed_references = {
             "code": ("cpp-project-guidelines.md", "cpp-implementation.md", "world-lifecycle-verification.md"),
             "code-design": ("world-lifecycle.md",),
+            "document": ("job-application-writing.md", "job-application-evidence.md"),
         }
         for skill, filenames in routed_references.items():
             skill_root = self.project / strategy.name / f"skills/vegabond-{skill}"

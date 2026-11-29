@@ -13,12 +13,24 @@ Before settling consequential design choices, use the craft research guide (`kno
 
 ## Shape the narrative
 
+Use [From genre to scene](../vegabond-fiction/references/genre.md) when a genre choice changes the work. Carry the reader's expectation through a setting rule, a character's available choices and a consequence that can drive the next scene or episode. Give the writer a concrete viewpoint or phrasing cue alongside that choice. For a genre change, identify the canon and voice the author wants preserved before changing dependent plot beats.
+
 Apply the shared [information-needs judgment](../vegabond-scout/references/information-needs.md) to consequential narrative choices, their supporting passages and affected reveals. Recheck omitted conditions without forcing whole-work context onto a local design or promoting a craft guideline to canon.
 
 1. Ground the scope (work, arc or scene), intended audience/genre/effect and preservation conditions in the existing brief. Identify the choice to settle and any material missing context; clarify unresolved intent only when it changes the work. Reuse valid design decisions and context.
 2. Consider the twenty elements below at whole-work scope. For an arc/scene/local revision, select those that affect its function and actual dependencies; identify a material deferred element or unavailable context without inventing an answer. Treat them as connected questions, not twenty required devices, scores or separate skills. A static character, quiet scene, coincidence, ambiguity or open ending can be intentional; justify it against the work rather than forcing change, conflict or closure everywhere.
 3. Connect relevant choices: purpose -> character desire/information/pressure -> choice/event -> consequence or change -> information available to viewpoint character and reader. Arrange scenes, revelations and setups/payoffs accordingly; identify meaningful tradeoffs such as clarity versus suspense or pace versus emotional preparation. Compare alternatives only when they affect the decision; respect discovery writing instead of imposing a fixed plot formula.
 4. Before returning a design or advancing dependent writing, read and apply [evidence-based design review](references/review.md). It owns the trace from consequential choices to setting/manuscript passages, causal and disclosure challenges, element tradeoffs, and affected revisions. The twenty element names are prompts, not proof that the design works. Use the review to repair supported contradictions and expose material gaps without inventing evidence, changing author constraints, or resolving an intended mystery prematurely.
+
+### Design a consequential turn
+
+Use the [five narrative judgments](../../knowledge/fiction/K-FIC-RESEARCH-NARRATIVE-NECESSITY.md) when a choice, cause or ending feels forced. In the existing scene brief, name a live alternative and what the character knows or risks that makes this choice plausible. For verisimilitude, find the ordinary practice this pressure has shaped. For obligation, identify who expects what of whom and how the character could resist. Separately ask what the reader would lose if the scene disappeared.
+
+Trace what creates the situation, what reveals it, and what the character then does. Test necessity by changing one premise: which outcome would cease to follow, and what choice or feeling would still be free? Hand the writer one cue available to the viewpoint character and the image, rhythm or unanswered question the ending should retain. Use only the distinctions that affect this turn.
+
+If readers remember a character waiting but lose the reason, place the concrete stake at the moment when two answers are still possible. For a riddle, decide which observation fits both answers, which one rules an answer out, and where the telling will return to the opening question before the final gesture. For a workplace story, trace whose work gets done, where credit is recorded, and what reaches the audience or customer. Choose an existing object or deadline where the worker's personal loss and the allocation of credit become visible together.
+
+When readers solve a puzzle but call it an episode, try retelling the work with the teller's questions removed. If the same tale still unfolds, give the listener a question whose answer orders the telling. Plan when a candidate can first be ruled out and what the existing final action contributes to the answer. A riddle tale can settle a debt in words and leave the human meaning to a gesture. For a blind check, collect an uninterrupted whole-work genre description from one group and a reasoned answer before the reveal from another.
 
 ### Design choices that reveal character
 

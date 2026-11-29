@@ -4,6 +4,8 @@ Apply this before handing off a narrative design or writing dependent scenes. Us
 
 ## Ground the consequential choices
 
+For a genre-dependent turn, use the [genre design check](../../vegabond-fiction/references/genre.md#check-design-and-prose) to trace which world rule changes the character's options and what carries into the next scene. In a blend, check how each genre contributes to that consequence.
+
 For each consequential choice, connect **choice/intended effect -> source passage and applicable conditions -> supporting interpretation -> proposed placement or change -> manuscript check or unresolved question**. Group linked elements when they share a cause; a row saying only "plausibility checked" is not a judgment. Quote briefly or give a precise source/section/scene location, retaining the relevant work revision and story time. Do not reread all lore for every choice; expand only for an actual dependency, conflict or material gap.
 
 For a choice informed by collected craft research, inspect the selected reference's application conditions and exceptions. Trace the method and any work-specific adjustment to a concrete character decision, relationship shift, event sequence, disclosure or expression choice. Check genre, atmosphere, established voices and scene purpose before endorsing the method; document conditional use or rejection in the same brief when material. Source-supported concepts, editorial recipes and proposed reader effects have different evidence status. Name what later manuscript review must test rather than treating a cited method as proof that its effect has occurred.

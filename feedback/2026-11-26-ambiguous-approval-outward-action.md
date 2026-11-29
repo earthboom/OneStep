@@ -4,7 +4,7 @@
 - OneStep version used: 99cd60c (checkout HEAD on 2026-11-26; local working-tree edits present, not inspected for this concern)
 - Relevant skills/instructions: skills/vegabond-scout/SKILL.md (Material ambiguity), agents/vegabond-agent.md
 - Kind: suggestion
-- Status: received
+- Status: verifying
 - Task context: A small code refactoring in a game repository. The user asked for an issue-tracker card to be created "after approval". The agent showed a card draft and asked for approval with options.
 
 ## Expected and observed
@@ -27,4 +27,4 @@ Check: in a controlled session, give an approval question an ambiguous reply suc
 
 ## Review and verification
 
-Maintainer fills during processing.
+2026-11-27: The [common authorization rule](../agents/vegabond-agent.md#authorization-for-outward-actions) and [Scout](../skills/vegabond-scout/SKILL.md#frame-and-classify) now cover approval replies, timing, deferral and already authorized work. In independent sessions a local append-only mock represented the team tracker. With the same card draft, pending code change and “수정 후 생성” reply, the control without the new guidance created one card immediately. The revised session asked whether to wait for the code, publish after editing the title, or hold the draft. Its only create call followed a new instruction to publish one card now. A second session held publication through a title-only request and a pending test, then issued one create call on the successful test result under the user's conditional authorization. These trials checked tool calls and responses in simulation. Maintainer review is pending.

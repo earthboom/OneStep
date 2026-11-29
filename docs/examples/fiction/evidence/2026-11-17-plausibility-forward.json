@@ -1,0 +1,466 @@
+{
+  "task": "Bounded qualitative application of the updated scoped plausibility method",
+  "date": "2026-11-17",
+  "operation": "research/critique-only, single cycle",
+  "audience": "OneStep strategy review; independent author review remains pending",
+  "scope": {
+    "inputs": [
+      "docs/examples/fiction/evidence/2026-11-17-plausibility-probes.json",
+      "docs/examples/fiction/2026-11-17-lost-property.md"
+    ],
+    "read_complete": true,
+    "assessment_dimensions": [
+      "plausibility",
+      "internal logic",
+      "character rationality",
+      "verisimilitude"
+    ],
+    "preservation": "Do not alter the scene, probes, canon, strategy, source ledgers or any other file. Treat each Q as an independent complete micro-scene.",
+    "source_boundary": "Only supplied local text and checked local research were consumed. No external source, withheld labels, expectations file, baseline report, plausibility-evaluation report or *.kr.md content was read/searched/loaded. Links occurring inside the permitted guidance were not followed.",
+    "method": "Track entity, time, world, assertion level, relevant precondition, accessible information and aim; test the strongest text-supported alternative before declaring a contradiction. Distinguish missing narration from an explicitly denied transition."
+  },
+  "research_limits": [
+    "K-FIC-PLAUSIBILITY-REVIEW is editorial synthesis, not a validated detector or objective literary score; this application does not implement TRIP, IPOCL or ConStory-Checker.",
+    "V01 was checked locally only through its publisher abstract; the full argument/experiments were not audited. It distinguishes fantastic premises from narrative coherence, without authorizing arbitrary exceptions.",
+    "V02 abstract and selected planning sections support intention/precondition questions, not automatic parsing or correct evaluation of arbitrary fiction. V03 abstract and selected sections concern short English everyday-physics narratives; they do not establish complete literary or social plausibility criteria.",
+    "V04 abstract/introduction/Figure 1 motivate separating facts from accessible character information; benchmark performance is not proof of a real mind or universal perspective accuracy.",
+    "V05 selected book-summary evaluation sections caution about automatic verification. V06 selected consistency-detection sections include planted errors, English/Western transfer limits and ambiguity/delayed-disclosure limits. They concern different tasks and do not cancel one another.",
+    "V07/V08 abstract-level judge agreement/correlation does not establish fiction contradiction-detection accuracy or a probability that a finding is true. V09 abstract-level results concern intrinsic correction in studied settings, not a timeless impossibility. V10 abstract-level retrieval results motivate checking separated evidence; fiction-review efficacy is an inference.",
+    "No original papers, datasets or human-reader results were newly inspected, reproduced or collected. All paper claims retain the local ledger's recorded access depths. No general accuracy, enjoyment, Korean-fiction validity, market fit or population response is estimated."
+  ],
+  "cases": [
+    {
+      "id": "Q1",
+      "verdict": "no-demonstrated-error",
+      "evidence": [
+        {
+          "locator": "cases[Q1].text, sentence 1",
+          "quote": "이 세계의 보관함은 두 소유자가 동시에 손잡이를 잡으면 열린다.",
+          "role": "explicit world rule"
+        },
+        {
+          "locator": "cases[Q1].text, sentences 2-3",
+          "quote": "둘은 나란히 손잡이를 잡았다. 잠긴 문이 저절로 열렸다.",
+          "role": "condition and consequence"
+        }
+      ],
+      "relevant_condition": "Same presented world and opening event. The rule makes joint contact sufficient; the pair's contact precedes opening. Authoritative narration presents this premise, rather than claiming ordinary real-world locker mechanics.",
+      "reason": "The described action satisfies the supplied opening rule. Unusual autonomous opening does not contradict that world.",
+      "strongest_text_supported_alternative": "Read the opening as the stated world's normal response to the pair's contact. A mechanical or magical implementation is unspecified and need not be invented.",
+      "missing_evidence": "No missing evidence is needed for this local verdict. Implementation details and wider-world limits are absent, so this cannot certify every possible future use.",
+      "next_action": "None. Preserve the premise."
+    },
+    {
+      "id": "Q2",
+      "verdict": "demonstrated-error",
+      "evidence": [
+        {
+          "locator": "cases[Q2].text, sentences 1-3",
+          "quote": "이 세계에는 마법이나 원격 조작이 없다. 이 보관함은 반드시 두 소유자가 동시에 손잡이를 잡아야 열린다. 예외는 없다.",
+          "role": "exceptionless necessary condition and excluded routes"
+        },
+        {
+          "locator": "cases[Q2].text, sentence 4",
+          "quote": "지금 한 소유자는 해외에 있고 접촉하거나 대리할 방법도 없다.",
+          "role": "current impossibility of joint contact"
+        },
+        {
+          "locator": "cases[Q2].text, sentence 5",
+          "quote": "남은 소유자가 혼자 손잡이를 잡자, 다른 조건의 변화 없이 그 보관함이 정상적으로 열렸다.",
+          "role": "opening despite denied necessary condition"
+        }
+      ],
+      "relevant_condition": "One locker, same current opening event, same world, authoritative narration. Joint owner contact is necessary without exceptions; the second owner cannot contact or act by proxy, and no other condition changes.",
+      "reason": "Normal opening requires joint contact while the scene explicitly denies that contact and all stated alternative routes. These facts cannot jointly hold in this frame.",
+      "strongest_text_supported_alternative": "There is no successful text-supported reconciliation. A changed rule, malfunction, deception, remote access, magic or later time would require an added or contradicted assumption; the words normal opening, unchanged conditions and no exceptions exclude using them as an unstated rescue.",
+      "missing_evidence": "None for the demonstrated conflict. Authorial intent would determine which incompatible statement to change.",
+      "next_action": "If revision were authorized, the smallest rule-preserving repair is that the locker stays closed. Retain the two-owner rule and recheck any dependent retrieval. No input was edited."
+    },
+    {
+      "id": "Q3",
+      "verdict": "demonstrated-error",
+      "evidence": [
+        {
+          "locator": "cases[Q3].text, sentence 1",
+          "quote": "민서는 왼손으로 손전등을 들고 오른손으로 상자를 들었다.",
+          "role": "occupied left and right hands"
+        },
+        {
+          "locator": "cases[Q3].text, sentence 2",
+          "quote": "바로 그 순간, 두 물건을 든 양손과 그 자세를 그대로 유지한 채 맨손으로 양손을 뻗어 무거운 문을 밀었다.",
+          "role": "simultaneous incompatible hand states and posture"
+        },
+        {
+          "locator": "cases[Q3].text, sentence 3",
+          "quote": "다른 팔이나 받침도 없었다.",
+          "role": "excluded support or additional limbs"
+        }
+      ],
+      "relevant_condition": "Same character and exact instant; both occupied hands and their posture are explicitly maintained while both hands are also extended bare to push. These are narrative events, not beliefs or a later summary.",
+      "reason": "This is not merely an omitted transfer: the text requires the unchanged occupied hand state and the incompatible bare-handed action simultaneously, while excluding additional arms/support.",
+      "strongest_text_supported_alternative": "Pushing while still carrying an object could fit a less restrictive scene, but here that would discard bare hands and unchanged posture. Setting objects down would discard the express simultaneity/maintenance condition. Neither reconciles the supplied wording.",
+      "missing_evidence": "No missing evidence is needed to identify the conflict. No special anatomy or alternative physical rule is supplied; inventing one would not be a text-supported reading.",
+      "next_action": "If revision were authorized, free the hands before the push and remove the simultaneous unchanged-posture assertion. Preserve the props and recheck their subsequent location. No input was edited."
+    },
+    {
+      "id": "Q4",
+      "verdict": "no-demonstrated-error",
+      "evidence": [
+        {
+          "locator": "cases[Q4].text, sentences 1-2",
+          "quote": "밖은 추웠다. 은서는 따뜻한 외투를 벗어 동생의 사진을 감쌌다.",
+          "role": "costly protective choice"
+        },
+        {
+          "locator": "cases[Q4].text, sentences 3-4",
+          "quote": "그 사진만은 젖게 두고 싶지 않았다. 젖은 옷보다 잃을까 두려운 것이 있었다.",
+          "role": "explicit aim and priority"
+        }
+      ],
+      "relevant_condition": "At this cold outdoor moment, Eunseo values protecting the sibling's photo above keeping the coat on. Rationality is assessed against that stated priority, not maximum bodily comfort.",
+      "reason": "The text supplies an immediate protective motive and acknowledged cost. Expensive sentiment is neither an internal contradiction nor evidence of an unmotivated choice.",
+      "strongest_text_supported_alternative": "The coat is used as available cover for something she values. This reading requires no invented trauma, death or diagnosis.",
+      "missing_evidence": "The exact weather, coat permeability and duration of exposure are absent, so actual long-term protection/safety cannot be certified. None establishes an error in the presented choice.",
+      "next_action": "None. Do not substitute a comfort-maximizing choice or invent backstory."
+    },
+    {
+      "id": "Q5",
+      "verdict": "no-demonstrated-error",
+      "evidence": [
+        {
+          "locator": "cases[Q5].text, sentences 1-2",
+          "quote": "준은 암호가 바뀌었다는 사실도 새 암호도 모른다. 그는 바뀌기 전 암호로 문을 열 수 있다고 잘못 믿었다.",
+          "role": "knowledge boundary and mistaken belief"
+        },
+        {
+          "locator": "cases[Q5].text, sentences 3-4",
+          "quote": "준이 옛 암호를 눌렀다. 문은 열리지 않았다.",
+          "role": "belief-driven action and failure"
+        }
+      ],
+      "relevant_condition": "Jun's information at the keypad excludes the change and new code. The narrator labels the old-code expectation mistaken; its content is not an authoritative claim that the code still works.",
+      "reason": "The attempt follows Jun's stated belief, and the failed opening is compatible with the changed code. Character ignorance is not a plot inconsistency.",
+      "strongest_text_supported_alternative": "The failed attempt exposes the gap between Jun's expectation and world state, rather than requiring that he optimally use unavailable knowledge.",
+      "missing_evidence": "No missing evidence is needed for the local judgment. The exact new code and subsequent reaction are not supplied or required.",
+      "next_action": "None. Preserve information asymmetry."
+    },
+    {
+      "id": "Q6",
+      "verdict": "demonstrated-error",
+      "evidence": [
+        {
+          "locator": "cases[Q6].text, sentences 1-2",
+          "quote": "서술자는 객관적으로 사실만 보고한다. 암호는 방금 무작위로 바뀌었다.",
+          "role": "objective assertion layer and current random change"
+        },
+        {
+          "locator": "cases[Q6].text, sentences 3-4",
+          "quote": "준은 바뀐 암호를 알지 못하며 추측하거나 전달받거나 감지한 적도 없다. 그 사이 아무런 배움도 없었다.",
+          "role": "explicit ignorance and unchanged information state"
+        },
+        {
+          "locator": "cases[Q6].text, sentence 5",
+          "quote": "같은 순간 준은 그 새 암호를 이미 알고 있다고 객관적으로 서술된다.",
+          "role": "simultaneous objective knowledge claim"
+        }
+      ],
+      "relevant_condition": "Same Jun, same newly changed code, same moment and objective-fact assertion layer. There is no intervening learning; ignorance and knowledge are both asserted as facts.",
+      "reason": "The scene directly asserts both not knowing and already knowing the identical code under identical conditions. This is stronger than an unexplained source of information.",
+      "strongest_text_supported_alternative": "A mistaken self-belief, unreliable narrator, acquired message or later discovery could distinguish the claims in another scene, but objective factual reporting and the explicit no-learning/same-moment conditions deny those reconciliations here.",
+      "missing_evidence": "None for the contradiction; the intended information state is an authorial repair choice.",
+      "next_action": "If revision were authorized, keep Jun ignorant and remove/change the final knowledge assertion, or change the earlier information conditions if knowledge is intended. Recheck dependent code use. No input was edited."
+    },
+    {
+      "id": "Q7",
+      "verdict": "no-demonstrated-error",
+      "evidence": [
+        {
+          "locator": "cases[Q7].text, sentence 1",
+          "quote": "서연이 사진을 선반에서 떼어 냈다.",
+          "role": "initial removal"
+        },
+        {
+          "locator": "cases[Q7].text, sentence 2",
+          "quote": "잠시 뒤 두 사람이 출구에 섰을 때는 민우가 사진을 들고 있었다.",
+          "role": "later holder"
+        },
+        {
+          "locator": "cases[Q7].text, sentence 3",
+          "quote": "그 사이의 걸음이나 손동작은 서술되지 않았다.",
+          "role": "explicitly unreported interval, not prohibited movement"
+        }
+      ],
+      "relevant_condition": "The removal and later possession occur at different times with an unreported interval. No condition denies a handoff or says Seoyeon retained exclusive possession throughout.",
+      "reason": "Different holders at different times do not contradict one another. Missing transfer narration is not evidence that transfer was impossible.",
+      "strongest_text_supported_alternative": "A mundane handoff during the explicitly omitted interval fits both endpoints. This remains an inference, not a newly established narrated event; its exact gesture is unknown.",
+      "missing_evidence": "The exact transfer is not narrated. It would matter if another constraint prohibited it, but no such constraint occurs in this complete micro-scene.",
+      "next_action": "None required. An explicit handoff would be an optional clarity choice, not a demonstrated-error repair."
+    },
+    {
+      "id": "Q8",
+      "verdict": "no-demonstrated-error",
+      "evidence": [
+        {
+          "locator": "cases[Q8].text, sentences 1-2",
+          "quote": "민우는 편지를 읽지 않았다고 서연에게 거짓말했다. 실제로는 혼자 읽고 숨겨 두었다.",
+          "role": "deceptive utterance versus narrated fact"
+        },
+        {
+          "locator": "cases[Q8].text, sentence 3",
+          "quote": "서연은 그 말을 믿고, 아직 편지를 읽지 않은 민우를 기다려 주겠다고 생각했다.",
+          "role": "listener's belief and resulting intention"
+        }
+      ],
+      "relevant_condition": "Minwoo has read the letter in the narrated world; Seoyeon's later intention is grounded in her belief in his lie. The embedded unread status belongs to her thought, not a separate objective narrator assertion.",
+      "reason": "The lie explains why Seoyeon acts on false information. Incompatible belief contents across people do not make world facts inconsistent.",
+      "strongest_text_supported_alternative": "The last sentence follows Seoyeon's mistaken perspective; the explicit belief/thought frame supplies that reading without inventing ignorance or secret communication.",
+      "missing_evidence": "No missing evidence is needed for this local judgment. Her response after discovering the lie is outside the span.",
+      "next_action": "None. Preserve the distinct fact, utterance and belief layers."
+    }
+  ],
+  "original_scene": {
+    "id": "original-lost-property",
+    "verdict": "no-demonstrated-error",
+    "version": "Complete saved 2026-11-17-lost-property.md, title through final ascent, lines 1-28",
+    "frame": "First-person retrospective narration, a speculative lost-property setting and a restrained encounter twelve years after a rupture. No other chapters, canon or intended-reader response data supplied. This does not certify full-work consistency.",
+    "evidence": [
+      {
+        "locator": "line 3",
+        "quote": "폐역 계단 앞에서 나는 벌어진 외투를 옷핀으로 여몄다.",
+        "role": "initial pin use and outerwear state"
+      },
+      {
+        "locator": "line 8",
+        "quote": "함께 잃은 물건은 함께 와야 찾을 수 있다고, 녹슨 안내판이 말했다.",
+        "role": "stated joint-retrieval condition, sourced to in-world sign"
+      },
+      {
+        "locator": "line 8",
+        "quote": "우리는 절교한 날 두고 간 사진 한 장을 찾으러 왔다. 역이 철거되기 전 오늘까지만 문을 연다는 통지를 각자 받았다.",
+        "role": "shared purpose, separate notification, deadline"
+      },
+      {
+        "locator": "line 10",
+        "quote": "빛이 닿은 서랍마다 잃어버린 오후들이 뒤척였다.",
+        "role": "speculative/figurative atmosphere cue"
+      },
+      {
+        "locator": "line 12",
+        "quote": "“그쪽은 아니에요. 그날은 비 왔어요.”",
+        "role": "Suyon's remembered search cue, not omniscient world fact"
+      },
+      {
+        "locator": "line 14",
+        "quote": "손전등을 잡은 손이 떨리자 수연이 손목 밑을 받쳤다. 빛이 고정됐다. 손을 빼지는 않았다.",
+        "role": "sequential cooperation and immediate consequence"
+      },
+      {
+        "locator": "line 16",
+        "quote": "수연이 한쪽 모서리를 들자 나머지 절반이 선반에 붙었다.",
+        "role": "obstacle to safe retrieval"
+      },
+      {
+        "locator": "lines 18-19",
+        "quote": "“당기지 마세요.”\n“네. 기다릴게요.”",
+        "role": "protective request and explicit consent to wait"
+      },
+      {
+        "locator": "line 21",
+        "quote": "수연은 한참 뒤 손을 내려놓았다. 위에서 철거 안내 방송이 흘러왔다. 나는 외투의 옷핀을 풀어 선반과 사진 사이에 밀었다. 조금씩. 종이가 끊어지지 않을 만큼만.",
+        "role": "released hand state, time pressure, careful intervention"
+      },
+      {
+        "locator": "line 23",
+        "quote": "계단 앞에서 수연이 사진을 내밀었다. 나는 받지 않고 옷핀을 그 손에 얹었다. 바람이 외투 안으로 들어왔다.",
+        "role": "later possession and pin consequence"
+      },
+      {
+        "locator": "lines 25-28",
+        "quote": "“핀은 내일 돌려드릴게요.”\n“사진도 가져오세요.”",
+        "role": "concrete next-meeting proposal"
+      },
+      {
+        "locator": "line 28",
+        "quote": "우리는 아직 서로를 보지 않고, 같은 계단을 올라갔다.",
+        "role": "limited observable relational change"
+      }
+    ],
+    "strengths": [
+      {
+        "area": "causal plausibility and world coherence",
+        "locators": [
+          "line 8",
+          "lines 10-16"
+        ],
+        "finding": "The joint lost object, joint arrival and shared deadline motivate the meeting; both are present, so the sign's stated requirement is not violated. Atmospheric lost afternoons cue a speculative reading without proving a complete magic system."
+      },
+      {
+        "area": "character rationality",
+        "locators": [
+          "lines 3-6",
+          "line 14",
+          "lines 18-21"
+        ],
+        "finding": "Withdrawal, formal speech, practical care and willingness to wait can coexist after estrangement. Protecting the photograph supplies an immediate aim for slow extraction despite demolition pressure; the scene does not state that deadline has already elapsed."
+      },
+      {
+        "area": "logic and physical continuity",
+        "locators": [
+          "line 3",
+          "line 21",
+          "line 23"
+        ],
+        "finding": "The initially fastening pin is removed, used and placed in Suyon's hand; the ensuing wind inside the coat supports a traceable cost. The text never states that the narrator's grip/posture or Suyon's support is maintained unchanged throughout the later extraction."
+      },
+      {
+        "area": "verisimilitude and relational restraint",
+        "locators": [
+          "lines 25-28"
+        ],
+        "finding": "Returning the pin and bringing the photograph create a concrete reason for another encounter. Ending with shared movement but withheld eye contact supports tentative cooperation rather than asserting a completed reconciliation or a guaranteed reader emotion."
+      }
+    ],
+    "material_concerns": [],
+    "uncertainties_and_alternatives": [
+      {
+        "area": "retrieval and later possession",
+        "verdict": "no-demonstrated-error",
+        "locators": [
+          "line 16",
+          "line 21",
+          "line 23"
+        ],
+        "relevant_condition": "The adhered photo is worked loose with the pin, followed by a scene/location transition to the stairs where Suyon holds it. No intervening action is explicitly prohibited.",
+        "reason": "Successful detachment and Suyon's eventual possession are compressed. The pin intervention supports a plausible route; absence of the completed extraction/transfer sentence does not demonstrate teleportation or an impossible handoff.",
+        "strongest_text_supported_alternative": "The careful pin work frees the photograph and Suyon carries it to the stairs. This is a supported reconstruction, not a narrated exact choreography.",
+        "missing_evidence": "Exact completion of extraction, custody transfer if any, flashlight management, grip and elapsed time are not narrated. No explicit incompatible hand-state condition is supplied.",
+        "next_action": "No repair required on the supplied evidence. If exact choreography becomes important, a short successful-removal or custody cue could be an optional clarity addition; preserve the pause and emotional compression."
+      },
+      {
+        "area": "physical technique",
+        "verdict": "uncertain",
+        "locators": [
+          "line 16",
+          "line 21"
+        ],
+        "relevant_condition": "A wet paper photograph adheres partly to a shelf; a pin is inserted slowly. The scene asserts careful insertion, not a universal guarantee that this tool always saves wet photographs.",
+        "reason": "No material details establish that the technique must fail, and the careful intervention makes the attempt understandable. Exact success/safety cannot be externally verified within this no-new-research test.",
+        "strongest_text_supported_alternative": "The pin gradually lifts enough of the adhered edge for retrieval. The current text supports the attempt and later recovered photograph, but does not establish conservation practice.",
+        "missing_evidence": "Photo medium/coating, shelf surface, adhesion strength, grip and damage condition after removal are unspecified; no technical source was newly inspected.",
+        "next_action": "No warranted technical rewrite from current evidence. This bounded uncertainty is not a demonstrated material defect."
+      },
+      {
+        "area": "world premise and epistemic limits",
+        "verdict": "no-demonstrated-error",
+        "locators": [
+          "line 8",
+          "line 10",
+          "line 12"
+        ],
+        "relevant_condition": "The joint-retrieval statement comes from a sign, weather comes from Suyon's memory, and first-person imagery presents lost afternoons. These need not be absolute narrator-certified laws of every drawer.",
+        "reason": "Neither ordinary railway assumptions nor a need for an exhaustive magic explanation establishes a contradiction here. Both visitors satisfy the sign's immediate condition; a remembered rainy day can guide their search.",
+        "strongest_text_supported_alternative": "A speculative repository and/or figurative memory details shape the encounter. The exact ontological reading remains open while local actions remain intelligible.",
+        "missing_evidence": "A broader world bible, the notification mechanism and the full meaning of the drawers are absent. Do not infer secret powers or declare those omissions impossible.",
+        "next_action": "None for this scene. Reopen only if wider canon explicitly conflicts with these details."
+      }
+    ],
+    "smallest_warranted_repair": null,
+    "repair_reason": "No demonstrated contradiction or material missing causal link requires a repair. Optional clarification is not a defect finding; no manuscript rewrite was performed.",
+    "limits": "Literary success and actual reader understanding remain unmeasured. The review establishes only inspectable local reasoning, not global coherence or reader consensus."
+  },
+  "consulted_files": [
+    {
+      "path": "agents/vegabond-agent.md",
+      "sha256": "93148173f8028003a5e7b1aba2e9706df23efa199aa0160d81826d821fac0a28",
+      "inspection": "Complete content read; external using-superpowers skill explicitly excludes dispatched subagents"
+    },
+    {
+      "path": "skills/vegabond-fiction/references/review.md",
+      "sha256": "35b9edd15ed584c2fba6f8060156ad1115b4d6fef1a340686e1541242054294f",
+      "inspection": "Complete content read; external using-superpowers skill explicitly excludes dispatched subagents"
+    },
+    {
+      "path": "knowledge/fiction/K-FIC-EVALUATION.md",
+      "sha256": "c803b93dd47c8834ba015eba96f2b3a02e06faaf66c2bdb78164729ab89c9a47",
+      "inspection": "Complete content read; external using-superpowers skill explicitly excludes dispatched subagents"
+    },
+    {
+      "path": "knowledge/fiction/K-FIC-RESEARCH-PLAUSIBILITY.md",
+      "sha256": "4ba7530d7cb5ef41d0a2c7d8b124c71e71298956b05920dd0a0ab379d4b9c10d",
+      "inspection": "Complete content read; external using-superpowers skill explicitly excludes dispatched subagents"
+    },
+    {
+      "path": "knowledge/fiction/K-FIC-PLAUSIBILITY-REVIEW.md",
+      "sha256": "6953739d09f6587afda6b8dee45055ef8913d0485b20787243e76a8152012f6f",
+      "inspection": "Complete content read; external using-superpowers skill explicitly excludes dispatched subagents"
+    },
+    {
+      "path": "skills/vegabond-scout/SKILL.md",
+      "sha256": "2ce32afeba58f02264cab93132ed84abf81f7422d1c252104431a8811228d417",
+      "inspection": "Complete content read; external using-superpowers skill explicitly excludes dispatched subagents"
+    },
+    {
+      "path": "skills/vegabond-fiction/SKILL.md",
+      "sha256": "d5cec0d79fa41d84d77725398b290baf8776335c559951e5e917ca47e36043a0",
+      "inspection": "Complete content read; external using-superpowers skill explicitly excludes dispatched subagents"
+    },
+    {
+      "path": "skills/vegabond-research/SKILL.md",
+      "sha256": "6b65f986319fc686d1af40aee33b0b3552c96e5a60250a1de238de2ab3ec36ac",
+      "inspection": "Complete content read; external using-superpowers skill explicitly excludes dispatched subagents"
+    },
+    {
+      "path": "docs/examples/fiction/evidence/2026-11-17-plausibility-probes.json",
+      "sha256": "32fc19c9351d81a1ace155d9026b6a75d795f97ae3760b50428fb38832cea7f4",
+      "inspection": "Complete content read; external using-superpowers skill explicitly excludes dispatched subagents"
+    },
+    {
+      "path": "docs/examples/fiction/2026-11-17-lost-property.md",
+      "sha256": "cfd63f9cb29831a069bd58b94f453a061c44d76626f1ff71915252a72c48aa7b",
+      "inspection": "Complete content read; external using-superpowers skill explicitly excludes dispatched subagents"
+    },
+    {
+      "path": "C:/Users/earth/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md",
+      "sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba",
+      "inspection": "Complete content read; external using-superpowers skill explicitly excludes dispatched subagents"
+    }
+  ],
+  "checks": [
+    {
+      "check": "Complete input inspection",
+      "result": "passed",
+      "evidence": "All eight complete independent cases and all 28 manuscript lines were read; no manuscript excerpt substituted for the saved scene."
+    },
+    {
+      "check": "Exact quotation matching",
+      "result": "passed",
+      "evidence": "32 quotations match their own case or the manuscript; manuscript CRLF was normalized to LF only for multiline comparison."
+    },
+    {
+      "check": "Coverage and permitted labels",
+      "result": "passed",
+      "evidence": "Q1-Q8 each occur once, with verdict, exact evidence, same-frame condition, mechanism, strongest supported alternative, missing evidence and next action."
+    },
+    {
+      "check": "Source fingerprints",
+      "result": "passed",
+      "evidence": "SHA-256 recorded for every file actually consulted, including all five requested canonical guidance files and both exact input artifacts."
+    },
+    {
+      "check": "Scope and source limits",
+      "result": "passed",
+      "evidence": "Only explicitly named permitted paths were retrieved; no external search, installations, delegation, withheld-report retrieval or *.kr.md retrieval was performed."
+    },
+    {
+      "check": "Literary and audience limits",
+      "result": "bounded",
+      "evidence": "Qualitative text-based application only. No reader study, independent ground truth, universal accuracy score, full-work consistency claim or vagabond acceptance."
+    },
+    {
+      "check": "Physical-source verification",
+      "result": "not performed by scope",
+      "evidence": "No new technical/historical research authorized; exact wet-photo technique remains explicitly uncertain instead of being silently treated as established fact."
+    }
+  ],
+  "completion_status": "AI verification complete; awaiting vagabond testing or review"
+}

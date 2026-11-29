@@ -29,3 +29,28 @@ macOS·Linux에서는 `py -3` 대신 `python3`를 씁니다. 대상 프로젝트
 **갱신**할 때는 상위 폴더에서 `git -C OneStep pull --ff-only`를 한 번 실행합니다. 연결된 프로젝트들은 다음 새 세션에서 같은 폴더의 갱신본을 읽습니다. 현재 PC에서는 커밋 전 로컬 수정도 보이며, 다른 PC는 원격 저장소에 올라간 커밋을 받습니다.
 
 **웹 채팅**에는 서비스가 읽을 수 있는 자료를 연결합니다. GitHub 접근을 지원하는 ChatGPT 환경에서는 저장소를 허용하고 프로젝트 지침에 이 저장소의 `agents/vegabond-agent.md`와 `skills/vegabond-scout/SKILL.md`를 읽도록 지정할 수 있습니다. ChatGPT 프로젝트나 Gemini Gem에 `portable/OneStep-Web.txt`를 올리는 경우에는 업데이트할 때 파일을 교체합니다. [웹 설정](../portable/README.kr.md) · [ChatGPT의 GitHub 접근 안내](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt)
+
+## Git 작업 트리에 개인용으로 연결하기
+
+OneStep 체크아웃에서 다음을 실행한다. 첫 줄은 최초 설정이나 기존 사용자 등록을 갱신할 때 사용한다.
+
+```sh
+python3 link_project.py --register
+python3 link_project.py "/path/to/team-project" --local
+python3 link_project.py "/path/to/team-project" --local --check
+```
+
+등록 명령은 Codex·Claude Code·Gemini CLI의 사용자 지침을 갱신한다. 개인 연결은 `git rev-parse --absolute-git-dir`가 반환하는 해당 작업 트리의 비공개 Git 디렉터리에 `onestep-local.json`을 저장한다. 팀 지침 및 기존 편집과 Git 인덱스는 보존된다. 새 세션은 사용자 지침을 통해 이 파일에서 체크아웃을 찾고 프로젝트 지침과 함께 에이전트·Scout를 읽는다. 별도 작업 트리와 새 복제본은 각각 연결한다.
+
+“이 프로젝트에 개인용으로 연결해줘”라고 요청하면 에이전트가 `--local`을 쓴다. 프로젝트가 팀 지침 수정을 제한하거나, 범위를 지정하지 않은 연결 요청이 Git 추적 중인 팀 지침을 바꾸게 될 때도 개인용을 택한다. 새 프로젝트에서 CLI를 직접 호출하면 `--local`을 붙여 개인용을 선택한다. 일반 `--check`는 기존 개인 연결을 감지한다. `--local --check`는 개인 연결을 명시적으로 검사하고 시작 규칙이 있는 사용자 지침 파일을 표시한다. 체크아웃을 옮기면 새 위치의 연결 도구로 `--local`을 다시 실행한다. 개인 연결을 해제하려면 해당 Git 디렉터리의 `onestep-local.json`만 제거한다. 기존 팀 설정이 있으면 이후 그 설정이 적용된다.
+연결 및 검사 결과는 준비된 호스트와 시작 규칙이 빠진 호스트를 이름으로 표시한다. 세 제품의 사용자 등록을 모두 확인하려면 `--register --check`를 사용한다. 같은 체크아웃을 가리키는 팀 연결은 개인 연결과 함께 사용할 수 있다. 관리 중인 팀 지침이 다른 체크아웃이나 휴대용 키트를 가리키면 도구가 충돌을 보고하고 개인 설정을 쓰기 전에 멈춘다.
+
+## Gemini CLI 새 세션과 개인 연결
+
+OneStep 체크아웃에서 `python link_project.py --register`를 실행하면 Gemini 사용자 확장 `onestep-personal`도 설치된다. 이전 버전으로 등록한 PC는 한 번 갱신한다. 기존 작업 트리의 개인 연결은 갱신 후 그대로 사용한다.
+
+개인 연결된 프로젝트에서 평소처럼 `gemini`를 실행한다. 세션 시작 훅이 작업 트리의 비공개 연결을 확인하고, 연결된 체크아웃의 최신 `agents/vegabond-agent.md`와 `skills/vegabond-scout/SKILL.md`를 읽어 팀 지침과 함께 첫 모델 입력에 담는다. 두 문서에는 Git 제외 예외나 `--include-directories` 옵션이 필요하지 않다. 미연결 작업 트리에는 개인 지침이 추가되지 않는다. 이 기능은 등록 시의 Python 3.8 이상 인터프리터와 연결 도구를 사용하며, Gemini에서 훅이나 확장을 비활성화하면 실행되지 않는다.
+
+**Gemini CLI에서 기존 공유 연결 사용하기.** PC에 등록된 OneStep 체크아웃의 링커를 갱신한 뒤 새 Gemini 세션을 열면 된다. 시작 훅은 프로젝트의 `GEMINI.md`에 있는 OneStep 블록을 확인하고 `.onestep/checkout.local.json`이 가리키는 체크아웃에서 에이전트와 Scout 지침을 읽는다. 경로 파일이 없으면 프로젝트 옆의 `../OneStep`을 사용한다. Git이 없는 프로젝트에서도 팀의 Gemini 지침과 함께 로드되며, 프로젝트를 다시 연결할 필요가 없다. 하위 폴더에서 시작하면 상위 폴더를 탐색하되 가장 가까운 Git 루트에서 멈춘다. 같은 프로젝트 루트에 개인 연결 표식도 있으면 개인 연결을 우선한다.
+
+공유 연결과 개인 연결 모두 프로젝트의 `GEMINI.md`가 루트의 `AGENTS.md`를 `[팀 지침](AGENTS.md)` 또는 `[팀 지침](./AGENTS.md)`처럼 직접 링크하면 시작 훅이 첫 모델 요청에 `AGENTS.md` 본문 전체를 포함한다. 그 안에서 참조하는 다른 문서는 작업에 필요할 때 읽는다.

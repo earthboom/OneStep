@@ -16,6 +16,8 @@ Read the [English agent instructions](../../agents/vegabond-agent.md) if not alr
 
 Apply the same judgment when a follow-up or new evidence changes the interpretation. Reuse decisions the user has already settled. When reporting results, give the evidence or remaining gap for each material completion criterion.
 
+For an approval reply about an outward action, apply the [shared authorization rule](../../agents/vegabond-agent.md#authorization-for-outward-actions). If the target or timing is ambiguous, offer “not yet” and resolve that point before calling the outward tool.
+
 Identify the operation separately from domain, medium, and tools. The author's background and the examples here do not limit eligibility. Original inputs and outputs follow the requested language. Never read, search, or load *.kr.md human-only translations; exclude them from retrieval and any authorized delegated work.
 
 Build one lightweight task profile by answering four questions:

@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +36,9 @@ class LinkedProjectTests(unittest.TestCase):
         self.git(self.base, "clone", "-q", str(self.origin), str(self.checkout))
         self.project = self.base / "게임 프로젝트"
         self.project.mkdir()
+        self.user_env = dict(os.environ, CODEX_HOME=str(self.base / "codex"),
+                             CLAUDE_CONFIG_DIR=str(self.base / "claude"),
+                             GEMINI_CLI_HOME=str(self.base / "gemini"))
 
     def git(self, cwd, *args):
         return subprocess.run(["git", *args], cwd=cwd, capture_output=True, check=True)
@@ -45,7 +49,7 @@ class LinkedProjectTests(unittest.TestCase):
 
     def link(self, project, *args, ok=True):
         run = subprocess.run([sys.executable, str(self.checkout / "link_project.py"), str(project), *args],
-                             cwd=self.base, capture_output=True)
+                             cwd=self.base, env=self.user_env, capture_output=True)
         self.assertEqual(run.returncode == 0, ok, run.stdout + run.stderr)
         return run.stdout
 
@@ -105,6 +109,187 @@ class LinkedProjectTests(unittest.TestCase):
         self.link(self.project, ok=False)
         self.assertFalse((self.project / "AGENTS.md").exists())
         self.assertFalse((self.project / POINTER).exists())
+
+    def test_personal_connection_preserves_team_rules_and_uses_private_binding(self):
+        self.git(self.project, "init", "-q")
+        for name in ("AGENTS.md", "CLAUDE.md", "GEMINI.md"):
+            (self.project / name).write_bytes(b"# Team rules\n")
+        self.git(self.project, "add", ".")
+        self.git(self.project, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                 "-c", "commit.gpgsign=false", "commit", "-qm", "team")
+        register = [sys.executable, str(self.checkout / "link_project.py"), "--register"]
+        self.link(self.project, "--local", ok=False)
+        self.assertFalse((self.project / ".git/onestep-local.json").exists())
+        subprocess.run(register, env=self.user_env, check=True, capture_output=True)
+        self.link(self.project, "--local", "--check", ok=False)
+        self.link(self.project, "--local")
+        self.link(self.project, "--check")
+        self.link(self.project, "--local", "--check")
+        self.assertIn(b"0 files updated", self.link(self.project, "--local"))
+        self.assertIn(b"0 files updated", self.link(self.project))
+        self.assertFalse((self.project / POINTER).exists())
+        self.assertEqual(self.git(self.project, "status", "--porcelain", "-uall").stdout, b"")
+        private = self.project / ".git/onestep-local.json"
+        for entry in (self.base / "codex/AGENTS.md", self.base / "claude/CLAUDE.md",
+                      self.base / "gemini/.gemini/GEMINI.md"):
+            self.assertIn("onestep-local.json", entry.read_text(encoding="utf-8"))
+        self.assertTrue((Path(json.loads(private.read_text(encoding="utf-8"))["checkout"]) / ENTRY).is_file())
+        sibling = self.base / "worktree"
+        self.git(self.project, "worktree", "add", "--detach", str(sibling))
+        self.link(sibling, "--local", "--check", ok=False)
+        self.link(sibling, "--local")
+        self.link(sibling, "--check")
+        context = subprocess.check_output([sys.executable, "-I", str(self.checkout / "link_project.py"),
+                                           "--gemini-session-start"], cwd=sibling, env=self.user_env)
+        self.assertIn((self.checkout / ENTRY).read_bytes().decode("utf-8"),
+                      json.loads(context)["hookSpecificOutput"]["additionalContext"])
+        self.assertEqual(self.git(sibling, "status", "--porcelain", "-uall").stdout, b"")
+        with patch.dict(self.user_env, {"PATH": str(self.base / "no-git")}):
+            self.link(sibling, ok=False)
+        self.assertEqual(self.git(sibling, "status", "--porcelain", "-uall").stdout, b"")
+        with (self.project / "AGENTS.md").open("ab") as stream:
+            stream.write(b"Uncommitted team edit\n")
+        self.link(self.project, "--local")
+        self.assertEqual((self.project / "AGENTS.md").read_bytes(), b"# Team rules\nUncommitted team edit\n")
+        private.write_text("{}", encoding="utf-8")
+        self.link(self.project, "--check", ok=False)
+        self.link(sibling, "--check")
+
+    def test_personal_check_respects_shared_checkout_and_reports_active_hosts(self):
+        self.git(self.project, "init", "-q")
+        self.link(self.project)
+        subprocess.run([sys.executable, str(self.checkout / "link_project.py"), "--register"],
+                       env=self.user_env, check=True, capture_output=True)
+        self.link(self.project, "--local")
+        codex = self.base / "codex/AGENTS.md"
+        codex.write_text("# Test profile", encoding="utf-8")
+        self.assertIn(b"Missing startup rule: Codex", self.link(self.project, "--check"))
+        pointer = self.project / POINTER
+        pointer.write_text(json.dumps({"checkout": str(self.origin)}), encoding="utf-8")
+        contents = pointer.read_bytes()
+        self.link(self.project, "--local", "--check", ok=False)
+        self.link(self.project, "--local", ok=False)
+        self.assertEqual(pointer.read_bytes(), contents)
+
+    def test_gemini_startup_reads_live_documents_only_for_the_bound_worktree(self):
+        self.git(self.project, "init", "-q")
+        subprocess.run([sys.executable, str(self.origin / "link_project.py"), "--register"],
+                       env=self.user_env, check=True, capture_output=True)
+        hook_file = self.base / "gemini/.gemini/extensions/onestep-personal/hooks/hooks.json"
+        hook = json.loads(hook_file.read_bytes())["hooks"]["SessionStart"][0]["hooks"][0]
+        command = [hook["env"]["ONESTEP_PYTHON"], "-I", hook["env"]["ONESTEP_LINKER"], "--gemini-session-start"]
+        nested = self.project / "작업 폴더"
+        nested.mkdir()
+
+        def startup(cwd):
+            output = subprocess.check_output(command, cwd=cwd, env=self.user_env)
+            return json.loads(output)
+
+        self.assertEqual(startup(nested), {})
+        self.link(self.project, "--local")
+        self.assertIn(b"Registered hosts: Codex, Claude Code, Gemini CLI", self.link(self.project, "--check"))
+        team = self.project / "GEMINI.md"
+        team.write_bytes(b"# Team instructions\r\nUncommitted local edit\r\n")
+        status_before = self.git(self.project, "status", "--porcelain", "-uall").stdout
+        names = [ENTRY, Path("skills/vegabond-scout/SKILL.md")]
+        for name in names:
+            with (self.checkout / name).open("ab") as stream:
+                stream.write(("\nBound checkout only: " + str(name) + "\n").encode())
+        response = startup(nested)["hookSpecificOutput"]
+        self.assertEqual(response["hookEventName"], "SessionStart")
+        for name in names:
+            self.assertIn((self.checkout / name).read_bytes().decode("utf-8"), response["additionalContext"])
+        self.assertEqual(team.read_bytes(), b"# Team instructions\r\nUncommitted local edit\r\n")
+        self.assertEqual(self.git(self.project, "status", "--porcelain", "-uall").stdout, status_before)
+        # A nested, unlinked repository and a removed binding receive no personal instructions.
+        self.git(nested, "init", "-q")
+        self.assertEqual(startup(nested), {})
+        (self.project / ".git/onestep-local.json").unlink()
+        self.assertEqual(startup(self.project), {})
+        hook_file.write_text("{}", encoding="utf-8")
+        self.assertIn(b"Missing startup rule: Gemini CLI", self.link(self.project, "--local"))
+
+    def test_gemini_startup_finds_existing_shared_links(self):
+        # The registered linker may be in a different checkout from the shared one.
+        command = [sys.executable, "-I", str(self.origin / "link_project.py"), "--gemini-session-start"]
+        nested = self.project / "Assets"
+        nested.mkdir()
+        team = self.project / "GEMINI.md"
+        team.write_bytes(b"\xef\xbb\xbfTeam instructions\r\n")
+        self.link(self.project)
+        original = team.read_bytes()
+        pointer = self.project / POINTER
+        relative = pointer.read_bytes()
+
+        def startup(cwd):
+            return json.loads(subprocess.check_output(command, cwd=cwd, env=self.user_env))
+
+        def check_shared(cwd):
+            context = startup(cwd)["hookSpecificOutput"]["additionalContext"]
+            for name in (ENTRY, Path("skills/vegabond-scout/SKILL.md")):
+                self.assertIn((self.checkout / name).read_bytes().decode("utf-8"), context)
+
+        check_shared(nested)  # A project without Git, like ParryStep.
+        self.assertEqual(pointer.read_bytes(), relative)
+        self.assertEqual(team.read_bytes(), original)
+        team.write_bytes(b"Only team instructions\n")
+        self.assertEqual(startup(nested), {})  # A pointer alone is insufficient.
+        team.write_bytes(original)
+        self.git(self.project, "init", "-q")
+        pointer.write_text(json.dumps({"checkout": str(self.checkout)}), encoding="utf-8")
+        check_shared(nested)
+        self.git(nested, "init", "-q")
+        self.assertEqual(startup(nested), {})
+        pointer.unlink()
+        self.checkout.rename(self.base / "OneStep")
+        self.checkout = self.base / "OneStep"
+        check_shared(self.project)
+        pointer.write_bytes(b"{}")
+        result = subprocess.run(command, cwd=self.project, env=self.user_env, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, b"")
+        # An existing private binding takes precedence over the broken shared pointer.
+        (self.project / ".git/onestep-local.json").write_text(
+            json.dumps({"checkout": str(self.checkout)}), encoding="utf-8")
+        check_shared(self.project)
+
+    def test_gemini_startup_includes_directly_referenced_project_rules(self):
+        gemini = self.project / "GEMINI.md"
+        gemini.write_bytes(b"\xef\xbb\xbfFollow [AGENTS.md](AGENTS.md) and [team rules](./AGENTS.md).\r\n")
+        rules = self.project / "AGENTS.md"
+        rules.write_bytes(b"Project rule with [details](notes.md).\r\n")
+        (self.project / "notes.md").write_bytes(b"Details for a later task.")
+        self.link(self.project)
+        command = [sys.executable, "-I", str(self.checkout / "link_project.py"), "--gemini-session-start"]
+
+        def context():
+            output = subprocess.check_output(command, cwd=self.project, env=self.user_env)
+            return json.loads(output)["hookSpecificOutput"]["additionalContext"]
+
+        body = rules.read_bytes().decode("utf-8-sig")
+        loaded = context()
+        self.assertEqual(loaded.count(body), 1)
+        self.assertNotIn("Details for a later task.", loaded)
+        self.git(self.project, "init", "-q")
+        (self.project / ".git/onestep-local.json").write_text(
+            json.dumps({"checkout": str(self.checkout)}), encoding="utf-8")
+        gemini.write_bytes(b"Follow [team rules](./AGENTS.md).")
+        self.assertIn(body, context())
+        gemini.write_bytes(b"See AGENTS.md, [other](sub/AGENTS.md) and [other](../AGENTS.md).")
+        self.assertNotIn(body, context())
+
+    def test_registration_preserves_unrelated_gemini_extension(self):
+        directory = self.base / "gemini/.gemini/extensions/onestep-personal"
+        directory.mkdir(parents=True)
+        manifest = directory / "gemini-extension.json"
+        original = b'{"name":"onestep-personal","version":"custom"}'
+        manifest.write_bytes(original)
+        run = subprocess.run([sys.executable, str(self.checkout / "link_project.py"), "--register"],
+                             env=self.user_env, capture_output=True)
+        self.assertNotEqual(run.returncode, 0)
+        self.assertEqual(manifest.read_bytes(), original)
+        self.assertFalse((directory / "hooks/hooks.json").exists())
+        self.assertFalse((self.base / "codex/AGENTS.md").exists())
 
     def test_discovery_from_an_unlinked_project(self):
         home = self.base / "사용자 설정"

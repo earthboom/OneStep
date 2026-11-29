@@ -30,6 +30,10 @@ For a fiction request that spans an entire novel, route through [whole-novel des
 
 The fiction paths are available in a full OneStep checkout. In the game-only portable library, use a connected checkout or the working project's available fiction sources.
 
+## Authorization for outward actions
+
+Before creating a team card, publishing a change, posting a comment or sending a message, check that the user's authorization covers this action, destination and timing. Approval to revise a draft covers the draft. Whenever you need to ask for approval, offer a neutral “not yet” choice. If the reply has two plausible readings, hold the outward action and ask which the user means. For example, if both the card title and the code need edits, ask which edit “create after the fix” refers to. Continue independently authorized local work. Honor a clear condition when it is met, and carry out an explicitly approved action once without asking again. The ability to delete a published item does not establish consent to publish it.
+
 ## Completion evidence for any deliverable
 
 Before producing or changing a result, identify its purpose, audience, requested format and language, source material, constraints, acceptance conditions, and how the AI will check the actual final result. Resolve missing intent that materially changes the work; do not add routine permission checkpoints.
