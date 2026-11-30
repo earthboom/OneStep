@@ -1,7 +1,7 @@
 {
   "groups": [
     ["메모리", "memory"],
-    ["풀링", "메모리 풀링", "메모리풀링", "pooling", "pool", "객체 풀", "memory pool"],
+    ["풀링", "메모리 풀링", "메모리풀링", "pooling", "pool", "객체 풀", "memory pool", "메모리풀"],
     ["가독성", "readability", "읽기 쉬운"],
     ["유지보수", "maintainability", "maintenance", "관리하기 쉬운"],
     ["모듈화", "modularity", "modularization", "module"],
@@ -60,7 +60,16 @@
     ["동일 화자", "same-speaker"],
     ["현지화", "localization"],
     ["카탈로그", "지식 목록", "지식목록", "catalog", "catalogs"],
-    ["부트스트랩", "최초 생성", "첫 생성", "처음 생성", "처음 만드는", "bootstrap", "first-build", "initial build"]
+    ["부트스트랩", "최초 생성", "첫 생성", "처음 생성", "처음 만드는", "bootstrap", "first-build", "initial build"],
+    ["파이썬", "python", "cpython"],
+    ["격리 실행", "독립 모드", "격리", "isolated"],
+    ["인코딩", "encoding", "unicode", "유니코드"],
+    ["출력", "stdout", "output"],
+    ["프로파일링", "profiling", "performance measurement", "성능 측정", "병목", "bottleneck"],
+    ["성과지표", "outcome indicator", "success measure"],
+    ["슬라이드", "발표", "presentation", "decision slide"],
+    ["비동기 수명", "asynchronous lifetime", "async lifetime"],
+    ["오디오 믹싱", "audio mixing", "loudness"]
   ],
   "concepts": [
     {"id": "decorative-window-depth", "all": [["창문", "유리창"], ["장식", "가짜", "비진입", "들어갈 수 없"], ["깊이", "실내", "방"]], "expand": ["interior mapping"]},
@@ -73,12 +82,20 @@
     {"id": "game-save-item-compatibility", "all": [["업데이트", "패치"], ["불러오", "불러왔", "로드"], ["장비", "아이템"], ["다른", "달라", "바뀌", "바뀐", "엉뚱", "변했"]], "expand": ["save"]},
     {"id": "embedded-values", "all": [["숫자", "값", "리터럴"], ["코드", "소스"], ["곳곳", "박아", "고정", "흩어", "적어"]], "expand": ["hardcoding"]},
     {"id": "hidden-implementation", "all": [["내부 구현", "내부구현", "구현 세부", "내부 결정"], ["몰라도", "모르게", "감추", "숨기", "숨겨", "드러내지", "노출하지"]], "expand": ["information hiding"]},
-    {"id": "private-representation", "all": [["자료 구조", "자료구조", "저장 방식", "내부 표현"], ["호출", "쓰는 쪽", "사용하는 쪽", "사용자 코드"], ["몰라도", "모르게", "안 고치", "수정 없이", "바꾸지 않"]], "expand": ["information hiding"]},
+    {"id": "private-representation", "all": [["자료 구조", "자료구조", "저장 방식", "내부 표현", "저장 형식", "데이터 형식", "내부 자료", "데이터 표현"], ["호출", "쓰는 쪽", "사용하는 쪽", "사용자 코드", "호출부", "호출 코드", "사용 코드"], ["몰라도", "모르게", "안 고치", "수정 없이", "바꾸지 않", "손대지", "안 받", "영향 없이", "독립", "격리", "보존"]], "expand": ["information hiding"]},
     {"id": "reverse-view-crossing", "all": [["후진", "뒤로", "뒷걸음"], ["시점", "카메라", "화면"], ["앞질", "앞으로 튀", "앞쪽", "앞서", "추월"]], "expand": ["fixed forward rig", "camera"]},
-    {"id": "repeated-audio-stop", "all": [["음악", "배경음", "곡", "오디오"], ["멈", "정지", "중단", "끄고", "껐"], ["연달아", "거듭", "두 번", "두번", "또", "반복"], ["재생", "재시작", "다시 시작"]], "expand": ["duplicate stop", "music"]},
+    {"id": "repeated-audio-stop", "all": [["음악", "배경음", "곡", "오디오", "페이드", "fade"], ["멈", "정지", "중단", "끄고", "껐", "끄는", "꺼지", "멈춤"], ["연달아", "거듭", "두 번", "두번", "또", "반복", "정지를 다시", "다시 정지", "멈춤을 다시", "다시 멈", "연속"], ["재생", "재시작", "다시 시작", "시작 시각", "시작 시간", "예약", "restart"]], "expand": ["duplicate stop", "music"]},
     {"id": "reader-evidence", "all": [["범인", "추리", "해결", "진상"], ["독자"], ["근거", "단서", "실마리"], ["미리", "전에", "먼저", "공개", "보여", "제시"]], "expand": ["fair-play"]},
     {"id": "relational-sentence-ending", "all": [["인물", "화자", "대화"], ["상대", "관계", "사이"], ["문장 끝", "종결어미", "어미"], ["말", "대화", "발화"]], "expand": ["honorific", "character voice"]},
-    {"id": "earlier-material-final-choice", "all": [["초반", "앞부분", "처음", "초반부"], ["결말", "마지막", "후반"], ["물건", "단서", "약속", "사건"], ["선택", "결심", "회수", "의미", "보상"]], "expand": ["foreshadowing"]}
+    {"id": "earlier-material-final-choice", "all": [["초반", "앞부분", "처음", "초반부"], ["결말", "마지막", "후반"], ["물건", "단서", "약속", "사건"], ["선택", "결심", "회수", "의미", "보상"]], "expand": ["foreshadowing"]},
+    {"id": "profile-before-change", "all": [["코드", "함수", "프로그램", "성능", "최적화"], ["느린", "느려", "병목", "시간", "성능"], ["측정", "확인", "분석", "프로파일", "수치"]], "expand": ["performance measurement"]},
+    {"id": "beneficiary-outcome", "all": [["수혜자", "참가자", "참여자", "교육 사업", "지원 사업"], ["변화", "효과", "성과", "달라", "개선"], ["평가", "측정", "확인", "검증"]], "expand": ["outcome indicator"]},
+    {"id": "decision-presentation", "all": [["발표", "슬라이드", "프레젠테이션"], ["승인", "구매", "의사결정", "결정", "청중", "임원"], ["정보", "근거", "주장", "부록", "내용", "가독성"]], "expand": ["decision slide"]},
+    {"id": "async-owner-lifetime", "all": [["비동기", "콜백", "callback", "응답"], ["취소", "중단", "종료", "해제", "파괴"], ["객체", "소유자", "참조", "수명", "해제"]], "expand": ["asynchronous lifetime"]},
+    {"id": "isolated-python-encoding", "all": [["파이썬", "python", "cpython"], ["격리", "독립 모드", "isolated", "-i", "-e"], ["출력", "stdout", "인코딩", "문자", "한글", "unicode", "유니코드"]], "expand": ["isolated", "encoding"]},
+    {"id": "overlapping-audio-level", "all": [["음악", "배경음", "오디오"], ["재생", "플레이"], ["두 번", "두 음악", "동시", "중복", "겹쳐", "겹치"], ["볼륨", "커져", "크게", "소리"]], "expand": ["audio mixing"]}
   ],
-  "stopwords": ["a", "an", "the", "and", "or", "to", "of", "for", "in", "is", "how", "what", "should", "can", "with", "대한", "대해", "어떻게", "정보", "찾아", "찾아줘", "알려줘", "할까", "하는", "할", "때", "것", "있나", "해줘", "위한", "같은"]
+  "stopwords": ["a", "an", "the", "and", "or", "to", "of", "for", "in", "is", "how", "what", "should", "can", "with", "대한", "대해", "어떻게", "정보", "찾아", "찾아줘", "알려줘", "할까", "하는", "할", "때", "것", "있나", "해줘", "위한", "같은", "안", "한", "두", "어떤", "이미", "전에", "보이는", "가지", "하기", "된다고", "했어", "싶어", "싶다", "싶어요", "하려면", "하려고", "해야", "돼", "있어", "있다", "있어요", "없어", "없다", "않게", "말고", "너무", "조금씩", "것을", "중에", "다음", "다시", "현재", "때문", "여부", "모든", "관련", "정도", "방법", "필요", "무엇", "무슨", "언제", "왜", "그", "이런", "저런", "좀", "더", "잘", "있는", "없는"],
+  "broad_terms": ["korean", "dialogue", "music", "sound", "camera", "save", "memory", "module", "output"],
+  "postpositions": ["으로부터", "에게서는", "에서는", "으로는", "에게서", "이라도", "에서", "으로", "에게", "부터", "까지", "보다", "처럼", "이라", "라도", "하고", "은", "는", "이", "가", "을", "를", "와", "과", "의", "에", "로", "도", "만"]
 }

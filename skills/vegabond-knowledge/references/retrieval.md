@@ -158,3 +158,11 @@ Enter a question and press Enter to receive its complete JSON result immediately
 ```
 
 The project is fixed when the session starts. Startup lookup options provide defaults for every request. Each request checks current canonical files and closes its own index snapshot after ranking and evidence lookup. Inspect the response's `ok` and `error` for request failures. The session continues after an invalid request. Close stdin to exit (Windows terminal: Ctrl+Z then Enter; Unix terminal: Ctrl+D on an empty line). The first request also pays interpreter startup and, for a new corpus, initial index construction.
+
+## Ordinary Korean questions
+
+Pass the user's question directly to `--query` or the interactive session. Do not require a person to rewrite it into keywords first. The helper removes configured common words, strips bounded postpositions from otherwise unrecognized Korean tokens, expands bilingual aliases and applies conjunction-based concept hints. For example, a question about measuring a slow function before changing it can retrieve profiling guidance without containing its English title. Exact IDs and punctuated technical names retain their literal lookup behavior.
+
+Specific recognized aliases receive more ranking weight than broad words such as dialogue, music or memory. An inferred concept requires at least one of its anchor groups to match a candidate; multiple inferred concepts use an OR condition. A long query with at least four groups and no specifically weighted alias requires two matching groups, except when a matched explicit technical literal provides a specific lookup. `expanded_terms`, `inferred_concepts`, `matched_terms` and `relevance_policy` expose the evidence. These rules apply consistently to scans and SQLite pages. Filtering can reduce the candidate count; pagination covers qualifying candidates.
+
+This is bounded lexical retrieval, without an external model, exhaustive Korean morphology or automatic proof of relevance. An anchor can still occur incidentally in a different topic. Read scope, cause and Evidence before applying a result, especially lower-ranked hits. An empty response is a retrieval gap, not proof that a topic is absent. Do not confuse finding a required ID with precision of all returned hits.

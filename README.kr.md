@@ -157,3 +157,9 @@ python -m unittest discover -s skills/vegabond-knowledge/tests -v
 ## 팀 프로젝트에서 개인용으로 사용하기
 
 이전 등록을 사용 중이면 OneStep 체크아웃에서 `python link_project.py --register`를 한 번 실행한다. 이후 “이 프로젝트에 OneStep을 개인용으로 연결해줘”라고 요청하거나 `python link_project.py "My Game" --local`을 실행한다. `--local --check`로 개인 연결을 확인한다. [개인 연결 안내](docs/linked-projects.kr.md)
+
+## Windows Desktop에서 Codex CLI 실행
+
+Desktop에서 별도 npm Codex 프로세스를 실행할 때는 앱 전용 런타임 선택자가 전달되지 않도록 [프로젝트 실행 도우미](tools/codex_cli.kr.md)를 사용한다. 샌드박스·승인 설정을 보존하고 준비된 프로젝트 Python/PyYAML 환경을 선택한다.
+
+설정된 OneStep 프로젝트에서 시작하는 일반 Codex Desktop 새 대화는 프로젝트의 `AGENTS.md` 진입 지침을 직접 사용한다. 별도 실행 도우미는 중첩 CLI 실행 경계를 처리한다.

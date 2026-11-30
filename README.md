@@ -156,3 +156,9 @@ Human readers can use [README.kr.md](README.kr.md). AI agents must not follow th
 For example: “Read skills/vegabond-review/SKILL.md and review this proposal's feasibility and wording without editing it.” In this checkout, read the skill by path; this addition does not install a global skill.
 
 Creation and revision use **design when needed -> design review -> production -> artifact verification and review -> handoff** by default, including direct specialist invocation. A small local change goes straight to its affected final checks; design-only work uses one review before handoff. The shared [review checkpoints](skills/vegabond-review/SKILL.md#review-checkpoints) integrate existing domain checks and reuse valid knowledge, problem records and evidence. Correct problems at their cause and recheck affected work. These are AI work checkpoints, not routine user approvals or mandatory separate agents.
+
+## Codex CLI from Desktop on Windows
+
+For a standalone npm Codex process launched from Desktop, use the [project launcher](tools/codex_cli.md) to avoid inheriting the app-only runtime selector. It preserves sandbox and approval settings and selects an existing prepared project Python/PyYAML runtime.
+
+Ordinary new Codex Desktop chats in the configured OneStep project use the project's `AGENTS.md` entry instructions directly. The standalone launcher addresses the separate nested CLI boundary.

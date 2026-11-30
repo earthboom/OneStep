@@ -56,7 +56,7 @@ def term_pattern(term):
     if re.search(r"[가-힣]", term):
         # Korean particles/endings may follow a term, but a suffix inside an
         # unrelated compound is not a match (어미 must not match 종결어미).
-        ending = ""
+        ending = ("(?=" + PARTICLES + r"?(?!\w))") if len(term) == 1 else ""
     elif term.isascii() and term and (term[-1].isalnum() or term[-1] in "_+#"):
         ending = r"(?=" + PARTICLES + r"?(?!\w))"
     else:
@@ -98,10 +98,37 @@ def analyze_query(query):
                 if any(contains(token, a) or contains(a, token) for a in found):
                     covered.add(token)
     stop = set(config["stopwords"])
-    groups.extend([t] for t in dict.fromkeys(tokens) if t not in covered and t not in stop)
+    # Strip only bounded postpositions, not arbitrary syllables or verb stems.
+    # Alias matching above retains phrases and technical identifiers verbatim.
+    suffixes = config.get("postpositions", [])
+    remaining = []
+    for token in dict.fromkeys(tokens):
+        if token in covered or token in stop:
+            continue
+        stem = token
+        if re.fullmatch(r"[가-힣]+", token):
+            for suffix in suffixes:
+                if token.endswith(suffix) and len(token) - len(suffix) >= 2:
+                    stem = token[:-len(suffix)]
+                    break
+        if stem not in stop and [stem] not in groups and [stem] not in remaining:
+            remaining.append([stem])
+    groups.extend(remaining)
     if not groups:
         raise ValueError("query has no searchable terms")
     return groups, inferred
+
+
+def query_policy(groups, inferred):
+    """Give recognized concepts priority over incidental words; keep evidence visible."""
+    config = json.loads((HERE / "search_terms.json").read_text(encoding="utf-8"))
+    aliases = {tuple(normalized(a) for a in group) for group in config["groups"]}
+    broad = set(config.get("broad_terms", []))
+    hinted = {normalized(rule["expanded_terms"][0]) for rule in inferred}
+    anchors = {i for i, group in enumerate(groups) if hinted.intersection(group)}
+    importance = [4 if i in anchors else 1 if broad.intersection(group) else
+                  3 if tuple(group) in aliases else 1 for i, group in enumerate(groups)]
+    return importance, anchors
 
 
 def query_groups(query):
@@ -492,17 +519,19 @@ def search(documents, query, *, domains=(), store="both", statuses=(), scope=Non
         groups, inferred = [[literal]], []
     else:
         groups, inferred = analyze_query(query)
-    hinted = {normalized(term) for rule in inferred for term in rule["expanded_terms"]}
-    importance = [2 if any(" " in a and (a in hinted or contains(literal, a)) for a in aliases)
-                  else 1 for aliases in groups]
+    importance, anchors = query_policy(groups, inferred)
+    minimum_groups = 2 if len(groups) >= 4 and max(importance) == 1 else 1
+    technical_terms = {ATTACHED_PARTICLE.sub("", normalized(token)) for token in TOKEN.findall(query)
+                       if re.search(r"[a-z][A-Z]", token) or (len(token) > 1 and token.isupper())}
     terms = tuple(dict.fromkeys(term for aliases in groups for term in aliases))
     results, by_id, protected = [], {}, set()
     indexed_page = None
     if indexed:
         protected = documents.protected_ids()
-        if not (context or scope or domains) and store == "both":
+        if (not (context or scope or domains) and store == "both"
+                and not (minimum_groups > 1 and technical_terms)):
             indexed_page = documents.word_page(groups, WEIGHTS, PARTICLE_WORDS, lexical_score, statuses,
-                                               include_superseded, limit, offset)
+                                               include_superseded, limit, offset, importance, anchors, minimum_groups)
         candidates = indexed_page[0] if indexed_page is not None else documents.candidates(terms, domains, store)
     else:
         candidates = documents
@@ -540,7 +569,8 @@ def search(documents, query, *, domains=(), store="both", statuses=(), scope=Non
         if not present:
             continue
         matched_fields, matched_terms, score, matched_groups, covered_weight = set(), set(), 0, 0, 0
-        for aliases, weight in zip(groups, importance):
+        anchored, specific_literal = not anchors, False
+        for group_index, (aliases, weight) in enumerate(zip(groups, importance)):
             aliases = [term for term in aliases if term in present]
             if not aliases:
                 continue
@@ -548,14 +578,17 @@ def search(documents, query, *, domains=(), store="both", statuses=(), scope=Non
             for field, content in fields.items():
                 found = [a for a in aliases if contains(content, a)]
                 if found:
+                    specific_literal = specific_literal or any(
+                        term in technical_terms or re.search(r"[./:+#_]", term) for term in found)
                     matched_fields.add(field)
                     matched_terms.update(found)
                     weights.append(WEIGHTS[field])
             if weights:
+                anchored = anchored or group_index in anchors
                 matched_groups += 1
                 covered_weight += weight
                 score += max(weights) * weight
-        if not matched_groups:
+        if not matched_groups or not anchored or (matched_groups < minimum_groups and not specific_literal):
             continue
         # Coverage dominates repeated boilerplate; timestamps are not relevance.
         if meta["status"] == "unknown":
@@ -578,6 +611,8 @@ def search(documents, query, *, domains=(), store="both", statuses=(), scope=Non
     return dict(results=page, total_matches=total, offset=offset, diversity=diversity,
                 truncated=total > offset + limit,
                 expanded_terms=groups, inferred_concepts=inferred,
+                relevance_policy=dict(minimum_matched_groups=minimum_groups,
+                                      concept_anchors=[groups[i] for i in sorted(anchors)]),
                 gap=None if total else "No lexical match under these filters; try alternate terms or a broader scope. Absence is not proved.")
 
 

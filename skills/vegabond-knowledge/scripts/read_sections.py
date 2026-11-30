@@ -103,4 +103,7 @@ def main():
 
 
 if __name__ == "__main__":
+    # Own the CLI encoding, including pipes and isolated (-I) runs.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors=stream.errors)
     sys.exit(main())

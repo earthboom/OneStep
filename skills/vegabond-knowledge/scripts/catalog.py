@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import datetime as dt
 import hashlib
 import json
@@ -117,6 +118,7 @@ class Catalogs:
         self.command = command
         self.strict = strict
         self.messages = []
+        self.info_counts = Counter()
         self.entries = {}
         self.ids = {}
         self.plans = {}
@@ -196,8 +198,7 @@ class Catalogs:
                     self.translation(self.source_registry.path)
                 ident, item = self.source_registry.require(unquote(href.split("#", 1)[1]))
                 if item["project"] is None:
-                    self.issue("source_unbound", source,
-                               f"{ident}: historical provenance only; no active project/location binding or current source verification.", "warning")
+                    self.info_counts["source_unbound"] += 1
                 else:
                     self.issue("source_unverified", source,
                                f"{ident}: registration checked; resolve separately to check source access and identity.", "warning")
@@ -540,13 +541,14 @@ class Catalogs:
                 finally:
                     if temporary is not None and temporary.exists():
                         temporary.unlink()
-        errors = sum(x["level"] == "error" for x in self.messages)
-        return {"ok": errors == 0, "command": self.command, "domains": self.domains,
+        errors = [m for m in self.messages if m["level"] == "error"]
+        warnings = [m for m in self.messages if m["level"] == "warning"]
+        return {"ok": not errors, "command": self.command, "domains": self.domains,
                 "structured_entries": sum(x["meta"] is not None for x in self.entries.values()),
                 "legacy_entries": sum(x["legacy"] for x in self.entries.values()),
-                "catalogs_written": self.written, "errors": errors,
-                "warnings": len(self.messages) - errors, "diagnostics": self.messages[:20],
-                "diagnostics_total": len(self.messages)}
+                "catalogs_written": self.written, "errors": len(errors), "warnings": len(warnings),
+                "diagnostics": (errors + warnings)[:20], "diagnostics_total": len(self.messages),
+                "info_counts": dict(self.info_counts)}
 
     def check_relations(self):
         """Resolve explicit cross-store IDs without treating unrelated entries as selected."""

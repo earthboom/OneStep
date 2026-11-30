@@ -84,9 +84,15 @@ class IndexedDocuments:
         return {k: json.loads(data) for k, data in self.db.execute(
             "SELECT folded,data FROM docs WHERE folded IN (SELECT value FROM json_each(?))", (keys,))}
 
-    def word_page(self, groups, weights, particles, lexical_score, statuses, include_superseded, limit, offset):
+    def word_page(self, groups, weights, particles, lexical_score, statuses, include_superseded, limit, offset,
+                  importance=None, anchors=(), minimum_groups=1):
         """Rank broad single-word searches using field postings; load only the requested page."""
         terms = {term for aliases in groups for term in aliases}
+        importance = importance or [1] * len(groups)
+        if any(len(term) == 1 and re.search("[가-힣]", term) for term in terms):
+            return None  # The scan applies the stricter single-syllable boundary.
+        if minimum_groups > 1 and any(re.search(r"[./:+#_]", term) for term in terms):
+            return None  # A literal technical symbol may qualify by itself.
         if len(terms) > 64 or not all(WORDS.fullmatch(term) and len(term.encode()) <= 32 for term in terms):
             return None
         # Small candidate sets are cheaper to score directly. Prefixes give a
@@ -94,8 +100,8 @@ class IndexedDocuments:
         broad = " OR ".join(term.encode().hex() + "*" for term in terms)
         if not self.db.execute("SELECT 1 FROM words WHERE words MATCH ? LIMIT 1 OFFSET 128", (broad,)).fetchone():
             return None
-        totals = {}
-        for aliases in groups:
+        totals, anchored = {}, set()
+        for group_index, (aliases, priority) in enumerate(zip(groups, importance)):
             choices = set()
             for term in aliases:
                 token = term.encode().hex()
@@ -113,13 +119,17 @@ class IndexedDocuments:
                 for (number,) in rows:
                     best[number] = max(best.get(number, 0), weight)
             for number, weight in best.items():
+                if group_index in anchors:
+                    anchored.add(number)
                 points, coverage = totals.get(number, (0, 0))
-                totals[number] = points + weight, coverage + 1
+                totals[number] = points + weight * priority, coverage + priority
 
         ranking, bodies = [], set()
         rows = self.db.execute("SELECT n,folded,status,body_hash FROM docs WHERE n IN "
                                "(SELECT value FROM json_each(?))", (json.dumps(list(totals)),))
         for number, key, status, body_hash in rows:
+            if anchors and number not in anchored:
+                continue
             if statuses and status not in statuses:
                 continue
             if not statuses and status == "superseded" and not include_superseded:
@@ -130,7 +140,9 @@ class IndexedDocuments:
                 return None
             bodies.add(body_hash)
             points, coverage = totals[number]
-            ranking.append((-lexical_score(points, coverage, len(groups)), status == "unknown", key))
+            if coverage < minimum_groups:
+                continue
+            ranking.append((-lexical_score(points, coverage, sum(importance)), status == "unknown", key))
         ranking.sort()
         return self.by_ids([key for _, _, key in ranking[offset:offset + limit]]).values(), len(ranking)
 

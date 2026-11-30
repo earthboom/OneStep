@@ -189,3 +189,7 @@ id를 반복하여 여러 출처를 확인할 수 있습니다. 단일 형식은
 | 게임 고유 액터의 Tick 선언이 일치하지 않아 시그니처 오류를 검출할 방법을 찾습니다. | 엔진 가상 함수 `AActor::Tick`과 재정의를 요구하는 C++ 지정자 `override`, 시그니처 확인 방법과 출처를 남깁니다. 게임의 클래스명과 동작은 생략합니다. [Epic API, UE 5.5](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/Tick?application_version=5.5) · [C++ 표준 초안 class.virtual](https://eel.is/c++draft/class.virtual) |
 | 프로젝트에서 정해진 수의 객체를 풀에 두고, 재사용할 때 초기화해야 할 상태를 조사합니다. | `object pooling`, 재사용·초기화 조건, 객체를 다시 꺼냈을 때의 검사 방법을 남깁니다. 에셋 이름과 정해 둔 풀 크기는 해당 게임에 보관합니다. [Game Programming Patterns의 Object Pool](https://gameprogrammingpatterns.com/object-pool.html) |
 | 보스 보상만 바뀌었고 변경 주변의 기존 C++ 코드에 `virtual`이 보입니다. | 보상 결정은 프로젝트에 둡니다. 이 키워드는 해당 결정이나 검사에 관여하지 않으므로 저장 대상에서 제외합니다. |
+
+## 카탈로그 검사 결과 읽기
+
+`diagnostics`에는 오류와 조치할 경고가 오류부터 최대 20건 표시된다. `errors`와 `warnings`는 각각의 전체 건수이며 `diagnostics_total`은 두 수의 합이다. 나머지 항목을 보려면 도메인을 좁혀 검사한다. 등록된 과거 출처에 현재 원본 연결이 없는 경우에는 인용 횟수만 `info_counts.source_unbound`에 집계한다. 같은 출처를 여러 번 인용하면 그만큼 집계되고, 한 번도 없으면 `info_counts`는 빈 객체다. 참고 정보는 종료 상태에 영향을 주지 않는다. 연결이 설정됐지만 확인이 필요한 `source_unverified`는 경고로 표시한다.

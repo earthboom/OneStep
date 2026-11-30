@@ -30,6 +30,24 @@ For a fiction request that spans an entire novel, route through [whole-novel des
 
 The fiction paths are available in a full OneStep checkout. In the game-only portable library, use a connected checkout or the working project's available fiction sources.
 
+### Knowledge application checkpoint
+
+Before a consequential design decision, implementation edit or review verdict, establish this evidence in the existing brief. This applies on direct specialist invocation too:
+
+1. **Retrieve both stores.** Derive focused questions from the planned action and its conditions. Run the knowledge helper against the working project, selecting the relevant domain(s), and search prior problems even when no defect is visible. From this checkout, for a code task:
+
+   ```text
+   python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store knowledge --query "<decision or contract>" --no-cache --limit 3
+   python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store records --query "<planned action and conditions>" --no-cache --limit 3
+   ```
+
+   Select actual domains rather than copying `code` for unrelated work. In a linked project, use the helper's configured checkout path and keep `--project .` on the working project. Search authorized additional stores separately. A combined lookup can cover both stores if the relevant candidates from each were actually inspected; knowledge-only top hits do not establish coverage of problem records. Narrow by domain/store or reformulate when unrelated matches bury the needed topic. Use canonical index/body searches or the native store if the helper is unavailable.
+2. **Read and decide.** Open relevant details and needed original sections. Record `question/action -> IDs and sections -> applicability/adopt, conditional or reject -> resulting decision/check`. Reuse this trace when its question, artifact, source content and conditions remain valid. Reading a skill, naming an ID or intending to search is not a lookup. Successful search with no relevant match, absent stores and failed access are different gaps; follow knowledge's recovery procedure and report which occurred.
+3. **Apply at the current stage.** Design carries the chosen invariant, failure sequence and expected check into the handoff; it does not claim unimplemented behavior passes. Implementation connects the lesson to the changed code and runs its regression/prevention check. Review connects it to the inspected mechanism and performs an authorized check or marks that judgment unverified. An already resolved record still needs applicability review, and a proposed safeguard is not demonstrated prevention.
+4. **Verify before handoff.** Compare the trace with the actual tool results and final artifact. Carry the selected IDs, consequential rejection reasons, performed/reused checks and gaps into the normal report; do not create a separate usage ledger. If a required lookup or applicable check was skipped, complete it and reassess the dependent work before claiming readiness. Preserve output-only response formats while retaining the evidence in the working context.
+
+For a fully specified local spelling, exact replacement or formatting correction with no external dependency, direct comparison suffices. Missing stores do not justify invented knowledge or a stop to independent work. This is an evidence checkpoint carried out by the agent, not a host-enforced tool hook; validate adherence from execution traces and artifact checks rather than the agent's self-report alone.
+
 ## Authorization for outward actions
 
 Before creating a team card, publishing a change, posting a comment or sending a message, check that the user's authorization covers this action, destination and timing. Approval to revise a draft covers the draft. Whenever you need to ask for approval, offer a neutral “not yet” choice. If the reply has two plausible readings, hold the outward action and ask which the user means. For example, if both the card title and the code need edits, ask which edit “create after the fix” refers to. Continue independently authorized local work. Honor a clear condition when it is met, and carry out an explicitly approved action once without asking again. The ability to delete a published item does not establish consent to publish it.
