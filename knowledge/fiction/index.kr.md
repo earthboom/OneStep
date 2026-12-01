@@ -82,6 +82,15 @@
 | [K-FIC-RESEARCH-STYLE](K-FIC-RESEARCH-STYLE.kr.md) · 보람 있는 문체적 수고와 이해를 막는 표현 구분하기 · 참고 | 낯선 표현, 호흡, 이미지, 반복을 목소리와 장면 기능 안에서 본다. 읽는 속도나 매끄러움만으로 문학성을 판단할 수 없다. | General fiction research application; current work, genre, Korean voice and author choices govern; not canon or a validated quality measure · {"evidence": "Source access depths and limitations are recorded in K-FIC-RESEARCH-GUIDE; manuscript procedures are editorial syntheses"} · style, foregrounding, defamiliarization, rhythm, 문체, 전경화, 낯설게하기, 문장호흡, 리듬, 반복, 비유 | 활성 · 2026-11-17 |
 | [K-FIC-RESEARCH-TENSION](K-FIC-RESEARCH-TENSION.kr.md) · 서스펜스·호기심·놀람에 대한 정보 공개 판단 구분하기 · 참고 | 기대하는 결과가 무엇인지 살핀다. 불확실성, 알려진 위험, 공개 시점을 이론과 제한된 재독·스포일러 실험에 비춰 비교한다. | General fiction research application; current work, genre, Korean voice and author choices govern; not canon or a validated quality measure · {"evidence": "Source access depths and limitations are recorded in K-FIC-RESEARCH-GUIDE; manuscript procedures are editorial syntheses"} · suspense, curiosity, surprise, uncertainty, spoilers, 긴장, 서스펜스, 호기심, 불확실성, 스포일러, 정보공개, 완급 | 활성 · 2026-11-17 |
 
+
+## 동양철학과 무협 세계관
+
+- [제자백가를 문헌·논쟁·후대 분류로 읽기](K-FIC-REF-EAST-ASIAN-SCHOOLS.kr.md)
+- [같은 갈등에서 예·겸애·공적 기준을 비교하기](K-FIC-REF-EAST-ASIAN-ETHICS.kr.md)
+- [초기 도가 수양, 몸에 밴 기예와 도교 계보를 구별하기](K-FIC-REF-DAOIST-CULTIVATION-LINEAGE.kr.md)
+- [불교·성리학에서 깨달음과 이후의 수양을 비교하기](K-FIC-REF-BUDDHIST-NEOCONFUCIAN-CULTIVATION.kr.md)
+- [철학적 소신을 무협 속 행동과 제도로 만들기](K-FIC-METHOD-PHILOSOPHY-WORLDBUILDING.kr.md)
+
 [개연성과 핍진성 조사 보강](K-FIC-RESEARCH-PLAUSIBILITY.kr.md) · 2026-11-29. 장르별 전환점, 인물의 정보와 행동, 초독 추론과 AI 검토의 한계를 비교합니다.
 
 [개연성·핍진성·당위성·인과성·필연성을 어떻게 나누어 읽을까](K-FIC-RESEARCH-NARRATIVE-NECESSITY.kr.md) · 2026-11-29. 인물의 의무, 사건의 원인, 증거의 역할, 결말의 필연감을 한 장면에서 비교하고 AI 집필에 적용할 방법을 제안합니다.
