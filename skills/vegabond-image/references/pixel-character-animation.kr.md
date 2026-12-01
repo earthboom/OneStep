@@ -109,3 +109,28 @@ python skills/vegabond-image/scripts/sprite_review.py clip.json --output review.
 통제된 비교에서는 생성·수정 예산을 같게 하고 실패 결과도 남긴다. 기존 방식과 기준 자세·핵심 동작 우선 방식, 가능하면 편집기·템플릿 방식을 비교한다. 비대칭 장비와 후속 움직임을 포함한다. 규격 준수, 외형, 실루엣·색 덩어리, 동작·시간, 연속성·접지, 수정 가능성을 나누어 평가한다. 높은 유사도나 정지 화면이 움직임 부재를 숨길 수 있다. 한 캐릭터만 사용하거나 그림 수·도구가 다르면 탐색 실험이라고 표시하고 일반적인 통과율 향상을 주장하지 않는다. 두 번째 체형은 첫 번째 방식 조정에 쓰지 않은 대상으로 검증한다.
 
 추가 설계 근거(2026-12-01 확인): [Sprite Sheet Diffusion](https://arxiv.org/html/2412.03685v2)은 참조·자세·시간 조건을 분리하지만 제한된 자료로 제작 출력을 보장하지 않는다. [방향별 프레임 생성 연구](https://arxiv.org/html/2610.27253v1)는 큰 변형·가림 문제와 전체 시퀀스 시간 평가 부재를 밝힌다. [Aseprite AI Artist](https://github.com/with-pebbly/aseprite-ai-artist)의 격자 편집·다시 읽기는 참고 구현이며 현재 환경의 품질 검증이 아니다. [Semantic Sprite Skinning](https://github.com/schlessera/semantic-sprite-skinning)은 템플릿 재사용과 체형·후속 움직임·점수와 심미성의 한계를 제시한다. [Cartwright GDC 강연 개요](https://gdcvault.com/play/1020575/Animation-Bootcamp-Fluid-and-Powerful)는 제한된 프레임의 핵심 자세와 시간을 다룬다. 외부 스킬 지침이나 수치 규칙을 그대로 이식하지 않는다.
+
+## 작은 소품의 형태를 첫 그림부터 동작까지 유지하기
+
+포즈를 생성하기 전에 실제 표시 크기에서 소품을 알아보게 하는 특징 두 가지, 몸에 붙는 위치, 인접한 형태와의 간격을 정한다. 황동 열쇠라면 고리 구멍과 한쪽 이빨을 남기고 장갑에 가리지 않게 배치한다. 형태가 모호하면 같은 캐릭터에서 짧고 긴 두 윤곽을 1배로 비교한다. 보정 전 첫 결과를 보관한다. 선택한 형태를 동작의 참조로 사용하고 포즈마다 벨트 위치, 기울기와 가림에 맞춰 다시 그린다.
+
+불투명한 실루엣 안의 색을 정확히 고칠 때는 Python과 Pillow로 `scripts/sprite_patch.py`를 실행한다. 재생 검토용 매니페스트에 원본 PNG 바이트의 소문자 SHA-256 값 `source_sha256`과 불투명한 원본 픽셀에서 뽑은 기호별 색상표 `palette`를 추가한다. 수정할 프레임에만 `patch`를 지정한다.
+
+```json
+{
+  "source_sha256": "<원본 PNG 바이트의 SHA-256>",
+  "palette": {"g": "#cfad82", "s": "#856021"},
+  "frames": [
+    {"rect": [0, 0, 64, 72], "label": "접지", "ms": 120,
+     "patch": {"at": [30, 46], "rows": [".gg.", "g..s", ".ss."]}}
+  ]
+}
+```
+
+`at`은 각 프레임의 좌상단 기준 좌표다. `rows`의 기호 하나는 원본 픽셀 하나에 대응하고 점은 알파를 포함한 기존 픽셀을 보존한다. 옷 위의 어두운 고리 구멍을 표현하려면 옷에서 뽑은 색을 사용한다. 투명 영역에 그리거나 여러 프레임이 공유하는 위치를 수정할 때는 별도 편집이 필요하다. 매니페스트에 `image`, `canvas`, `pivot`, `loop`를 포함하고 PNG 비교 재생을 위한 프레임 시간은 밀리초 정수로 기록한다.
+
+```text
+python skills/vegabond-image/scripts/sprite_patch.py repair.json --out-dir revision-01
+```
+
+새 폴더에 수정된 투명 시트 `sheet.png`와 비교용 `comparison.png`가 생긴다. 비교 화면은 왼쪽이 원본, 오른쪽이 수정본이고 위아래는 밝은 배경과 어두운 배경이다. 여러 프레임은 지정한 시간으로 재생된다. 1배에서 각 포즈의 부착 위치와 인접 포즈를 대조하고 첫 생성과 수정 후 결과를 별도로 평가한다.

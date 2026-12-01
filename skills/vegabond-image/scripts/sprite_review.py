@@ -22,10 +22,11 @@ def number(value, label, positive=False, integer=False):
     return value
 
 
-def prepare(manifest):
+def prepare(manifest, spec=None):
     from PIL import Image
     manifest = Path(manifest).resolve()
-    spec = json.loads(manifest.read_text(encoding='utf-8-sig'))
+    if spec is None:
+        spec = json.loads(manifest.read_text(encoding='utf-8-sig'))
     if not isinstance(spec, dict):
         raise ValueError('manifest must be an object')
     source = (manifest.parent / spec['image']).resolve()

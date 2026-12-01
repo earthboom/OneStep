@@ -37,6 +37,31 @@ Keep one short working brief with source roles, immutable landmarks, target disp
 
 Each pass ends with observed evidence: accepted, rejected or unverified and the reason. These are agent review gates, not repeated requests for user approval. If native-grid finishing is unavailable, finish independent guidance/tools and report the blocked asset stage. Do not multiply full animation generations from the same failed premise.
 
+## Preserve a small prop from the first drawing through motion
+
+Before generating a pose, name the two visible cues that distinguish the prop at play size, its attachment and its clearance from adjacent shapes. For a brass belt key, ask for an open bow and a toothed end hanging clear of the glove. Compare a compact and an elongated silhouette on the same character at 1× when the shape is uncertain. Record the first candidate before cleanup. Carry the accepted shape into the action brief; place it from the belt in each pose and redraw its tilt or occlusion as the torso moves.
+
+For an exact color edit inside an existing opaque silhouette, use `scripts/sprite_patch.py` with Python and Pillow. Extend the native clip manifest shown under **Reusable playback review** with the source PNG's lowercase SHA-256 and a symbol palette sampled from its opaque pixels. Add a patch only to frames needing repair. For example:
+
+```json
+{
+  "source_sha256": "<hash of the original PNG bytes>",
+  "palette": {"g": "#cfad82", "s": "#856021"},
+  "frames": [
+    {"rect": [0, 0, 64, 72], "label": "Contact", "ms": 120,
+     "patch": {"at": [30, 46], "rows": [".gg.", "g..s", ".ss."]}}
+  ]
+}
+```
+
+`at` is measured from the top-left of the frame. Rows define the edit area, one symbol per source pixel. A dot preserves the underlying pixel, including its alpha. To draw a dark hole over clothing, use a sampled clothing color there. Edits into transparency and edits shared by overlapping frame rectangles require a separate authoring pass. The manifest also needs `image`, `canvas`, `pivot` and `loop`. Use whole-millisecond exposures for the PNG preview.
+
+```text
+python skills/vegabond-image/scripts/sprite_patch.py repair.json --out-dir revision-01
+```
+
+The new directory contains the revised transparent `sheet.png` and a native-size `comparison.png` with the original on the left, the revision on the right, and light and dark backgrounds. Multi-frame comparisons play with the specified exposures. Inspect the exported frames at 1×, compare each attachment with its neighboring poses and keep first-generation results separate from repaired results.
+
 ## Author motion before a complete sheet
 
 - Start with a few readable keys. Reuse the identity reference and specify the pose reference's role; keep accepted keys when repairing another frame.
