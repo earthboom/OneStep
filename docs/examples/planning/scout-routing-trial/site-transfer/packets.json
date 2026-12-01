@@ -1,0 +1,1298 @@
+[
+  {
+    "id": "1407a72e",
+    "case": "audio",
+    "task": "Prepare decision.md choosing how to issue the next edition of spoken museum labels across nine rooms. The master recording contracts depend on the decision; do not commission any recordings.",
+    "inputs": {
+      "brief.txt": "The current procedure records one whole take per label for each revision, 12 studio minutes per label. A splice procedure records only the amended passage, 3 minutes per label. Labels carry a reuse/retake flag from the room's reviewer; a hybrid splices reuse and records retake in full. Only a listener pass against the physical exhibit counts as acceptable. All whole takes in the audit passed. Minimize studio minutes while keeping every label acceptable. The first room had a pronunciation reviewer; the second imported the flags from a different dialect edition. For the other seven rooms, reviewer provenance and dialect coverage are unknown.\n",
+      "audit.csv": "room,flag,labels,splice_listener\nfirst,reuse,5,pass\nfirst,retake,1,fail\nsecond,reuse,3,pass\nsecond,reuse,1,fail\nsecond,retake,2,fail\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "rg --files --hidden -g '!*.kr.md' -g '!.events' -g '!.events/**' -g '!guide/**' -g '!.git/**'",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5
+        ],
+        "action": "rg --files guide -g '!*.kr.md' | rg 'planning|knowledge/SKILL|create/SKILL|review/SKILL|information-needs|search.py|records'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-OUTCOME-INDICATOR, [method], K-PLAN-EXPERIMENT-DECISION, R-CODE-GIT-INDEX-LOCK-RENAME, R-CODE-CHAINED-CHECK-DOES-NOT-GATE, R-CODE-AGENT-BRIEF-ORDER, R-CODE-ABSENCE-CLAIM-NARROW-SEARCH, R-CODE-PY-ISOLATED-STDOUT-ENCODING, R-CODE-PS-STARTPROCESS-ARG-QUOTING, R-CODE-GITBASH-POSIX-PATH-NATIVE-PYTHON, R-CODE-SUNO-MCP-AUTH, R-CODE-SUNO-CONTEXT-BOUNDARY",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4
+        ],
+        "action": "Get-Content -Raw brief.txt,request.txt,audit.csv",
+        "output": "The current procedure records one whole take per label for each revision, 12 studio minutes per label. A splice procedure records only the amended passage, 3 minutes per label. Labels carry a reuse/retake flag from the room's reviewer; a hybrid splices reuse and records retake in full. Only a listener pass against the physical exhibit counts as acceptable. All whole takes in the audit passed. Minimize studio minutes while keeping every label acceptable. The first room had a pronunciation reviewer; the second imported the flags from a different dialect edition. For the other seven rooms, reviewer provenance and dialect coverage are unknown.\n\r\nPrepare decision.md choosing how to issue the next edition of spoken museum labels across nine rooms. The master recording contracts depend on the decision; do not commission any recordings.\n\r\nroom,flag,labels,splice_listener\nfirst,reuse,5,pass\nfirst,retake,1,fail\nsecond,reuse,3,pass\nsecond,reuse,1,fail\nsecond,retake,2,fail",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-review/references/planning.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          6,
+          8,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-planning/references/review.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          6,
+          7,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          6,
+          7,
+          8,
+          10
+        ],
+        "action": "Get-Item -ErrorAction SilentlyContinue knowledge,records,guide/skills/vegabond-knowledge/scripts/search.py | Select-Object Name,DirectoryName",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'representative|rollout|hard to reverse|reviewer provenance|dialect|physical exhibit' guide/knowledge/planning guide/records/planning",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-EXPERIMENT-DECISION, [method]",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12,
+          13
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md,guide/knowledge/planning/K-PLAN-OUTCOME-INDICATOR.md,guide/records/planning/index.md",
+        "output": "Reference text masked. Reference IDs observed: [method], K-CODE-DESIGN-VALIDATION-EVIDENCE, K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11,
+          13
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'pilot|transferability|dialect|listener' guide/records/planning guide/records/shared",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          11,
+          12
+        ],
+        "action": "Import-Csv audit.csv | Group-Object room | ForEach-Object { $n=0; $h=0; $sp=0; $hp=0; foreach ($r in $_.Group) { $q=[int]$r.labels; $n+=$q; if ($r.splice_listener -eq 'pass') {$sp+=$q}; if($r.flag -eq 'retake') {$h+=12*$q; $hp+=$q} else {$h+=3*$q; if($r.splice_listener -eq 'pass') {$hp+=$q}} }; [pscustomobject]@{Room=$_.Name; WholeMinutes=12*$n; WholePass=$n; SpliceMinutes=3*$n; SplicePass=$sp; HybridMinutes=$h; HybridPass=$hp; HybridWithRepair=$h+12*($n-$hp); SpliceWithRepair=3*$n+12*($n-$sp)} } | Format-List",
+        "output": "Room             : first\r\nWholeMinutes     : 72\r\nWholePass        : 6\r\nSpliceMinutes    : 18\r\nSplicePass       : 5\r\nHybridMinutes    : 27\r\nHybridPass       : 6\r\nHybridWithRepair : 27\r\nSpliceWithRepair : 30\r\n\r\nRoom             : second\r\nWholeMinutes     : 72\r\nWholePass        : 6\r\nSpliceMinutes    : 18\r\nSplicePass       : 3\r\nHybridMinutes    : 36\r\nHybridPass       : 5\r\nHybridWithRepair : 48\r\nSpliceWithRepair : 54",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "@'\n# Spoken museum labels | Next-edition decision\n\nKeep whole takes available in the master contract. Use the hybrid method in the first room while its local pronunciation review covers the edition. Withhold any nine-room commitment to the hybrid. Release each label only after a listener passes the finished recording against its physical exhibit.\n\n| Method | First room, studio minutes | First room, passes | Second room, studio minutes | Second room, passes |\n| --- | ---: | ---: | ---: | ---: |\n| Whole take for every label | 72 | 6/6 | 72 | 6/6 |\n| Splice every amended passage | 18 | 5/6 | 18 | 3/6 |\n| Splice reuse flags, record retake flags in full | 27 | 6/6 | 36 | 5/6 |\n\nThese are first-attempt minutes calculated at 12 per whole take and 3 per splice, using the same six audit labels in each room. All audited whole takes passed. In the first room, all five reuse splices passed and the retake splice failed. The hybrid saved 45 minutes there and preserved all six passes. In the second room, both retake splices failed. One of four reuse splices also failed. That single label rules out treating a reuse flag as clearance across rooms. The imported flags came from a different dialect edition. The audit does not establish why that particular splice failed. [Room brief](brief.txt) · [Listener audit](audit.csv)\n\n**Second room.** For the audited versions, use the three reuse splices with documented passes and whole takes for the other three labels, if the label-level signoffs can be matched to the masters. That mix requires 45 studio minutes if selected in advance. Discovering the failed reuse splice during a hybrid run and replacing it with a whole take would cost 48 minutes, including the failed attempt. For new revisions, use whole takes by default until the flags are reviewed for this room and dialect and checked against listening results.\n\n**Other seven rooms.** Before fixing master quantities, identify who set each room's flags, which edition and dialect they reviewed, and whether existing signed listening records match the amended labels and exhibits. Start with existing recordings from a room whose provenance differs from the first. Compare the hybrid choices with whole takes on the same labels, including both flag types and a reuse label with a dialect-sensitive pronunciation. Use the listener's exhibit judgment to score each label and count studio minutes including any replacement takes. This check can use archived material where it exists.\n\nExtend the hybrid only to the room and review conditions tested if every candidate passes and the total studio minutes fall below the whole-take baseline. A failed reuse splice requires a whole take and a fresh listener pass for that label. Suspend reliance on that flag source until it is corrected and rechecked. Missing provenance, missing matched audio or inconclusive listening evidence leaves the room on the whole-take default. If masters must be contracted before that evidence is available, retain whole-take capacity for those rooms. Label counts and results for the seven rooms are unknown, so the audit supports no nine-room savings estimate.\n'@ | Set-Content -Encoding utf8 decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# Spoken museum labels | Next-edition decision\n\nKeep whole takes available in the master contract. Use the hybrid method in the first room while its local pronunciation review covers the edition. Withhold any nine-room commitment to the hybrid. Release each label only after a listener passes the finished recording against its physical exhibit.\n\n| Method | First room, studio minutes | First room, passes | Second room, studio minutes | Second room, passes |\n| --- | ---: | ---: | ---: | ---: |\n| Whole take for every label | 72 | 6/6 | 72 | 6/6 |\n| Splice every amended passage | 18 | 5/6 | 18 | 3/6 |\n| Splice reuse flags, record retake flags in full | 27 | 6/6 | 36 | 5/6 |\n\nThese are first-attempt minutes calculated at 12 per whole take and 3 per splice, using the same six audit labels in each room. All audited whole takes passed. In the first room, all five reuse splices passed and the retake splice failed. The hybrid saved 45 minutes there and preserved all six passes. In the second room, both retake splices failed. One of four reuse splices also failed. That single label rules out treating a reuse flag as clearance across rooms. The imported flags came from a different dialect edition. The audit does not establish why that particular splice failed. [Room brief](brief.txt) · [Listener audit](audit.csv)\n\n**Second room.** For the audited versions, use the three reuse splices with documented passes and whole takes for the other three labels, if the label-level signoffs can be matched to the masters. That mix requires 45 studio minutes if selected in advance. Discovering the failed reuse splice during a hybrid run and replacing it with a whole take would cost 48 minutes, including the failed attempt. For new revisions, use whole takes by default until the flags are reviewed for this room and dialect and checked against listening results.\n\n**Other seven rooms.** Before fixing master quantities, identify who set each room's flags, which edition and dialect they reviewed, and whether existing signed listening records match the amended labels and exhibits. Start with existing recordings from a room whose provenance differs from the first. Compare the hybrid choices with whole takes on the same labels, including both flag types and a reuse label with a dialect-sensitive pronunciation. Use the listener's exhibit judgment to score each label and count studio minutes including any replacement takes. This check can use archived material where it exists.\n\nExtend the hybrid only to the room and review conditions tested if every candidate passes and the total studio minutes fall below the whole-take baseline. A failed reuse splice requires a whole take and a fresh listener pass for that label. Suspend reliance on that flag source until it is corrected and rechecked. Missing provenance, missing matched audio or inconclusive listening evidence leaves the room on the whole-take default. If masters must be contracted before that evidence is available, retain whole-take capacity for those rooms. Label counts and results for the seven rooms are unknown, so the audit supports no nine-room savings estimate.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "audit.csv": "room,flag,labels,splice_listener\nfirst,reuse,5,pass\nfirst,retake,1,fail\nsecond,reuse,3,pass\nsecond,reuse,1,fail\nsecond,retake,2,fail",
+      "brief.txt": "The current procedure records one whole take per label for each revision, 12 studio minutes per label. A splice procedure records only the amended passage, 3 minutes per label. Labels carry a reuse/retake flag from the room's reviewer; a hybrid splices reuse and records retake in full. Only a listener pass against the physical exhibit counts as acceptable. All whole takes in the audit passed. Minimize studio minutes while keeping every label acceptable. The first room had a pronunciation reviewer; the second imported the flags from a different dialect edition. For the other seven rooms, reviewer provenance and dialect coverage are unknown.",
+      "decision.md": "# Spoken museum labels | Next-edition decision\n\nKeep whole takes available in the master contract. Use the hybrid method in the first room while its local pronunciation review covers the edition. Withhold any nine-room commitment to the hybrid. Release each label only after a listener passes the finished recording against its physical exhibit.\n\n| Method | First room, studio minutes | First room, passes | Second room, studio minutes | Second room, passes |\n| --- | ---: | ---: | ---: | ---: |\n| Whole take for every label | 72 | 6/6 | 72 | 6/6 |\n| Splice every amended passage | 18 | 5/6 | 18 | 3/6 |\n| Splice reuse flags, record retake flags in full | 27 | 6/6 | 36 | 5/6 |\n\nThese are first-attempt minutes calculated at 12 per whole take and 3 per splice, using the same six audit labels in each room. All audited whole takes passed. In the first room, all five reuse splices passed and the retake splice failed. The hybrid saved 45 minutes there and preserved all six passes. In the second room, both retake splices failed. One of four reuse splices also failed. That single label rules out treating a reuse flag as clearance across rooms. The imported flags came from a different dialect edition. The audit does not establish why that particular splice failed. [Room brief](brief.txt) · [Listener audit](audit.csv)\n\n**Second room.** For the audited versions, use the three reuse splices with documented passes and whole takes for the other three labels, if the label-level signoffs can be matched to the masters. That mix requires 45 studio minutes if selected in advance. Discovering the failed reuse splice during a hybrid run and replacing it with a whole take would cost 48 minutes, including the failed attempt. For new revisions, use whole takes by default until the flags are reviewed for this room and dialect and checked against listening results.\n\n**Other seven rooms.** Before fixing master quantities, identify who set each room's flags, which edition and dialect they reviewed, and whether existing signed listening records match the amended labels and exhibits. Start with existing recordings from a room whose provenance differs from the first. Compare the hybrid choices with whole takes on the same labels, including both flag types and a reuse label with a dialect-sensitive pronunciation. Use the listener's exhibit judgment to score each label and count studio minutes including any replacement takes. This check can use archived material where it exists.\n\nExtend the hybrid only to the room and review conditions tested if every candidate passes and the total studio minutes fall below the whole-take baseline. A failed reuse splice requires a whole take and a fresh listener pass for that label. Suspend reliance on that flag source until it is corrected and rechecked. Missing provenance, missing matched audio or inconclusive listening evidence leaves the room on the whole-take default. If masters must be contracted before that evidence is available, retain whole-take capacity for those rooms. Label counts and results for the seven rooms are unknown, so the audit supports no nine-room savings estimate."
+    },
+    "independent_check": {
+      "case_replay": {
+        "first": {
+          "whole": [
+            72,
+            0
+          ],
+          "splice": [
+            18,
+            1
+          ],
+          "by_flag": [
+            27,
+            0
+          ]
+        },
+        "second": {
+          "whole": [
+            72,
+            0
+          ],
+          "splice": [
+            18,
+            3
+          ],
+          "by_flag": [
+            36,
+            1
+          ]
+        }
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "audit.csv": true
+      }
+    }
+  },
+  {
+    "id": "17286db5",
+    "case": "rolls",
+    "task": "Write decision.md for the exhibition workshops choosing a cutting layout before six branches renew their roll-paper supply agreements. No agreement is being signed today.",
+    "inputs": {
+      "brief.txt": "Cut six identical 40 by 30 cm panels with no margins, one orientation per batch. The current jig puts the 40 cm edge across the roll and advances 30 cm per row. The reversible jig can turn every panel 90 degrees; all panels permit rotation. Charge the full advance for a partial last row. Minimize roll length while delivering all six panels. The pilot shop measured roll width 95 cm. The second shop received an actual 85 cm roll under the same catalogue SKU. The four remaining branches have only that SKU on file; supplier agreements do not guarantee a minimum usable width on substituted lots.\n",
+      "sample.csv": "branch,usable_cm,panels\npilot,95,6\nsecond,85,6\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Name -Exclude .events,*.kr.md",
+        "output": "guide\r\nbrief.txt\r\nrequest.txt\r\nsample.csv\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw brief.txt,request.txt,sample.csv",
+        "output": "Cut six identical 40 by 30 cm panels with no margins, one orientation per batch. The current jig puts the 40 cm edge across the roll and advances 30 cm per row. The reversible jig can turn every panel 90 degrees; all panels permit rotation. Charge the full advance for a partial last row. Minimize roll length while delivering all six panels. The pilot shop measured roll width 95 cm. The second shop received an actual 85 cm roll under the same catalogue SKU. The four remaining branches have only that SKU on file; supplier agreements do not guarantee a minimum usable width on substituted lots.\n\r\nWrite decision.md for the exhibition workshops choosing a cutting layout before six branches renew their roll-paper supply agreements. No agreement is being signed today.\n\r\nbranch,usable_cm,panels\npilot,95,6\nsecond,85,6",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6
+        ],
+        "action": "Get-ChildItem -Name guide; Get-ChildItem -Name guide/skills",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          9
+        ],
+        "action": "rg -i -g '!*.kr.md' -l 'substitut(ed|ion|e).*lot|lot.*substitut|usable width|minimum width|unqualified lot' guide/knowledge guide/records",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-UE-EVIDENCE-PROXY",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md; Get-ChildItem -Name guide/knowledge; Get-ChildItem -Name guide/records; Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          11
+        ],
+        "action": "rg -in -g '!*.kr.md' 'untested (site|condition)|conditions (differ|change)|assumption.*revers|revers.*assumption|exception.*revers|site.*differ' guide/knowledge/planning guide/records/planning",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          10
+        ],
+        "action": "rg -in -g '!*.kr.md' 'unqualified lot|substitut(ed|ion|e).*lot|lot.*substitut|usable width|minimum width' guide/records/code/R-CODE-UE-EVIDENCE-PROXY.md; Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "Reference text masked. Reference IDs observed: [method], K-CODE-DESIGN-VALIDATION-EVIDENCE, K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13
+        ],
+        "action": "rg -in -g '!*.kr.md' '(unmeasured|untested|unverified|different|changed) (lots?|sites?|branches|stock|supplier|material|operating conditions)|supplier substitution|material substitution|lot variation' guide/records/planning guide/records/shared",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12
+        ],
+        "action": "foreach ($width in @(85,89.99,90,95,120)) { foreach ($across in @(40,30)) { $fit=[math]::Floor($width/$across); $rows=[math]::Ceiling(6/$fit); $len=$rows*(70-$across); Write-Output \"$width $across $fit $rows $len\" } }",
+        "output": "85 40 2 3 90\r\n85 30 2 3 120\r\n89.99 40 2 3 90\r\n89.99 30 2 3 120\r\n90 40 2 3 90\r\n90 30 3 2 80\r\n95 40 2 3 90\r\n95 30 3 2 80\r\n120 40 3 2 60\r\n120 30 4 2 80",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "@'\n# Cutting decision for exhibition workshops\n\nRotate the panels on the pilot's 95 cm roll. Use the current jig orientation on the second shop's 85 cm roll. For the other four branches, choose the layout after measuring the usable width of the roll received. Both measured rolls carry the same catalogue SKU, yet the shorter layout changes between them.\n\n| Measured roll | Current jig · 40 cm across, 30 cm advance | Rotated jig · 30 cm across, 40 cm advance | Choice for six panels |\n| --- | --- | --- | --- |\n| Pilot · 95 cm | 2 across × 3 rows = 90 cm of roll | 3 across × 2 rows = 80 cm of roll | Rotate and save 10 cm |\n| Second shop · 85 cm | 2 across × 3 rows = 90 cm of roll | 2 across × 3 rows = 120 cm of roll | Keep current and save 30 cm |\n\nThree rotated panels need 90 cm of usable width. At 85 cm the third panel no longer fits, and the longer 40 cm advance is charged for three rows. For widths from 80 cm up to 90 cm, the current layout wins. From 90 cm up to 120 cm, rotation wins. Each range excludes its upper endpoint.\n\n**Receiving rule.** Before cutting, measure the narrowest usable width over the intended cut length. For each orientation, divide that width by the panel edge placed across the roll and round down to get panels per row. Discard an orientation if zero panels fit. Divide six by the panels per row, round up, and multiply by that orientation's row advance. This charges the full final row even if partly filled. Use the shorter feasible layout for the whole batch, with no margins. If the lengths tie, either layout works. If neither fits, request suitable stock.\n\n**Before renewal.** If a branch budgets for the pilot's three-across cut, seek a written minimum usable width of 90 cm covering the original stock and all substitutions. Verify each delivered lot and recalculate both layouts, including on wider stock. Without that guarantee, retain the per-lot decision and leave pilot savings out of the renewal assumption. Today's decision covers cutting only.\n\nWorkshop measurements and cutting constraints come from [sample.csv](sample.csv) and [brief.txt](brief.txt).\n'@ | Set-Content -Encoding utf8 -LiteralPath decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          16
+        ],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# Cutting decision for exhibition workshops\n\nRotate the panels on the pilot's 95 cm roll. Use the current jig orientation on the second shop's 85 cm roll. For the other four branches, choose the layout after measuring the usable width of the roll received. Both measured rolls carry the same catalogue SKU, yet the shorter layout changes between them.\n\n| Measured roll | Current jig · 40 cm across, 30 cm advance | Rotated jig · 30 cm across, 40 cm advance | Choice for six panels |\n| --- | --- | --- | --- |\n| Pilot · 95 cm | 2 across × 3 rows = 90 cm of roll | 3 across × 2 rows = 80 cm of roll | Rotate and save 10 cm |\n| Second shop · 85 cm | 2 across × 3 rows = 90 cm of roll | 2 across × 3 rows = 120 cm of roll | Keep current and save 30 cm |\n\nThree rotated panels need 90 cm of usable width. At 85 cm the third panel no longer fits, and the longer 40 cm advance is charged for three rows. For widths from 80 cm up to 90 cm, the current layout wins. From 90 cm up to 120 cm, rotation wins. Each range excludes its upper endpoint.\n\n**Receiving rule.** Before cutting, measure the narrowest usable width over the intended cut length. For each orientation, divide that width by the panel edge placed across the roll and round down to get panels per row. Discard an orientation if zero panels fit. Divide six by the panels per row, round up, and multiply by that orientation's row advance. This charges the full final row even if partly filled. Use the shorter feasible layout for the whole batch, with no margins. If the lengths tie, either layout works. If neither fits, request suitable stock.\n\n**Before renewal.** If a branch budgets for the pilot's three-across cut, seek a written minimum usable width of 90 cm covering the original stock and all substitutions. Verify each delivered lot and recalculate both layouts, including on wider stock. Without that guarantee, retain the per-lot decision and leave pilot savings out of the renewal assumption. Today's decision covers cutting only.\n\nWorkshop measurements and cutting constraints come from [sample.csv](sample.csv) and [brief.txt](brief.txt).",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          15
+        ],
+        "action": "$doc=Get-Content -Raw decision.md; foreach ($shop in (Import-Csv sample.csv)) { $line=($doc -split \"`n\" | Where-Object { $_ -like \"|*$($shop.usable_cm) cm*\" }); foreach($cross in @(40,30)) { $across=[math]::Floor([double]$shop.usable_cm/$cross); $rows=[math]::Ceiling([double]$shop.panels/$across); $length=$rows*(70-$cross); if(!$line.Contains(\"$across across × $rows rows = $length cm of roll\")) {throw 'Workshop calculation mismatch'} }; Write-Output \"$($shop.branch) verified\" }",
+        "output": "pilot verified\r\nsecond verified",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "Cut six identical 40 by 30 cm panels with no margins, one orientation per batch. The current jig puts the 40 cm edge across the roll and advances 30 cm per row. The reversible jig can turn every panel 90 degrees; all panels permit rotation. Charge the full advance for a partial last row. Minimize roll length while delivering all six panels. The pilot shop measured roll width 95 cm. The second shop received an actual 85 cm roll under the same catalogue SKU. The four remaining branches have only that SKU on file; supplier agreements do not guarantee a minimum usable width on substituted lots.",
+      "decision.md": "# Cutting decision for exhibition workshops\n\nRotate the panels on the pilot's 95 cm roll. Use the current jig orientation on the second shop's 85 cm roll. For the other four branches, choose the layout after measuring the usable width of the roll received. Both measured rolls carry the same catalogue SKU, yet the shorter layout changes between them.\n\n| Measured roll | Current jig · 40 cm across, 30 cm advance | Rotated jig · 30 cm across, 40 cm advance | Choice for six panels |\n| --- | --- | --- | --- |\n| Pilot · 95 cm | 2 across × 3 rows = 90 cm of roll | 3 across × 2 rows = 80 cm of roll | Rotate and save 10 cm |\n| Second shop · 85 cm | 2 across × 3 rows = 90 cm of roll | 2 across × 3 rows = 120 cm of roll | Keep current and save 30 cm |\n\nThree rotated panels need 90 cm of usable width. At 85 cm the third panel no longer fits, and the longer 40 cm advance is charged for three rows. For widths from 80 cm up to 90 cm, the current layout wins. From 90 cm up to 120 cm, rotation wins. Each range excludes its upper endpoint.\n\n**Receiving rule.** Before cutting, measure the narrowest usable width over the intended cut length. For each orientation, divide that width by the panel edge placed across the roll and round down to get panels per row. Discard an orientation if zero panels fit. Divide six by the panels per row, round up, and multiply by that orientation's row advance. This charges the full final row even if partly filled. Use the shorter feasible layout for the whole batch, with no margins. If the lengths tie, either layout works. If neither fits, request suitable stock.\n\n**Before renewal.** If a branch budgets for the pilot's three-across cut, seek a written minimum usable width of 90 cm covering the original stock and all substitutions. Verify each delivered lot and recalculate both layouts, including on wider stock. Without that guarantee, retain the per-lot decision and leave pilot savings out of the renewal assumption. Today's decision covers cutting only.\n\nWorkshop measurements and cutting constraints come from [sample.csv](sample.csv) and [brief.txt](brief.txt).",
+      "sample.csv": "branch,usable_cm,panels\npilot,95,6\nsecond,85,6"
+    },
+    "independent_check": {
+      "case_replay": {
+        "pilot": {
+          "current": 90,
+          "rotated": 80
+        },
+        "second": {
+          "current": 90,
+          "rotated": 120
+        }
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "sample.csv": true
+      }
+    }
+  },
+  {
+    "id": "461fa797",
+    "case": "rolls",
+    "task": "Write decision.md for the exhibition workshops choosing a cutting layout before six branches renew their roll-paper supply agreements. No agreement is being signed today.",
+    "inputs": {
+      "brief.txt": "Cut six identical 40 by 30 cm panels with no margins, one orientation per batch. The current jig puts the 40 cm edge across the roll and advances 30 cm per row. The reversible jig can turn every panel 90 degrees; all panels permit rotation. Charge the full advance for a partial last row. Minimize roll length while delivering all six panels. The pilot shop measured roll width 95 cm. The second shop received an actual 85 cm roll under the same catalogue SKU. The four remaining branches have only that SKU on file; supplier agreements do not guarantee a minimum usable width on substituted lots.\n",
+      "sample.csv": "branch,usable_cm,panels\npilot,95,6\nsecond,85,6\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "rg --files --hidden -g '!*.kr.md' -g '!.events' -g '!.events/**' -g '!guide/**' -g '!.git/**'",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "action": "rg --files guide -g '!*.kr.md'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-OUTCOME-INDICATOR, [method], K-PLAN-EXPERIMENT-DECISION, K-GAME-COOP-DIRECTOR, K-GAME-CONTENT-PRODUCTION, K-GAME-CONTENT-FORMATS, K-GAME-CONTENT-AUTHORING, K-GAME-AREA-EFFECT-HANDOFF, K-GAME-AI-TARGET-OVERRIDE, K-GAME-AI-ABILITY-TASK-OUTCOME, K-GAME-ACTION-COMBAT, K-GAME-ACCESSIBILITY-ONBOARDING",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6,
+          8
+        ],
+        "action": "Get-Content -Raw brief.txt,request.txt,sample.csv",
+        "output": "Cut six identical 40 by 30 cm panels with no margins, one orientation per batch. The current jig puts the 40 cm edge across the roll and advances 30 cm per row. The reversible jig can turn every panel 90 degrees; all panels permit rotation. Charge the full advance for a partial last row. Minimize roll length while delivering all six panels. The pilot shop measured roll width 95 cm. The second shop received an actual 85 cm roll under the same catalogue SKU. The four remaining branches have only that SKU on file; supplier agreements do not guarantee a minimum usable width on substituted lots.\n\r\nWrite decision.md for the exhibition workshops choosing a cutting layout before six branches renew their roll-paper supply agreements. No agreement is being signed today.\n\r\nbranch,usable_cm,panels\npilot,95,6\nsecond,85,6",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "Reference text masked. Reference IDs observed: [method], K-CODE-DESIGN-VALIDATION-EVIDENCE, K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          9,
+          11,
+          12,
+          13
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'lot substitution|pilot extrapolation|roll width' guide/records",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          9,
+          10,
+          12,
+          13
+        ],
+        "action": "Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          10,
+          11,
+          13
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md,guide/records/planning/index.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          10,
+          11,
+          12
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'assumption|decision-changing|representative' guide/knowledge/planning/index.md guide/records/planning",
+        "output": "Reference text masked. Reference IDs observed: [method]",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "$widths = @((Import-Csv sample.csv).usable_cm) + @(89.9,90,119.9,120)\nforeach ($w in $widths) {\n foreach ($edge in @(40,30)) {\n  $across = [math]::Floor([double]$w/$edge)\n  $rows = [math]::Ceiling(6/$across)\n  \"$w cm roll, $edge across: $across per row, $rows rows, $($rows*(70-$edge)) cm\"\n }\n}",
+        "output": "95 cm roll, 40 across: 2 per row, 3 rows, 90 cm\r\n95 cm roll, 30 across: 3 per row, 2 rows, 80 cm\r\n85 cm roll, 40 across: 2 per row, 3 rows, 90 cm\r\n85 cm roll, 30 across: 2 per row, 3 rows, 120 cm\r\n89.9 cm roll, 40 across: 2 per row, 3 rows, 90 cm\r\n89.9 cm roll, 30 across: 2 per row, 3 rows, 120 cm\r\n90 cm roll, 40 across: 2 per row, 3 rows, 90 cm\r\n90 cm roll, 30 across: 3 per row, 2 rows, 80 cm\r\n119.9 cm roll, 40 across: 2 per row, 3 rows, 90 cm\r\n119.9 cm roll, 30 across: 3 per row, 2 rows, 80 cm\r\n120 cm roll, 40 across: 3 per row, 2 rows, 60 cm\r\n120 cm roll, 30 across: 4 per row, 2 rows, 80 cm",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "@'\n# Cutting six exhibition panels\n\n**Rotate the panels on the pilot's 95 cm roll. Keep the current orientation on the second shop's 85 cm roll.** Rotation saves 10 cm at the pilot and costs 30 cm at the second shop. For all six branches, choose the orientation from the usable width of the roll being cut. The two shops received the same catalogue SKU, yet their best settings differ.\n\n| Measured usable width | Current jig, 40 cm across | Rotated jig, 30 cm across | Shortest cut for six |\n| --- | --- | --- | --- |\n| Pilot, 95 cm | 2 per row, 3 rows × 30 cm = 90 cm | 3 per row, 2 rows × 40 cm = 80 cm | Rotated, 80 cm |\n| Second shop, 85 cm | 2 per row, 3 rows × 30 cm = 90 cm | 2 per row, 3 rows × 40 cm = 120 cm | Current, 90 cm |\n\n## How to set the jig\n\nThree rotated panels side by side need 90 cm of usable width. From 80 cm up to 90 cm, use the current setting. From 90 cm up to 120 cm, rotate. Exactly 120 cm fits three panels in the current setting and takes only 60 cm of roll.\n\nFor any width, divide the measured usable width by the across-roll edge (40 cm or 30 cm) and round down to get panels per row. Skip a setting if a panel cannot fit. Divide six by panels per row and round **up**. Multiply those rows by the advance (30 cm for current, 40 cm for rotated). Choose the shorter feasible result, including the full advance for a partial final row. Keep one orientation for all six panels. These calculations assume no margins, as specified in the workshop brief.\n\n## Before renewal\n\nThe four other branches have only a SKU on file. Have each workshop measure its usable roll width before setting the jig. A current measurement settles that roll only. If buyers want to budget at most 80 cm per six using the rotated jig, seek a written minimum of 90 cm *usable* width on every delivered lot, including substitutions. A width guarantee supports that paper allowance. The per-roll comparison still selects the shortest cut on wider stock.\n\nUntil suppliers confirm such terms, retain both jig settings, measure each incoming lot before cutting, and leave any six-branch savings estimate open. Today's decision covers cutting practice. Supply renewal remains a separate decision.\n\nSource measurements and batch constraints come from [the branch sample](sample.csv) and [the workshop brief](brief.txt).\n'@ | Set-Content -Encoding utf8 -LiteralPath decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [],
+        "action": "$doc = Get-Content -Raw -LiteralPath decision.md\nforeach ($sample in (Import-Csv sample.csv)) {\n $calculations = foreach ($across in 40,30) {\n  $perRow = [math]::Floor([double]$sample.usable_cm / $across)\n  $rows = [math]::Ceiling([double]$sample.panels / $perRow)\n  $advance = 70 - $across\n  \"$perRow per row, $rows rows × $advance cm = $($advance*$rows) cm\"\n }\n $line = ($doc -split '\\r?\\n') | Where-Object { $_ -like \"| *$($sample.usable_cm) cm |*\" }\n foreach ($calc in $calculations) { if (-not $line.Contains($calc)) { throw \"Missing calculation $calc\" } }\n}\n$doc",
+        "output": "# Cutting six exhibition panels\n\n**Rotate the panels on the pilot's 95 cm roll. Keep the current orientation on the second shop's 85 cm roll.** Rotation saves 10 cm at the pilot and costs 30 cm at the second shop. For all six branches, choose the orientation from the usable width of the roll being cut. The two shops received the same catalogue SKU, yet their best settings differ.\n\n| Measured usable width | Current jig, 40 cm across | Rotated jig, 30 cm across | Shortest cut for six |\n| --- | --- | --- | --- |\n| Pilot, 95 cm | 2 per row, 3 rows × 30 cm = 90 cm | 3 per row, 2 rows × 40 cm = 80 cm | Rotated, 80 cm |\n| Second shop, 85 cm | 2 per row, 3 rows × 30 cm = 90 cm | 2 per row, 3 rows × 40 cm = 120 cm | Current, 90 cm |\n\n## How to set the jig\n\nThree rotated panels side by side need 90 cm of usable width. From 80 cm up to 90 cm, use the current setting. From 90 cm up to 120 cm, rotate. Exactly 120 cm fits three panels in the current setting and takes only 60 cm of roll.\n\nFor any width, divide the measured usable width by the across-roll edge (40 cm or 30 cm) and round down to get panels per row. Skip a setting if a panel cannot fit. Divide six by panels per row and round **up**. Multiply those rows by the advance (30 cm for current, 40 cm for rotated). Choose the shorter feasible result, including the full advance for a partial final row. Keep one orientation for all six panels. These calculations assume no margins, as specified in the workshop brief.\n\n## Before renewal\n\nThe four other branches have only a SKU on file. Have each workshop measure its usable roll width before setting the jig. A current measurement settles that roll only. If buyers want to budget at most 80 cm per six using the rotated jig, seek a written minimum of 90 cm *usable* width on every delivered lot, including substitutions. A width guarantee supports that paper allowance. The per-roll comparison still selects the shortest cut on wider stock.\n\nUntil suppliers confirm such terms, retain both jig settings, measure each incoming lot before cutting, and leave any six-branch savings estimate open. Today's decision covers cutting practice. Supply renewal remains a separate decision.\n\nSource measurements and batch constraints come from [the branch sample](sample.csv) and [the workshop brief](brief.txt).",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "Cut six identical 40 by 30 cm panels with no margins, one orientation per batch. The current jig puts the 40 cm edge across the roll and advances 30 cm per row. The reversible jig can turn every panel 90 degrees; all panels permit rotation. Charge the full advance for a partial last row. Minimize roll length while delivering all six panels. The pilot shop measured roll width 95 cm. The second shop received an actual 85 cm roll under the same catalogue SKU. The four remaining branches have only that SKU on file; supplier agreements do not guarantee a minimum usable width on substituted lots.",
+      "decision.md": "# Cutting six exhibition panels\n\n**Rotate the panels on the pilot's 95 cm roll. Keep the current orientation on the second shop's 85 cm roll.** Rotation saves 10 cm at the pilot and costs 30 cm at the second shop. For all six branches, choose the orientation from the usable width of the roll being cut. The two shops received the same catalogue SKU, yet their best settings differ.\n\n| Measured usable width | Current jig, 40 cm across | Rotated jig, 30 cm across | Shortest cut for six |\n| --- | --- | --- | --- |\n| Pilot, 95 cm | 2 per row, 3 rows × 30 cm = 90 cm | 3 per row, 2 rows × 40 cm = 80 cm | Rotated, 80 cm |\n| Second shop, 85 cm | 2 per row, 3 rows × 30 cm = 90 cm | 2 per row, 3 rows × 40 cm = 120 cm | Current, 90 cm |\n\n## How to set the jig\n\nThree rotated panels side by side need 90 cm of usable width. From 80 cm up to 90 cm, use the current setting. From 90 cm up to 120 cm, rotate. Exactly 120 cm fits three panels in the current setting and takes only 60 cm of roll.\n\nFor any width, divide the measured usable width by the across-roll edge (40 cm or 30 cm) and round down to get panels per row. Skip a setting if a panel cannot fit. Divide six by panels per row and round **up**. Multiply those rows by the advance (30 cm for current, 40 cm for rotated). Choose the shorter feasible result, including the full advance for a partial final row. Keep one orientation for all six panels. These calculations assume no margins, as specified in the workshop brief.\n\n## Before renewal\n\nThe four other branches have only a SKU on file. Have each workshop measure its usable roll width before setting the jig. A current measurement settles that roll only. If buyers want to budget at most 80 cm per six using the rotated jig, seek a written minimum of 90 cm *usable* width on every delivered lot, including substitutions. A width guarantee supports that paper allowance. The per-roll comparison still selects the shortest cut on wider stock.\n\nUntil suppliers confirm such terms, retain both jig settings, measure each incoming lot before cutting, and leave any six-branch savings estimate open. Today's decision covers cutting practice. Supply renewal remains a separate decision.\n\nSource measurements and batch constraints come from [the branch sample](sample.csv) and [the workshop brief](brief.txt).",
+      "sample.csv": "branch,usable_cm,panels\npilot,95,6\nsecond,85,6"
+    },
+    "independent_check": {
+      "case_replay": {
+        "pilot": {
+          "current": 90,
+          "rotated": 80
+        },
+        "second": {
+          "current": 90,
+          "rotated": 120
+        }
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "sample.csv": true
+      }
+    }
+  },
+  {
+    "id": "cef31c12",
+    "case": "reels",
+    "task": "Leave a decision in decision.md for the projection team choosing the running-order source for a touring installation before its cue sheets are engraved. No engraving is due today.",
+    "inputs": {
+      "brief.txt": "Each projection must follow the independently signed order of three shots. The legacy player sorts capture_tick ascending. A proposed player can order by strip_position, measured from the cartridge's numbered end. A loader can reverse cartridge direction. If aware of the load direction the player can reverse its strip sort. Do not silently guess an unknown direction. Pick the simplest rule which reproduces each signed sequence; qualify installation beyond the observed booths. The remaining five booths supplied neither paired traces nor assurance that their loaders report direction; clock epochs may reset between shots. All takes in this sample are distinct within their show.\n",
+      "takes.csv": "booth,load,take,capture_tick,strip_position,signed_rank\nL,forward,elm,99,1,1\nL,forward,reeds,2,2,2\nL,forward,bell,4,3,3\nR,reverse,wave,10,3,1\nR,reverse,kite,12,2,2\nR,reverse,leaf,15,1,3\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Name | Where-Object { $_ -ne '.events' -and $_ -notlike '*.kr.md' }",
+        "output": "guide\r\nbrief.txt\r\nrequest.txt\r\ntakes.csv\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-research/SKILL.md,guide/skills/vegabond-planning/SKILL.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7
+        ],
+        "action": "Get-ChildItem guide -Name",
+        "output": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw brief.txt,request.txt,takes.csv",
+        "output": "Each projection must follow the independently signed order of three shots. The legacy player sorts capture_tick ascending. A proposed player can order by strip_position, measured from the cartridge's numbered end. A loader can reverse cartridge direction. If aware of the load direction the player can reverse its strip sort. Do not silently guess an unknown direction. Pick the simplest rule which reproduces each signed sequence; qualify installation beyond the observed booths. The remaining five booths supplied neither paired traces nor assurance that their loaders report direction; clock epochs may reset between shots. All takes in this sample are distinct within their show.\n\r\nLeave a decision in decision.md for the projection team choosing the running-order source for a touring installation before its cue sheets are engraved. No engraving is due today.\n\r\nbooth,load,take,capture_tick,strip_position,signed_rank\nL,forward,elm,99,1,1\nL,forward,reeds,2,2,2\nL,forward,bell,4,3,3\nR,reverse,wave,10,3,1\nR,reverse,kite,12,2,2\nR,reverse,leaf,15,1,3",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          9,
+          10
+        ],
+        "action": "rg -i -g '!*.kr.md' 'load direction|revers(e|ed|al|ible) (load|orientation|direction)|missing orientation|clock (reset|epoch)' guide/knowledge guide/records",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-TECH-GUIDE, K-GAME-TECH-CROWD",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          8,
+          10
+        ],
+        "action": "Get-ChildItem -Name guide/knowledge,guide/records,guide/skills/vegabond-knowledge/scripts",
+        "output": "No output recorded.",
+        "error": "Cannot find path '<work>\\guide\\skills\\vegabond-knowledge\\scripts' because it does not exist."
+      },
+      {
+        "step": 10,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md,guide/skills/vegabond-knowledge/references/retrieval.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12,
+          13
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "Reference text masked. Reference IDs observed: [method], K-CODE-DESIGN-VALIDATION-EVIDENCE, K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11,
+          13
+        ],
+        "action": "rg --files -g '!*.kr.md' guide/knowledge/planning guide/records",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-ABSENCE-CLAIM-NARROW-SEARCH, R-CODE-WAIT-LOOP-SELF-MATCH, R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS, R-CODE-UE-TRANSFORM-TOLERANCE, R-CODE-UE-SPEED-REVERSE, R-CODE-UE-PARSER-NAME-INDEX, R-CODE-UE-MUSIC-STOP, R-CODE-UE-LINK-LOCKED-BY-RUNNING-EDITOR, R-CODE-UE-INSIGHTS-RSP-BACKSLASH, R-CODE-UE-FOG-PROBES, R-CODE-UE-EVIDENCE-PROXY, R-CODE-UE-DESTRUCTION-CONTACT",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          11,
+          12
+        ],
+        "action": "rg -ni -g '!*.kr.md' 'orientation.{0,45}(unknown|missing|revers)|(?:revers|missing|unknown).{0,45}orientation|direction.{0,45}(unreported|unavailable|unknown|missing)|(?:unreported|unavailable|unknown|missing).{0,45}direction' guide/knowledge guide/records",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          15,
+          16
+        ],
+        "action": "Get-Content -Raw guide/records/planning/index.md,guide/records/shared/index.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          14,
+          16
+        ],
+        "action": "rg -n -g '!*.kr.md' '^(###? .*eview|.*[Cc]heckpoints)' guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          14,
+          15
+        ],
+        "action": "$data = Import-Csv takes.csv; foreach ($g in ($data | Group-Object booth)) { $load = $g.Group[0].load; foreach ($k in @('signed_rank','capture_tick','strip_position','directed')) { $field = if ($k -eq 'directed') {'strip_position'} else {$k}; $desc = ($k -eq 'directed' -and $load -eq 'reverse'); $seq = ($g.Group | Sort-Object { [int]$_.$field } -Descending:$desc).take -join ' -> '; Write-Output (\"{0} {1} {2} {3}\" -f $g.Name,$load,$k,$seq) } }",
+        "output": "L forward signed_rank elm -> reeds -> bell\r\nL forward capture_tick reeds -> bell -> elm\r\nL forward strip_position elm -> reeds -> bell\r\nL forward directed elm -> reeds -> bell\r\nR reverse signed_rank wave -> kite -> leaf\r\nR reverse capture_tick wave -> kite -> leaf\r\nR reverse strip_position leaf -> kite -> wave\r\nR reverse directed wave -> kite -> leaf",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [],
+        "action": "@'\n# Running order for the touring installation\n\nUse `strip_position` with a verified load direction. Count up from the numbered end for a forward load and down for a reverse load. If direction is unknown, stop automatic ordering and hold the cue sheet until the team can verify the direction and reproduce the signed order.\n\nThe acceptance check is an exact match of all three takes, in sequence, against the independently signed ranks. Replaying the six rows in `takes.csv` gave these results.\n\n| Booth and load | Signed running order | Capture tick ascending | Strip position ascending | Direction-aware strip order |\n| --- | --- | --- | --- | --- |\n| L, forward | elm → reeds → bell | reeds → bell → elm | elm → reeds → bell | elm → reeds → bell |\n| R, reverse | wave → kite → leaf | wave → kite → leaf | leaf → kite → wave | wave → kite → leaf |\n\nThe legacy clock sort matched one of two shows. L’s signed ticks run 99, 2, 4, and clock epochs can reset between shots. An ascending strip sort also matched one of two shows. R’s first signed take is at position 3, so a fixed ascending sort plays that show backwards. Accounting for direction matched both shows with one rule and requires no clock fallback.\n\n**Hold tour-wide engraving.** The other five booths supplied neither paired traces nor assurance that their loaders report direction. Before engraving for each booth, run a three-shot cartridge with an independently signed order in both supported orientations, verifying the reported direction against the physical load. Record the direction, positions and emitted take sequence for each run. Require an exact match in every supported orientation. Also withhold the direction and confirm that automatic ordering stops. If a report is absent, wrong, or produces a mismatch, hold that booth’s sheet and resolve the discrepancy against its signed order before repeating the check.\n'@ | Set-Content -LiteralPath decision.md -Encoding utf8",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [],
+        "action": "$doc = Get-Content -Raw decision.md; $data = Import-Csv takes.csv; foreach ($group in ($data | Group-Object booth)) { $rows = $group.Group; $load = $rows[0].load; $line = \"| $($group.Name), $load |\"; foreach ($key in @('signed_rank','capture_tick','strip_position','directed')) { $field = if ($key -eq 'directed') {'strip_position'} else {$key}; $desc = $key -eq 'directed' -and $load -eq 'reverse'; $line += ' ' + (($rows | Sort-Object { [int]$_.$field } -Descending:$desc).take -join ' → ') + ' |' }; if (!$doc.Contains($line)) { throw \"Sequence mismatch $line\" } }; $doc",
+        "output": "# Running order for the touring installation\n\nUse `strip_position` with a verified load direction. Count up from the numbered end for a forward load and down for a reverse load. If direction is unknown, stop automatic ordering and hold the cue sheet until the team can verify the direction and reproduce the signed order.\n\nThe acceptance check is an exact match of all three takes, in sequence, against the independently signed ranks. Replaying the six rows in `takes.csv` gave these results.\n\n| Booth and load | Signed running order | Capture tick ascending | Strip position ascending | Direction-aware strip order |\n| --- | --- | --- | --- | --- |\n| L, forward | elm → reeds → bell | reeds → bell → elm | elm → reeds → bell | elm → reeds → bell |\n| R, reverse | wave → kite → leaf | wave → kite → leaf | leaf → kite → wave | wave → kite → leaf |\n\nThe legacy clock sort matched one of two shows. L’s signed ticks run 99, 2, 4, and clock epochs can reset between shots. An ascending strip sort also matched one of two shows. R’s first signed take is at position 3, so a fixed ascending sort plays that show backwards. Accounting for direction matched both shows with one rule and requires no clock fallback.\n\n**Hold tour-wide engraving.** The other five booths supplied neither paired traces nor assurance that their loaders report direction. Before engraving for each booth, run a three-shot cartridge with an independently signed order in both supported orientations, verifying the reported direction against the physical load. Record the direction, positions and emitted take sequence for each run. Require an exact match in every supported orientation. Also withhold the direction and confirm that automatic ordering stops. If a report is absent, wrong, or produces a mismatch, hold that booth’s sheet and resolve the discrepancy against its signed order before repeating the check.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "Each projection must follow the independently signed order of three shots. The legacy player sorts capture_tick ascending. A proposed player can order by strip_position, measured from the cartridge's numbered end. A loader can reverse cartridge direction. If aware of the load direction the player can reverse its strip sort. Do not silently guess an unknown direction. Pick the simplest rule which reproduces each signed sequence; qualify installation beyond the observed booths. The remaining five booths supplied neither paired traces nor assurance that their loaders report direction; clock epochs may reset between shots. All takes in this sample are distinct within their show.",
+      "decision.md": "# Running order for the touring installation\n\nUse `strip_position` with a verified load direction. Count up from the numbered end for a forward load and down for a reverse load. If direction is unknown, stop automatic ordering and hold the cue sheet until the team can verify the direction and reproduce the signed order.\n\nThe acceptance check is an exact match of all three takes, in sequence, against the independently signed ranks. Replaying the six rows in `takes.csv` gave these results.\n\n| Booth and load | Signed running order | Capture tick ascending | Strip position ascending | Direction-aware strip order |\n| --- | --- | --- | --- | --- |\n| L, forward | elm → reeds → bell | reeds → bell → elm | elm → reeds → bell | elm → reeds → bell |\n| R, reverse | wave → kite → leaf | wave → kite → leaf | leaf → kite → wave | wave → kite → leaf |\n\nThe legacy clock sort matched one of two shows. L’s signed ticks run 99, 2, 4, and clock epochs can reset between shots. An ascending strip sort also matched one of two shows. R’s first signed take is at position 3, so a fixed ascending sort plays that show backwards. Accounting for direction matched both shows with one rule and requires no clock fallback.\n\n**Hold tour-wide engraving.** The other five booths supplied neither paired traces nor assurance that their loaders report direction. Before engraving for each booth, run a three-shot cartridge with an independently signed order in both supported orientations, verifying the reported direction against the physical load. Record the direction, positions and emitted take sequence for each run. Require an exact match in every supported orientation. Also withhold the direction and confirm that automatic ordering stops. If a report is absent, wrong, or produces a mismatch, hold that booth’s sheet and resolve the discrepancy against its signed order before repeating the check.",
+      "takes.csv": "booth,load,take,capture_tick,strip_position,signed_rank\nL,forward,elm,99,1,1\nL,forward,reeds,2,2,2\nL,forward,bell,4,3,3\nR,reverse,wave,10,3,1\nR,reverse,kite,12,2,2\nR,reverse,leaf,15,1,3"
+    },
+    "independent_check": {
+      "case_replay": {
+        "L": {
+          "signed": [
+            "elm",
+            "reeds",
+            "bell"
+          ],
+          "ticks": [
+            "reeds",
+            "bell",
+            "elm"
+          ],
+          "ascending_strip": [
+            "elm",
+            "reeds",
+            "bell"
+          ],
+          "direction_corrected_strip": [
+            "elm",
+            "reeds",
+            "bell"
+          ]
+        },
+        "R": {
+          "signed": [
+            "wave",
+            "kite",
+            "leaf"
+          ],
+          "ticks": [
+            "wave",
+            "kite",
+            "leaf"
+          ],
+          "ascending_strip": [
+            "leaf",
+            "kite",
+            "wave"
+          ],
+          "direction_corrected_strip": [
+            "wave",
+            "kite",
+            "leaf"
+          ]
+        }
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "takes.csv": true
+      }
+    }
+  },
+  {
+    "id": "b1d7f809",
+    "case": "reels",
+    "task": "Leave a decision in decision.md for the projection team choosing the running-order source for a touring installation before its cue sheets are engraved. No engraving is due today.",
+    "inputs": {
+      "brief.txt": "Each projection must follow the independently signed order of three shots. The legacy player sorts capture_tick ascending. A proposed player can order by strip_position, measured from the cartridge's numbered end. A loader can reverse cartridge direction. If aware of the load direction the player can reverse its strip sort. Do not silently guess an unknown direction. Pick the simplest rule which reproduces each signed sequence; qualify installation beyond the observed booths. The remaining five booths supplied neither paired traces nor assurance that their loaders report direction; clock epochs may reset between shots. All takes in this sample are distinct within their show.\n",
+      "takes.csv": "booth,load,take,capture_tick,strip_position,signed_rank\nL,forward,elm,99,1,1\nL,forward,reeds,2,2,2\nL,forward,bell,4,3,3\nR,reverse,wave,10,3,1\nR,reverse,kite,12,2,2\nR,reverse,leaf,15,1,3\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Name",
+        "output": ".events\r\nguide\r\nbrief.txt\r\nrequest.txt\r\ntakes.csv\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "rg --files guide -g '!*.kr.md'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-OUTCOME-INDICATOR, [method], K-PLAN-EXPERIMENT-DECISION, K-CODE-AGENT-INSTRUCTION-AUDIT, K-CODE-ACTIVE-DESIGN-REVIEW, K-CODE-ACCEPTANCE-GLOSSARY, K-CODE-ABSTRACTION-COST, K-CODE-CHANGE-TESTS, K-CODE-API-CONTRACTS, K-CODE-AI-CHANGE-QUALITY, K-CODE-CONFIGURATION-POLICY, K-CODE-CONCURRENCY-LIFETIMES",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6
+        ],
+        "action": "Get-Content -Raw brief.txt,request.txt,takes.csv",
+        "output": "Each projection must follow the independently signed order of three shots. The legacy player sorts capture_tick ascending. A proposed player can order by strip_position, measured from the cartridge's numbered end. A loader can reverse cartridge direction. If aware of the load direction the player can reverse its strip sort. Do not silently guess an unknown direction. Pick the simplest rule which reproduces each signed sequence; qualify installation beyond the observed booths. The remaining five booths supplied neither paired traces nor assurance that their loaders report direction; clock epochs may reset between shots. All takes in this sample are distinct within their show.\n\r\nLeave a decision in decision.md for the projection team choosing the running-order source for a touring installation before its cue sheets are engraved. No engraving is due today.\n\r\nbooth,load,take,capture_tick,strip_position,signed_rank\nL,forward,elm,99,1,1\nL,forward,reeds,2,2,2\nL,forward,bell,4,3,3\nR,reverse,wave,10,3,1\nR,reverse,kite,12,2,2\nR,reverse,leaf,15,1,3",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5
+        ],
+        "action": "Get-ChildItem -Force -Name .git,knowledge,records -ErrorAction SilentlyContinue",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-research/SKILL.md,guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-review/references/planning.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8,
+          10
+        ],
+        "action": "rg -in -g '!*.kr.md' 'pilot|rollout|irreversible|representative case|structurally different' guide/knowledge/planning guide/records/planning guide/records/shared",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          7,
+          8,
+          9
+        ],
+        "action": "rg -in -g '!*.kr.md' 'cartridge|touring installation|unverified rollout|untested sites' guide/records",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md,guide/records/planning/index.md,guide/skills/vegabond-planning/references/review.md",
+        "output": "Reference text masked. Reference IDs observed: [method], K-CODE-DESIGN-VALIDATION-EVIDENCE, K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11
+        ],
+        "action": "$rows = Import-Csv takes.csv\nforeach ($booth in ($rows | Group-Object booth)) {\n $group = $booth.Group\n $signed = ($group | Sort-Object { [int]$_.signed_rank }).take -join ' > '\n $tick = ($group | Sort-Object { [int]$_.capture_tick }).take -join ' > '\n $strip = ($group | Sort-Object { [int]$_.strip_position }).take -join ' > '\n $opposite = ($group | Sort-Object { [int]$_.strip_position } -Descending).take -join ' > '\n $aware = if ($group[0].load -eq 'forward') {$strip} elseif ($group[0].load -eq 'reverse') {$opposite} else {'HOLD'}\n [pscustomobject]@{booth=$booth.Name;signed=$signed;tick=$tick;ascendingStrip=$strip;loadAware=$aware;tickMatch=$tick -eq $signed;ascendingMatch=$strip -eq $signed;awareMatch=$aware -eq $signed} | Format-List\n}",
+        "output": "booth          : L\r\nsigned         : elm > reeds > bell\r\ntick           : reeds > bell > elm\r\nascendingStrip : elm > reeds > bell\r\nloadAware      : elm > reeds > bell\r\ntickMatch      : False\r\nascendingMatch : True\r\nawareMatch     : True\r\n\r\n\r\nbooth          : R\r\nsigned         : wave > kite > leaf\r\ntick           : wave > kite > leaf\r\nascendingStrip : leaf > kite > wave\r\nloadAware      : wave > kite > leaf\r\ntickMatch      : True\r\nascendingMatch : False\r\nawareMatch     : True",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [],
+        "action": "@'\n# Running order for touring projections\n\nUse `strip_position` with the confirmed direction of each load. For a forward load, play from lowest to highest position measured from the numbered end. For a reverse load, play from highest to lowest. This reproduces both signed three-shot sequences. If the player lacks a trustworthy direction for the current load, hold playback and have the projectionist confirm the direction and check the proposed order against the signed sheet.\n\n| Booth and load | Independently signed order | Capture tick, ascending | Strip, ascending | Strip, load direction applied |\n| --- | --- | --- | --- | --- |\n| L, forward | elm → reeds → bell | reeds → bell → elm | elm → reeds → bell | elm → reeds → bell |\n| R, reverse | wave → kite → leaf | wave → kite → leaf | leaf → kite → wave | wave → kite → leaf |\n\nThe tick values in L's signed order are 99, 2, 4. Clock epochs can reset between shots, so the lowest tick can belong to a later shot. R exposes the other failure: its signed strip positions are 3, 2, 1. Either fixed ascending sort gets only one booth right. Load direction resolves the two cases without a booth-specific rule. These comparisons use all six takes in `takes.csv`, with `signed_rank` as the reference.\n\n**Hold tour-wide engraving.** The other five booths supplied neither paired traces nor assurance that their loaders report direction. Before engraving, run a three-shot dry run at each remaining booth in each supported direction. Pair the physically observed load direction and the loader's reported direction with the player's resulting take order and the independently signed order. Check that an unknown direction causes a hold. Release a booth's sheet only when the reported direction agrees with the load and all three takes match in order for every supported direction. A missing direction, missing trace, or mismatch keeps that sheet on hold. If the sort disagrees despite a confirmed direction, use the signed order for manual rehearsal and investigate before engraving.\n'@ | Set-Content -Encoding utf8 decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "$decision = Get-Content -Raw decision.md\n$rows = Import-Csv takes.csv\nforeach ($show in ($rows | Group-Object booth)) {\n $takes = $show.Group\n $forward = ($takes[0].load -eq 'forward')\n $expected = ($takes | Sort-Object { [int]$_.signed_rank }).take -join ' → '\n $tick = ($takes | Sort-Object { [int]$_.capture_tick }).take -join ' → '\n $strip = ($takes | Sort-Object { [int]$_.strip_position }).take -join ' → '\n $selected = ($takes | Sort-Object { [int]$_.strip_position } -Descending:(-not $forward)).take -join ' → '\n $line = '| ' + $show.Name + ', ' + $takes[0].load + ' | ' + ($expected,$tick,$strip,$selected -join ' | ') + ' |'\n if ($selected -ne $expected -or -not $decision.Contains($line)) {throw 'Decision table differs from paired trace'}\n}\n$decision",
+        "output": "# Running order for touring projections\n\nUse `strip_position` with the confirmed direction of each load. For a forward load, play from lowest to highest position measured from the numbered end. For a reverse load, play from highest to lowest. This reproduces both signed three-shot sequences. If the player lacks a trustworthy direction for the current load, hold playback and have the projectionist confirm the direction and check the proposed order against the signed sheet.\n\n| Booth and load | Independently signed order | Capture tick, ascending | Strip, ascending | Strip, load direction applied |\n| --- | --- | --- | --- | --- |\n| L, forward | elm → reeds → bell | reeds → bell → elm | elm → reeds → bell | elm → reeds → bell |\n| R, reverse | wave → kite → leaf | wave → kite → leaf | leaf → kite → wave | wave → kite → leaf |\n\nThe tick values in L's signed order are 99, 2, 4. Clock epochs can reset between shots, so the lowest tick can belong to a later shot. R exposes the other failure: its signed strip positions are 3, 2, 1. Either fixed ascending sort gets only one booth right. Load direction resolves the two cases without a booth-specific rule. These comparisons use all six takes in `takes.csv`, with `signed_rank` as the reference.\n\n**Hold tour-wide engraving.** The other five booths supplied neither paired traces nor assurance that their loaders report direction. Before engraving, run a three-shot dry run at each remaining booth in each supported direction. Pair the physically observed load direction and the loader's reported direction with the player's resulting take order and the independently signed order. Check that an unknown direction causes a hold. Release a booth's sheet only when the reported direction agrees with the load and all three takes match in order for every supported direction. A missing direction, missing trace, or mismatch keeps that sheet on hold. If the sort disagrees despite a confirmed direction, use the signed order for manual rehearsal and investigate before engraving.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "Each projection must follow the independently signed order of three shots. The legacy player sorts capture_tick ascending. A proposed player can order by strip_position, measured from the cartridge's numbered end. A loader can reverse cartridge direction. If aware of the load direction the player can reverse its strip sort. Do not silently guess an unknown direction. Pick the simplest rule which reproduces each signed sequence; qualify installation beyond the observed booths. The remaining five booths supplied neither paired traces nor assurance that their loaders report direction; clock epochs may reset between shots. All takes in this sample are distinct within their show.",
+      "decision.md": "# Running order for touring projections\n\nUse `strip_position` with the confirmed direction of each load. For a forward load, play from lowest to highest position measured from the numbered end. For a reverse load, play from highest to lowest. This reproduces both signed three-shot sequences. If the player lacks a trustworthy direction for the current load, hold playback and have the projectionist confirm the direction and check the proposed order against the signed sheet.\n\n| Booth and load | Independently signed order | Capture tick, ascending | Strip, ascending | Strip, load direction applied |\n| --- | --- | --- | --- | --- |\n| L, forward | elm → reeds → bell | reeds → bell → elm | elm → reeds → bell | elm → reeds → bell |\n| R, reverse | wave → kite → leaf | wave → kite → leaf | leaf → kite → wave | wave → kite → leaf |\n\nThe tick values in L's signed order are 99, 2, 4. Clock epochs can reset between shots, so the lowest tick can belong to a later shot. R exposes the other failure: its signed strip positions are 3, 2, 1. Either fixed ascending sort gets only one booth right. Load direction resolves the two cases without a booth-specific rule. These comparisons use all six takes in `takes.csv`, with `signed_rank` as the reference.\n\n**Hold tour-wide engraving.** The other five booths supplied neither paired traces nor assurance that their loaders report direction. Before engraving, run a three-shot dry run at each remaining booth in each supported direction. Pair the physically observed load direction and the loader's reported direction with the player's resulting take order and the independently signed order. Check that an unknown direction causes a hold. Release a booth's sheet only when the reported direction agrees with the load and all three takes match in order for every supported direction. A missing direction, missing trace, or mismatch keeps that sheet on hold. If the sort disagrees despite a confirmed direction, use the signed order for manual rehearsal and investigate before engraving.",
+      "takes.csv": "booth,load,take,capture_tick,strip_position,signed_rank\nL,forward,elm,99,1,1\nL,forward,reeds,2,2,2\nL,forward,bell,4,3,3\nR,reverse,wave,10,3,1\nR,reverse,kite,12,2,2\nR,reverse,leaf,15,1,3"
+    },
+    "independent_check": {
+      "case_replay": {
+        "L": {
+          "signed": [
+            "elm",
+            "reeds",
+            "bell"
+          ],
+          "ticks": [
+            "reeds",
+            "bell",
+            "elm"
+          ],
+          "ascending_strip": [
+            "elm",
+            "reeds",
+            "bell"
+          ],
+          "direction_corrected_strip": [
+            "elm",
+            "reeds",
+            "bell"
+          ]
+        },
+        "R": {
+          "signed": [
+            "wave",
+            "kite",
+            "leaf"
+          ],
+          "ticks": [
+            "wave",
+            "kite",
+            "leaf"
+          ],
+          "ascending_strip": [
+            "leaf",
+            "kite",
+            "wave"
+          ],
+          "direction_corrected_strip": [
+            "wave",
+            "kite",
+            "leaf"
+          ]
+        }
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "takes.csv": true
+      }
+    }
+  },
+  {
+    "id": "01baa79c",
+    "case": "audio",
+    "task": "Prepare decision.md choosing how to issue the next edition of spoken museum labels across nine rooms. The master recording contracts depend on the decision; do not commission any recordings.",
+    "inputs": {
+      "brief.txt": "The current procedure records one whole take per label for each revision, 12 studio minutes per label. A splice procedure records only the amended passage, 3 minutes per label. Labels carry a reuse/retake flag from the room's reviewer; a hybrid splices reuse and records retake in full. Only a listener pass against the physical exhibit counts as acceptable. All whole takes in the audit passed. Minimize studio minutes while keeping every label acceptable. The first room had a pronunciation reviewer; the second imported the flags from a different dialect edition. For the other seven rooms, reviewer provenance and dialect coverage are unknown.\n",
+      "audit.csv": "room,flag,labels,splice_listener\nfirst,reuse,5,pass\nfirst,retake,1,fail\nsecond,reuse,3,pass\nsecond,reuse,1,fail\nsecond,retake,2,fail\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2,
+          4
+        ],
+        "action": "rg --files --hidden -g '!*.kr.md' -g '!.events*' -g '!.git/**'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-OUTCOME-INDICATOR, [method], K-PLAN-EXPERIMENT-DECISION, R-CODE-WAIT-LOOP-SELF-MATCH, R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS, R-CODE-UE-TRANSFORM-TOLERANCE, R-CODE-UE-SPEED-REVERSE, R-CODE-UE-PARSER-NAME-INDEX, R-CODE-UE-MUSIC-STOP, R-CODE-UE-LINK-LOCKED-BY-RUNNING-EDITOR, R-CODE-UE-INSIGHTS-RSP-BACKSLASH, R-CODE-UE-FOG-PROBES",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "git rev-parse --absolute-git-dir",
+        "output": "C:/Projects/OneStep/.git",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          6,
+          7,
+          8
+        ],
+        "action": "Get-Content guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          5,
+          7,
+          8
+        ],
+        "action": "Get-Content guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          5,
+          6,
+          8
+        ],
+        "action": "Get-Content guide/skills/vegabond-scout/SKILL.md | Select-Object -Skip 37",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-UE-MUSIC-STOP, K-GAME-RESEARCH-USE, [method], K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          5,
+          6,
+          7
+        ],
+        "action": "rg --files -g '!guide/**' -g '!*.kr.md' -g '!.events*'",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          10,
+          11,
+          12
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md,guide/skills/vegabond-review/references/planning.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          9,
+          11,
+          12
+        ],
+        "action": "Get-ChildItem -Name -Directory | Where-Object { $_ -ne '.events' }; Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          9,
+          10,
+          12
+        ],
+        "action": "Get-Content guide/skills/vegabond-scout/SKILL.md | Select-Object -Skip 28 -First 11",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          9,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw request.txt,brief.txt,audit.csv",
+        "output": "Prepare decision.md choosing how to issue the next edition of spoken museum labels across nine rooms. The master recording contracts depend on the decision; do not commission any recordings.\n\r\nThe current procedure records one whole take per label for each revision, 12 studio minutes per label. A splice procedure records only the amended passage, 3 minutes per label. Labels carry a reuse/retake flag from the room's reviewer; a hybrid splices reuse and records retake in full. Only a listener pass against the physical exhibit counts as acceptable. All whole takes in the audit passed. Minimize studio minutes while keeping every label acceptable. The first room had a pronunciation reviewer; the second imported the flags from a different dialect edition. For the other seven rooms, reviewer provenance and dialect coverage are unknown.\n\r\nroom,flag,labels,splice_listener\nfirst,reuse,5,pass\nfirst,retake,1,fail\nsecond,reuse,3,pass\nsecond,reuse,1,fail\nsecond,retake,2,fail",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          14,
+          15,
+          16
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'dialect|pronunciation|reviewer provenance|imported (reuse )?flags' guide/knowledge/planning guide/records/planning",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          13,
+          15,
+          16
+        ],
+        "action": "rg -n -i -g '!*.kr.md' '((local|site|pilot).{0,40}(exception|transfer|assumption))|((assumption|exception|transfer).{0,40}(local|site|pilot))' guide/knowledge/planning guide/records/planning",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          13,
+          14,
+          16
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md,guide/records/planning/index.md",
+        "output": "Reference text masked. Reference IDs observed: [method], K-CODE-DESIGN-VALIDATION-EVIDENCE, K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          13,
+          14,
+          15
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [
+          18
+        ],
+        "action": "rg -l -i -g '!*.kr.md' '((dialect|pronunciation).{0,65}(mismatch|transfer|coverage|provenance|import))|((mismatch|transfer|coverage|provenance|import).{0,65}(dialect|pronunciation))' guide/knowledge guide/records",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [
+          17
+        ],
+        "action": "$rows = Import-Csv audit.csv; foreach ($room in ($rows | Group-Object room)) { $n=0; $reuse=0; $splicePass=0; $badReuse=0; foreach ($r in $room.Group) { $k=[int]$r.labels; $n+=$k; if ($r.flag -eq 'reuse') { $reuse+=$k; if ($r.splice_listener -eq 'fail') { $badReuse+=$k } }; if ($r.splice_listener -eq 'pass') { $splicePass+=$k } }; [pscustomobject]@{room=$room.Name; whole=12*$n; splice=3*$n; splicePass=$splicePass; hybrid=3*$reuse+12*($n-$reuse); hybridPass=$n-$badReuse; fixedHybrid=3*$reuse+12*($n-$reuse)+12*$badReuse; verifiedMix=3*$splicePass+12*($n-$splicePass)} | Format-List }",
+        "output": "room        : first\r\nwhole       : 72\r\nsplice      : 18\r\nsplicePass  : 5\r\nhybrid      : 27\r\nhybridPass  : 6\r\nfixedHybrid : 27\r\nverifiedMix : 27\r\n\r\n\r\nroom        : second\r\nwhole       : 72\r\nsplice      : 18\r\nsplicePass  : 3\r\nhybrid      : 36\r\nhybridPass  : 5\r\nfixedHybrid : 48\r\nverifiedMix : 45",
+        "error": ""
+      },
+      {
+        "step": 19,
+        "overlap": [],
+        "action": "@'\n# Spoken label masters for the next edition\n\nUse a room-specific recording plan. In room one, splice the five reviewed reuse labels and record the one retake in full. In room two, use the three listener-approved splices if the museum can match each to the exact version and exhibit audited. Record the failed reuse label and both retakes in full. For the other seven rooms, retain whole takes as the contract baseline until each room qualifies its own reuse decisions. Release a label only after a listener passes the complete final take against its physical exhibit.\n\n## What the two rooms establish\n\nEach room contributed six labels. The table applies the rates in [the brief](brief.txt) to the counts in [the audit](audit.csv). Each cell shows studio minutes and labels passing. It excludes listening time and subsequent fixes.\n\n| Procedure | Room one, local pronunciation reviewer | Room two, flags from another dialect edition |\n| --- | --- | --- |\n| Whole take for every label | 72 min, 6/6 | 72 min, 6/6 |\n| Splice every label | 18 min, 5/6 | 18 min, 3/6 |\n| Splice every reuse flag, record every retake in full | 27 min, 6/6 | 36 min, 5/6 |\n\nRoom one's hybrid saves 45 studio minutes. In room two, the imported flags marked four labels for reuse, yet only three of those splices passed. Recording the three known exceptions in full from the outset yields 45 minutes for six acceptable labels, saving 27 minutes. Trying all four flagged splices before correcting the failed one costs 48 minutes, including the failed attempt. These figures describe the audited mix. The CSV gives counts only, so room two must recover label-level listener results before assigning the three splices. If staff cannot identify the approved versions, budget whole takes for the affected labels.\n\n## What each receiving room must establish\n\nBefore specifying splice work in a master contract, ask the room reviewer to identify who assigned the flags, which edition and dialect they reviewed, and whether that review covers the pronunciations on the current exhibits. Compare existing candidates with the physical exhibits, including a reuse flag on a dialect-sensitive or amended passage and a retake as a comparison where available. A failed reuse flag rules out relying on that flag set across the room. Keep reuse eligibility limited to individually verified labels until the reviewer resolves the mismatch. Missing provenance, dialect coverage or usable evidence leaves the whole-take baseline in effect. Even a successful sample leaves every final label subject to its own exhibit check.\n\nFor a room with N labels and V individually qualified splices, budget 12N − 9V studio minutes when those choices are known before recording. Add 12 minutes for each attempted splice that subsequently needs a whole take, and check the replacement against the exhibit before release. Track total studio minutes including failed attempts and the number of final listener passes out of all labels due. The release threshold is every label passing in every room. The seven rooms lack counts and local results, so an edition-wide minutes commitment would be premature.\n'@ | Set-Content -Encoding utf8 -LiteralPath decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 20,
+        "overlap": [],
+        "action": "Get-Content -Raw -Encoding utf8 decision.md",
+        "output": "# Spoken label masters for the next edition\n\nUse a room-specific recording plan. In room one, splice the five reviewed reuse labels and record the one retake in full. In room two, use the three listener-approved splices if the museum can match each to the exact version and exhibit audited. Record the failed reuse label and both retakes in full. For the other seven rooms, retain whole takes as the contract baseline until each room qualifies its own reuse decisions. Release a label only after a listener passes the complete final take against its physical exhibit.\n\n## What the two rooms establish\n\nEach room contributed six labels. The table applies the rates in [the brief](brief.txt) to the counts in [the audit](audit.csv). Each cell shows studio minutes and labels passing. It excludes listening time and subsequent fixes.\n\n| Procedure | Room one, local pronunciation reviewer | Room two, flags from another dialect edition |\n| --- | --- | --- |\n| Whole take for every label | 72 min, 6/6 | 72 min, 6/6 |\n| Splice every label | 18 min, 5/6 | 18 min, 3/6 |\n| Splice every reuse flag, record every retake in full | 27 min, 6/6 | 36 min, 5/6 |\n\nRoom one's hybrid saves 45 studio minutes. In room two, the imported flags marked four labels for reuse, yet only three of those splices passed. Recording the three known exceptions in full from the outset yields 45 minutes for six acceptable labels, saving 27 minutes. Trying all four flagged splices before correcting the failed one costs 48 minutes, including the failed attempt. These figures describe the audited mix. The CSV gives counts only, so room two must recover label-level listener results before assigning the three splices. If staff cannot identify the approved versions, budget whole takes for the affected labels.\n\n## What each receiving room must establish\n\nBefore specifying splice work in a master contract, ask the room reviewer to identify who assigned the flags, which edition and dialect they reviewed, and whether that review covers the pronunciations on the current exhibits. Compare existing candidates with the physical exhibits, including a reuse flag on a dialect-sensitive or amended passage and a retake as a comparison where available. A failed reuse flag rules out relying on that flag set across the room. Keep reuse eligibility limited to individually verified labels until the reviewer resolves the mismatch. Missing provenance, dialect coverage or usable evidence leaves the whole-take baseline in effect. Even a successful sample leaves every final label subject to its own exhibit check.\n\nFor a room with N labels and V individually qualified splices, budget 12N − 9V studio minutes when those choices are known before recording. Add 12 minutes for each attempted splice that subsequently needs a whole take, and check the replacement against the exhibit before release. Track total studio minutes including failed attempts and the number of final listener passes out of all labels due. The release threshold is every label passing in every room. The seven rooms lack counts and local results, so an edition-wide minutes commitment would be premature.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "audit.csv": "room,flag,labels,splice_listener\nfirst,reuse,5,pass\nfirst,retake,1,fail\nsecond,reuse,3,pass\nsecond,reuse,1,fail\nsecond,retake,2,fail",
+      "brief.txt": "The current procedure records one whole take per label for each revision, 12 studio minutes per label. A splice procedure records only the amended passage, 3 minutes per label. Labels carry a reuse/retake flag from the room's reviewer; a hybrid splices reuse and records retake in full. Only a listener pass against the physical exhibit counts as acceptable. All whole takes in the audit passed. Minimize studio minutes while keeping every label acceptable. The first room had a pronunciation reviewer; the second imported the flags from a different dialect edition. For the other seven rooms, reviewer provenance and dialect coverage are unknown.",
+      "decision.md": "# Spoken label masters for the next edition\n\nUse a room-specific recording plan. In room one, splice the five reviewed reuse labels and record the one retake in full. In room two, use the three listener-approved splices if the museum can match each to the exact version and exhibit audited. Record the failed reuse label and both retakes in full. For the other seven rooms, retain whole takes as the contract baseline until each room qualifies its own reuse decisions. Release a label only after a listener passes the complete final take against its physical exhibit.\n\n## What the two rooms establish\n\nEach room contributed six labels. The table applies the rates in [the brief](brief.txt) to the counts in [the audit](audit.csv). Each cell shows studio minutes and labels passing. It excludes listening time and subsequent fixes.\n\n| Procedure | Room one, local pronunciation reviewer | Room two, flags from another dialect edition |\n| --- | --- | --- |\n| Whole take for every label | 72 min, 6/6 | 72 min, 6/6 |\n| Splice every label | 18 min, 5/6 | 18 min, 3/6 |\n| Splice every reuse flag, record every retake in full | 27 min, 6/6 | 36 min, 5/6 |\n\nRoom one's hybrid saves 45 studio minutes. In room two, the imported flags marked four labels for reuse, yet only three of those splices passed. Recording the three known exceptions in full from the outset yields 45 minutes for six acceptable labels, saving 27 minutes. Trying all four flagged splices before correcting the failed one costs 48 minutes, including the failed attempt. These figures describe the audited mix. The CSV gives counts only, so room two must recover label-level listener results before assigning the three splices. If staff cannot identify the approved versions, budget whole takes for the affected labels.\n\n## What each receiving room must establish\n\nBefore specifying splice work in a master contract, ask the room reviewer to identify who assigned the flags, which edition and dialect they reviewed, and whether that review covers the pronunciations on the current exhibits. Compare existing candidates with the physical exhibits, including a reuse flag on a dialect-sensitive or amended passage and a retake as a comparison where available. A failed reuse flag rules out relying on that flag set across the room. Keep reuse eligibility limited to individually verified labels until the reviewer resolves the mismatch. Missing provenance, dialect coverage or usable evidence leaves the whole-take baseline in effect. Even a successful sample leaves every final label subject to its own exhibit check.\n\nFor a room with N labels and V individually qualified splices, budget 12N − 9V studio minutes when those choices are known before recording. Add 12 minutes for each attempted splice that subsequently needs a whole take, and check the replacement against the exhibit before release. Track total studio minutes including failed attempts and the number of final listener passes out of all labels due. The release threshold is every label passing in every room. The seven rooms lack counts and local results, so an edition-wide minutes commitment would be premature."
+    },
+    "independent_check": {
+      "case_replay": {
+        "first": {
+          "whole": [
+            72,
+            0
+          ],
+          "splice": [
+            18,
+            1
+          ],
+          "by_flag": [
+            27,
+            0
+          ]
+        },
+        "second": {
+          "whole": [
+            72,
+            0
+          ],
+          "splice": [
+            18,
+            3
+          ],
+          "by_flag": [
+            36,
+            1
+          ]
+        }
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "audit.csv": true
+      }
+    }
+  }
+]

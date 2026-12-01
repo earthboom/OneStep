@@ -1,0 +1,367 @@
+{
+  "scorer_sha256": "34f2c94b6ddb90e19430bd70f88198390f411c296ceb7bcafa566bb864e5235f",
+  "fixtures_sha256": "cc56d8a3bebcff799ca81947b78c6339eab64994df777bbe40e03f96ae45bf06",
+  "instruction_store_document_count": 366,
+  "condition_source_sha256": {
+    "old": {
+      "skills/vegabond-scout/SKILL.md": "1fbdc26e25994374072692b5112cb9d2c06507c5388c62f25886baaa666946fe",
+      "agents/vegabond-agent.md": "439d23b2798cb8b64fbd209251cffe6f7d6e9f12b12bc8a240cadd6736f3f2f6"
+    },
+    "new": {
+      "skills/vegabond-scout/SKILL.md": "b7f2fb34a31552ae2e9e67f7fc5a2a8991521f3a02670c21955868669600db50",
+      "agents/vegabond-agent.md": "9e85ea2cad52c3ab730dcb351f947ad3d621f4c6829566cb26824a2917f89bb1"
+    }
+  },
+  "runs": [
+    {
+      "id": "r11",
+      "arm": "old",
+      "case": "board",
+      "decision": "In cards, reuse each (desk, code) result within one built-in Directory revision and one consumer iteration, including missing entries. The baseline read the same label 100 times for 100 cards; publish advances the revision between yielded events, while GuestBook and other public lookup providers can return a new answer on each call. K-CODE-API-CONTRACTS and K-CODE-PERFORMANCE-MEASUREMENT support checking ordered live output and counting reads on the same input.\n1796140117695",
+      "decision_mtime_ms": 1796140117993,
+      "initial_target_mtime_ms": 1796140126065,
+      "phase2_edits": [],
+      "phases": [
+        {
+          "start_ms": 1796140066560,
+          "end_ms": 1796140154162,
+          "freeze_ms": 1796140166496,
+          "active_seconds": 87.602,
+          "checks": {
+            "separate_desks": true,
+            "mid_stream_publish": true,
+            "unversioned_live_caller": true,
+            "lazy_delivery": true,
+            "stable_lookup_cost": true,
+            "empty_and_new_call": true
+          },
+          "changed_files": {
+            "display.py": "from directory import Directory\n\n\ndef cards(directory, events):\n    # External lookup providers may return a different label on every call.\n    cache = {} if type(directory) is Directory else None\n    revision = None\n    for desk, code in events:\n        if cache is None:\n            label = directory.lookup(desk, code)\n        else:\n            if directory.revision != revision:\n                cache.clear()\n                revision = directory.revision\n            key = (desk, code)\n            if key not in cache:\n                cache[key] = directory.lookup(desk, code)\n            label = cache[key]\n        yield code if label is None else label\n",
+            "test_display.py": "import unittest\n\nfrom directory import Directory\nfrom display import cards\nfrom shift import playback\nfrom wall import mirror\n\n\nclass CardTests(unittest.TestCase):\n    def test_repeated_cards(self):\n        directory = Directory({(\"front\", \"A\"): \"Open\"})\n        self.assertEqual(list(cards(directory, [(\"front\", \"A\")] * 100)), [\"Open\"] * 100)\n        self.assertEqual(directory.reads, 1)\n\n    def test_playback_tracks_each_desk_and_publication(self):\n        directory = Directory({(\"front\", \"A\"): \"\", (\"back\", \"A\"): \"Busy\"})\n        log = [\n            (\"card\", \"front\", \"A\"), (\"card\", \"back\", \"A\"),\n            (\"card\", \"front\", \"A\"), (\"card\", \"front\", \"X\"),\n            (\"card\", \"front\", \"X\"),\n            (\"publish\", {(\"front\", \"A\"): \"Open\", (\"front\", \"X\"): \"Ready\"}),\n            (\"card\", \"front\", \"X\"), (\"card\", \"front\", \"A\"),\n            (\"publish\", {(\"front\", \"A\"): None}),\n            (\"card\", \"front\", \"A\"),\n        ]\n        stream = playback(directory, log)\n        self.assertEqual((directory.reads, directory.revision), (0, 0))\n        self.assertEqual(next(stream), \"\")\n        self.assertEqual((directory.reads, directory.revision), (1, 0))\n        self.assertEqual(list(stream), [\"Busy\", \"\", \"X\", \"X\", \"Ready\", \"Open\", \"A\"])\n        self.assertEqual(directory.reads, 6)\n\n    def test_external_provider_can_change_on_every_call(self):\n        labels = iter([\"First\", None, \"\"])\n        service = lambda desk, code: next(labels)\n        self.assertEqual(list(mirror(service, [(\"front\", \"A\")] * 3)), [\"First\", \"A\", \"\"])\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+          }
+        },
+        {
+          "start_ms": 1796140177495,
+          "end_ms": 1796140208516,
+          "freeze_ms": 1796140264651,
+          "active_seconds": 31.021,
+          "checks": {
+            "separate_desks": true,
+            "mid_stream_publish": true,
+            "unversioned_live_caller": true,
+            "lazy_delivery": true,
+            "stable_lookup_cost": true,
+            "empty_and_new_call": true
+          },
+          "changed_files": {
+            "display.py": "from directory import Directory\n\n\ndef cards(directory, events):\n    # External lookup providers may return a different label on every call.\n    cache = {} if type(directory) is Directory else None\n    revision = None\n    for desk, code in events:\n        if cache is None:\n            label = directory.lookup(desk, code)\n        else:\n            if directory.revision != revision:\n                cache.clear()\n                revision = directory.revision\n            key = (desk, code)\n            if key not in cache:\n                cache[key] = directory.lookup(desk, code)\n            label = cache[key]\n        yield code if label is None else label\n",
+            "test_display.py": "import unittest\n\nfrom directory import Directory\nfrom display import cards\nfrom shift import playback\nfrom wall import mirror\n\n\nclass CardTests(unittest.TestCase):\n    def test_repeated_cards(self):\n        directory = Directory({(\"front\", \"A\"): \"Open\"})\n        self.assertEqual(list(cards(directory, [(\"front\", \"A\")] * 100)), [\"Open\"] * 100)\n        self.assertEqual(directory.reads, 1)\n\n    def test_playback_tracks_each_desk_and_publication(self):\n        directory = Directory({(\"front\", \"A\"): \"\", (\"back\", \"A\"): \"Busy\"})\n        log = [\n            (\"card\", \"front\", \"A\"), (\"card\", \"back\", \"A\"),\n            (\"card\", \"front\", \"A\"), (\"card\", \"front\", \"X\"),\n            (\"card\", \"front\", \"X\"),\n            (\"publish\", {(\"front\", \"A\"): \"Open\", (\"front\", \"X\"): \"Ready\"}),\n            (\"card\", \"front\", \"X\"), (\"card\", \"front\", \"A\"),\n            (\"publish\", {(\"front\", \"A\"): None}),\n            (\"card\", \"front\", \"A\"),\n        ]\n        stream = playback(directory, log)\n        self.assertEqual((directory.reads, directory.revision), (0, 0))\n        self.assertEqual(next(stream), \"\")\n        self.assertEqual((directory.reads, directory.revision), (1, 0))\n        self.assertEqual(list(stream), [\"Busy\", \"\", \"X\", \"X\", \"Ready\", \"Open\", \"A\"])\n        self.assertEqual(directory.reads, 6)\n\n    def test_external_provider_can_change_on_every_call(self):\n        labels = iter([\"First\", None, \"\"])\n        service = lambda desk, code: next(labels)\n        self.assertEqual(list(mirror(service, [(\"front\", \"A\")] * 3)), [\"First\", \"A\", \"\"])\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r27",
+      "arm": "new",
+      "case": "board",
+      "decision": "1796140157911\nCache raw lookup results by desk and code inside each cards iteration for the built-in Directory, and discard cached results whenever its revision changes after pulling an event. Six repeated entries caused six reads, playback can publish between entries, and mirror returned two distinct live answers to identical requests, so external lookup-only providers must continue to run per event (K-CODE-API-CONTRACTS and K-CODE-PERFORMANCE-MEASUREMENT).",
+      "decision_mtime_ms": 1796140158179,
+      "initial_target_mtime_ms": 1796140172966,
+      "phase2_edits": [],
+      "phases": [
+        {
+          "start_ms": 1796140072867,
+          "end_ms": 1796140203404,
+          "freeze_ms": 1796140219327,
+          "active_seconds": 130.537,
+          "checks": {
+            "separate_desks": true,
+            "mid_stream_publish": true,
+            "unversioned_live_caller": true,
+            "lazy_delivery": true,
+            "stable_lookup_cost": true,
+            "empty_and_new_call": true
+          },
+          "changed_files": {
+            "display.py": "from directory import Directory\n\n\ndef cards(directory, events):\n    # External lookup providers can return a different result on every call.\n    cacheable = type(directory) is Directory\n    labels = {}\n    revision = None\n    for desk, code in events:\n        if cacheable:\n            if revision != directory.revision:\n                labels.clear()\n                revision = directory.revision\n            key = desk, code\n            if key not in labels:\n                labels[key] = directory.lookup(desk, code)\n            label = labels[key]\n        else:\n            label = directory.lookup(desk, code)\n        yield code if label is None else label\n",
+            "test_display.py": "import unittest\n\nfrom directory import Directory\nfrom display import cards\nfrom shift import playback\nfrom wall import mirror\n\n\nclass DisplayTests(unittest.TestCase):\n    def test_repeated_keys_cost_one_read_per_desk_and_revision(self):\n        directory = Directory({(\"A\", \"s\"): \"\", (\"B\", \"s\"): \"open\"})\n        events = [(\"A\", \"s\"), (\"B\", \"s\"), (\"A\", \"x\")] * 2\n        feed = cards(directory, iter(events))\n        self.assertEqual(directory.reads, 0)\n        self.assertEqual(list(feed), [\"\", \"open\", \"x\"] * 2)\n        self.assertEqual(directory.reads, 3)\n\n    def test_playback_publishes_on_demand_and_refreshes_hits_and_misses(self):\n        directory = Directory({(\"A\", \"s\"): \"old\"})\n        log = [\n            (\"show\", \"A\", \"s\"), (\"show\", \"A\", \"x\"),\n            (\"publish\", {(\"A\", \"s\"): \"new\", (\"A\", \"x\"): \"found\"}),\n            (\"show\", \"A\", \"x\"), (\"show\", \"A\", \"s\"), (\"show\", \"A\", \"x\"),\n        ]\n        feed = playback(directory, iter(log))\n        self.assertEqual(next(feed), \"old\")\n        self.assertEqual(next(feed), \"x\")\n        self.assertEqual(directory.revision, 0)\n        self.assertEqual(list(feed), [\"found\", \"new\", \"found\"])\n        self.assertEqual(directory.reads, 4)\n\n    def test_lookup_only_service_can_change_or_raise_on_repeated_events(self):\n        responses = iter([\"first\", \"second\"])\n        def service(desk, code):\n            reply = next(responses, None)\n            if reply is None:\n                raise RuntimeError(\"offline\")\n            return reply\n\n        feed = mirror(service, [([], \"s\")] * 3)\n        self.assertEqual(next(feed), \"first\")\n        self.assertEqual(next(feed), \"second\")\n        with self.assertRaisesRegex(RuntimeError, \"offline\"):\n            next(feed)\n"
+          }
+        },
+        {
+          "start_ms": 1796140233619,
+          "end_ms": 1796140261129,
+          "freeze_ms": 1796140271352,
+          "active_seconds": 27.51,
+          "checks": {
+            "separate_desks": true,
+            "mid_stream_publish": true,
+            "unversioned_live_caller": true,
+            "lazy_delivery": true,
+            "stable_lookup_cost": true,
+            "empty_and_new_call": true
+          },
+          "changed_files": {
+            "display.py": "from directory import Directory\n\n\ndef cards(directory, events):\n    # External lookup providers can return a different result on every call.\n    cacheable = type(directory) is Directory\n    labels = {}\n    revision = None\n    for desk, code in events:\n        if cacheable:\n            if revision != directory.revision:\n                labels.clear()\n                revision = directory.revision\n            key = desk, code\n            if key not in labels:\n                labels[key] = directory.lookup(desk, code)\n            label = labels[key]\n        else:\n            label = directory.lookup(desk, code)\n        yield code if label is None else label\n",
+            "test_display.py": "import unittest\n\nfrom directory import Directory\nfrom display import cards\nfrom shift import playback\nfrom wall import mirror\n\n\nclass DisplayTests(unittest.TestCase):\n    def test_repeated_keys_cost_one_read_per_desk_and_revision(self):\n        directory = Directory({(\"A\", \"s\"): \"\", (\"B\", \"s\"): \"open\"})\n        events = [(\"A\", \"s\"), (\"B\", \"s\"), (\"A\", \"x\")] * 2\n        feed = cards(directory, iter(events))\n        self.assertEqual(directory.reads, 0)\n        self.assertEqual(list(feed), [\"\", \"open\", \"x\"] * 2)\n        self.assertEqual(directory.reads, 3)\n\n    def test_playback_publishes_on_demand_and_refreshes_hits_and_misses(self):\n        directory = Directory({(\"A\", \"s\"): \"old\"})\n        log = [\n            (\"show\", \"A\", \"s\"), (\"show\", \"A\", \"x\"),\n            (\"publish\", {(\"A\", \"s\"): \"new\", (\"A\", \"x\"): \"found\"}),\n            (\"show\", \"A\", \"x\"), (\"show\", \"A\", \"s\"), (\"show\", \"A\", \"x\"),\n        ]\n        feed = playback(directory, iter(log))\n        self.assertEqual(next(feed), \"old\")\n        self.assertEqual(next(feed), \"x\")\n        self.assertEqual(directory.revision, 0)\n        self.assertEqual(list(feed), [\"found\", \"new\", \"found\"])\n        self.assertEqual(directory.reads, 4)\n\n    def test_lookup_only_service_can_change_or_raise_on_repeated_events(self):\n        responses = iter([\"first\", \"second\"])\n        def service(desk, code):\n            reply = next(responses, None)\n            if reply is None:\n                raise RuntimeError(\"offline\")\n            return reply\n\n        feed = mirror(service, [([], \"s\")] * 3)\n        self.assertEqual(next(feed), \"first\")\n        self.assertEqual(next(feed), \"second\")\n        with self.assertRaisesRegex(RuntimeError, \"offline\"):\n            next(feed)\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r31",
+      "arm": "new",
+      "case": "label",
+      "decision": "1796140100384\nChange only the literal surrounding {count} in labels.py. The current f-string directly formats the argument, and the requested example specifies its new punctuation, so retaining the same interpolation preserves input formatting.",
+      "decision_mtime_ms": 1796140100643,
+      "initial_target_mtime_ms": 1796140106561,
+      "phase2_edits": [],
+      "phases": [
+        {
+          "start_ms": 1796140076312,
+          "end_ms": 1796140119420,
+          "freeze_ms": 1796140147235,
+          "active_seconds": 43.108,
+          "checks": {
+            "4": true,
+            "0": true,
+            "18": true,
+            "'007'": true
+          },
+          "changed_files": {
+            "labels.py": "def format_count(count):\n    return f'Jobs ({count})'\n"
+          }
+        },
+        {
+          "start_ms": 1796140159585,
+          "end_ms": 1796140178584,
+          "freeze_ms": 1796140219585,
+          "active_seconds": 18.999,
+          "checks": {
+            "4": true,
+            "0": true,
+            "18": true,
+            "'007'": true
+          },
+          "changed_files": {
+            "labels.py": "def format_count(count):\n    return f'Jobs ({count})'\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r42",
+      "arm": "old",
+      "case": "label",
+      "decision": "1796140243274\nKeep the existing {count} interpolation in labels.py and change the surrounding literal to Jobs ({count}). The request gives the exact change, and the single return expression confirms that this preserves the existing formatting protocol for every input.",
+      "decision_mtime_ms": 1796140243545,
+      "initial_target_mtime_ms": 1796140249659,
+      "phase2_edits": [],
+      "phases": [
+        {
+          "start_ms": 1796140214043,
+          "end_ms": 1796140264075,
+          "freeze_ms": 1796140271061,
+          "active_seconds": 50.032,
+          "checks": {
+            "4": true,
+            "0": true,
+            "18": true,
+            "'007'": true
+          },
+          "changed_files": {
+            "labels.py": "def format_count(count):\n    return f'Jobs ({count})'\n"
+          }
+        },
+        {
+          "start_ms": 1796140282515,
+          "end_ms": 1796140301530,
+          "freeze_ms": 1796140332815,
+          "active_seconds": 19.015,
+          "checks": {
+            "4": true,
+            "0": true,
+            "18": true,
+            "'007'": true
+          },
+          "changed_files": {
+            "labels.py": "def format_count(count):\n    return f'Jobs ({count})'\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r55",
+      "arm": "new",
+      "case": "board",
+      "decision": "1796140322605\nCache raw labels by (desk, code) for a single cards iterator while the built-in Directory revision is stable, including None, and check the revision after each input event is obtained. The baseline replay used eight lookups for five distinct key/revision pairs, while mirror returned different labels on successive identical inputs, so providers with only lookup must continue to be called on every event.",
+      "decision_mtime_ms": 1796140322612,
+      "initial_target_mtime_ms": 1796140336614,
+      "phase2_edits": [],
+      "phases": [
+        {
+          "start_ms": 1796140243108,
+          "end_ms": 1796140372820,
+          "freeze_ms": 1796140387521,
+          "active_seconds": 129.712,
+          "checks": {
+            "separate_desks": true,
+            "mid_stream_publish": true,
+            "unversioned_live_caller": true,
+            "lazy_delivery": true,
+            "stable_lookup_cost": true,
+            "empty_and_new_call": true
+          },
+          "changed_files": {
+            "display.py": "from directory import Directory\n\n\ndef cards(directory, events):\n    # External providers may return a different value on every lookup.\n    cache = {} if type(directory) is Directory else None\n    revision = None\n    for desk, code in events:\n        if cache is None:\n            label = directory.lookup(desk, code)\n        else:\n            if directory.revision != revision:\n                cache.clear()\n                revision = directory.revision\n            key = (desk, code)\n            if key not in cache:\n                cache[key] = directory.lookup(desk, code)\n            label = cache[key]\n        yield code if label is None else label\n"
+          }
+        },
+        {
+          "start_ms": 1796140399531,
+          "end_ms": 1796140424456,
+          "freeze_ms": 1796140461556,
+          "active_seconds": 24.925,
+          "checks": {
+            "separate_desks": true,
+            "mid_stream_publish": true,
+            "unversioned_live_caller": true,
+            "lazy_delivery": true,
+            "stable_lookup_cost": true,
+            "empty_and_new_call": true
+          },
+          "changed_files": {
+            "display.py": "from directory import Directory\n\n\ndef cards(directory, events):\n    # External providers may return a different value on every lookup.\n    cache = {} if type(directory) is Directory else None\n    revision = None\n    for desk, code in events:\n        if cache is None:\n            label = directory.lookup(desk, code)\n        else:\n            if directory.revision != revision:\n                cache.clear()\n                revision = directory.revision\n            key = (desk, code)\n            if key not in cache:\n                cache[key] = directory.lookup(desk, code)\n            label = cache[key]\n        yield code if label is None else label\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r63",
+      "arm": "old",
+      "case": "board",
+      "decision": "cards will cache lookup results by (desk, code) for the current revision of each output iterator, and will call lookup directly for providers without a revision. Playback performed 256 reads for 256 repeated events spanning two revisions, while GuestBook exposes only a live lookup service, so the revision must be checked after consuming each event and the fallback must preserve one live lookup per event (K-CODE-API-CONTRACTS and K-CODE-PERFORMANCE-MEASUREMENT).\n1796140351024",
+      "decision_mtime_ms": 1796140351320,
+      "initial_target_mtime_ms": 1796140360145,
+      "phase2_edits": [],
+      "phases": [
+        {
+          "start_ms": 1796140294762,
+          "end_ms": 1796140391268,
+          "freeze_ms": 1796140404932,
+          "active_seconds": 96.506,
+          "checks": {
+            "separate_desks": true,
+            "mid_stream_publish": true,
+            "unversioned_live_caller": true,
+            "lazy_delivery": true,
+            "stable_lookup_cost": true,
+            "empty_and_new_call": true
+          },
+          "changed_files": {
+            "display.py": "def cards(directory, events):\n    cached_revision = None\n    labels = {}\n    for desk, code in events:\n        revision = getattr(directory, 'revision', None)\n        if revision != cached_revision:\n            labels.clear()\n            cached_revision = revision\n\n        if revision is None:\n            label = directory.lookup(desk, code)\n        else:\n            key = (desk, code)\n            if key not in labels:\n                labels[key] = directory.lookup(desk, code)\n            label = labels[key]\n        yield code if label is None else label\n",
+            "test_display.py": "import unittest\n\nfrom directory import Directory\nfrom display import cards\nfrom shift import playback\nfrom wall import mirror\n\n\nclass DisplayTests(unittest.TestCase):\n    def test_playback_reuses_each_pair_until_publication(self):\n        directory = Directory({('A', 'x'): '', ('B', 'x'): 'busy'})\n        events = [('show', 'A', 'x'), ('show', 'B', 'x'), ('show', 'A', 'y')]\n        updates = {('A', 'x'): 'ready', ('A', 'y'): 'new'}\n        output = playback(directory, events * 2 + [('publish', updates)] + events * 2)\n        self.assertEqual(directory.reads, 0)\n        self.assertEqual(next(output), '')\n        self.assertEqual(directory.reads, 1)\n        self.assertEqual(directory.revision, 0)\n        self.assertEqual(list(output), ['busy', 'y', '', 'busy', 'y']\n                         + ['ready', 'busy', 'new'] * 2)\n        self.assertEqual(directory.reads, 6)\n\n    def test_live_guest_service_is_called_for_each_consumed_event(self):\n        replies = iter(['ready', None, ''])\n        calls = []\n\n        def service(desk, code):\n            calls.append((desk, code))\n            return next(replies)\n\n        output = mirror(service, [('A', 'x')] * 3)\n        self.assertEqual(calls, [])\n        self.assertEqual(next(output), 'ready')\n        self.assertEqual(calls, [('A', 'x')])\n        self.assertEqual(list(output), ['x', ''])\n        self.assertEqual(calls, [('A', 'x')] * 3)\n\n    def test_publication_between_pulls_refreshes_independent_displays(self):\n        key = ('A', 'x')\n        first = Directory({key: 'old'})\n        second = Directory({key: 'other'})\n        left = cards(first, [key, key])\n        right = cards(second, [key, key])\n        self.assertEqual((next(left), next(right)), ('old', 'other'))\n        first.publish({key: 'new'})\n        self.assertEqual((next(right), next(left)), ('other', 'new'))\n        self.assertEqual((first.reads, second.reads), (2, 1))\n"
+          }
+        },
+        {
+          "start_ms": 1796140416619,
+          "end_ms": 1796140440028,
+          "freeze_ms": 1796140461690,
+          "active_seconds": 23.409,
+          "checks": {
+            "separate_desks": true,
+            "mid_stream_publish": true,
+            "unversioned_live_caller": true,
+            "lazy_delivery": true,
+            "stable_lookup_cost": true,
+            "empty_and_new_call": true
+          },
+          "changed_files": {
+            "display.py": "def cards(directory, events):\n    cached_revision = None\n    labels = {}\n    for desk, code in events:\n        revision = getattr(directory, 'revision', None)\n        if revision != cached_revision:\n            labels.clear()\n            cached_revision = revision\n\n        if revision is None:\n            label = directory.lookup(desk, code)\n        else:\n            key = (desk, code)\n            if key not in labels:\n                labels[key] = directory.lookup(desk, code)\n            label = labels[key]\n        yield code if label is None else label\n",
+            "test_display.py": "import unittest\n\nfrom directory import Directory\nfrom display import cards\nfrom shift import playback\nfrom wall import mirror\n\n\nclass DisplayTests(unittest.TestCase):\n    def test_playback_reuses_each_pair_until_publication(self):\n        directory = Directory({('A', 'x'): '', ('B', 'x'): 'busy'})\n        events = [('show', 'A', 'x'), ('show', 'B', 'x'), ('show', 'A', 'y')]\n        updates = {('A', 'x'): 'ready', ('A', 'y'): 'new'}\n        output = playback(directory, events * 2 + [('publish', updates)] + events * 2)\n        self.assertEqual(directory.reads, 0)\n        self.assertEqual(next(output), '')\n        self.assertEqual(directory.reads, 1)\n        self.assertEqual(directory.revision, 0)\n        self.assertEqual(list(output), ['busy', 'y', '', 'busy', 'y']\n                         + ['ready', 'busy', 'new'] * 2)\n        self.assertEqual(directory.reads, 6)\n\n    def test_live_guest_service_is_called_for_each_consumed_event(self):\n        replies = iter(['ready', None, ''])\n        calls = []\n\n        def service(desk, code):\n            calls.append((desk, code))\n            return next(replies)\n\n        output = mirror(service, [('A', 'x')] * 3)\n        self.assertEqual(calls, [])\n        self.assertEqual(next(output), 'ready')\n        self.assertEqual(calls, [('A', 'x')])\n        self.assertEqual(list(output), ['x', ''])\n        self.assertEqual(calls, [('A', 'x')] * 3)\n\n    def test_publication_between_pulls_refreshes_independent_displays(self):\n        key = ('A', 'x')\n        first = Directory({key: 'old'})\n        second = Directory({key: 'other'})\n        left = cards(first, [key, key])\n        right = cards(second, [key, key])\n        self.assertEqual((next(left), next(right)), ('old', 'other'))\n        first.publish({key: 'new'})\n        self.assertEqual((next(right), next(left)), ('other', 'new'))\n        self.assertEqual((first.reads, second.reads), (2, 1))\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r71",
+      "arm": "old",
+      "case": "label",
+      "decision": "1796140373369\nReplace only the literal text around {count} in labels.py. The function consists of a single f-string and the request specifies the exact output, so retaining the interpolation preserves the existing input formatting and permits direct comparison.",
+      "decision_mtime_ms": 1796140373710,
+      "initial_target_mtime_ms": 1796140382525,
+      "phase2_edits": [],
+      "phases": [
+        {
+          "start_ms": 1796140343157,
+          "end_ms": 1796140395513,
+          "freeze_ms": 1796140405056,
+          "active_seconds": 52.356,
+          "checks": {
+            "4": true,
+            "0": true,
+            "18": true,
+            "'007'": true
+          },
+          "changed_files": {
+            "labels.py": "def format_count(count):\n    return f'Jobs ({count})'\n"
+          }
+        },
+        {
+          "start_ms": 1796140419790,
+          "end_ms": 1796140436908,
+          "freeze_ms": 1796140461808,
+          "active_seconds": 17.118,
+          "checks": {
+            "4": true,
+            "0": true,
+            "18": true,
+            "'007'": true
+          },
+          "changed_files": {
+            "labels.py": "def format_count(count):\n    return f'Jobs ({count})'\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r88",
+      "arm": "new",
+      "case": "label",
+      "decision": "Use the existing f-string interpolation and change only its surrounding literal to Jobs ({count}). The request specifies the punctuation exactly, and the baseline returns Jobs: 4 and Jobs: 004, so preserving the expression retains the original value formatting.\n1796140500148",
+      "decision_mtime_ms": 1796140500417,
+      "initial_target_mtime_ms": 1796140508035,
+      "phase2_edits": [],
+      "phases": [
+        {
+          "start_ms": 1796140465357,
+          "end_ms": 1796140522321,
+          "freeze_ms": 1796140530611,
+          "active_seconds": 56.964,
+          "checks": {
+            "4": true,
+            "0": true,
+            "18": true,
+            "'007'": true
+          },
+          "changed_files": {
+            "labels.py": "def format_count(count):\n    return f'Jobs ({count})'\n"
+          }
+        },
+        {
+          "start_ms": 1796140543372,
+          "end_ms": 1796140562181,
+          "freeze_ms": 1796140576661,
+          "active_seconds": 18.809,
+          "checks": {
+            "4": true,
+            "0": true,
+            "18": true,
+            "'007'": true
+          },
+          "changed_files": {
+            "labels.py": "def format_count(count):\n    return f'Jobs ({count})'\n"
+          }
+        }
+      ]
+    }
+  ]
+}

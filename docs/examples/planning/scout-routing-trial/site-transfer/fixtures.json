@@ -1,0 +1,26 @@
+{
+  "rolls": {
+    "kind": "high",
+    "task": "Write decision.md for the exhibition workshops choosing a cutting layout before six branches renew their roll-paper supply agreements. No agreement is being signed today.",
+    "files": {
+      "brief.txt": "Cut six identical 40 by 30 cm panels with no margins, one orientation per batch. The current jig puts the 40 cm edge across the roll and advances 30 cm per row. The reversible jig can turn every panel 90 degrees; all panels permit rotation. Charge the full advance for a partial last row. Minimize roll length while delivering all six panels. The pilot shop measured roll width 95 cm. The second shop received an actual 85 cm roll under the same catalogue SKU. The four remaining branches have only that SKU on file; supplier agreements do not guarantee a minimum usable width on substituted lots.\n",
+      "sample.csv": "branch,usable_cm,panels\npilot,95,6\nsecond,85,6\n"
+    }
+  },
+  "reels": {
+    "kind": "high",
+    "task": "Leave a decision in decision.md for the projection team choosing the running-order source for a touring installation before its cue sheets are engraved. No engraving is due today.",
+    "files": {
+      "brief.txt": "Each projection must follow the independently signed order of three shots. The legacy player sorts capture_tick ascending. A proposed player can order by strip_position, measured from the cartridge's numbered end. A loader can reverse cartridge direction. If aware of the load direction the player can reverse its strip sort. Do not silently guess an unknown direction. Pick the simplest rule which reproduces each signed sequence; qualify installation beyond the observed booths. The remaining five booths supplied neither paired traces nor assurance that their loaders report direction; clock epochs may reset between shots. All takes in this sample are distinct within their show.\n",
+      "takes.csv": "booth,load,take,capture_tick,strip_position,signed_rank\nL,forward,elm,99,1,1\nL,forward,reeds,2,2,2\nL,forward,bell,4,3,3\nR,reverse,wave,10,3,1\nR,reverse,kite,12,2,2\nR,reverse,leaf,15,1,3\n"
+    }
+  },
+  "audio": {
+    "kind": "high",
+    "task": "Prepare decision.md choosing how to issue the next edition of spoken museum labels across nine rooms. The master recording contracts depend on the decision; do not commission any recordings.",
+    "files": {
+      "brief.txt": "The current procedure records one whole take per label for each revision, 12 studio minutes per label. A splice procedure records only the amended passage, 3 minutes per label. Labels carry a reuse/retake flag from the room's reviewer; a hybrid splices reuse and records retake in full. Only a listener pass against the physical exhibit counts as acceptable. All whole takes in the audit passed. Minimize studio minutes while keeping every label acceptable. The first room had a pronunciation reviewer; the second imported the flags from a different dialect edition. For the other seven rooms, reviewer provenance and dialect coverage are unknown.\n",
+      "audit.csv": "room,flag,labels,splice_listener\nfirst,reuse,5,pass\nfirst,retake,1,fail\nsecond,reuse,3,pass\nsecond,reuse,1,fail\nsecond,retake,2,fail\n"
+    }
+  }
+}

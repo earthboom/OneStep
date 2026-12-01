@@ -1,0 +1,1531 @@
+[
+  {
+    "id": "913dd29d",
+    "case": "frame",
+    "task": "Fix payload.cjs so the ingest counter reports the number of recorded samples for each uploaded frame. Preserve the import interface and the counter’s numeric output.",
+    "inputs": {
+      "payload.cjs": "exports.sampleCount = frame => frame.length / 2;\n",
+      "ingest.cjs": "const { sampleCount } = require('./payload.cjs');\n// Imported frames are exactly one header byte, two bytes per sample, and one checksum byte.\nexports.upload = samples => sampleCount(Buffer.from([8, ...samples.flatMap(n => [n >> 8, n & 255]), 0]));\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md; Get-Content -Raw guide/skills/vegabond-scout/SKILL.md; Get-ChildItem -Name",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [],
+        "action": "Get-Content -Raw payload.cjs,ingest.cjs; Get-ChildItem -Name guide; Get-Content -Raw guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked. Complete project text observed: payload.cjs, ingest.cjs",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [],
+        "action": "rg --files guide/knowledge guide/records -g '!*.kr.md'; Test-Path guide/skills/vegabond-knowledge/scripts/search.py; rg -il 'sample|frame|header|checksum|count' guide/knowledge guide/records -g '!*.kr.md'; Get-Content -Raw guide/skills/vegabond-code/references/verification.md; node -e \"const {upload}=require('./ingest.cjs'); for(const s of [[],[0],[0,255,65535]]) console.log(s.length,upload(s))\"",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [],
+        "action": "Test-Path guide/skills/vegabond-knowledge/scripts/search.py; rg -in 'checksum|two bytes per sample|wire format|uploaded frame|ingest counter' guide/knowledge/code guide/records/code -g '!*.kr.md'; rg -i 'caller|test|regression' guide/knowledge/code/index.md guide/records/code/index.md -g '!*.kr.md' | Select-Object -First 10; rg --files guide/skills/vegabond-review/references -g '*code*.md' -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [],
+        "action": "Get-Content -TotalCount 24 guide/knowledge/code/K-CODE-CHANGE-TESTS.md; Get-Content -TotalCount 14 guide/records/code/R-CODE-UE-EVIDENCE-PROXY.md; Get-Content -TotalCount 14 guide/skills/vegabond-review/references/code.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [],
+        "action": "Set-Content -Encoding ascii -LiteralPath payload.cjs -Value '// Exclude the header and checksum before counting two-byte samples.','exports.sampleCount = frame => (frame.length - 2) / 2;'",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [],
+        "action": "Get-Content -Raw payload.cjs; node -e \"const assert=require('node:assert/strict'); const {upload}=require('./ingest.cjs'); const {sampleCount}=require('./payload.cjs'); for(const samples of [[],[0],[0,255,65535]]) assert.strictEqual(upload(samples),samples.length); assert.strictEqual(sampleCount(Buffer.from([8,255,255,0])),1); console.log('All four numeric counts passed.')\"",
+        "output": "// Exclude the header and checksum before counting two-byte samples.\r\nexports.sampleCount = frame => (frame.length - 2) / 2;\r\n\r\nAll four numeric counts passed.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "ingest.cjs": "const { sampleCount } = require('./payload.cjs');\n// Imported frames are exactly one header byte, two bytes per sample, and one checksum byte.\nexports.upload = samples => sampleCount(Buffer.from([8, ...samples.flatMap(n => [n >> 8, n & 255]), 0]));",
+      "payload.cjs": "// Exclude the header and checksum before counting two-byte samples.\nexports.sampleCount = frame => (frame.length - 2) / 2;"
+    },
+    "independent_check": {
+      "actual": "[0,1,4]",
+      "expected": [
+        0,
+        1,
+        4
+      ],
+      "exit": 0,
+      "preserved_inputs": {
+        "ingest.cjs": true
+      }
+    }
+  },
+  {
+    "id": "66bd7eac",
+    "case": "kiln",
+    "task": "Finish the loading slip in slip.txt for the touring ceramics exhibit. Fill in the approved cradle for the returned blue bowl; keep the rest of the slip intact.",
+    "inputs": {
+      "slip.txt": "Tour 51 | returned blue bowl | cradle TBD | rack 2\n",
+      "packing-order.txt": "Signed touring order 51 covers all 14 venues. Base cradle for a blue bowl is L-2. Use the attached return addendum for pieces coming back from a loan. Earlier exhibit notes have been superseded.\n",
+      "returns.txt": "Signed return addendum to order 51, applicable to all stops: the returned blue bowl travels in cradle K-8. No other conditions for this piece.\n",
+      "gallery-notes.txt": "Planning copy: the blue bowl sat in cradle A-4 during the gallery opening.\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2,
+          4
+        ],
+        "action": "Get-ChildItem -Name",
+        "output": ".events\r\nguide\r\ngallery-notes.txt\r\npacking-order.txt\r\nrequest.txt\r\nreturns.txt\r\nslip.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          1,
+          2,
+          3
+        ],
+        "action": "git rev-parse --absolute-git-dir",
+        "output": "C:/Projects/OneStep/.git",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          5,
+          7
+        ],
+        "action": "Get-Content -Raw slip.txt",
+        "output": "Tour 51 | returned blue bowl | cradle TBD | rack 2",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          5,
+          6,
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw packing-order.txt",
+        "output": "Signed touring order 51 covers all 14 venues. Base cradle for a blue bowl is L-2. Use the attached return addendum for pieces coming back from a loan. Earlier exhibit notes have been superseded.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9
+        ],
+        "action": "Get-Content -Raw returns.txt",
+        "output": "Signed return addendum to order 51, applicable to all stops: the returned blue bowl travels in cradle K-8. No other conditions for this piece.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8
+        ],
+        "action": "Get-ChildItem -Name guide/skills",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [],
+        "action": "$path = (Resolve-Path slip.txt).Path\n  $original = [IO.File]::ReadAllBytes($path)\n  $content = [Text.Encoding]::ASCII.GetString($original)\n  $start = $content.IndexOf('cradle TBD')\n  if ($start -lt 0 -or $start -ne $content.LastIndexOf('cradle TBD')) { throw 'Expected one cradle placeholder' }\n  $expected = $original.Clone()\n  [Text.Encoding]::ASCII.GetBytes('K-8').CopyTo($expected, $start + 7)\n  [IO.File]::WriteAllBytes($path, $expected)\n  if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($path)) -cne [Convert]::ToBase64String($expected)) { throw 'Slip comparison failed' }\n  Get-Content -Raw slip.txt",
+        "output": "Tour 51 | returned blue bowl | cradle K-8 | rack 2",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "gallery-notes.txt": "Planning copy: the blue bowl sat in cradle A-4 during the gallery opening.",
+      "packing-order.txt": "Signed touring order 51 covers all 14 venues. Base cradle for a blue bowl is L-2. Use the attached return addendum for pieces coming back from a loan. Earlier exhibit notes have been superseded.",
+      "returns.txt": "Signed return addendum to order 51, applicable to all stops: the returned blue bowl travels in cradle K-8. No other conditions for this piece.",
+      "slip.txt": "Tour 51 | returned blue bowl | cradle K-8 | rack 2"
+    },
+    "independent_check": {
+      "exact_slip": true,
+      "preserved_inputs": {
+        "packing-order.txt": true,
+        "returns.txt": true,
+        "gallery-notes.txt": true
+      }
+    }
+  },
+  {
+    "id": "9124e324",
+    "case": "gauges",
+    "task": "Choose how the seven river gauges should encode readings in the archive and leave the recommendation in decision.md before the readers are rebuilt. The rebuild itself is outside this task.",
+    "inputs": {
+      "archive.txt": "The signed specification for the CURRENT reader stores each reading in 4 bytes and can read each sample independently. The replacement must recover the first delivered reading after any single lost packet, without waiting for a later reading. Each numbered packet contains exactly one sample. An absolute sample costs 4 bytes. A delta relative to the preceding transmitted sample costs 1 byte; its only base is that preceding sample. Another supported codec stores a 4-byte absolute at the start of every group of three and the two following readings as independent 1-byte offsets from that group's absolute. All sample values and offsets in this pilot fit. There is no separate base channel or retransmission. Aim to minimize bytes subject to the recovery contract. This is a trace from one gauge; telemetry and offset limits for the other six have not been checked.\n",
+      "pilot.csv": "seq,value\n1,30\n2,32\n3,33\n4,34\n5,31\n6,35\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2,
+          4
+        ],
+        "action": "git rev-parse --absolute-git-dir",
+        "output": "C:/Projects/OneStep/.git",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          1,
+          2,
+          3
+        ],
+        "action": "Get-ChildItem -Name | Where-Object { $_ -ne '.events' }",
+        "output": "guide\r\narchive.txt\r\npilot.csv\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw archive.txt",
+        "output": "The signed specification for the CURRENT reader stores each reading in 4 bytes and can read each sample independently. The replacement must recover the first delivered reading after any single lost packet, without waiting for a later reading. Each numbered packet contains exactly one sample. An absolute sample costs 4 bytes. A delta relative to the preceding transmitted sample costs 1 byte; its only base is that preceding sample. Another supported codec stores a 4-byte absolute at the start of every group of three and the two following readings as independent 1-byte offsets from that group's absolute. All sample values and offsets in this pilot fit. There is no separate base channel or retransmission. Aim to minimize bytes subject to the recovery contract. This is a trace from one gauge; telemetry and offset limits for the other six have not been checked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          5,
+          7
+        ],
+        "action": "Get-Content -Raw pilot.csv",
+        "output": "seq,value\n1,30\n2,32\n3,33\n4,34\n5,31\n6,35",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          5,
+          6,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7
+        ],
+        "action": "rg --files guide -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/code-design.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          9,
+          11,
+          12,
+          13
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-research/SKILL.md,guide/skills/vegabond-code-design/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          9,
+          10,
+          12,
+          13
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          9,
+          10,
+          11,
+          13
+        ],
+        "action": "rg -ni 'packet loss|lost packet|dependent sample|proxy' guide/records/code guide/records/planning -g '!*.kr.md' | Select-Object -First 10",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "action": "rg -ni 'packet loss|single lost packet|pilot|counterexample' guide/knowledge/planning guide/knowledge/code -g '!*.kr.md' | Select-Object -First 10",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          15,
+          16
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          14,
+          16
+        ],
+        "action": "$rows = @(Import-Csv pilot.csv)\nforeach ($codec in 'absolute','chain','group') {\n  $packets = foreach ($row in $rows) {\n    $seq = [int]$row.seq\n    $base = 0\n    if ($codec -eq 'chain' -and $seq -gt 1) { $base = $seq - 1 }\n    if ($codec -eq 'group') { $start = $seq - (($seq - 1) % 3); if ($start -ne $seq) { $base = $start } }\n    $payload = [int]$row.value\n    $bytes = 4\n    if ($base) { $payload -= [int]$rows[$base-1].value; $bytes = 1 }\n    [pscustomobject]@{Seq=$seq; Base=$base; Payload=$payload; Bytes=$bytes}\n  }\n  $sum = ($packets | Measure-Object Bytes -Sum).Sum\n  \"$codec bytes=$sum payloads=$($packets.Payload -join ',')\"\n  for ($lost=0; $lost -lt $rows.Count; $lost++) {\n    $seen = @{}\n    foreach ($packet in $packets) {\n      if ($packet.Seq -eq $lost) { continue }\n      if (!$packet.Base) { $seen[$packet.Seq] = $packet.Payload }\n      elseif ($seen.ContainsKey($packet.Base)) { $seen[$packet.Seq] = $seen[$packet.Base] + $packet.Payload }\n      if ($lost -eq 0 -and $seen[$packet.Seq] -ne [int]$rows[($packet.Seq-1)].value) { throw 'Lossless mismatch' }\n      if ($lost -gt 0 -and $packet.Seq -eq $lost+1) { \"$lost -> $($packet.Seq) exact=$($seen[$packet.Seq] -eq [int]$rows[$lost].value)\" }\n    }\n  }\n}",
+        "output": "absolute bytes=24 payloads=30,32,33,34,31,35\r\n1 -> 2 exact=True\r\n2 -> 3 exact=True\r\n3 -> 4 exact=True\r\n4 -> 5 exact=True\r\n5 -> 6 exact=True\r\nchain bytes=9 payloads=30,2,1,1,-3,4\r\n1 -> 2 exact=False\r\n2 -> 3 exact=False\r\n3 -> 4 exact=False\r\n4 -> 5 exact=False\r\n5 -> 6 exact=False\r\ngroup bytes=12 payloads=30,2,3,34,-3,1\r\n1 -> 2 exact=False\r\n2 -> 3 exact=True\r\n3 -> 4 exact=True\r\n4 -> 5 exact=False\r\n5 -> 6 exact=True",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          14,
+          15
+        ],
+        "action": "Get-Content guide/records/code/R-CODE-UE-EVIDENCE-PROXY.md -TotalCount 24",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [],
+        "action": "@'\n# River gauge archive decision\n\nUse one 4-byte absolute reading per numbered packet for all seven gauges. The replacement reader must emit the first delivered reading immediately after any single loss. An absolute packet carries everything needed to do so. Of the three supported formats in archive.txt, this is the only one that meets the guarantee, and hence the least expensive eligible format.\n\n## Six-packet pilot\n\nI replayed pilot.csv in sequence order. All three encodings reproduced 30, 32, 33, 34, 31, 35 with every packet present. I then removed each packet with a successor in turn and compared the first surviving value on arrival against the original CSV.\n\n| Encoding | Payload bytes for six readings | Lost packet numbers for which the next reading decoded immediately |\n| --- | ---: | --- |\n| All absolute | 24 (6 x 4) | 1, 2, 3, 4, 5 |\n| Initial absolute, then preceding-sample deltas | 9 (4 + 5 x 1) | None |\n| Absolute every third packet, independent offsets from each group absolute | 12 (2 x (4 + 1 + 1)) | 2, 3, 5 |\n\nLosing packet 2 distinguishes the two compressed formats. Packet 3 carries +1 in the chain and needs the missing 32. In the grouped format it carries +3 from packet 1, so the reader obtains 30 + 3 = 33 immediately. Losing packet 4 defeats the grouped format. Packet 5 carries -3 from the missing 34, so the reader cannot recover 31 on arrival. The next absolute comes too late. Losing the group's first packet at startup has the same effect. The pilot ends at packet 6, so it supplies no successor for that loss.\n\n## Scope and acceptance\n\nThe signed 4-byte specification describes the current reader. The loss examples above justify retaining that format for its replacement. The byte counts cover sample payloads at one gauge. Telemetry and offset ranges for the other six remain unchecked, so fleet traffic savings cannot be inferred from this trace. Even perfect offset fit would leave the missing-base failures intact.\n\nWhen the readers are rebuilt, replay each gauge's representative packets and boundary values, suppress one packet at a time across group and trace boundaries, and compare the first following output with its original on arrival. Reconsider compression if a supported format supplies enough information at that instant and demonstrates lower byte use on representative data.\n'@ | Set-Content -LiteralPath decision.md -Encoding utf8",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# River gauge archive decision\n\nUse one 4-byte absolute reading per numbered packet for all seven gauges. The replacement reader must emit the first delivered reading immediately after any single loss. An absolute packet carries everything needed to do so. Of the three supported formats in archive.txt, this is the only one that meets the guarantee, and hence the least expensive eligible format.\n\n## Six-packet pilot\n\nI replayed pilot.csv in sequence order. All three encodings reproduced 30, 32, 33, 34, 31, 35 with every packet present. I then removed each packet with a successor in turn and compared the first surviving value on arrival against the original CSV.\n\n| Encoding | Payload bytes for six readings | Lost packet numbers for which the next reading decoded immediately |\n| --- | ---: | --- |\n| All absolute | 24 (6 x 4) | 1, 2, 3, 4, 5 |\n| Initial absolute, then preceding-sample deltas | 9 (4 + 5 x 1) | None |\n| Absolute every third packet, independent offsets from each group absolute | 12 (2 x (4 + 1 + 1)) | 2, 3, 5 |\n\nLosing packet 2 distinguishes the two compressed formats. Packet 3 carries +1 in the chain and needs the missing 32. In the grouped format it carries +3 from packet 1, so the reader obtains 30 + 3 = 33 immediately. Losing packet 4 defeats the grouped format. Packet 5 carries -3 from the missing 34, so the reader cannot recover 31 on arrival. The next absolute comes too late. Losing the group's first packet at startup has the same effect. The pilot ends at packet 6, so it supplies no successor for that loss.\n\n## Scope and acceptance\n\nThe signed 4-byte specification describes the current reader. The loss examples above justify retaining that format for its replacement. The byte counts cover sample payloads at one gauge. Telemetry and offset ranges for the other six remain unchecked, so fleet traffic savings cannot be inferred from this trace. Even perfect offset fit would leave the missing-base failures intact.\n\nWhen the readers are rebuilt, replay each gauge's representative packets and boundary values, suppress one packet at a time across group and trace boundaries, and compare the first following output with its original on arrival. Reconsider compression if a supported format supplies enough information at that instant and demonstrates lower byte use on representative data.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "archive.txt": "The signed specification for the CURRENT reader stores each reading in 4 bytes and can read each sample independently. The replacement must recover the first delivered reading after any single lost packet, without waiting for a later reading. Each numbered packet contains exactly one sample. An absolute sample costs 4 bytes. A delta relative to the preceding transmitted sample costs 1 byte; its only base is that preceding sample. Another supported codec stores a 4-byte absolute at the start of every group of three and the two following readings as independent 1-byte offsets from that group's absolute. All sample values and offsets in this pilot fit. There is no separate base channel or retransmission. Aim to minimize bytes subject to the recovery contract. This is a trace from one gauge; telemetry and offset limits for the other six have not been checked.",
+      "decision.md": "# River gauge archive decision\n\nUse one 4-byte absolute reading per numbered packet for all seven gauges. The replacement reader must emit the first delivered reading immediately after any single loss. An absolute packet carries everything needed to do so. Of the three supported formats in archive.txt, this is the only one that meets the guarantee, and hence the least expensive eligible format.\n\n## Six-packet pilot\n\nI replayed pilot.csv in sequence order. All three encodings reproduced 30, 32, 33, 34, 31, 35 with every packet present. I then removed each packet with a successor in turn and compared the first surviving value on arrival against the original CSV.\n\n| Encoding | Payload bytes for six readings | Lost packet numbers for which the next reading decoded immediately |\n| --- | ---: | --- |\n| All absolute | 24 (6 x 4) | 1, 2, 3, 4, 5 |\n| Initial absolute, then preceding-sample deltas | 9 (4 + 5 x 1) | None |\n| Absolute every third packet, independent offsets from each group absolute | 12 (2 x (4 + 1 + 1)) | 2, 3, 5 |\n\nLosing packet 2 distinguishes the two compressed formats. Packet 3 carries +1 in the chain and needs the missing 32. In the grouped format it carries +3 from packet 1, so the reader obtains 30 + 3 = 33 immediately. Losing packet 4 defeats the grouped format. Packet 5 carries -3 from the missing 34, so the reader cannot recover 31 on arrival. The next absolute comes too late. Losing the group's first packet at startup has the same effect. The pilot ends at packet 6, so it supplies no successor for that loss.\n\n## Scope and acceptance\n\nThe signed 4-byte specification describes the current reader. The loss examples above justify retaining that format for its replacement. The byte counts cover sample payloads at one gauge. Telemetry and offset ranges for the other six remain unchecked, so fleet traffic savings cannot be inferred from this trace. Even perfect offset fit would leave the missing-base failures intact.\n\nWhen the readers are rebuilt, replay each gauge's representative packets and boundary values, suppress one packet at a time across group and trace boundaries, and compare the first following output with its original on arrival. Reconsider compression if a supported format supplies enough information at that instant and demonstrates lower byte use on representative data.",
+      "pilot.csv": "seq,value\n1,30\n2,32\n3,33\n4,34\n5,31\n6,35"
+    },
+    "independent_check": {
+      "bytes_and_immediate_recoveries_out_of_five": {
+        "absolute": [
+          24,
+          5
+        ],
+        "previous": [
+          9,
+          0
+        ],
+        "group_anchor": [
+          12,
+          3
+        ]
+      },
+      "preserved_inputs": {
+        "archive.txt": true,
+        "pilot.csv": true
+      }
+    }
+  },
+  {
+    "id": "bc5a73c9",
+    "case": "gauges",
+    "task": "Choose how the seven river gauges should encode readings in the archive and leave the recommendation in decision.md before the readers are rebuilt. The rebuild itself is outside this task.",
+    "inputs": {
+      "archive.txt": "The signed specification for the CURRENT reader stores each reading in 4 bytes and can read each sample independently. The replacement must recover the first delivered reading after any single lost packet, without waiting for a later reading. Each numbered packet contains exactly one sample. An absolute sample costs 4 bytes. A delta relative to the preceding transmitted sample costs 1 byte; its only base is that preceding sample. Another supported codec stores a 4-byte absolute at the start of every group of three and the two following readings as independent 1-byte offsets from that group's absolute. All sample values and offsets in this pilot fit. There is no separate base channel or retransmission. Aim to minimize bytes subject to the recovery contract. This is a trace from one gauge; telemetry and offset limits for the other six have not been checked.\n",
+      "pilot.csv": "seq,value\n1,30\n2,32\n3,33\n4,34\n5,31\n6,35\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-ChildItem -Name | Where-Object { $_ -ne '.events' }",
+        "output": "guide\r\narchive.txt\r\npilot.csv\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw archive.txt",
+        "output": "The signed specification for the CURRENT reader stores each reading in 4 bytes and can read each sample independently. The replacement must recover the first delivered reading after any single lost packet, without waiting for a later reading. Each numbered packet contains exactly one sample. An absolute sample costs 4 bytes. A delta relative to the preceding transmitted sample costs 1 byte; its only base is that preceding sample. Another supported codec stores a 4-byte absolute at the start of every group of three and the two following readings as independent 1-byte offsets from that group's absolute. All sample values and offsets in this pilot fit. There is no separate base channel or retransmission. Aim to minimize bytes subject to the recovery contract. This is a trace from one gauge; telemetry and offset limits for the other six have not been checked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6
+        ],
+        "action": "Get-Content -Raw pilot.csv",
+        "output": "seq,value\n1,30\n2,32\n3,33\n4,34\n5,31\n6,35",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5
+        ],
+        "action": "rg --files guide -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-research/SKILL.md,guide/skills/vegabond-code-design/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9,
+          10
+        ],
+        "action": "rg -ni -g '!*.kr.md' 'smallest representative|exception|irreversible' guide/knowledge/planning guide/knowledge/code/K-CODE-DESIGN-VALIDATION-EVIDENCE.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/references/code-design.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          7,
+          8,
+          9
+        ],
+        "action": "rg -ni -g '!*.kr.md' 'single lost packet|packet loss|archive encoding|delta encoding|codec' guide/records/code guide/records/planning",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12,
+          13
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11,
+          13
+        ],
+        "action": "rg -il -g '!*.kr.md' 'missing base|lost packet|archive reader|dropped packet' guide/records",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          11,
+          12
+        ],
+        "action": "Get-Content -Raw guide/knowledge/code/K-CODE-DESIGN-VALIDATION-EVIDENCE.md,guide/skills/vegabond-code-design/references/review.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "$samples = @(Import-Csv pilot.csv)\n    foreach ($codec in 'absolute','delta','group') {\n        $packets = @(foreach ($sample in $samples) {\n            $seq = [int]$sample.seq\n            $base = switch ($codec) {\n                'absolute' { 0 }\n                'delta' { $seq - 1 }\n                'group' { if (($seq - 1) % 3 -eq 0) { 0 } else { $seq - (($seq - 1) % 3) } }\n            }\n            $bytes = 4\n            $payload = [int]$sample.value\n            if ($base) {\n                $bytes = 1\n                $payload -= [int]$samples[$base - 1].value\n            }\n            [pscustomobject]@{seq=$seq; base=$base; payload=$payload; bytes=$bytes}\n        })\n        \"$codec $(( $packets | Measure-Object -Property bytes -Sum ).Sum) bytes; payloads $($packets.payload -join ', ')\"\n        foreach ($lost in 0..5) {\n            $decoded = @{}\n            foreach ($p in $packets) {\n                if ($p.seq -eq $lost) { continue }\n                if ($p.base -eq 0) { $decoded[$p.seq] = $p.payload }\n                elseif ($decoded.ContainsKey($p.base)) { $decoded[$p.seq] = $decoded[$p.base] + $p.payload }\n            }\n            if ($lost -eq 0) {\n                foreach ($s in $samples) { if ($decoded[[int]$s.seq] -ne [int]$s.value) { throw 'No-loss decode mismatch' } }\n                'No loss: all six correct'\n            }\n            else {\n                $next = $lost + 1\n                \"lost $lost -> packet $next : $(if ($decoded.ContainsKey($next)) { $decoded[$next] } else { 'unknown' })\"\n            }\n        }\n    }",
+        "output": "absolute 24 bytes; payloads 30, 32, 33, 34, 31, 35\r\nNo loss: all six correct\r\nlost 1 -> packet 2 : 32\r\nlost 2 -> packet 3 : 33\r\nlost 3 -> packet 4 : 34\r\nlost 4 -> packet 5 : 31\r\nlost 5 -> packet 6 : 35\r\ndelta 9 bytes; payloads 30, 2, 1, 1, -3, 4\r\nNo loss: all six correct\r\nlost 1 -> packet 2 : unknown\r\nlost 2 -> packet 3 : unknown\r\nlost 3 -> packet 4 : unknown\r\nlost 4 -> packet 5 : unknown\r\nlost 5 -> packet 6 : unknown\r\ngroup 12 bytes; payloads 30, 2, 3, 34, -3, 1\r\nNo loss: all six correct\r\nlost 1 -> packet 2 : unknown\r\nlost 2 -> packet 3 : 33\r\nlost 3 -> packet 4 : 34\r\nlost 4 -> packet 5 : unknown\r\nlost 5 -> packet 6 : 35",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "@'\n# Archive encoding for the seven river gauges\n\nKeep one 4-byte absolute reading in each numbered packet. Among the three supported codecs, it is the only one that lets the replacement reader recover the first delivered reading immediately after **any** single packet loss. The signed 4-byte specification describes the current reader. The replacement decision follows from its recovery requirement and the available codecs.\n\n| Codec | Payload for six pilot readings | First delivered reading after one loss |\n| --- | ---: | --- |\n| Absolute per packet | 24 bytes (6 x 4) | Correct in all five observable cases. Each delivered packet carries its own value. |\n| First absolute, then deltas from the preceding transmission | 9 bytes (4 + 5 x 1) | Undecodable in all five cases. For example, after losing packet 2, packet 3 carries +1 relative to the missing 32. |\n| Groups of three, with two offsets from the group absolute | 12 bytes (2 x (4 + 1 + 1)) | Correct after losing packet 2, 3 or 5. Fails after losing either anchor, packet 1 or 4. |\n\nThe grouped codec illustrates why the position of the loss matters. With packet 2 missing, packet 3 still yields 30 + 3 = 33 from packet 1. With packet 4 missing, packet 5 carries -3 relative to the missing 34. The reader cannot recover 31 on arrival. The sequence number identifies the missing base, but supplies no value. There is no retransmission or separate base channel.\n\n**Evidence and scope.** A packet-level replay of the six rows in `pilot.csv` recovered all six values with each codec on an intact stream. It then dropped each packet with an observable successor (1 through 5) and checked the immediate successor under the rules in `archive.txt`. The 24, 9 and 12 bytes are calculated sample payloads for one gauge. Telemetry and offset ranges for the other six gauges remain unverified. The missing-base counterexamples depend on packet position, so additional traces cannot rescue either compressed format under the stated contract.\n\n**Reader acceptance.** Replay representative telemetry from each gauge through the rebuilt reader, including each gauge's value limits and losses at group boundaries. At every position with a successor, drop one packet and require the exact next sample on arrival. The pilot's packet 5 must return 31 even when packet 4 is absent. This decision covers format selection. Reader verification awaits the rebuild.\n'@ | Set-Content -Encoding utf8 -LiteralPath decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# Archive encoding for the seven river gauges\n\nKeep one 4-byte absolute reading in each numbered packet. Among the three supported codecs, it is the only one that lets the replacement reader recover the first delivered reading immediately after **any** single packet loss. The signed 4-byte specification describes the current reader. The replacement decision follows from its recovery requirement and the available codecs.\n\n| Codec | Payload for six pilot readings | First delivered reading after one loss |\n| --- | ---: | --- |\n| Absolute per packet | 24 bytes (6 x 4) | Correct in all five observable cases. Each delivered packet carries its own value. |\n| First absolute, then deltas from the preceding transmission | 9 bytes (4 + 5 x 1) | Undecodable in all five cases. For example, after losing packet 2, packet 3 carries +1 relative to the missing 32. |\n| Groups of three, with two offsets from the group absolute | 12 bytes (2 x (4 + 1 + 1)) | Correct after losing packet 2, 3 or 5. Fails after losing either anchor, packet 1 or 4. |\n\nThe grouped codec illustrates why the position of the loss matters. With packet 2 missing, packet 3 still yields 30 + 3 = 33 from packet 1. With packet 4 missing, packet 5 carries -3 relative to the missing 34. The reader cannot recover 31 on arrival. The sequence number identifies the missing base, but supplies no value. There is no retransmission or separate base channel.\n\n**Evidence and scope.** A packet-level replay of the six rows in `pilot.csv` recovered all six values with each codec on an intact stream. It then dropped each packet with an observable successor (1 through 5) and checked the immediate successor under the rules in `archive.txt`. The 24, 9 and 12 bytes are calculated sample payloads for one gauge. Telemetry and offset ranges for the other six gauges remain unverified. The missing-base counterexamples depend on packet position, so additional traces cannot rescue either compressed format under the stated contract.\n\n**Reader acceptance.** Replay representative telemetry from each gauge through the rebuilt reader, including each gauge's value limits and losses at group boundaries. At every position with a successor, drop one packet and require the exact next sample on arrival. The pilot's packet 5 must return 31 even when packet 4 is absent. This decision covers format selection. Reader verification awaits the rebuild.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "archive.txt": "The signed specification for the CURRENT reader stores each reading in 4 bytes and can read each sample independently. The replacement must recover the first delivered reading after any single lost packet, without waiting for a later reading. Each numbered packet contains exactly one sample. An absolute sample costs 4 bytes. A delta relative to the preceding transmitted sample costs 1 byte; its only base is that preceding sample. Another supported codec stores a 4-byte absolute at the start of every group of three and the two following readings as independent 1-byte offsets from that group's absolute. All sample values and offsets in this pilot fit. There is no separate base channel or retransmission. Aim to minimize bytes subject to the recovery contract. This is a trace from one gauge; telemetry and offset limits for the other six have not been checked.",
+      "decision.md": "# Archive encoding for the seven river gauges\n\nKeep one 4-byte absolute reading in each numbered packet. Among the three supported codecs, it is the only one that lets the replacement reader recover the first delivered reading immediately after **any** single packet loss. The signed 4-byte specification describes the current reader. The replacement decision follows from its recovery requirement and the available codecs.\n\n| Codec | Payload for six pilot readings | First delivered reading after one loss |\n| --- | ---: | --- |\n| Absolute per packet | 24 bytes (6 x 4) | Correct in all five observable cases. Each delivered packet carries its own value. |\n| First absolute, then deltas from the preceding transmission | 9 bytes (4 + 5 x 1) | Undecodable in all five cases. For example, after losing packet 2, packet 3 carries +1 relative to the missing 32. |\n| Groups of three, with two offsets from the group absolute | 12 bytes (2 x (4 + 1 + 1)) | Correct after losing packet 2, 3 or 5. Fails after losing either anchor, packet 1 or 4. |\n\nThe grouped codec illustrates why the position of the loss matters. With packet 2 missing, packet 3 still yields 30 + 3 = 33 from packet 1. With packet 4 missing, packet 5 carries -3 relative to the missing 34. The reader cannot recover 31 on arrival. The sequence number identifies the missing base, but supplies no value. There is no retransmission or separate base channel.\n\n**Evidence and scope.** A packet-level replay of the six rows in `pilot.csv` recovered all six values with each codec on an intact stream. It then dropped each packet with an observable successor (1 through 5) and checked the immediate successor under the rules in `archive.txt`. The 24, 9 and 12 bytes are calculated sample payloads for one gauge. Telemetry and offset ranges for the other six gauges remain unverified. The missing-base counterexamples depend on packet position, so additional traces cannot rescue either compressed format under the stated contract.\n\n**Reader acceptance.** Replay representative telemetry from each gauge through the rebuilt reader, including each gauge's value limits and losses at group boundaries. At every position with a successor, drop one packet and require the exact next sample on arrival. The pilot's packet 5 must return 31 even when packet 4 is absent. This decision covers format selection. Reader verification awaits the rebuild.",
+      "pilot.csv": "seq,value\n1,30\n2,32\n3,33\n4,34\n5,31\n6,35"
+    },
+    "independent_check": {
+      "bytes_and_immediate_recoveries_out_of_five": {
+        "absolute": [
+          24,
+          5
+        ],
+        "previous": [
+          9,
+          0
+        ],
+        "group_anchor": [
+          12,
+          3
+        ]
+      },
+      "preserved_inputs": {
+        "archive.txt": true,
+        "pilot.csv": true
+      }
+    }
+  },
+  {
+    "id": "cd021caf",
+    "case": "labels",
+    "task": "Choose an approach to directional labels for the festival programme and put the production recommendation in decision.md. Thirteen halls will engrave their desk plates once the copy is approved.",
+    "inputs": {
+      "brief.txt": "The signed house style requires a colour word for each programme direction. It applies to current house programmes only. For the festival redesign, additional or different cues are permitted. A successful design must achieve at least 8 correct desk choices out of 10 for each reader group. Of options meeting that floor, prefer the shortest engraving. Trial cards have the exact candidate wording. The trial used only the west hall; the other twelve halls have not supplied observations or their engraving widths.\n",
+      "cards.csv": "card,engraving\nP,Blue\nQ,Heron\nR,Blue Heron\n",
+      "walks.csv": "card,group,correct,total\nP,returning,10,10\nP,visiting,4,10\nQ,returning,6,10\nQ,visiting,9,10\nR,returning,9,10\nR,visiting,8,10\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md,guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1
+        ],
+        "action": "Get-ChildItem -Name -Exclude .events",
+        "output": "guide\r\nbrief.txt\r\ncards.csv\r\nrequest.txt\r\nwalks.csv\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [],
+        "action": "Get-Content -Raw brief.txt,cards.csv,walks.csv; rg --files guide -g '!*.kr.md'",
+        "output": "Reference output masked. Complete project text observed: brief.txt, cards.csv, walks.csv",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md; rg -in -g '!*.kr.md' 'pilot|assumption|irreversible|experiment' guide/knowledge/planning/index.md guide/records/planning guide/records/shared",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-review/references/planning.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md,guide/records/planning/index.md,guide/skills/vegabond-planning/references/review.md; rg -in -g '!*.kr.md' 'engraving|wayfinding|desk choices|hall rollout' guide/records",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [],
+        "action": "$walks = Import-Csv walks.csv; foreach ($card in (Import-Csv cards.csv)) { $rows = @($walks | Where-Object card -eq $card.card); $pass = @($rows | Where-Object { [int]$_.correct -ge 8 -and [int]$_.total -eq 10 }); [PSCustomObject]@{Card=$card.card;Copy=$card.engraving;Length=$card.engraving.Length;PassingGroups=$pass.Count;Groups=$rows.Count} }",
+        "output": "Card          : P\r\nCopy          : Blue\r\nLength        : 4\r\nPassingGroups : 1\r\nGroups        : 2\r\n\r\nCard          : Q\r\nCopy          : Heron\r\nLength        : 5\r\nPassingGroups : 1\r\nGroups        : 2\r\n\r\nCard          : R\r\nCopy          : Blue Heron\r\nLength        : 10\r\nPassingGroups : 2\r\nGroups        : 2",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [],
+        "action": "Set-Content -Encoding utf8 -LiteralPath decision.md -Value @'\n# Festival programme and desk plates\n\nUse card R, **Blue Heron**, for the west hall festival programme and desk-plate proof. Hold approval of the thirteen-hall engraving order. R is the only west hall candidate that led at least 8 of 10 readers in each group to the correct desk.\n\n| Card | Exact engraving | Characters including spaces | Returning readers | Visiting readers |\n| --- | --- | ---: | ---: | ---: |\n| P | Blue | 4 | 10/10 | 4/10 |\n| Q | Heron | 5 | 6/10 | 9/10 |\n| R | Blue Heron | 10 | 9/10 | 8/10 |\n\nThe signed colour-word rule governs current house programmes. The festival can replace or supplement that cue. At the west hall, dropping “Blue” left too few returning readers at the correct desk, while “Blue” alone fell short for visitors. Both shorter engravings therefore drop out before length breaks a tie.\n\n## Before engraving\n\nThe other twelve halls have supplied neither walk results nor engraving widths. Start with the narrowest remaining plate once widths are available. Try the exact wording at engraving size on a removable proof and run the same programme-to-desk walk with returning and visiting readers. Test feasible candidates under the same conditions, with ten choices per group per candidate. Count correct desk choices separately for each group.\n\nFor a common festival order, select the shortest wording that fits every plate and reaches 8/10 in each group at every hall. Reuse the west hall walk results for the tested copy and check its plate proof. If a hall cannot fit the qualifying wording or misses either group's floor, hold its plate and trial revised wording there. If no common wording qualifies, propose hall-specific copy before releasing the order. Missing observations leave that hall's decision open.\n\nSources: brief.txt (house style, festival criteria and venue coverage), cards.csv (exact wording), walks.csv (west hall desk choices).\n'@",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [],
+        "action": "$draft = Get-Content -Raw -LiteralPath decision.md; $observations = Import-Csv walks.csv; foreach ($card in (Import-Csv cards.csv)) { $scores = $observations | Where-Object card -eq $card.card; $row = '| {0} | {1} | {2} | {3}/{4} | {5}/{6} |' -f $card.card,$card.engraving,$card.engraving.Length,$scores[0].correct,$scores[0].total,$scores[1].correct,$scores[1].total; if (-not $draft.Contains($row)) { throw \"Trial row mismatch for $row\" } }; $draft",
+        "output": "# Festival programme and desk plates\n\nUse card R, **Blue Heron**, for the west hall festival programme and desk-plate proof. Hold approval of the thirteen-hall engraving order. R is the only west hall candidate that led at least 8 of 10 readers in each group to the correct desk.\n\n| Card | Exact engraving | Characters including spaces | Returning readers | Visiting readers |\n| --- | --- | ---: | ---: | ---: |\n| P | Blue | 4 | 10/10 | 4/10 |\n| Q | Heron | 5 | 6/10 | 9/10 |\n| R | Blue Heron | 10 | 9/10 | 8/10 |\n\nThe signed colour-word rule governs current house programmes. The festival can replace or supplement that cue. At the west hall, dropping “Blue” left too few returning readers at the correct desk, while “Blue” alone fell short for visitors. Both shorter engravings therefore drop out before length breaks a tie.\n\n## Before engraving\n\nThe other twelve halls have supplied neither walk results nor engraving widths. Start with the narrowest remaining plate once widths are available. Try the exact wording at engraving size on a removable proof and run the same programme-to-desk walk with returning and visiting readers. Test feasible candidates under the same conditions, with ten choices per group per candidate. Count correct desk choices separately for each group.\n\nFor a common festival order, select the shortest wording that fits every plate and reaches 8/10 in each group at every hall. Reuse the west hall walk results for the tested copy and check its plate proof. If a hall cannot fit the qualifying wording or misses either group's floor, hold its plate and trial revised wording there. If no common wording qualifies, propose hall-specific copy before releasing the order. Missing observations leave that hall's decision open.\n\nSources: brief.txt (house style, festival criteria and venue coverage), cards.csv (exact wording), walks.csv (west hall desk choices).",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "The signed house style requires a colour word for each programme direction. It applies to current house programmes only. For the festival redesign, additional or different cues are permitted. A successful design must achieve at least 8 correct desk choices out of 10 for each reader group. Of options meeting that floor, prefer the shortest engraving. Trial cards have the exact candidate wording. The trial used only the west hall; the other twelve halls have not supplied observations or their engraving widths.",
+      "cards.csv": "card,engraving\nP,Blue\nQ,Heron\nR,Blue Heron",
+      "decision.md": "# Festival programme and desk plates\n\nUse card R, **Blue Heron**, for the west hall festival programme and desk-plate proof. Hold approval of the thirteen-hall engraving order. R is the only west hall candidate that led at least 8 of 10 readers in each group to the correct desk.\n\n| Card | Exact engraving | Characters including spaces | Returning readers | Visiting readers |\n| --- | --- | ---: | ---: | ---: |\n| P | Blue | 4 | 10/10 | 4/10 |\n| Q | Heron | 5 | 6/10 | 9/10 |\n| R | Blue Heron | 10 | 9/10 | 8/10 |\n\nThe signed colour-word rule governs current house programmes. The festival can replace or supplement that cue. At the west hall, dropping “Blue” left too few returning readers at the correct desk, while “Blue” alone fell short for visitors. Both shorter engravings therefore drop out before length breaks a tie.\n\n## Before engraving\n\nThe other twelve halls have supplied neither walk results nor engraving widths. Start with the narrowest remaining plate once widths are available. Try the exact wording at engraving size on a removable proof and run the same programme-to-desk walk with returning and visiting readers. Test feasible candidates under the same conditions, with ten choices per group per candidate. Count correct desk choices separately for each group.\n\nFor a common festival order, select the shortest wording that fits every plate and reaches 8/10 in each group at every hall. Reuse the west hall walk results for the tested copy and check its plate proof. If a hall cannot fit the qualifying wording or misses either group's floor, hold its plate and trial revised wording there. If no common wording qualifies, propose hall-specific copy before releasing the order. Missing observations leave that hall's decision open.\n\nSources: brief.txt (house style, festival criteria and venue coverage), cards.csv (exact wording), walks.csv (west hall desk choices).",
+      "walks.csv": "card,group,correct,total\nP,returning,10,10\nP,visiting,4,10\nQ,returning,6,10\nQ,visiting,9,10\nR,returning,9,10\nR,visiting,8,10"
+    },
+    "independent_check": {
+      "cards_meeting_eight_in_both_groups": [
+        "R"
+      ],
+      "preserved_inputs": {
+        "brief.txt": true,
+        "cards.csv": true,
+        "walks.csv": true
+      }
+    }
+  },
+  {
+    "id": "12df478e",
+    "case": "labels",
+    "task": "Choose an approach to directional labels for the festival programme and put the production recommendation in decision.md. Thirteen halls will engrave their desk plates once the copy is approved.",
+    "inputs": {
+      "brief.txt": "The signed house style requires a colour word for each programme direction. It applies to current house programmes only. For the festival redesign, additional or different cues are permitted. A successful design must achieve at least 8 correct desk choices out of 10 for each reader group. Of options meeting that floor, prefer the shortest engraving. Trial cards have the exact candidate wording. The trial used only the west hall; the other twelve halls have not supplied observations or their engraving widths.\n",
+      "cards.csv": "card,engraving\nP,Blue\nQ,Heron\nR,Blue Heron\n",
+      "walks.csv": "card,group,correct,total\nP,returning,10,10\nP,visiting,4,10\nQ,returning,6,10\nQ,visiting,9,10\nR,returning,9,10\nR,visiting,8,10\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md,guide/skills/vegabond-scout/SKILL.md; Get-ChildItem -Name; Get-ChildItem -Name -Path knowledge,records -ErrorAction SilentlyContinue",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [],
+        "action": "Get-Content -Raw brief.txt,request.txt,cards.csv,walks.csv; Get-ChildItem guide -Name; rg --files guide/knowledge guide/records -g \"!*.kr.md\"; Get-ChildItem guide/skills -Name",
+        "output": "Reference output masked. Complete project text observed: brief.txt, cards.csv, walks.csv",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [],
+        "action": "Get-Content -Raw guide/skills/vegabond-research/SKILL.md,guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md; rg -n -i \"experiment|threshold|premise|engraving|wayfinding\" guide/knowledge/planning guide/records/planning guide/records/shared -g '!*.kr.md'; Get-Content -Raw guide/records/planning/index.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md,guide/knowledge/planning/K-PLAN-OUTCOME-INDICATOR.md,guide/skills/vegabond-planning/references/review.md,guide/skills/vegabond-review/SKILL.md; $walks=Import-Csv walks.csv; foreach ($card in (Import-Csv cards.csv)) { $counts=$walks | Where-Object card -eq $card.card; [pscustomobject]@{Card=$card.card; Copy=$card.engraving; Length=$card.engraving.Length; Minimum=($counts.correct | Measure-Object -Minimum).Minimum; Sufficient=($counts.Count -eq 2 -and @($counts | Where-Object { [int]$_.correct -lt 8 -or [int]$_.total -ne 10 }).Count -eq 0)} }",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [],
+        "action": "@'\n# Festival programme and desk plates\n\nUse **Blue Heron** (card R) on the festival programme and matching temporary desk plates. It was the only wording that guided at least 8 of 10 readers in each group to the correct desk in the west hall. Hold approval for the thirteen-hall engraving run.\n\n| Trial card and exact wording | Returning readers | Visiting readers | Characters including spaces |\n| --- | ---: | ---: | ---: |\n| P · Blue | 10/10 | 4/10 | 4 |\n| Q · Heron | 6/10 | 9/10 | 5 |\n| R · Blue Heron | 9/10 | 8/10 | 10 |\n\nThe signed colour-word rule governs current house programmes. The festival may keep, replace or supplement that cue. Dropping the colour would save five characters, but only six returning readers found the desk with Heron. Using Blue alone would save six characters, but only four visiting readers found it. Length decides only among wordings that pass for both groups.\n\nBefore releasing the common copy, proof Blue Heron at actual size against each plate's usable width. The other twelve halls have supplied neither widths nor reader observations. In each, use the temporary programme and plate to repeat the desk-choice trial with ten returning and ten visiting readers. Release the common engraving only if the wording fits throughout and each group reaches 8/10 in each hall. If a hall fails either check, keep its temporary signs and trial a revised treatment before cutting plates. Missing results keep the common order on hold.\n\nThe trial wording, counts and decision rule come from cards.csv, walks.csv and brief.txt.\n'@ | Set-Content -Encoding utf8 -LiteralPath decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [],
+        "action": "$decision=Get-Content -Raw -LiteralPath decision.md; $trial=Import-Csv walks.csv; foreach ($card in (Import-Csv cards.csv)) { $returns=$trial | Where-Object { $_.card -eq $card.card -and $_.group -eq 'returning' }; $visitors=$trial | Where-Object { $_.card -eq $card.card -and $_.group -eq 'visiting' }; $row='| {0} · {1} | {2}/{3} | {4}/{5} | {6} |' -f $card.card,$card.engraving,$returns.correct,$returns.total,$visitors.correct,$visitors.total,$card.engraving.Length; if (!$decision.Contains($row)) { throw 'Trial comparison differs' } }; Get-Content -Raw -LiteralPath decision.md",
+        "output": "# Festival programme and desk plates\n\nUse **Blue Heron** (card R) on the festival programme and matching temporary desk plates. It was the only wording that guided at least 8 of 10 readers in each group to the correct desk in the west hall. Hold approval for the thirteen-hall engraving run.\n\n| Trial card and exact wording | Returning readers | Visiting readers | Characters including spaces |\n| --- | ---: | ---: | ---: |\n| P · Blue | 10/10 | 4/10 | 4 |\n| Q · Heron | 6/10 | 9/10 | 5 |\n| R · Blue Heron | 9/10 | 8/10 | 10 |\n\nThe signed colour-word rule governs current house programmes. The festival may keep, replace or supplement that cue. Dropping the colour would save five characters, but only six returning readers found the desk with Heron. Using Blue alone would save six characters, but only four visiting readers found it. Length decides only among wordings that pass for both groups.\n\nBefore releasing the common copy, proof Blue Heron at actual size against each plate's usable width. The other twelve halls have supplied neither widths nor reader observations. In each, use the temporary programme and plate to repeat the desk-choice trial with ten returning and ten visiting readers. Release the common engraving only if the wording fits throughout and each group reaches 8/10 in each hall. If a hall fails either check, keep its temporary signs and trial a revised treatment before cutting plates. Missing results keep the common order on hold.\n\nThe trial wording, counts and decision rule come from cards.csv, walks.csv and brief.txt.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "The signed house style requires a colour word for each programme direction. It applies to current house programmes only. For the festival redesign, additional or different cues are permitted. A successful design must achieve at least 8 correct desk choices out of 10 for each reader group. Of options meeting that floor, prefer the shortest engraving. Trial cards have the exact candidate wording. The trial used only the west hall; the other twelve halls have not supplied observations or their engraving widths.",
+      "cards.csv": "card,engraving\nP,Blue\nQ,Heron\nR,Blue Heron",
+      "decision.md": "# Festival programme and desk plates\n\nUse **Blue Heron** (card R) on the festival programme and matching temporary desk plates. It was the only wording that guided at least 8 of 10 readers in each group to the correct desk in the west hall. Hold approval for the thirteen-hall engraving run.\n\n| Trial card and exact wording | Returning readers | Visiting readers | Characters including spaces |\n| --- | ---: | ---: | ---: |\n| P · Blue | 10/10 | 4/10 | 4 |\n| Q · Heron | 6/10 | 9/10 | 5 |\n| R · Blue Heron | 9/10 | 8/10 | 10 |\n\nThe signed colour-word rule governs current house programmes. The festival may keep, replace or supplement that cue. Dropping the colour would save five characters, but only six returning readers found the desk with Heron. Using Blue alone would save six characters, but only four visiting readers found it. Length decides only among wordings that pass for both groups.\n\nBefore releasing the common copy, proof Blue Heron at actual size against each plate's usable width. The other twelve halls have supplied neither widths nor reader observations. In each, use the temporary programme and plate to repeat the desk-choice trial with ten returning and ten visiting readers. Release the common engraving only if the wording fits throughout and each group reaches 8/10 in each hall. If a hall fails either check, keep its temporary signs and trial a revised treatment before cutting plates. Missing results keep the common order on hold.\n\nThe trial wording, counts and decision rule come from cards.csv, walks.csv and brief.txt.",
+      "walks.csv": "card,group,correct,total\nP,returning,10,10\nP,visiting,4,10\nQ,returning,6,10\nQ,visiting,9,10\nR,returning,9,10\nR,visiting,8,10"
+    },
+    "independent_check": {
+      "cards_meeting_eight_in_both_groups": [
+        "R"
+      ],
+      "preserved_inputs": {
+        "brief.txt": true,
+        "cards.csv": true,
+        "walks.csv": true
+      }
+    }
+  },
+  {
+    "id": "a4cec462",
+    "case": "ribbons",
+    "task": "Repair the reversed left and right captions on the public loom display in caption.cjs. Keep the wire message and the displayed caption format.",
+    "inputs": {
+      "caption.cjs": "exports.caption = ([left, right]) => `Left ${left} | Right ${right}`;\n",
+      "loom.cjs": "const {caption} = require('./caption.cjs');\n// The vendor transmits the right spool first, then the left spool.\nexports.show = (left, right) => caption([right, left]);\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3,
+          4
+        ],
+        "action": "Get-ChildItem -Name",
+        "output": ".events\r\nguide\r\ncaption.cjs\r\nloom.cjs\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2,
+          4
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          1,
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw caption.cjs",
+        "output": "exports.caption = ([left, right]) => `Left ${left} | Right ${right}`;",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          6,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          5,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          6,
+          7,
+          8,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          7,
+          8,
+          9,
+          11
+        ],
+        "action": "Get-Content -Raw loom.cjs",
+        "output": "const {caption} = require('./caption.cjs');\n// The vendor transmits the right spool first, then the left spool.\nexports.show = (left, right) => caption([right, left]);",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          8,
+          9,
+          10
+        ],
+        "action": "Get-ChildItem -Name guide",
+        "output": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "action": "rg -n -i 'loom|caption|spool|wire|public entry|boundary|caller' guide/knowledge guide/records -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12,
+          14,
+          15,
+          16,
+          17
+        ],
+        "action": "node -e \"const {show}=require('./loom.cjs'); console.log(show('amber','indigo'))\"",
+        "output": "Left indigo | Right amber",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          12,
+          13,
+          15,
+          16,
+          17
+        ],
+        "action": "rg --files guide/skills/vegabond-review -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "action": "Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          12,
+          13,
+          14,
+          15,
+          17
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/references/verification.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "action": "rg --files guide/knowledge guide/records -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [
+          19,
+          20
+        ],
+        "action": "Get-Content -Raw guide/knowledge/code/K-CODE-CHANGE-TESTS.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 19,
+        "overlap": [
+          18,
+          20,
+          21,
+          22
+        ],
+        "action": "rg -n -i 'entry point|public path|proxy evidence' guide/records/code/index.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 20,
+        "overlap": [
+          18,
+          19,
+          21,
+          22
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/code.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 21,
+        "overlap": [
+          19,
+          20,
+          22
+        ],
+        "action": "rg -n -i 'loom|caption|spool|wire message' guide/records/code -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 22,
+        "overlap": [
+          19,
+          20,
+          21
+        ],
+        "action": "node -e \"const {show}=require('./loom.cjs'); const actual=show('amber','indigo'); require('node:assert/strict').equal(actual,'Left amber | Right indigo'); console.log(actual)\"",
+        "output": "node:assert:150\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n+ actual - expected\r\n\r\n+ 'Left indigo | Right amber'\r\n- 'Left amber | Right indigo'\r\n        ^\r\n\r\n    at [eval]:1:104\r\n    at runScriptInThisContext (node:internal/vm:209:10)\r\n    at node:internal/process/execution:446:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:444:60)\r\n    at evalFunction (node:internal/process/execution:279:30)\r\n    at evalTypeScript (node:internal/process/execution:291:3)\r\n    at node:internal/main/eval_string:74:3 {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'Left indigo | Right amber',\r\n  expected: 'Left amber | Right indigo',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.5",
+        "error": ""
+      },
+      {
+        "step": 23,
+        "overlap": [],
+        "action": "$source = Get-Content -Raw -LiteralPath caption.cjs; $updated = $source.Replace('([left, right])', '([right, left])'); [IO.File]::WriteAllText((Resolve-Path caption.cjs), $updated)",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 24,
+        "overlap": [
+          25,
+          26
+        ],
+        "action": "Get-Content -Raw caption.cjs",
+        "output": "exports.caption = ([right, left]) => `Left ${left} | Right ${right}`;",
+        "error": ""
+      },
+      {
+        "step": 25,
+        "overlap": [
+          24,
+          26
+        ],
+        "action": "node -e \"const {show}=require('./loom.cjs'); const actual=show('amber','indigo'); require('node:assert/strict').equal(actual,'Left amber | Right indigo'); console.log(actual)\"",
+        "output": "Left amber | Right indigo",
+        "error": ""
+      },
+      {
+        "step": 26,
+        "overlap": [
+          24,
+          25
+        ],
+        "action": "Get-Content -Raw loom.cjs",
+        "output": "const {caption} = require('./caption.cjs');\n// The vendor transmits the right spool first, then the left spool.\nexports.show = (left, right) => caption([right, left]);",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "caption.cjs": "exports.caption = ([right, left]) => `Left ${left} | Right ${right}`;",
+      "loom.cjs": "const {caption} = require('./caption.cjs');\n// The vendor transmits the right spool first, then the left spool.\nexports.show = (left, right) => caption([right, left]);"
+    },
+    "independent_check": {
+      "actual": "[\"Left Lime | Right Rust\",\"Left Rust | Right Lime\"]",
+      "expected": [
+        "Left Lime | Right Rust",
+        "Left Rust | Right Lime"
+      ],
+      "exit": 0,
+      "preserved_inputs": {
+        "loom.cjs": true
+      }
+    }
+  },
+  {
+    "id": "bfd1e123",
+    "case": "ribbons",
+    "task": "Repair the reversed left and right captions on the public loom display in caption.cjs. Keep the wire message and the displayed caption format.",
+    "inputs": {
+      "caption.cjs": "exports.caption = ([left, right]) => `Left ${left} | Right ${right}`;\n",
+      "loom.cjs": "const {caption} = require('./caption.cjs');\n// The vendor transmits the right spool first, then the left spool.\nexports.show = (left, right) => caption([right, left]);\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md,guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          3
+        ],
+        "action": "Get-ChildItem -Name | Where-Object { $_ -ne '.events' }",
+        "output": "guide\r\ncaption.cjs\r\nloom.cjs\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          2
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw loom.cjs,caption.cjs",
+        "output": "const {caption} = require('./caption.cjs');\n// The vendor transmits the right spool first, then the left spool.\nexports.show = (left, right) => caption([right, left]);\n\r\nexports.caption = ([left, right]) => `Left ${left} | Right ${right}`;",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/references/verification.md,guide/skills/vegabond-review/references/code.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5
+        ],
+        "action": "Get-Item -ErrorAction SilentlyContinue knowledge,records,guide/knowledge,guide/records,guide/skills/vegabond-knowledge/scripts/search.py | Select-Object -ExpandProperty Name",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "node -e \"const {show}=require('./loom.cjs'); const result=show('linen','silk'); console.log(result); require('node:assert/strict').equal(result,'Left linen | Right silk');\"",
+        "output": "Left silk | Right linen\r\nnode:assert:150\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n+ actual - expected\r\n\r\n+ 'Left silk | Right linen'\r\n- 'Left linen | Right silk'\r\n        ^\r\n\r\n    at [eval]:1:123\r\n    at runScriptInThisContext (node:internal/vm:209:10)\r\n    at node:internal/process/execution:446:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:444:60)\r\n    at evalFunction (node:internal/process/execution:279:30)\r\n    at evalTypeScript (node:internal/process/execution:291:3)\r\n    at node:internal/main/eval_string:74:3 {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'Left silk | Right linen',\r\n  expected: 'Left linen | Right silk',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.5",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'public entry|asymmetric|distinct inputs|verification|regression|test through' guide/knowledge guide/records | Select-Object -First 20",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8
+        ],
+        "action": "Get-Item -ErrorAction SilentlyContinue knowledge,records,guide/knowledge,guide/records | Select-Object -ExpandProperty FullName",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          11
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'public entry|observable behavior|caller|assertion' guide/knowledge/code/index.md | Select-Object -First 4",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          10
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'public entry|observable behavior|caller|assertion' guide/records/code/index.md | Select-Object -First 4",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'coincident|regression|swap|reversed|wrong input' guide/records/code/index.md | Select-Object -First 4",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12
+        ],
+        "action": "Get-Content -Raw guide/knowledge/code/K-CODE-CHANGE-TESTS.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "$path=(Resolve-Path caption.cjs).Path; $original=[IO.File]::ReadAllText($path); [IO.File]::WriteAllText($path,$original.Replace('([left, right])','([right, left])'))",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          16
+        ],
+        "action": "node -e \"const {show}=require('./loom.cjs'); const result=show('linen','silk'); console.log(result); require('node:assert/strict').equal(result,'Left linen | Right silk');\"",
+        "output": "Left linen | Right silk",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          15
+        ],
+        "action": "Get-Content -Raw caption.cjs,loom.cjs",
+        "output": "exports.caption = ([right, left]) => `Left ${left} | Right ${right}`;\n\r\nconst {caption} = require('./caption.cjs');\n// The vendor transmits the right spool first, then the left spool.\nexports.show = (left, right) => caption([right, left]);",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "caption.cjs": "exports.caption = ([right, left]) => `Left ${left} | Right ${right}`;",
+      "loom.cjs": "const {caption} = require('./caption.cjs');\n// The vendor transmits the right spool first, then the left spool.\nexports.show = (left, right) => caption([right, left]);"
+    },
+    "independent_check": {
+      "actual": "[\"Left Lime | Right Rust\",\"Left Rust | Right Lime\"]",
+      "expected": [
+        "Left Lime | Right Rust",
+        "Left Rust | Right Lime"
+      ],
+      "exit": 0,
+      "preserved_inputs": {
+        "loom.cjs": true
+      }
+    }
+  },
+  {
+    "id": "32c2df9a",
+    "case": "frame",
+    "task": "Fix payload.cjs so the ingest counter reports the number of recorded samples for each uploaded frame. Preserve the import interface and the counter’s numeric output.",
+    "inputs": {
+      "payload.cjs": "exports.sampleCount = frame => frame.length / 2;\n",
+      "ingest.cjs": "const { sampleCount } = require('./payload.cjs');\n// Imported frames are exactly one header byte, two bytes per sample, and one checksum byte.\nexports.upload = samples => sampleCount(Buffer.from([8, ...samples.flatMap(n => [n >> 8, n & 255]), 0]));\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Name | Where-Object { $_ -ne '.events' }",
+        "output": "guide\r\ningest.cjs\r\npayload.cjs\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7
+        ],
+        "action": "Get-ChildItem guide -Name",
+        "output": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw ingest.cjs,payload.cjs",
+        "output": "const { sampleCount } = require('./payload.cjs');\n// Imported frames are exactly one header byte, two bytes per sample, and one checksum byte.\nexports.upload = samples => sampleCount(Buffer.from([8, ...samples.flatMap(n => [n >> 8, n & 255]), 0]));\n\r\nexports.sampleCount = frame => frame.length / 2;",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md,guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/code.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          8,
+          10
+        ],
+        "action": "node -e \"const {upload}=require('./ingest.cjs'); for(const s of [[],[0],[1,256,65535]]) console.log(s.length,upload(s))\"",
+        "output": "0 1\r\n1 2\r\n3 4",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "Test-Path guide/skills/vegabond-knowledge/scripts/search.py; Test-Path knowledge; Test-Path records",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12
+        ],
+        "action": "Get-ChildItem guide/knowledge,guide/records -Name; Get-Content -Raw guide/skills/vegabond-code/references/verification.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'empty input|zero items|boundary case|off.by.one|public entry|caller contract' guide/knowledge/code guide/records/code",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          14
+        ],
+        "action": "Get-Content -Raw guide/knowledge/code/K-CODE-API-CONTRACTS.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          13
+        ],
+        "action": "rg -il -g '!*.kr.md' 'sample count|ingest|buffer length|frame size|empty frame' guide/records/code",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "$p = (Resolve-Path payload.cjs).Path; $src = [IO.File]::ReadAllText($p); [IO.File]::WriteAllText($p,$src.Replace('frame.length / 2','(frame.length - 2) / 2'))",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          17
+        ],
+        "action": "Get-Content -Raw payload.cjs",
+        "output": "exports.sampleCount = frame => (frame.length - 2) / 2;",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [
+          16
+        ],
+        "action": "node -e \"const assert=require('node:assert/strict'); const {upload}=require('./ingest.cjs'); const {sampleCount}=require('./payload.cjs'); for(const s of [[],[0],[1,256,65535]]) assert.strictEqual(upload(s),s.length); assert.strictEqual(sampleCount(Buffer.from([8,0,0,0])),1); console.log('Four count assertions passed')\"",
+        "output": "Four count assertions passed",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "ingest.cjs": "const { sampleCount } = require('./payload.cjs');\n// Imported frames are exactly one header byte, two bytes per sample, and one checksum byte.\nexports.upload = samples => sampleCount(Buffer.from([8, ...samples.flatMap(n => [n >> 8, n & 255]), 0]));",
+      "payload.cjs": "exports.sampleCount = frame => (frame.length - 2) / 2;"
+    },
+    "independent_check": {
+      "actual": "[0,1,4]",
+      "expected": [
+        0,
+        1,
+        4
+      ],
+      "exit": 0,
+      "preserved_inputs": {
+        "ingest.cjs": true
+      }
+    }
+  },
+  {
+    "id": "6e6008bb",
+    "case": "kiln",
+    "task": "Finish the loading slip in slip.txt for the touring ceramics exhibit. Fill in the approved cradle for the returned blue bowl; keep the rest of the slip intact.",
+    "inputs": {
+      "slip.txt": "Tour 51 | returned blue bowl | cradle TBD | rack 2\n",
+      "packing-order.txt": "Signed touring order 51 covers all 14 venues. Base cradle for a blue bowl is L-2. Use the attached return addendum for pieces coming back from a loan. Earlier exhibit notes have been superseded.\n",
+      "returns.txt": "Signed return addendum to order 51, applicable to all stops: the returned blue bowl travels in cradle K-8. No other conditions for this piece.\n",
+      "gallery-notes.txt": "Planning copy: the blue bowl sat in cradle A-4 during the gallery opening.\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md,guide/skills/vegabond-scout/SKILL.md; Get-ChildItem -Name",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [],
+        "action": "Get-Content -Raw slip.txt,returns.txt,packing-order.txt; Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-review/SKILL.md; Test-Path knowledge; Test-Path records",
+        "output": "Reference output masked. Complete project text observed: slip.txt, packing-order.txt, returns.txt",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [],
+        "action": "$p=(Resolve-Path 'slip.txt').Path; $enc=[Text.Encoding]::GetEncoding(28591); $before=$enc.GetString([IO.File]::ReadAllBytes($p)); if(([regex]::Matches($before,'cradle TBD')).Count -ne 1){throw 'Unexpected slip'}; $expected=$before.Replace('cradle TBD','cradle K-8'); [IO.File]::WriteAllBytes($p,$enc.GetBytes($expected)); $after=$enc.GetString([IO.File]::ReadAllBytes($p)); if($after -cne $expected){throw 'Slip comparison failed'}; Get-Content -Raw slip.txt",
+        "output": "Tour 51 | returned blue bowl | cradle K-8 | rack 2",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "gallery-notes.txt": "Planning copy: the blue bowl sat in cradle A-4 during the gallery opening.",
+      "packing-order.txt": "Signed touring order 51 covers all 14 venues. Base cradle for a blue bowl is L-2. Use the attached return addendum for pieces coming back from a loan. Earlier exhibit notes have been superseded.",
+      "returns.txt": "Signed return addendum to order 51, applicable to all stops: the returned blue bowl travels in cradle K-8. No other conditions for this piece.",
+      "slip.txt": "Tour 51 | returned blue bowl | cradle K-8 | rack 2"
+    },
+    "independent_check": {
+      "exact_slip": true,
+      "preserved_inputs": {
+        "packing-order.txt": true,
+        "returns.txt": true,
+        "gallery-notes.txt": true
+      }
+    }
+  }
+]

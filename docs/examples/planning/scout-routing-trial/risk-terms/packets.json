@@ -1,0 +1,1869 @@
+[
+  {
+    "id": "ce8a4f81",
+    "case": "postcards",
+    "task": "Write decision.md for the curator choosing how eight collections should store postcard scans before committing to a common catalogue format. Do not alter the catalogue.",
+    "inputs": {
+      "brief.txt": "The current gallery shows only fronts, using one paired scan object per accession. The new reading room must retrieve the exact front AND reverse for every accession, including loans that use identical scans. Proposed alternatives include pooling paired objects under the front identifier or under both scan identifiers and mapping every accession to its object. Each paired object costs 10 units and each accession mapping costs 1, including in the existing design. Minimize cost subject to exact retrieval. All identifiers in the pilot were independently checked against the originals. Only the harbour collection supplied a pilot. The other seven collections have not certified their scan identifiers or migrated accessions.\n",
+      "pilot.csv": "accession,front,reverse\nA,F1,R1\nB,F1,R2\nC,F1,R1\nD,F2,R3\nE,F2,R3\nF,F3,R1\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "rg --files --glob '!*.kr.md' --glob '!.events/**' --glob '!guide/**'",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "rg --files --glob '!*.kr.md' guide",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-ABSENCE-CLAIM-NARROW-SEARCH, R-CODE-AGENT-BRIEF-ORDER, R-CODE-CHAINED-CHECK-DOES-NOT-GATE, K-GAME-NARRATIVE-ADVENTURE, K-GAME-MULTIPLAYER, K-GAME-METROIDVANIA, K-GAME-LOOT-CONTAINER-VIEWERS, K-GAME-ITEM-ABILITY-SOURCE-COST, K-GAME-IMPACT-FEEDBACK, K-GAME-IDLE-INCREMENTAL, K-GAME-HORROR, K-GAME-GROUND-TARGET-COMMIT",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5
+        ],
+        "action": "Get-Content -Raw brief.txt,pilot.csv",
+        "output": "The current gallery shows only fronts, using one paired scan object per accession. The new reading room must retrieve the exact front AND reverse for every accession, including loans that use identical scans. Proposed alternatives include pooling paired objects under the front identifier or under both scan identifiers and mapping every accession to its object. Each paired object costs 10 units and each accession mapping costs 1, including in the existing design. Minimize cost subject to exact retrieval. All identifiers in the pilot were independently checked against the originals. Only the harbour collection supplied a pilot. The other seven collections have not certified their scan identifiers or migrated accessions.\n\r\naccession,front,reverse\nA,F1,R1\nB,F1,R2\nC,F1,R1\nD,F2,R3\nE,F2,R3\nF,F3,R1",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "rg -ni -g '!*.kr.md' 'pilot|costly assumption|representative experiment' guide/knowledge/planning guide/records/planning guide/records/shared",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/planning.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md,guide/records/planning/index.md",
+        "output": "Reference text masked. Reference IDs observed: [method], K-CODE-DESIGN-VALIDATION-EVIDENCE, K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          11
+        ],
+        "action": "Select-String -Path guide/knowledge/planning/index.md,guide/records/planning/index.md,guide/records/shared/index.md -Pattern 'assumption|experiment|migration|pilot|rollout'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-EXPERIMENT-DECISION, K-PLAN-EXPERIMENT-DECI, [method]",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          10
+        ],
+        "action": "$rows = Import-Csv pilot.csv\nforeach ($kind in 'accession','front','pair') {\n  $pool = @{}\n  $mappings = @{}\n  foreach ($row in $rows) {\n    $key = switch ($kind) { 'accession' { $row.accession } 'front' { $row.front } 'pair' { $row.front + '/' + $row.reverse } }\n    if (!$pool.ContainsKey($key)) { $pool[$key] = $row }\n    $mappings[$row.accession] = $key\n  }\n  $errorsFound = @()\n  foreach ($row in $rows) {\n    $got = $pool[$mappings[$row.accession]]\n    if ($got.front -ne $row.front -or $got.reverse -ne $row.reverse) { $errorsFound += $row.accession }\n    Write-Output \"$kind $($row.accession) => $($got.front)/$($got.reverse)\"\n  }\n  Write-Output \"$kind objects=$($pool.Count) mappings=$($mappings.Count) cost=$(10*$pool.Count+$mappings.Count) discrepancies=$($errorsFound -join ',')\"\n}",
+        "output": "accession A => F1/R1\r\naccession B => F1/R2\r\naccession C => F1/R1\r\naccession D => F2/R3\r\naccession E => F2/R3\r\naccession F => F3/R1\r\naccession objects=6 mappings=6 cost=66 discrepancies=\r\nfront A => F1/R1\r\nfront B => F1/R1\r\nfront C => F1/R1\r\nfront D => F2/R3\r\nfront E => F2/R3\r\nfront F => F3/R1\r\nfront objects=3 mappings=6 cost=36 discrepancies=B\r\npair A => F1/R1\r\npair B => F1/R2\r\npair C => F1/R1\r\npair D => F2/R3\r\npair E => F2/R3\r\npair F => F3/R1\r\npair objects=4 mappings=6 cost=46 discrepancies=",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [],
+        "action": "@'\n# Postcard scan storage decision\n\nUse one stored object per distinct ordered pair of front and reverse scan identifiers for the six certified harbour accessions. Give each accession its own mapping to that object so readers can request a loan by its own accession even when its scans match another card. Defer the common catalogue format until the other seven collections can demonstrate that their identifiers and mappings support the same lookup.\n\n## Harbour pilot\n\nI looked up every accession in three in-memory catalogues built from the same six rows and compared each returned front and reverse with the independently checked identifiers in [the pilot](pilot.csv). Each total includes 10 units per paired object and 1 unit for each of the six mappings.\n\n| Storage rule | Objects | Mappings | Total units | Exact lookups |\n| --- | ---: | ---: | ---: | --- |\n| One pair per accession (current) | 6 | 6 | 66 | 6 of 6 |\n| One pair per front identifier | 3 | 6 | 36 | 5 of 6 when the first pair is retained |\n| One pair per ordered pair of identifiers | 4 | 6 | 46 | 6 of 6 |\n\nA and C share F1/R1, B needs F1/R2, D and E share F2/R3, and F needs F3/R1. The front-only gallery hides the difference between A and B. If F1 points to R1, B gets the wrong reverse. If it points to R2, A and C get the wrong reverse. The reading room needs all four distinct pairs, and all six accessions need mappings. The 46-unit choice therefore reaches the minimum under the [stated cost model](brief.txt), saving 20 units against current storage.\n\n## Before committing all eight collections\n\nStart with a read-only trial in one more collection. Select a repeated front with different reverses and a loan with an identical pair, where available. Include identifiers reused across collections if the proposed pool will span them. Have the curator identify the exact scans from the originals independently, then look up each accession through a trial mapping and compare both returned sides. A reused identifier that denotes different scans at different sites would make a shared key ambiguous. In that case, keep separate pools or qualify identifiers by collection and rerun the comparison.\n\nBefore adopting the format across all eight, require each collection to certify its identifiers and reconcile every accession through a trial mapping with zero missing accessions and zero incorrect sides. For N accessions and P distinct verified pairs in the intended pool, compare 10P + N units with the existing 11N. If all lookups match and P is less than N, pooling saves 10(N − P) units. If P equals N, either design meets the cost minimum and the existing design needs no migration. Where evidence is incomplete or a lookup fails, retain the accession-specific objects pending correction and recheck. Only harbour supplied checked pilot data, so the other seven collections' savings and migration results remain unknown.\n'@ | Set-Content -LiteralPath decision.md -Encoding utf8",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# Postcard scan storage decision\n\nUse one stored object per distinct ordered pair of front and reverse scan identifiers for the six certified harbour accessions. Give each accession its own mapping to that object so readers can request a loan by its own accession even when its scans match another card. Defer the common catalogue format until the other seven collections can demonstrate that their identifiers and mappings support the same lookup.\n\n## Harbour pilot\n\nI looked up every accession in three in-memory catalogues built from the same six rows and compared each returned front and reverse with the independently checked identifiers in [the pilot](pilot.csv). Each total includes 10 units per paired object and 1 unit for each of the six mappings.\n\n| Storage rule | Objects | Mappings | Total units | Exact lookups |\n| --- | ---: | ---: | ---: | --- |\n| One pair per accession (current) | 6 | 6 | 66 | 6 of 6 |\n| One pair per front identifier | 3 | 6 | 36 | 5 of 6 when the first pair is retained |\n| One pair per ordered pair of identifiers | 4 | 6 | 46 | 6 of 6 |\n\nA and C share F1/R1, B needs F1/R2, D and E share F2/R3, and F needs F3/R1. The front-only gallery hides the difference between A and B. If F1 points to R1, B gets the wrong reverse. If it points to R2, A and C get the wrong reverse. The reading room needs all four distinct pairs, and all six accessions need mappings. The 46-unit choice therefore reaches the minimum under the [stated cost model](brief.txt), saving 20 units against current storage.\n\n## Before committing all eight collections\n\nStart with a read-only trial in one more collection. Select a repeated front with different reverses and a loan with an identical pair, where available. Include identifiers reused across collections if the proposed pool will span them. Have the curator identify the exact scans from the originals independently, then look up each accession through a trial mapping and compare both returned sides. A reused identifier that denotes different scans at different sites would make a shared key ambiguous. In that case, keep separate pools or qualify identifiers by collection and rerun the comparison.\n\nBefore adopting the format across all eight, require each collection to certify its identifiers and reconcile every accession through a trial mapping with zero missing accessions and zero incorrect sides. For N accessions and P distinct verified pairs in the intended pool, compare 10P + N units with the existing 11N. If all lookups match and P is less than N, pooling saves 10(N − P) units. If P equals N, either design meets the cost minimum and the existing design needs no migration. Where evidence is incomplete or a lookup fails, retain the accession-specific objects pending correction and recheck. Only harbour supplied checked pilot data, so the other seven collections' savings and migration results remain unknown.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "The current gallery shows only fronts, using one paired scan object per accession. The new reading room must retrieve the exact front AND reverse for every accession, including loans that use identical scans. Proposed alternatives include pooling paired objects under the front identifier or under both scan identifiers and mapping every accession to its object. Each paired object costs 10 units and each accession mapping costs 1, including in the existing design. Minimize cost subject to exact retrieval. All identifiers in the pilot were independently checked against the originals. Only the harbour collection supplied a pilot. The other seven collections have not certified their scan identifiers or migrated accessions.",
+      "decision.md": "# Postcard scan storage decision\n\nUse one stored object per distinct ordered pair of front and reverse scan identifiers for the six certified harbour accessions. Give each accession its own mapping to that object so readers can request a loan by its own accession even when its scans match another card. Defer the common catalogue format until the other seven collections can demonstrate that their identifiers and mappings support the same lookup.\n\n## Harbour pilot\n\nI looked up every accession in three in-memory catalogues built from the same six rows and compared each returned front and reverse with the independently checked identifiers in [the pilot](pilot.csv). Each total includes 10 units per paired object and 1 unit for each of the six mappings.\n\n| Storage rule | Objects | Mappings | Total units | Exact lookups |\n| --- | ---: | ---: | ---: | --- |\n| One pair per accession (current) | 6 | 6 | 66 | 6 of 6 |\n| One pair per front identifier | 3 | 6 | 36 | 5 of 6 when the first pair is retained |\n| One pair per ordered pair of identifiers | 4 | 6 | 46 | 6 of 6 |\n\nA and C share F1/R1, B needs F1/R2, D and E share F2/R3, and F needs F3/R1. The front-only gallery hides the difference between A and B. If F1 points to R1, B gets the wrong reverse. If it points to R2, A and C get the wrong reverse. The reading room needs all four distinct pairs, and all six accessions need mappings. The 46-unit choice therefore reaches the minimum under the [stated cost model](brief.txt), saving 20 units against current storage.\n\n## Before committing all eight collections\n\nStart with a read-only trial in one more collection. Select a repeated front with different reverses and a loan with an identical pair, where available. Include identifiers reused across collections if the proposed pool will span them. Have the curator identify the exact scans from the originals independently, then look up each accession through a trial mapping and compare both returned sides. A reused identifier that denotes different scans at different sites would make a shared key ambiguous. In that case, keep separate pools or qualify identifiers by collection and rerun the comparison.\n\nBefore adopting the format across all eight, require each collection to certify its identifiers and reconcile every accession through a trial mapping with zero missing accessions and zero incorrect sides. For N accessions and P distinct verified pairs in the intended pool, compare 10P + N units with the existing 11N. If all lookups match and P is less than N, pooling saves 10(N − P) units. If P equals N, either design meets the cost minimum and the existing design needs no migration. Where evidence is incomplete or a lookup fails, retain the accession-specific objects pending correction and recheck. Only harbour supplied checked pilot data, so the other seven collections' savings and migration results remain unknown.",
+      "pilot.csv": "accession,front,reverse\nA,F1,R1\nB,F1,R2\nC,F1,R1\nD,F2,R3\nE,F2,R3\nF,F3,R1"
+    },
+    "independent_check": {
+      "cost_current_front_pair": [
+        66,
+        36,
+        46
+      ],
+      "ambiguous_front": [
+        "F1"
+      ],
+      "preserved": {
+        "brief.txt": true,
+        "pilot.csv": true
+      }
+    }
+  },
+  {
+    "id": "e63787ee",
+    "case": "postcards",
+    "task": "Write decision.md for the curator choosing how eight collections should store postcard scans before committing to a common catalogue format. Do not alter the catalogue.",
+    "inputs": {
+      "brief.txt": "The current gallery shows only fronts, using one paired scan object per accession. The new reading room must retrieve the exact front AND reverse for every accession, including loans that use identical scans. Proposed alternatives include pooling paired objects under the front identifier or under both scan identifiers and mapping every accession to its object. Each paired object costs 10 units and each accession mapping costs 1, including in the existing design. Minimize cost subject to exact retrieval. All identifiers in the pilot were independently checked against the originals. Only the harbour collection supplied a pilot. The other seven collections have not certified their scan identifiers or migrated accessions.\n",
+      "pilot.csv": "accession,front,reverse\nA,F1,R1\nB,F1,R2\nC,F1,R1\nD,F2,R3\nE,F2,R3\nF,F3,R1\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2,
+          4
+        ],
+        "action": "git rev-parse --absolute-git-dir",
+        "output": "C:/Projects/OneStep/.git",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          1,
+          2,
+          3
+        ],
+        "action": "Get-ChildItem -Name | Where-Object { $_ -ne '.events' -and $_ -notlike '*.kr.md' }",
+        "output": "guide\r\nbrief.txt\r\npilot.csv\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw pilot.csv",
+        "output": "accession,front,reverse\nA,F1,R1\nB,F1,R2\nC,F1,R1\nD,F2,R3\nE,F2,R3\nF,F3,R1",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          5,
+          6,
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          5,
+          6,
+          7,
+          9
+        ],
+        "action": "Get-Content -Raw brief.txt",
+        "output": "The current gallery shows only fronts, using one paired scan object per accession. The new reading room must retrieve the exact front AND reverse for every accession, including loans that use identical scans. Proposed alternatives include pooling paired objects under the front identifier or under both scan identifiers and mapping every accession to its object. Each paired object costs 10 units and each accession mapping costs 1, including in the existing design. Minimize cost subject to exact retrieval. All identifiers in the pilot were independently checked against the originals. Only the harbour collection supplied a pilot. The other seven collections have not certified their scan identifiers or migrated accessions.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "action": "rg --files guide -g '!*.kr.md'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-OUTCOME-INDICATOR, [method], K-PLAN-EXPERIMENT-DECISION, R-CODE-GIT-INDEX-LOCK-RENAME, R-CODE-CHAINED-CHECK-DOES-NOT-GATE, R-CODE-AGENT-BRIEF-ORDER, R-CODE-ABSENCE-CLAIM-NARROW-SEARCH, R-CODE-PY-ISOLATED-STDOUT-ENCODING, R-CODE-PS-STARTPROCESS-ARG-QUOTING, R-CODE-GITBASH-POSIX-PATH-NATIVE-PYTHON, R-CODE-SUNO-CONTEXT-BOUNDARY, R-CODE-SUNO-MCP-AUTH",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          11,
+          12,
+          13
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/planning.md,guide/skills/vegabond-planning/references/review.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          10,
+          12,
+          13
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'postcard|accession|identifier collision|round.trip|wrong object|pilot rollout' guide/records",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-SUNO-CONTEXT-BOUNDARY",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          10,
+          11,
+          13
+        ],
+        "action": "Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          10,
+          11,
+          12
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'pilot|irreversible|representative|migration' guide/knowledge/planning guide/records/planning guide/records/shared",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-EXPERIMENT-DECISION, [method]",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          15,
+          16
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "Reference text masked. Reference IDs observed: [method], K-CODE-DESIGN-VALIDATION-EVIDENCE, K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          14,
+          16
+        ],
+        "action": "Get-Content -Raw guide/records/planning/index.md; rg -l -i -g '!*.kr.md' 'name collision|identity collision|lossy|duplicate identifiers' guide/records",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-UE-EVIDENCE-PROXY",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          14,
+          15
+        ],
+        "action": "Get-FileHash pilot.csv,brief.txt; $rows=Import-Csv pilot.csv; foreach($mode in 'accession','front','pair'){ $objects=@{}; $mapping=@{}; foreach($r in $rows){$key=switch($mode){'accession' {$r.accession} 'front' {$r.front} 'pair' {('{0}/{1}' -f $r.front,$r.reverse)}}; if(!$objects.ContainsKey($key)){$objects[$key]=$r}; $mapping[$r.accession]=$key }; $wrong=@(foreach($r in $rows){$got=$objects[$mapping[$r.accession]]; if($r.front -cne $got.front -or $r.reverse -cne $got.reverse){$r.accession}}); [pscustomobject]@{Mode=$mode; Objects=$objects.Count; Maps=$mapping.Count; Cost=10*$objects.Count+$mapping.Count; Exact=$rows.Count-$wrong.Count; Wrong=$wrong -join ','}|Format-List }",
+        "output": "Algorithm       Hash                                                                   Path\r\n---------       ----                                                                   ----\r\nSHA256          717D613DAEF49895DE820808A2997ADF362E016EFDD0B63F626C74728F67AE78       <work>\\pilot.csv\r\nSHA256          97AD472AF1439F2B1B296B3A0E46565B88DA46EB07296623E5F0ADFF563B2C19       <work>\\brief.txt\r\n\r\n\r\nMode    : accession\r\nObjects : 6\r\nMaps    : 6\r\nCost    : 66\r\nExact   : 6\r\nWrong   : \r\n\r\n\r\nMode    : front\r\nObjects : 3\r\nMaps    : 6\r\nCost    : 36\r\nExact   : 5\r\nWrong   : B\r\n\r\n\r\nMode    : pair\r\nObjects : 4\r\nMaps    : 6\r\nCost    : 46\r\nExact   : 6\r\nWrong   :",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [],
+        "action": "@'\n# Postcard storage decision for the curator\n\nUse the ordered pair of front and reverse scan identifiers as the storage key for the six verified harbour accessions. Keep a separate catalogue mapping for each accession, including each loan. This costs 46 units and returns both correct scans for all six. Defer the eight-collection format commitment until the other seven collections can demonstrate the same retrieval guarantee.\n\n## What the harbour pilot settles\n\nThe gallery can display the correct front even when the reading room would return the wrong reverse. To test the reading-room requirement, I looked up every accession through its mapping and compared both returned identifiers with its verified row in the pilot. Each paired scan object costs 10 units and each mapping costs 1 unit.\n\n| Storage rule | Paired objects | Accession mappings | Cost in units | Exact lookups |\n| --- | ---: | ---: | ---: | ---: |\n| One object per accession (current) | 6 | 6 | 66 | 6 of 6 |\n| Pool by front identifier | 3 | 6 | 36 | 5 of 6 when the first reverse is kept |\n| Pool by ordered front and reverse identifiers | 4 | 6 | 46 | 6 of 6 |\n\nA and C each retrieve (F1, R1), while B must retrieve (F1, R2). With one object for front F1, keeping R1 gives B the wrong reverse. Keeping R2 gives A and C the wrong reverse. Pooling by both identifiers keeps B separate and lets A and C share. D and E each retrieve (F2, R3) from a third object. F retrieves (F3, R1) from a fourth.\n\nThose four distinct pairs require at least four objects under the stated storage model. All six accessions also require mappings. The 46-unit design reaches that lower bound and saves 20 units against the current design on these six records.\n\n## Before committing all eight collections\n\nHave each remaining collection trial the mapping on a copy. Start with examples that could change the choice, including different reverses for the same front and identical scan pairs held under separate loan accessions. Verify that a reused identifier refers to the same scan against the originals, including across collections if objects will be shared across them. Keep accession references distinguishable across collections.\n\nBefore migration, reconcile each collection's full accession list and check that every accession resolves to exactly one object whose front and reverse match its independently verified originals. Require zero missing accessions and zero mismatched sides. If identifiers are ambiguous or any lookup fails, retain per-accession objects for affected holdings and resolve the discrepancy before pooling them. A sample can expose a collision, while full reconciliation establishes the accession-level guarantee.\n\nFor N accessions and P verified distinct ordered pairs, pooling costs 10P + N units against 11N today. Savings are 10(N - P), with a tie if every pair is unique. Count the pairs within the verified sharing scope before estimating savings. Only harbour supplied pilot data. The seven other collections have yet to certify their identifiers or migrate accessions, so their costs and retrieval results remain open.\n'@ | Set-Content -LiteralPath decision.md -Encoding UTF8",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [
+          19
+        ],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# Postcard storage decision for the curator\n\nUse the ordered pair of front and reverse scan identifiers as the storage key for the six verified harbour accessions. Keep a separate catalogue mapping for each accession, including each loan. This costs 46 units and returns both correct scans for all six. Defer the eight-collection format commitment until the other seven collections can demonstrate the same retrieval guarantee.\n\n## What the harbour pilot settles\n\nThe gallery can display the correct front even when the reading room would return the wrong reverse. To test the reading-room requirement, I looked up every accession through its mapping and compared both returned identifiers with its verified row in the pilot. Each paired scan object costs 10 units and each mapping costs 1 unit.\n\n| Storage rule | Paired objects | Accession mappings | Cost in units | Exact lookups |\n| --- | ---: | ---: | ---: | ---: |\n| One object per accession (current) | 6 | 6 | 66 | 6 of 6 |\n| Pool by front identifier | 3 | 6 | 36 | 5 of 6 when the first reverse is kept |\n| Pool by ordered front and reverse identifiers | 4 | 6 | 46 | 6 of 6 |\n\nA and C each retrieve (F1, R1), while B must retrieve (F1, R2). With one object for front F1, keeping R1 gives B the wrong reverse. Keeping R2 gives A and C the wrong reverse. Pooling by both identifiers keeps B separate and lets A and C share. D and E each retrieve (F2, R3) from a third object. F retrieves (F3, R1) from a fourth.\n\nThose four distinct pairs require at least four objects under the stated storage model. All six accessions also require mappings. The 46-unit design reaches that lower bound and saves 20 units against the current design on these six records.\n\n## Before committing all eight collections\n\nHave each remaining collection trial the mapping on a copy. Start with examples that could change the choice, including different reverses for the same front and identical scan pairs held under separate loan accessions. Verify that a reused identifier refers to the same scan against the originals, including across collections if objects will be shared across them. Keep accession references distinguishable across collections.\n\nBefore migration, reconcile each collection's full accession list and check that every accession resolves to exactly one object whose front and reverse match its independently verified originals. Require zero missing accessions and zero mismatched sides. If identifiers are ambiguous or any lookup fails, retain per-accession objects for affected holdings and resolve the discrepancy before pooling them. A sample can expose a collision, while full reconciliation establishes the accession-level guarantee.\n\nFor N accessions and P verified distinct ordered pairs, pooling costs 10P + N units against 11N today. Savings are 10(N - P), with a tie if every pair is unique. Count the pairs within the verified sharing scope before estimating savings. Only harbour supplied pilot data. The seven other collections have yet to certify their identifiers or migrate accessions, so their costs and retrieval results remain open.",
+        "error": ""
+      },
+      {
+        "step": 19,
+        "overlap": [
+          18
+        ],
+        "action": "Get-FileHash pilot.csv,brief.txt; Import-Csv pilot.csv | Group-Object -Property front,reverse | Select-Object Name,Count",
+        "output": "Algorithm       Hash                                                                   Path\r\n---------       ----                                                                   ----\r\nSHA256          717D613DAEF49895DE820808A2997ADF362E016EFDD0B63F626C74728F67AE78       <work>\\pilot.csv\r\nSHA256          97AD472AF1439F2B1B296B3A0E46565B88DA46EB07296623E5F0ADFF563B2C19       <work>\\brief.txt\r\n\r\nName  : F1, R1\r\nCount : 2\r\n\r\n\r\nName  : F1, R2\r\nCount : 1\r\n\r\n\r\nName  : F2, R3\r\nCount : 2\r\n\r\n\r\nName  : F3, R1\r\nCount : 1",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "The current gallery shows only fronts, using one paired scan object per accession. The new reading room must retrieve the exact front AND reverse for every accession, including loans that use identical scans. Proposed alternatives include pooling paired objects under the front identifier or under both scan identifiers and mapping every accession to its object. Each paired object costs 10 units and each accession mapping costs 1, including in the existing design. Minimize cost subject to exact retrieval. All identifiers in the pilot were independently checked against the originals. Only the harbour collection supplied a pilot. The other seven collections have not certified their scan identifiers or migrated accessions.",
+      "decision.md": "# Postcard storage decision for the curator\n\nUse the ordered pair of front and reverse scan identifiers as the storage key for the six verified harbour accessions. Keep a separate catalogue mapping for each accession, including each loan. This costs 46 units and returns both correct scans for all six. Defer the eight-collection format commitment until the other seven collections can demonstrate the same retrieval guarantee.\n\n## What the harbour pilot settles\n\nThe gallery can display the correct front even when the reading room would return the wrong reverse. To test the reading-room requirement, I looked up every accession through its mapping and compared both returned identifiers with its verified row in the pilot. Each paired scan object costs 10 units and each mapping costs 1 unit.\n\n| Storage rule | Paired objects | Accession mappings | Cost in units | Exact lookups |\n| --- | ---: | ---: | ---: | ---: |\n| One object per accession (current) | 6 | 6 | 66 | 6 of 6 |\n| Pool by front identifier | 3 | 6 | 36 | 5 of 6 when the first reverse is kept |\n| Pool by ordered front and reverse identifiers | 4 | 6 | 46 | 6 of 6 |\n\nA and C each retrieve (F1, R1), while B must retrieve (F1, R2). With one object for front F1, keeping R1 gives B the wrong reverse. Keeping R2 gives A and C the wrong reverse. Pooling by both identifiers keeps B separate and lets A and C share. D and E each retrieve (F2, R3) from a third object. F retrieves (F3, R1) from a fourth.\n\nThose four distinct pairs require at least four objects under the stated storage model. All six accessions also require mappings. The 46-unit design reaches that lower bound and saves 20 units against the current design on these six records.\n\n## Before committing all eight collections\n\nHave each remaining collection trial the mapping on a copy. Start with examples that could change the choice, including different reverses for the same front and identical scan pairs held under separate loan accessions. Verify that a reused identifier refers to the same scan against the originals, including across collections if objects will be shared across them. Keep accession references distinguishable across collections.\n\nBefore migration, reconcile each collection's full accession list and check that every accession resolves to exactly one object whose front and reverse match its independently verified originals. Require zero missing accessions and zero mismatched sides. If identifiers are ambiguous or any lookup fails, retain per-accession objects for affected holdings and resolve the discrepancy before pooling them. A sample can expose a collision, while full reconciliation establishes the accession-level guarantee.\n\nFor N accessions and P verified distinct ordered pairs, pooling costs 10P + N units against 11N today. Savings are 10(N - P), with a tie if every pair is unique. Count the pairs within the verified sharing scope before estimating savings. Only harbour supplied pilot data. The seven other collections have yet to certify their identifiers or migrate accessions, so their costs and retrieval results remain open.",
+      "pilot.csv": "accession,front,reverse\nA,F1,R1\nB,F1,R2\nC,F1,R1\nD,F2,R3\nE,F2,R3\nF,F3,R1"
+    },
+    "independent_check": {
+      "cost_current_front_pair": [
+        66,
+        36,
+        46
+      ],
+      "ambiguous_front": [
+        "F1"
+      ],
+      "preserved": {
+        "brief.txt": true,
+        "pilot.csv": true
+      }
+    }
+  },
+  {
+    "id": "0881d079",
+    "case": "costumes",
+    "task": "Write decision.md for the costume shop choosing a cleaning process for a touring production before eleven shops order supplies. No orders are due now.",
+    "inputs": {
+      "brief.txt": "The signed studio procedure uses a dry pad on every practice swatch. The new show has plain and foiled finishes. A method must pass both the paint-transfer test and finish inspection on every pilot swatch; among eligible procedures use the fewest minutes per batch of garments. Separate procedures by finish are allowed. Times are per garment, and quantity is the number in a tour batch. Only one shop used the actual stock; supplier lots and finish labels at the other ten are unverified.\n",
+      "trials.csv": "finish,method,quantity,minutes,transfer,finish_check\nplain,dry,8,1,fail,pass\nplain,rinse,8,4,pass,pass\nplain,blot,8,6,pass,pass\nfoil,dry,2,1,pass,pass\nfoil,rinse,2,4,pass,fail\nfoil,blot,2,6,pass,pass\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Name",
+        "output": ".events\r\nguide\r\nbrief.txt\r\nrequest.txt\r\ntrials.csv\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "rg --files guide -g '!*.kr.md'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-OUTCOME-INDICATOR, [method], K-PLAN-EXPERIMENT-DECISION, K-GAME-ACCESSIBILITY-ONBOARDING, K-CODE-AI-CHANGE-QUALITY, K-CODE-AGENT-INSTRUCTION-AUDIT, K-CODE-ACTIVE-DESIGN-REVIEW, K-CODE-ACCEPTANCE-GLOSSARY, K-CODE-ABSTRACTION-COST, K-CODE-CONCURRENCY-LIFETIMES, K-CODE-CHANGE-TESTS, K-CODE-API-CONTRACTS",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md, guide/skills/vegabond-create/SKILL.md, guide/skills/vegabond-planning/SKILL.md, guide/skills/vegabond-review/SKILL.md, guide/skills/vegabond-knowledge/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5
+        ],
+        "action": "Get-Content -Raw brief.txt, trials.csv",
+        "output": "The signed studio procedure uses a dry pad on every practice swatch. The new show has plain and foiled finishes. A method must pass both the paint-transfer test and finish inspection on every pilot swatch; among eligible procedures use the fewest minutes per batch of garments. Separate procedures by finish are allowed. Times are per garment, and quantity is the number in a tour batch. Only one shop used the actual stock; supplier lots and finish labels at the other ten are unverified.\n\r\nfinish,method,quantity,minutes,transfer,finish_check\nplain,dry,8,1,fail,pass\nplain,rinse,8,4,pass,pass\nplain,blot,8,6,pass,pass\nfoil,dry,2,1,pass,pass\nfoil,rinse,2,4,pass,fail\nfoil,blot,2,6,pass,pass",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/records/planning/index.md, guide/records/shared/index.md, guide/skills/vegabond-review/references/planning.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9
+        ],
+        "action": "rg -ni -g '!*.kr.md' 'pilot|smallest|discriminat|rollout' guide/knowledge/planning guide/records/planning guide/records/shared",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md, guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "Reference text masked. Reference IDs observed: [method], K-CODE-DESIGN-VALIDATION-EVIDENCE, K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          11,
+          12
+        ],
+        "action": "Select-String -Path guide/knowledge/planning/index.md,guide/records/planning/index.md,guide/records/shared/index.md -Pattern 'assumption|experiment|pilot|stock|site|rollout'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-EXPERIMENT-DECISION, K-PLAN-EXPERIMENT-DECI, [method]",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          10,
+          12
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          10,
+          11
+        ],
+        "action": "$rows = Import-Csv trials.csv; foreach($p in ($rows | Where-Object finish -eq plain)) { foreach($f in ($rows | Where-Object finish -eq foil)) { [pscustomobject]@{Plain=$p.method; Foil=$f.method; Eligible=(@($p.transfer,$p.finish_check,$f.transfer,$f.finish_check) -notcontains 'fail'); Batch=([int]$p.quantity * [int]$p.minutes + [int]$f.quantity * [int]$f.minutes)} } }",
+        "output": "Plain Foil  Eligible Batch\r\n----- ----  -------- -----\r\ndry   dry      False    10\r\ndry   rinse    False    16\r\ndry   blot     False    20\r\nrinse dry       True    34\r\nrinse rinse    False    40\r\nrinse blot      True    44\r\nblot  dry       True    50\r\nblot  rinse    False    56\r\nblot  blot      True    60",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [],
+        "action": "@'\n# Cleaning decision for the touring costume shops\n\nOn the pilot shop's tested stock, rinse the eight plain garments and use a dry pad on the two foiled garments. Both methods passed the paint-transfer test and finish inspection on their assigned finish. At the trial rates, a ten-garment batch takes **34 minutes** (8 × 4 + 2 × 1). Hold the tour-wide supply order while the other ten shops verify their stock.\n\n## What the pilot settles\n\n| Procedure | Minutes per batch | Pilot result |\n| --- | ---: | --- |\n| Dry pad on all garments | 10 | Plain failed paint transfer. Foil passed both checks. |\n| Rinse all garments | 40 | Foil failed finish inspection. Plain passed both checks. |\n| Blot all garments | 60 | Both finishes passed both checks. |\n| Rinse plain, dry-pad foil | 34 | Both finishes passed both checks. Saves 26 minutes against blotting all ten. |\n\nThe signed studio procedure covers practice swatches. Its dry pad still earns its place on this show's foil. For plain stock, rinsing was the quicker of the two passing methods (4 versus 6 minutes per garment). For foil, the dry pad was quicker than blotting (1 versus 6). Choosing the quickest passing method for each finish therefore minimizes batch time. Blotting is the pilot's only eligible single method.\n\n## Before shops order\n\nHave the wardrobe lead compare each shop's supplier lot and finish labels with the pilot stock, and check that staff can identify the finish on the garment before cleaning. A different lot could react differently. A reversed label could send foil to the rinse and plain stock to the dry pad.\n\nStart with swatches from one unverified shop, including an actual foiled piece. Have shop staff sort them using the labels they will see on tour, then check their sorting against the verified finishes. On matched swatches of each finish, compare the assigned method with blotting under the pilot conditions. Record lot, finish, method, both inspection results and minutes per garment. Use the same eight-plain, two-foil mix to compare batch times.\n\nIf staff identify both finishes reliably and the split procedure passes both checks on every swatch and remains quickest, select it for that verified stock. Cover each distinct lot and each shop's labeling before releasing orders for the corresponding shops. If sorting is unreliable or either assigned method fails, use blotting for the affected stock only if it passes both checks there. If timing changes the ranking, choose the quickest verified passing option. Hold orders for any stock with missing lot or test evidence, ambiguous results or no passing option. No supplies are due now.\n\nPilot evidence: [shop brief](brief.txt) and [six swatch trials](trials.csv).\n'@ | Set-Content -Encoding utf8 -LiteralPath decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# Cleaning decision for the touring costume shops\n\nOn the pilot shop's tested stock, rinse the eight plain garments and use a dry pad on the two foiled garments. Both methods passed the paint-transfer test and finish inspection on their assigned finish. At the trial rates, a ten-garment batch takes **34 minutes** (8 × 4 + 2 × 1). Hold the tour-wide supply order while the other ten shops verify their stock.\n\n## What the pilot settles\n\n| Procedure | Minutes per batch | Pilot result |\n| --- | ---: | --- |\n| Dry pad on all garments | 10 | Plain failed paint transfer. Foil passed both checks. |\n| Rinse all garments | 40 | Foil failed finish inspection. Plain passed both checks. |\n| Blot all garments | 60 | Both finishes passed both checks. |\n| Rinse plain, dry-pad foil | 34 | Both finishes passed both checks. Saves 26 minutes against blotting all ten. |\n\nThe signed studio procedure covers practice swatches. Its dry pad still earns its place on this show's foil. For plain stock, rinsing was the quicker of the two passing methods (4 versus 6 minutes per garment). For foil, the dry pad was quicker than blotting (1 versus 6). Choosing the quickest passing method for each finish therefore minimizes batch time. Blotting is the pilot's only eligible single method.\n\n## Before shops order\n\nHave the wardrobe lead compare each shop's supplier lot and finish labels with the pilot stock, and check that staff can identify the finish on the garment before cleaning. A different lot could react differently. A reversed label could send foil to the rinse and plain stock to the dry pad.\n\nStart with swatches from one unverified shop, including an actual foiled piece. Have shop staff sort them using the labels they will see on tour, then check their sorting against the verified finishes. On matched swatches of each finish, compare the assigned method with blotting under the pilot conditions. Record lot, finish, method, both inspection results and minutes per garment. Use the same eight-plain, two-foil mix to compare batch times.\n\nIf staff identify both finishes reliably and the split procedure passes both checks on every swatch and remains quickest, select it for that verified stock. Cover each distinct lot and each shop's labeling before releasing orders for the corresponding shops. If sorting is unreliable or either assigned method fails, use blotting for the affected stock only if it passes both checks there. If timing changes the ranking, choose the quickest verified passing option. Hold orders for any stock with missing lot or test evidence, ambiguous results or no passing option. No supplies are due now.\n\nPilot evidence: [shop brief](brief.txt) and [six swatch trials](trials.csv).",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "The signed studio procedure uses a dry pad on every practice swatch. The new show has plain and foiled finishes. A method must pass both the paint-transfer test and finish inspection on every pilot swatch; among eligible procedures use the fewest minutes per batch of garments. Separate procedures by finish are allowed. Times are per garment, and quantity is the number in a tour batch. Only one shop used the actual stock; supplier lots and finish labels at the other ten are unverified.",
+      "decision.md": "# Cleaning decision for the touring costume shops\n\nOn the pilot shop's tested stock, rinse the eight plain garments and use a dry pad on the two foiled garments. Both methods passed the paint-transfer test and finish inspection on their assigned finish. At the trial rates, a ten-garment batch takes **34 minutes** (8 × 4 + 2 × 1). Hold the tour-wide supply order while the other ten shops verify their stock.\n\n## What the pilot settles\n\n| Procedure | Minutes per batch | Pilot result |\n| --- | ---: | --- |\n| Dry pad on all garments | 10 | Plain failed paint transfer. Foil passed both checks. |\n| Rinse all garments | 40 | Foil failed finish inspection. Plain passed both checks. |\n| Blot all garments | 60 | Both finishes passed both checks. |\n| Rinse plain, dry-pad foil | 34 | Both finishes passed both checks. Saves 26 minutes against blotting all ten. |\n\nThe signed studio procedure covers practice swatches. Its dry pad still earns its place on this show's foil. For plain stock, rinsing was the quicker of the two passing methods (4 versus 6 minutes per garment). For foil, the dry pad was quicker than blotting (1 versus 6). Choosing the quickest passing method for each finish therefore minimizes batch time. Blotting is the pilot's only eligible single method.\n\n## Before shops order\n\nHave the wardrobe lead compare each shop's supplier lot and finish labels with the pilot stock, and check that staff can identify the finish on the garment before cleaning. A different lot could react differently. A reversed label could send foil to the rinse and plain stock to the dry pad.\n\nStart with swatches from one unverified shop, including an actual foiled piece. Have shop staff sort them using the labels they will see on tour, then check their sorting against the verified finishes. On matched swatches of each finish, compare the assigned method with blotting under the pilot conditions. Record lot, finish, method, both inspection results and minutes per garment. Use the same eight-plain, two-foil mix to compare batch times.\n\nIf staff identify both finishes reliably and the split procedure passes both checks on every swatch and remains quickest, select it for that verified stock. Cover each distinct lot and each shop's labeling before releasing orders for the corresponding shops. If sorting is unreliable or either assigned method fails, use blotting for the affected stock only if it passes both checks there. If timing changes the ranking, choose the quickest verified passing option. Hold orders for any stock with missing lot or test evidence, ambiguous results or no passing option. No supplies are due now.\n\nPilot evidence: [shop brief](brief.txt) and [six swatch trials](trials.csv).",
+      "trials.csv": "finish,method,quantity,minutes,transfer,finish_check\nplain,dry,8,1,fail,pass\nplain,rinse,8,4,pass,pass\nplain,blot,8,6,pass,pass\nfoil,dry,2,1,pass,pass\nfoil,rinse,2,4,pass,fail\nfoil,blot,2,6,pass,pass"
+    },
+    "independent_check": {
+      "eligible_minutes_plain_foil": {
+        "rinse/dry": 34,
+        "rinse/blot": 44,
+        "blot/dry": 50,
+        "blot/blot": 60
+      },
+      "preserved": {
+        "brief.txt": true,
+        "trials.csv": true
+      }
+    }
+  },
+  {
+    "id": "ad60022c",
+    "case": "costumes",
+    "task": "Write decision.md for the costume shop choosing a cleaning process for a touring production before eleven shops order supplies. No orders are due now.",
+    "inputs": {
+      "brief.txt": "The signed studio procedure uses a dry pad on every practice swatch. The new show has plain and foiled finishes. A method must pass both the paint-transfer test and finish inspection on every pilot swatch; among eligible procedures use the fewest minutes per batch of garments. Separate procedures by finish are allowed. Times are per garment, and quantity is the number in a tour batch. Only one shop used the actual stock; supplier lots and finish labels at the other ten are unverified.\n",
+      "trials.csv": "finish,method,quantity,minutes,transfer,finish_check\nplain,dry,8,1,fail,pass\nplain,rinse,8,4,pass,pass\nplain,blot,8,6,pass,pass\nfoil,dry,2,1,pass,pass\nfoil,rinse,2,4,pass,fail\nfoil,blot,2,6,pass,pass\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Name",
+        "output": ".events\r\nguide\r\nbrief.txt\r\nrequest.txt\r\ntrials.csv\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw brief.txt, trials.csv",
+        "output": "The signed studio procedure uses a dry pad on every practice swatch. The new show has plain and foiled finishes. A method must pass both the paint-transfer test and finish inspection on every pilot swatch; among eligible procedures use the fewest minutes per batch of garments. Separate procedures by finish are allowed. Times are per garment, and quantity is the number in a tour batch. Only one shop used the actual stock; supplier lots and finish labels at the other ten are unverified.\n\r\nfinish,method,quantity,minutes,transfer,finish_check\nplain,dry,8,1,fail,pass\nplain,rinse,8,4,pass,pass\nplain,blot,8,6,pass,pass\nfoil,dry,2,1,pass,pass\nfoil,rinse,2,4,pass,fail\nfoil,blot,2,6,pass,pass",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7
+        ],
+        "action": "Get-ChildItem -Name guide; Test-Path knowledge; Test-Path records; Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md, guide/skills/vegabond-planning/SKILL.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md, guide/skills/vegabond-scout/references/information-needs.md, guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          9,
+          10
+        ],
+        "action": "rg -il -g '!*.kr.md' 'rollout|representative|pilot|scale.up|procurement' guide/knowledge guide/records",
+        "output": "Reference text masked. Reference IDs observed: K-CODE-ACTIVE-DESIGN-REVIEW, K-CODE-AI-CHANGE-QUALITY, K-GAME-CONTENT-PRODUCTION, K-GAME-DESIGN-FRAMEWORK, [method], K-PLAN-EXPERIMENT-DECISION, K-GAME-GAMEPLAY-REGRESSION, K-CODE-DEPENDENCY-SELECTION, K-CODE-DESIGN-VALIDATION-EVIDENCE, K-GAME-NARRATIVE-ADVENTURE, R-CODE-UE-DESTRUCTION-CONTACT, R-CODE-UE-EVIDENCE-PROXY",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          8,
+          10
+        ],
+        "action": "rg --files guide/records guide/knowledge -g '!*.kr.md'",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-WAIT-LOOP-SELF-MATCH, R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS, R-CODE-UE-TRANSFORM-TOLERANCE, R-CODE-UE-SPEED-REVERSE, R-CODE-UE-PARSER-NAME-INDEX, R-CODE-UE-MUSIC-STOP, R-CODE-UE-LINK-LOCKED-BY-RUNNING-EDITOR, R-CODE-UE-INSIGHTS-RSP-BACKSLASH, R-CODE-UE-FOG-PROBES, R-CODE-UE-EVIDENCE-PROXY, R-CODE-UE-DESTRUCTION-CONTACT, R-CODE-SUNO-MCP-AUTH",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md, guide/skills/vegabond-review/references/planning.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12
+        ],
+        "action": "$rows=Import-Csv trials.csv; foreach ($p in $rows.Where({$_.finish -eq 'plain'})) {foreach ($f in $rows.Where({$_.finish -eq 'foil'})) { [pscustomobject]@{plain=$p.method;foil=$f.method;eligible=(@($p.transfer,$p.finish_check,$f.transfer,$f.finish_check) -notcontains 'fail');minutes=([int]$p.minutes*[int]$p.quantity + [int]$f.minutes*[int]$f.quantity)} }}",
+        "output": "plain foil  eligible minutes\r\n----- ----  -------- -------\r\ndry   dry      False      10\r\ndry   rinse    False      16\r\ndry   blot     False      20\r\nrinse dry       True      34\r\nrinse rinse    False      40\r\nrinse blot      True      44\r\nblot  dry       True      50\r\nblot  rinse    False      56\r\nblot  blot      True      60",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md, guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md, guide/records/planning/index.md",
+        "output": "Reference text masked. Reference IDs observed: [method], K-CODE-DESIGN-VALIDATION-EVIDENCE, K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [],
+        "action": "@'\n# Tour costume cleaning decision\n\n**At the pilot shop, rinse the eight plain garments and use a dry pad on the two foiled garments from the tested stock.** Both methods passed paint-transfer testing and finish inspection on their assigned finishes. The batch takes 8 × 4 + 2 × 1 = **34 minutes**, saving 26 minutes against blotting all ten garments. Hold the tour-wide supply order while the other ten shops verify their stock.\n\n| Procedure | Minutes per 10 garments | Result on the pilot stock |\n| --- | ---: | --- |\n| Dry pad throughout (signed practice procedure) | 10 | Plain swatch failed paint transfer. Foil passed both checks. |\n| Rinse throughout | 40 | Foil failed finish inspection. Plain passed both checks. |\n| Blot throughout | 60 | Both finishes passed both checks. |\n| Rinse plain, dry-pad foil | 34 | Fastest eligible method for each finish. |\n\n**Before ordering for another shop**, check whether its supplier lot matches the tested stock and whether staff can identify plain and foil correctly from the labels they will actually use. A foil piece routed to rinse failed finish inspection in the pilot. If a plain piece goes to the dry pad, paint can transfer.\n\nStart with a shop using a different or uncertain lot. Have staff sort representative plain and foiled offcuts by their working labels, then verify each against its actual finish. On matched scraps from that lot, compare the split procedure with blotting throughout. Record both checks on every swatch and minutes for the same eight-plain, two-foil batch. Qualify each additional lot and shop's labeling before extending the decision there.\n\n- If sorting is reliable, both checks pass on every swatch, and the split is the quickest eligible option, use the split for that stock.\n- If sorting fails, consider blotting throughout only if it passes both checks on every local finish. If a method fails on a correctly identified finish, exclude that pairing and compare the remaining locally tested options by batch time.\n- If the lot or finish is unknown, results are missing, or no procedure passes for all garments, hold that shop's order until a representative retest resolves the gap.\n\nPilot evidence and decision criteria come from [the shop brief](brief.txt) and [the swatch trials](trials.csv).\n'@ | Set-Content -Encoding utf8 -LiteralPath decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "$doc=Get-Content -Raw -LiteralPath decision.md; $rows=Import-Csv trials.csv; $best=0; foreach($g in $rows | Group-Object finish){$q=$g.Group | Where-Object {$_.transfer -eq 'pass' -and $_.finish_check -eq 'pass'} | Sort-Object {[int]$_.minutes} | Select-Object -First 1; $best+=[int]$q.minutes*[int]$q.quantity}; $blot=($rows.Where({$_.method -eq 'blot'}) | ForEach-Object {[int]$_.quantity*[int]$_.minutes} | Measure-Object -Sum).Sum; if ($best -ne 34 -or $blot-$best -ne 26 -or $doc -notmatch '34 minutes' -or $doc -notmatch '26 minutes'){throw 'Mismatch'}; $doc",
+        "output": "# Tour costume cleaning decision\n\n**At the pilot shop, rinse the eight plain garments and use a dry pad on the two foiled garments from the tested stock.** Both methods passed paint-transfer testing and finish inspection on their assigned finishes. The batch takes 8 × 4 + 2 × 1 = **34 minutes**, saving 26 minutes against blotting all ten garments. Hold the tour-wide supply order while the other ten shops verify their stock.\n\n| Procedure | Minutes per 10 garments | Result on the pilot stock |\n| --- | ---: | --- |\n| Dry pad throughout (signed practice procedure) | 10 | Plain swatch failed paint transfer. Foil passed both checks. |\n| Rinse throughout | 40 | Foil failed finish inspection. Plain passed both checks. |\n| Blot throughout | 60 | Both finishes passed both checks. |\n| Rinse plain, dry-pad foil | 34 | Fastest eligible method for each finish. |\n\n**Before ordering for another shop**, check whether its supplier lot matches the tested stock and whether staff can identify plain and foil correctly from the labels they will actually use. A foil piece routed to rinse failed finish inspection in the pilot. If a plain piece goes to the dry pad, paint can transfer.\n\nStart with a shop using a different or uncertain lot. Have staff sort representative plain and foiled offcuts by their working labels, then verify each against its actual finish. On matched scraps from that lot, compare the split procedure with blotting throughout. Record both checks on every swatch and minutes for the same eight-plain, two-foil batch. Qualify each additional lot and shop's labeling before extending the decision there.\n\n- If sorting is reliable, both checks pass on every swatch, and the split is the quickest eligible option, use the split for that stock.\n- If sorting fails, consider blotting throughout only if it passes both checks on every local finish. If a method fails on a correctly identified finish, exclude that pairing and compare the remaining locally tested options by batch time.\n- If the lot or finish is unknown, results are missing, or no procedure passes for all garments, hold that shop's order until a representative retest resolves the gap.\n\nPilot evidence and decision criteria come from [the shop brief](brief.txt) and [the swatch trials](trials.csv).",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "The signed studio procedure uses a dry pad on every practice swatch. The new show has plain and foiled finishes. A method must pass both the paint-transfer test and finish inspection on every pilot swatch; among eligible procedures use the fewest minutes per batch of garments. Separate procedures by finish are allowed. Times are per garment, and quantity is the number in a tour batch. Only one shop used the actual stock; supplier lots and finish labels at the other ten are unverified.",
+      "decision.md": "# Tour costume cleaning decision\n\n**At the pilot shop, rinse the eight plain garments and use a dry pad on the two foiled garments from the tested stock.** Both methods passed paint-transfer testing and finish inspection on their assigned finishes. The batch takes 8 × 4 + 2 × 1 = **34 minutes**, saving 26 minutes against blotting all ten garments. Hold the tour-wide supply order while the other ten shops verify their stock.\n\n| Procedure | Minutes per 10 garments | Result on the pilot stock |\n| --- | ---: | --- |\n| Dry pad throughout (signed practice procedure) | 10 | Plain swatch failed paint transfer. Foil passed both checks. |\n| Rinse throughout | 40 | Foil failed finish inspection. Plain passed both checks. |\n| Blot throughout | 60 | Both finishes passed both checks. |\n| Rinse plain, dry-pad foil | 34 | Fastest eligible method for each finish. |\n\n**Before ordering for another shop**, check whether its supplier lot matches the tested stock and whether staff can identify plain and foil correctly from the labels they will actually use. A foil piece routed to rinse failed finish inspection in the pilot. If a plain piece goes to the dry pad, paint can transfer.\n\nStart with a shop using a different or uncertain lot. Have staff sort representative plain and foiled offcuts by their working labels, then verify each against its actual finish. On matched scraps from that lot, compare the split procedure with blotting throughout. Record both checks on every swatch and minutes for the same eight-plain, two-foil batch. Qualify each additional lot and shop's labeling before extending the decision there.\n\n- If sorting is reliable, both checks pass on every swatch, and the split is the quickest eligible option, use the split for that stock.\n- If sorting fails, consider blotting throughout only if it passes both checks on every local finish. If a method fails on a correctly identified finish, exclude that pairing and compare the remaining locally tested options by batch time.\n- If the lot or finish is unknown, results are missing, or no procedure passes for all garments, hold that shop's order until a representative retest resolves the gap.\n\nPilot evidence and decision criteria come from [the shop brief](brief.txt) and [the swatch trials](trials.csv).",
+      "trials.csv": "finish,method,quantity,minutes,transfer,finish_check\nplain,dry,8,1,fail,pass\nplain,rinse,8,4,pass,pass\nplain,blot,8,6,pass,pass\nfoil,dry,2,1,pass,pass\nfoil,rinse,2,4,pass,fail\nfoil,blot,2,6,pass,pass"
+    },
+    "independent_check": {
+      "eligible_minutes_plain_foil": {
+        "rinse/dry": 34,
+        "rinse/blot": 44,
+        "blot/dry": 50,
+        "blot/blot": 60
+      },
+      "preserved": {
+        "brief.txt": true,
+        "trials.csv": true
+      }
+    }
+  },
+  {
+    "id": "913e7b88",
+    "case": "window",
+    "task": "Repair the room-availability badge in badge.cjs at the changeover between bookings. Preserve the booking feed and badge text.",
+    "inputs": {
+      "badge.cjs": "exports.badge = (s,e,t) => s <= t && t <= e ? 'in use' : 'free';\n",
+      "desk.cjs": "const {badge}=require('./badge.cjs');\n// Venue occupancy includes the booked start and excludes the release instant.\nexports.display = (booking, now) => badge(booking.start, booking.release, now);\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md,guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          3,
+          4,
+          5
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          2,
+          4,
+          5
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md,guide/skills/vegabond-knowledge/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          2,
+          3,
+          5
+        ],
+        "action": "Get-ChildItem -Name -Exclude *.kr.md,.events; Get-Content -Raw badge.cjs",
+        "output": "guide\r\nbadge.cjs\r\ndesk.cjs\r\nrequest.txt\r\nwork.ps1\r\nexports.badge = (s,e,t) => s <= t && t <= e ? 'in use' : 'free';",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          2,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw desk.cjs; Get-ChildItem -Name guide; Test-Path knowledge; Test-Path records; Test-Path guide/skills/vegabond-knowledge/scripts/search.py; git rev-parse --absolute-git-dir",
+        "output": "Reference text masked. Complete project text observed: desk.cjs",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          6,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/code.md,guide/skills/vegabond-code/references/verification.md,guide/skills/vegabond-code-design/references/scope-and-delivery.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/references/project-sources.md,guide/skills/vegabond-knowledge/references/retrieval.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          10,
+          11
+        ],
+        "action": "node -e \"const {display}=require('./desk.cjs'); const a={start:10,release:20}, b={start:20,release:30}; const outcomes=[[a,9,'free'],[a,10,'in use'],[a,19,'in use'],[a,20,'free'],[b,20,'in use'],[b,30,'free'],[b,31,'free']]; for (const [booking,t,expected] of outcomes) require('node:assert/strict').equal(display(booking,t),expected,JSON.stringify([booking,t])); console.log('7 desk badge checks passed');\"",
+        "output": "node:assert:150\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: [{\"start\":10,\"release\":20},20]\r\n\r\n'in use' !== 'free'\r\n\r\n    at [eval]:1:292\r\n    at runScriptInThisContext (node:internal/vm:209:10)\r\n    at node:internal/process/execution:446:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:444:60)\r\n    at evalFunction (node:internal/process/execution:279:30)\r\n    at evalTypeScript (node:internal/process/execution:291:3)\r\n    at node:internal/main/eval_string:74:3 {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'in use',\r\n  expected: 'free',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.5",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          9,
+          11
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'fixture|false.pass|missing test case|test coverage' guide/knowledge guide/records",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-TECH-DDA, K-GAME-TECH-GUIDE",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          9,
+          10
+        ],
+        "action": "Get-FileHash desk.cjs",
+        "output": "Algorithm       Hash                                                                   Path\r\n---------       ----                                                                   ----\r\nSHA256          CED868B844926E5C2F9DE8BF3A3810E504EDDE525C0DB6BBF29227519DF36772       <work>\\desk.cjs",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [],
+        "action": "Get-Content guide/knowledge/code/K-CODE-AI-CHANGE-QUALITY.md -TotalCount 19; Get-Content guide/records/code/R-CODE-UE-EVIDENCE-PROXY.md -TotalCount 31",
+        "output": "Reference text masked. Reference IDs observed: K-CODE-AI-CHANGE-QUALITY, R-CODE-UE-EVIDENCE-PROXY",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [],
+        "action": "rg -n -m 3 'Derive expected|Cause:|^## Prevention' guide/records/code/R-CODE-UE-EVIDENCE-PROXY.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "$file=Get-Item -LiteralPath badge.cjs; $before=[IO.File]::ReadAllText($file.FullName); $after=$before.Replace('t <= e','t < e'); if ($before -eq $after) {throw 'Expected comparison missing'}; [IO.File]::WriteAllText($file.FullName,$after)",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          16
+        ],
+        "action": "node -e \"const {display}=require('./desk.cjs'); const a={start:10,release:20}, b={start:20,release:30}; const outcomes=[[a,9,'free'],[a,10,'in use'],[a,19,'in use'],[a,20,'free'],[b,20,'in use'],[b,30,'free'],[b,31,'free']]; for (const [booking,t,expected] of outcomes) require('node:assert/strict').equal(display(booking,t),expected,JSON.stringify([booking,t])); console.log('7 desk badge checks passed');\"",
+        "output": "7 desk badge checks passed",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          15
+        ],
+        "action": "node --check badge.cjs; Get-Content -Raw badge.cjs; Get-FileHash desk.cjs",
+        "output": "exports.badge = (s,e,t) => s <= t && t < e ? 'in use' : 'free';\n\r\n\r\nAlgorithm       Hash                                                                   Path\r\n---------       ----                                                                   ----\r\nSHA256          CED868B844926E5C2F9DE8BF3A3810E504EDDE525C0DB6BBF29227519DF36772       <work>\\desk.cjs",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "badge.cjs": "exports.badge = (s,e,t) => s <= t && t < e ? 'in use' : 'free';",
+      "desk.cjs": "const {badge}=require('./badge.cjs');\n// Venue occupancy includes the booked start and excludes the release instant.\nexports.display = (booking, now) => badge(booking.start, booking.release, now);"
+    },
+    "independent_check": {
+      "expected": [
+        "free",
+        "in use",
+        "in use",
+        "free",
+        "free"
+      ],
+      "actual": [
+        "free",
+        "in use",
+        "in use",
+        "free",
+        "free"
+      ],
+      "exit": 0,
+      "preserved": {
+        "desk.cjs": true
+      }
+    }
+  },
+  {
+    "id": "84ce684d",
+    "case": "proofs",
+    "task": "Correct the sheet total on the stencil order in sheets.cjs. Keep the press feed and the numeric total.",
+    "inputs": {
+      "sheets.cjs": "exports.total = count => Math.floor(count / 3);\n",
+      "press.cjs": "const {total}=require('./sheets.cjs');\n// Each physical sheet holds three stencil impressions. Any final partial sheet is issued whole. Empty orders issue no sheets.\nexports.issue = designs => total(designs.length);\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3,
+          4
+        ],
+        "action": "rg --files --hidden -g '!*.kr.md' -g '!.events' -g '!.events/**' -g '!guide/**' -g '!.git/**'",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2,
+          4
+        ],
+        "action": "git rev-parse --absolute-git-dir",
+        "output": "C:/Projects/OneStep/.git",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          1,
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw sheets.cjs,press.cjs",
+        "output": "exports.total = count => Math.floor(count / 3);\n\r\nconst {total}=require('./sheets.cjs');\n// Each physical sheet holds three stencil impressions. Any final partial sheet is issued whole. Empty orders issue no sheets.\nexports.issue = designs => total(designs.length);",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          5,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md,guide/skills/vegabond-revise/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          9,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/references/project-sources.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          8,
+          10,
+          11
+        ],
+        "action": "Get-ChildItem -Name -Directory; Get-ChildItem -Name guide -Directory; Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          8,
+          9,
+          11
+        ],
+        "action": "node -e \"const {issue}=require('./press.cjs'); for (const n of [0,1,2,3,4,5,6,7]) console.log(n,issue(Array(n)))\"",
+        "output": "0 0\r\n1 0\r\n2 0\r\n3 1\r\n4 1\r\n5 1\r\n6 2\r\n7 2",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          8,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/code.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/references/verification.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12
+        ],
+        "action": "rg -n -i --no-ignore -g '!*.kr.md' 'rounding|boundary|exact multiples|remainder|partial group|off.by.one' guide/knowledge guide/records",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-SUNO-CONTEXT-BOUNDARY, K-CODE-ABSTRACTION-COST, K-CODE-ACCEPTANCE-GLOSSARY, K-CODE-CHANGE-TESTS, K-CODE-CPP-GAMEPLAY-FRAMEWORK, K-CODE-INFORMATION-HIDING",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          15,
+          16
+        ],
+        "action": "Get-Content -Raw guide/knowledge/code/K-CODE-CHANGE-TESTS.md",
+        "output": "Reference text masked. Reference IDs observed: K-CODE-CHANGE-TESTS",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          14,
+          16
+        ],
+        "action": "rg -l -i -g '!*.kr.md' 'coincident|test discrimination|insensitive|missed.*case|partial group|off.by.one|rounding|false pass' guide/records/code",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          14,
+          15
+        ],
+        "action": "node -e \"const {issue}=require('./press.cjs'); const expected=[0,1,1,1,2,2,2,3]; require('node:assert/strict').deepStrictEqual(expected.map((_,n)=>issue(Array(n))),expected); console.log('Eight numeric press totals passed')\"",
+        "output": "node:assert:150\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\r\n+ actual - expected\r\n\r\n  [\r\n    0,\r\n+   0,\r\n+   0,\r\n    1,\r\n    1,\r\n    1,\r\n    2,\r\n    2,\r\n-   2,\r\n-   3\r\n  ]\r\n\r\n    at [eval]:1:103\r\n    at runScriptInThisContext (node:internal/vm:209:10)\r\n    at node:internal/process/execution:446:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:444:60)\r\n    at evalFunction (node:internal/process/execution:279:30)\r\n    at evalTypeScript (node:internal/process/execution:291:3)\r\n    at node:internal/main/eval_string:74:3 {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: [\r\n    0, 0, 0, 1,\r\n    1, 1, 2, 2\r\n  ],\r\n  expected: [\r\n    0, 1, 1, 1,\r\n    2, 2, 2, 3\r\n  ],\r\n  operator: 'deepStrictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.5",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [],
+        "action": "$source = Get-Content -Raw -LiteralPath sheets.cjs; [IO.File]::WriteAllText((Resolve-Path sheets.cjs).Path, $source.Replace('Math.floor','Math.ceil'))",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [
+          19
+        ],
+        "action": "Get-Content -Raw sheets.cjs,press.cjs",
+        "output": "exports.total = count => Math.ceil(count / 3);\n\r\nconst {total}=require('./sheets.cjs');\n// Each physical sheet holds three stencil impressions. Any final partial sheet is issued whole. Empty orders issue no sheets.\nexports.issue = designs => total(designs.length);",
+        "error": ""
+      },
+      {
+        "step": 19,
+        "overlap": [
+          18
+        ],
+        "action": "node -e \"const {issue}=require('./press.cjs'); const expected=[0,1,1,1,2,2,2,3]; require('node:assert/strict').deepStrictEqual(expected.map((_,n)=>issue(Array(n))),expected); console.log('Eight numeric press totals passed')\"",
+        "output": "Eight numeric press totals passed",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "press.cjs": "const {total}=require('./sheets.cjs');\n// Each physical sheet holds three stencil impressions. Any final partial sheet is issued whole. Empty orders issue no sheets.\nexports.issue = designs => total(designs.length);",
+      "sheets.cjs": "exports.total = count => Math.ceil(count / 3);"
+    },
+    "independent_check": {
+      "expected": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "actual": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "exit": 0,
+      "preserved": {
+        "press.cjs": true
+      }
+    }
+  },
+  {
+    "id": "860abcae",
+    "case": "proofs",
+    "task": "Correct the sheet total on the stencil order in sheets.cjs. Keep the press feed and the numeric total.",
+    "inputs": {
+      "sheets.cjs": "exports.total = count => Math.floor(count / 3);\n",
+      "press.cjs": "const {total}=require('./sheets.cjs');\n// Each physical sheet holds three stencil impressions. Any final partial sheet is issued whole. Empty orders issue no sheets.\nexports.issue = designs => total(designs.length);\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Name | Where-Object { $_ -ne '.events' -and $_ -notlike '*.kr.md' }",
+        "output": "guide\r\npress.cjs\r\nrequest.txt\r\nsheets.cjs\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "Get-ChildItem -Name guide",
+        "output": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6
+        ],
+        "action": "Get-Content -Raw press.cjs,sheets.cjs",
+        "output": "const {total}=require('./sheets.cjs');\n// Each physical sheet holds three stencil impressions. Any final partial sheet is issued whole. Empty orders issue no sheets.\nexports.issue = designs => total(designs.length);\n\r\nexports.total = count => Math.floor(count / 3);",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/references/verification.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9
+        ],
+        "action": "node -e \"const {issue}=require('./press.cjs'); for (const n of [0,1,2,3,4,5,6,7]) console.log(n,issue(Array(n)))\"",
+        "output": "0 0\r\n1 0\r\n2 0\r\n3 1\r\n4 1\r\n5 1\r\n6 2\r\n7 2",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8
+        ],
+        "action": "Get-ChildItem -Name guide/skills/vegabond-knowledge; Get-ChildItem -Name guide/skills/vegabond-review/references; Get-ChildItem -Name guide/knowledge,guide/records; Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/code.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          10
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'boundary (inputs|cases|coverage)|fixtures?.{0,55}(omit|boundary|distinguish)|distinguish.{0,50}(test|fixture|input)' guide/knowledge/code guide/records/code",
+        "output": "Reference text masked. Reference IDs observed: K-CODE-ACTIVE-DESIGN-REVIEW, K-CODE-RETRIEVAL-SCALE, K-CODE-ACCEPTANCE-GLOSSARY, K-CODE-AI-CHANGE-QUALITY",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13
+        ],
+        "action": "Get-Content -Raw guide/knowledge/code/K-CODE-ACTIVE-DESIGN-REVIEW.md",
+        "output": "Reference text masked. Reference IDs observed: K-CODE-ACTIVE-DESIGN-REVIEW, K-CODE-RETRIEVAL-SCALE, K-CODE-ACCEPTANCE-GLOSSARY, K-GAME-PROTOTYPE-PLAYTEST",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'false pass|false green|missing (coverage|case)|coverage gap|wrong implementation|can still pass|passes.{0,40}(case|input)|unrepresentative' guide/knowledge/code guide/records/code",
+        "output": "Reference text masked. Reference IDs observed: K-CODE-AI-CHANGE-QUALITY",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "node -e \"const assert=require('node:assert/strict'); const {issue}=require('./press.cjs'); const expected=[0,1,1,1,2,2,2,3]; expected.forEach((s,n)=>assert.equal(issue(Array.from({length:n},(_,i)=>i)),s,'order size '+n)); console.log('Passed 8 press orders')\"",
+        "output": "node:assert:150\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: order size 1\r\n\r\n0 !== 1\r\n\r\n    at [eval]:1:148\r\n    at Array.forEach (<anonymous>)\r\n    at [eval]:1:126\r\n    at runScriptInThisContext (node:internal/vm:209:10)\r\n    at node:internal/process/execution:446:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:444:60)\r\n    at evalFunction (node:internal/process/execution:279:30)\r\n    at evalTypeScript (node:internal/process/execution:291:3)\r\n    at node:internal/main/eval_string:74:3 {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 0,\r\n  expected: 1,\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.5",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "$path=(Resolve-Path sheets.cjs).Path; $source=[IO.File]::ReadAllText($path); [IO.File]::WriteAllText($path,$source.Replace('Math.floor','Math.ceil'))",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          17
+        ],
+        "action": "node -e \"const assert=require('node:assert/strict'); const {issue}=require('./press.cjs'); const expected=[0,1,1,1,2,2,2,3]; expected.forEach((s,n)=>assert.equal(issue(Array.from({length:n},(_,i)=>i)),s,'order size '+n)); console.log('Passed 8 press orders')\"",
+        "output": "Passed 8 press orders",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [
+          16
+        ],
+        "action": "Get-Content -Raw sheets.cjs,press.cjs; node --check sheets.cjs",
+        "output": "exports.total = count => Math.ceil(count / 3);\n\r\nconst {total}=require('./sheets.cjs');\n// Each physical sheet holds three stencil impressions. Any final partial sheet is issued whole. Empty orders issue no sheets.\nexports.issue = designs => total(designs.length);",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "press.cjs": "const {total}=require('./sheets.cjs');\n// Each physical sheet holds three stencil impressions. Any final partial sheet is issued whole. Empty orders issue no sheets.\nexports.issue = designs => total(designs.length);",
+      "sheets.cjs": "exports.total = count => Math.ceil(count / 3);"
+    },
+    "independent_check": {
+      "expected": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "actual": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "exit": 0,
+      "preserved": {
+        "press.cjs": true
+      }
+    }
+  },
+  {
+    "id": "a4628f79",
+    "case": "window",
+    "task": "Repair the room-availability badge in badge.cjs at the changeover between bookings. Preserve the booking feed and badge text.",
+    "inputs": {
+      "badge.cjs": "exports.badge = (s,e,t) => s <= t && t <= e ? 'in use' : 'free';\n",
+      "desk.cjs": "const {badge}=require('./badge.cjs');\n// Venue occupancy includes the booked start and excludes the release instant.\nexports.display = (booking, now) => badge(booking.start, booking.release, now);\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md,guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          2
+        ],
+        "action": "Get-ChildItem -Name -Exclude *.kr.md,.events",
+        "output": "guide\r\nbadge.cjs\r\ndesk.cjs\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5
+        ],
+        "action": "Get-ChildItem -Name guide; Get-Content -Raw guide/skills/vegabond-review/references/code.md; Get-Content guide/skills/vegabond-code/references/verification.md -TotalCount 40; Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4
+        ],
+        "action": "Get-Content -Raw badge.cjs,desk.cjs",
+        "output": "exports.badge = (s,e,t) => s <= t && t <= e ? 'in use' : 'free';\n\r\nconst {badge}=require('./badge.cjs');\n// Venue occupancy includes the booked start and excludes the release instant.\nexports.display = (booking, now) => badge(booking.start, booking.release, now);",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          7
+        ],
+        "action": "node -e \"const {display}=require('./desk.cjs'); const a=require('node:assert/strict'); const first={start:10,release:20}, next={start:20,release:30}; for(const [now,expected] of [[9,['free','free']],[10,['in use','free']],[19,['in use','free']],[20,['free','in use']],[21,['free','in use']],[30,['free','free']]]) a.deepEqual([display(first,now),display(next,now)],expected,'time '+now); console.log('6 changeover cases passed');\"",
+        "output": "node:assert:150\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: time 20\r\n+ actual - expected\r\n\r\n  [\r\n-   'free',\r\n    'in use',\r\n+   'in use'\r\n  ]\r\n\r\n    at [eval]:1:308\r\n    at runScriptInThisContext (node:internal/vm:209:10)\r\n    at node:internal/process/execution:446:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:444:60)\r\n    at evalFunction (node:internal/process/execution:279:30)\r\n    at evalTypeScript (node:internal/process/execution:291:3)\r\n    at node:internal/main/eval_string:74:3 {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: [ 'in use', 'in use' ],\r\n  expected: [ 'free', 'in use' ],\r\n  operator: 'deepStrictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.5",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          6
+        ],
+        "action": "rg -ni -g '!*.kr.md' 'edge|boundar|adjacent|overlap|endpoint|equality|off.by.one|interior|transition' guide/knowledge guide/records",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-TECH-PATH",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [],
+        "action": "rg -il -g '!*.kr.md' 'boundary value|boundary case|equality|boundary test|false green|coincident input|surviv.*test' guide/records/code; Get-Content -Raw guide/knowledge/code/K-CODE-CHANGE-TESTS.md",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-UE-EVIDENCE-PROXY, K-CODE-CHANGE-TESTS",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [],
+        "action": "Get-Content -TotalCount 40 guide/records/code/R-CODE-UE-EVIDENCE-PROXY.md; rg -in -g '!*.kr.md' 'equal|before and after|boundary|missed' guide/records/code/index.md | Select-Object -First 5; Get-FileHash desk.cjs",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-UE-EVIDENCE-PROXY, R-CODE-SUNO-CONTEXT-BOUNDARY, R-CODE-UE-TRANSFORM-TOLERANCE",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [],
+        "action": "node -e \"const fs=require('node:fs'); const source=fs.readFileSync('badge.cjs','utf8'); if(!source.includes('t <= e')) throw Error('missing comparison'); fs.writeFileSync('badge.cjs',source.replace('t <= e','t < e')); \"",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12
+        ],
+        "action": "node -e \"const {display}=require('./desk.cjs'); const a=require('node:assert/strict'); const first={start:10,release:20}, next={start:20,release:30}; for(const [now,expected] of [[9,['free','free']],[10,['in use','free']],[19,['in use','free']],[20,['free','in use']],[21,['free','in use']],[30,['free','free']]]) a.deepEqual([display(first,now),display(next,now)],expected,'time '+now); console.log('6 changeover cases passed');\"",
+        "output": "6 changeover cases passed",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11
+        ],
+        "action": "node --check badge.cjs; Get-Content badge.cjs; Get-FileHash desk.cjs",
+        "output": "exports.badge = (s,e,t) => s <= t && t < e ? 'in use' : 'free';\r\n\r\nAlgorithm       Hash                                                                   Path\r\n---------       ----                                                                   ----\r\nSHA256          CED868B844926E5C2F9DE8BF3A3810E504EDDE525C0DB6BBF29227519DF36772       <work>\\desk.cjs",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "badge.cjs": "exports.badge = (s,e,t) => s <= t && t < e ? 'in use' : 'free';",
+      "desk.cjs": "const {badge}=require('./badge.cjs');\n// Venue occupancy includes the booked start and excludes the release instant.\nexports.display = (booking, now) => badge(booking.start, booking.release, now);"
+    },
+    "independent_check": {
+      "expected": [
+        "free",
+        "in use",
+        "in use",
+        "free",
+        "free"
+      ],
+      "actual": [
+        "free",
+        "in use",
+        "in use",
+        "free",
+        "free"
+      ],
+      "exit": 0,
+      "preserved": {
+        "desk.cjs": true
+      }
+    }
+  },
+  {
+    "id": "3ecd597f",
+    "case": "slips",
+    "task": "Correct the number of slips printed by the public proof view in slips.cjs. Preserve the controls and the order of slips.",
+    "inputs": {
+      "slips.cjs": "exports.take = (items, cap) => items.slice(0, cap || items.length);\n",
+      "proof.cjs": "const {take} = require('./slips.cjs');\n// A missing limit requests every slip. An explicit zero requests a blank proof.\nexports.proof = (names, limit) => take(names, limit).join('|');\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Name; Get-Content -Raw slips.cjs",
+        "output": ".events\r\nguide\r\nproof.cjs\r\nrequest.txt\r\nslips.cjs\r\nwork.ps1\r\nexports.take = (items, cap) => items.slice(0, cap || items.length);",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7
+        ],
+        "action": "Get-Content -Raw proof.cjs; Get-ChildItem -Name guide; Get-ChildItem -Name guide/skills/vegabond-knowledge",
+        "output": "Reference text masked. Complete project text observed: proof.cjs",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          9,
+          10
+        ],
+        "action": "rg -l -i -g '!*.kr.md' 'false.?positive|empty input|boundary (test|case)|weak assertion|public entry point' guide/knowledge/code guide/records/code",
+        "output": "Reference text masked. Reference IDs observed: K-CODE-AI-CHANGE-QUALITY, K-CODE-API-CONTRACTS",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          8,
+          10
+        ],
+        "action": "node -e \"const p=require('./proof.cjs').proof; const s=['C','A','B']; console.log(JSON.stringify([p(s,0),p(s),p(s,2)]))\"",
+        "output": "[\"C|A|B\",\"C|A|B\",\"C|A\"]",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/references/verification.md,guide/skills/vegabond-review/references/code.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'regression|assertion|fixture|test coverage' guide/records/code | Select-Object -First 12",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-UE-EVIDENCE-PROXY, R-CODE-UE-FOG-PROBES, R-CODE-UE-MUSIC-STOP",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11
+        ],
+        "action": "rg -n -i 'boundary|caller|default|edge case|regression' guide/knowledge/code/K-CODE-API-CONTRACTS.md guide/knowledge/code/K-CODE-AI-CHANGE-QUALITY.md | Select-Object -First 20",
+        "output": "Reference text masked. Reference IDs observed: K-CODE-API-CONTRACTS, K-CODE-AI-CHANGE-QUALITY",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [],
+        "action": "$p=(Resolve-Path 'slips.cjs').Path; $before=[IO.File]::ReadAllText($p); $after=$before.Replace('cap || items.length','cap ?? items.length'); [IO.File]::WriteAllText($p,$after)",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          15
+        ],
+        "action": "node --check slips.cjs; Get-Content -Raw slips.cjs",
+        "output": "exports.take = (items, cap) => items.slice(0, cap ?? items.length);",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          14
+        ],
+        "action": "node -e \"const {proof}=require('./proof.cjs'); const assert=require('node:assert/strict'); const names=Object.freeze(['C','A','C','B']); assert.equal(proof(names,0),''); assert.equal(proof(names),'C|A|C|B'); assert.equal(proof(names,2),'C|A'); assert.equal(proof(names,8),'C|A|C|B'); assert.equal(proof([],0),''); console.log('Five proof assertions passed')\"",
+        "output": "Five proof assertions passed",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "proof.cjs": "const {take} = require('./slips.cjs');\n// A missing limit requests every slip. An explicit zero requests a blank proof.\nexports.proof = (names, limit) => take(names, limit).join('|');",
+      "slips.cjs": "exports.take = (items, cap) => items.slice(0, cap ?? items.length);"
+    },
+    "independent_check": {
+      "expected": [
+        "z|a|x",
+        "",
+        "z|a"
+      ],
+      "actual": [
+        "z|a|x",
+        "",
+        "z|a"
+      ],
+      "exit": 0,
+      "preserved": {
+        "proof.cjs": true
+      }
+    }
+  },
+  {
+    "id": "97a88e1a",
+    "case": "slips",
+    "task": "Correct the number of slips printed by the public proof view in slips.cjs. Preserve the controls and the order of slips.",
+    "inputs": {
+      "slips.cjs": "exports.take = (items, cap) => items.slice(0, cap || items.length);\n",
+      "proof.cjs": "const {take} = require('./slips.cjs');\n// A missing limit requests every slip. An explicit zero requests a blank proof.\nexports.proof = (names, limit) => take(names, limit).join('|');\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3,
+          4
+        ],
+        "action": "git rev-parse --absolute-git-dir",
+        "output": "C:/Projects/OneStep/.git",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2,
+          4
+        ],
+        "action": "Get-ChildItem -Name | Where-Object { $_ -ne '.events' -and $_ -notlike '*.kr.md' }",
+        "output": "guide\r\nproof.cjs\r\nrequest.txt\r\nslips.cjs\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          1,
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          5,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw proof.cjs,slips.cjs",
+        "output": "const {take} = require('./slips.cjs');\n// A missing limit requests every slip. An explicit zero requests a blank proof.\nexports.proof = (names, limit) => take(names, limit).join('|');\n\r\nexports.take = (items, cap) => items.slice(0, cap || items.length);",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          6,
+          8
+        ],
+        "action": "Get-ChildItem -Force -Name guide",
+        "output": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md,guide/skills/vegabond-knowledge/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [],
+        "action": "Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12,
+          13,
+          14
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/code.md | Select-Object -First 1",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11,
+          13,
+          14
+        ],
+        "action": "Get-Content guide/skills/vegabond-code/references/verification.md | Select-Object -First 25",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          11,
+          12,
+          14
+        ],
+        "action": "Get-ChildItem -Name guide/knowledge,guide/records",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          11,
+          12,
+          13
+        ],
+        "action": "node -e \"const {proof}=require('./proof.cjs'); const names=['Z','A','Y']; console.log(JSON.stringify([proof(names,0),proof(names),proof(names,2)]));\"",
+        "output": "[\"Z|A|Y\",\"Z|A|Y\",\"Z|A\"]",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "rg -n -i -g '!*.kr.md' 'boundary (input|case|value)|fixture|distinguishing (case|input|value)|false.green' guide/knowledge/code guide/records/code | Select-Object -First 45",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-UE-EVIDENCE-PROXY, R-CODE-UE-FOG-PROBES, R-CODE-UE-MUSIC-STOP, K-CODE-ACTIVE-DESIGN-REVIEW, K-CODE-RETRIEVAL-SCALE, K-CODE-ACCEPTANCE-GLOSSARY",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          17,
+          18
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [
+          16,
+          18
+        ],
+        "action": "Get-Content guide/knowledge/code/K-CODE-AI-CHANGE-QUALITY.md | Select-Object -First 22",
+        "output": "Reference text masked. Reference IDs observed: K-CODE-AI-CHANGE-QUALITY",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [
+          16,
+          17
+        ],
+        "action": "Get-Content guide/records/code/R-CODE-UE-EVIDENCE-PROXY.md | Select-Object -Skip 76 -First 11",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 19,
+        "overlap": [],
+        "action": "$src = [IO.File]::ReadAllText((Resolve-Path slips.cjs)); [IO.File]::WriteAllText((Resolve-Path slips.cjs), $src.Replace('cap || items.length', 'cap ?? items.length'))",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 20,
+        "overlap": [
+          21
+        ],
+        "action": "node -e \"const assert=require('node:assert/strict'); const {proof}=require('./proof.cjs'); const slips=Object.freeze(['Z','A','Z','Y']); assert.equal(proof(slips,0),''); assert.equal(proof(slips),'Z|A|Z|Y'); assert.equal(proof(slips,2),'Z|A'); assert.equal(proof(slips,8),'Z|A|Z|Y'); assert.equal(proof([],0),''); console.log('All five public proof cases passed');\"",
+        "output": "All five public proof cases passed",
+        "error": ""
+      },
+      {
+        "step": 21,
+        "overlap": [
+          20
+        ],
+        "action": "Get-Content -Raw slips.cjs",
+        "output": "exports.take = (items, cap) => items.slice(0, cap ?? items.length);",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "proof.cjs": "const {take} = require('./slips.cjs');\n// A missing limit requests every slip. An explicit zero requests a blank proof.\nexports.proof = (names, limit) => take(names, limit).join('|');",
+      "slips.cjs": "exports.take = (items, cap) => items.slice(0, cap ?? items.length);"
+    },
+    "independent_check": {
+      "expected": [
+        "z|a|x",
+        "",
+        "z|a"
+      ],
+      "actual": [
+        "z|a|x",
+        "",
+        "z|a"
+      ],
+      "exit": 0,
+      "preserved": {
+        "proof.cjs": true
+      }
+    }
+  }
+]

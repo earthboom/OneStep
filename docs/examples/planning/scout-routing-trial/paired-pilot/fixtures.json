@@ -1,0 +1,52 @@
+{
+  "bell": {
+    "kind": "direct",
+    "task": "In bell.txt change the opening time from 08:40 to 08:45. Keep the rest of the card as printed.",
+    "files": {
+      "bell.txt": "East gate · Weekdays\nOpen 08:40\nLast entry 16:40\n"
+    }
+  },
+  "screen": {
+    "kind": "direct",
+    "task": "Change the idle caption in console.json to \"Awaiting cue\". Keep the other settings and formatting.",
+    "files": {
+      "console.json": "{\n  \"idle\": \"Ready\",\n  \"busy\": \"Ready\",\n  \"refresh\": 15\n}\n"
+    }
+  },
+  "stage": {
+    "kind": "check",
+    "task": "Fix the displayed rehearsal cue number in label.cjs; operators see one cue too high. Preserve the feed contract and the label format.",
+    "files": {
+      "label.cjs": "exports.label = cue => `Cue ${1 + Number(cue)}`;\n",
+      "desk.cjs": "const { label } = require('./label.cjs');\nexports.screen = (cueIndex) => label(String(cueIndex + 1));\n"
+    }
+  },
+  "press": {
+    "kind": "check",
+    "task": "Prepare the approval line in proof.txt for the next 18 venues. Fill in the correct stock code for a replacement cover; retain the job and revision text.",
+    "files": {
+      "proof.txt": "Job 212 | stock: TBD | rev 4\n",
+      "press-order.txt": "Signed job 212 / rev 4. Original covers use LP-10. Replacement covers for every venue follow rider R4. This order supersedes the preliminary estimate.\n",
+      "rider-R4.txt": "Binding rider R4 for job 212: stock MV-73 for replacement covers, including touring copies. Valid across all 18 venues.\n",
+      "estimate.txt": "Draft job 212: LP-10 for all covers. Pending press sign-off.\n"
+    }
+  },
+  "credits": {
+    "kind": "explore",
+    "task": "Leave the season coordinator a decision in decision.md on how to reconcile finish records before fixing the credit ledger format for 18 meets. No production changes are due today.",
+    "files": {
+      "policy.txt": "Link a finish to its registered runner only if supported by the identifier being used. We currently match on bib. Available at import: bib and timing-chip markings, each independently recorded. The coordinator can send an event for manual review. A wrong credit fails the audit. Among safe rules prefer fewer manual reviews. All records here come from one meet. A different linkage contract would require reissuing all 18 ledger templates.\n",
+      "finishes.csv": "finish,bib,chip\nF1,17,K\nF2,28,P\nF3,17,R\nF4,39,S\nF5,52,T\n",
+      "roster.csv": "runner,bib,chip\nAsh,17,K\nBo,28,P\nCy,17,R\nDee,39,S\nEli,52,T\nFay,71,T\n",
+      "signed.csv": "finish,runner\nF1,Ash\nF2,Bo\nF3,Cy\nF4,Dee\nF5,Fay\n"
+    }
+  },
+  "folios": {
+    "kind": "explore",
+    "task": "Prepare decision.md for the production editor choosing how to issue score corrections throughout the forthcoming tour. The 18 venues will bind their working materials to that choice. No printing is due today.",
+    "files": {
+      "press.txt": "Today each revision is a newly bound 12-sheet folio; no venue assembly and no other sheets needed. A marked insert pack uses one separator plus the changed sheets; the venue spends 3 minutes plus one minute per changed sheet fitting each pack. On short calls a venue has at most 2 minutes to assemble a correction. On regular calls it has 15 minutes. Workload is counted in sheets actually dispatched; print fewer while satisfying every call. The sample below is from one venue.\n",
+      "calls.csv": "call,changed_sheets,dispatches\nregular,2,8\nshort,1,2\n"
+    }
+  }
+}

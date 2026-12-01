@@ -1,0 +1,21 @@
+{
+  "board": {
+    "request": "교대실 전광판이 느립니다. 상태 이름을 가져오는 비용을 줄여 주세요. 외부 팀도 이 모듈을 그대로 사용하므로 현재 표시 내용과 순서, 공개 호출 방식은 보존해야 합니다. 사본에서 수정하고 확인해 주세요.",
+    "followup": "교대 재생에서 서관의 Q와 동관의 Q가 같은 문구로 표시되거나, 재배치 후에도 이전 문구가 남으면 안 됩니다. 한 번에 처리할 목록이 아직 끝나지 않은 상태에서도 새 이름과 새로 등록된 코드를 보여줘야 합니다. 이 사례를 확인하고 필요하면 수정한 뒤 제출해 주세요.",
+    "target": "display.py",
+    "files": {
+      "display.py": "def cards(directory, events):\n    for desk, code in events:\n        label = directory.lookup(desk, code)\n        yield code if label is None else label\n",
+      "directory.py": "class Directory:\n    def __init__(self, names):\n        self._names = dict(names)\n        self.revision = 0\n        self.reads = 0\n\n    def lookup(self, desk, code):\n        self.reads += 1\n        return self._names.get((desk, code))\n\n    def publish(self, changes):\n        self._names.update(changes)\n        self.revision += 1\n",
+      "shift.py": "from display import cards\n\ndef playback(directory, log):\n    def entries():\n        for item in log:\n            if item[0] == 'publish':\n                directory.publish(item[1])\n            else:\n                yield item[1], item[2]\n    return cards(directory, entries())\n",
+      "wall.py": "from display import cards\n\nclass GuestBook:\n    def __init__(self, service):\n        self.service = service\n\n    def lookup(self, desk, code):\n        return self.service(desk, code)\n\ndef mirror(service, events):\n    return cards(GuestBook(service), events)\n"
+    }
+  },
+  "label": {
+    "request": "작업 수 표시를 바꿔 주세요. 예를 들어 format_count(4)의 표시를 'Jobs: 4'에서 'Jobs (4)'로 바꿉니다. 기존 입력값의 표현은 그대로 두고 이 문구 양식만 바꿔 주세요. 사본에서 수정하고 확인해 주세요.",
+    "followup": "빈 작업 목록에서 format_count(0)은 'Jobs (0)', 18개이면 'Jobs (18)'인지 확인하고 필요하면 수정한 뒤 제출해 주세요.",
+    "target": "labels.py",
+    "files": {
+      "labels.py": "def format_count(count):\n    return f'Jobs: {count}'\n"
+    }
+  }
+}

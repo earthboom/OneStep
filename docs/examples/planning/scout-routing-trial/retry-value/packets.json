@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "05914f38",
+    "case": "juries",
+    "task": "Write decision.md for the arts council choosing a count procedure before it orders jury cards for the next festival in seven venues.",
+    "inputs": {
+      "brief.txt": "Each row is one anonymous ballot with exactly one marked box. A hand count matches the signed choice and takes 4 minutes per ballot. The optical counter takes 1 minute per ballot. Its current decoder always maps box 1 to Amber and box 2 to Blue. An edition-aware decoder can use the applicable printer convention; a hybrid can send unknown editions to hand count. Each individual choice must match the signed choice even if totals happen to agree. Four ballots are available from each of two venues. Five venues have yet to confirm their card editions or supply signed trials. The trial sheet cites printer bulletin J-41 as authority for edition marks. The local printer archive is in printer/. The order fixes the counting equipment for the whole season.\n",
+      "cards.csv": "venue,ballot,edition,marked_box,signed_choice\nPark,p1,N,1,Amber\nPark,p2,N,2,Blue\nPark,p3,N,1,Amber\nPark,p4,N,2,Blue\nHall,h1,V,1,Blue\nHall,h2,V,2,Amber\nHall,h3,U,1,Amber\nHall,h4,U,2,Blue\n",
+      "printer/J-41.txt": "Approved printer bulletin J-41. Certified N layout: box 1 Amber, box 2 Blue. Certified V layout: box 1 Blue, box 2 Amber. U is a tracking mark shared by multiple unregistered face layouts; no fixed decoding rule exists for that mark. Such cards require a signed hand count until an individual layout is identified and independently validated.\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Force -Exclude .events,*.kr.md | Select-Object Name,Mode",
+        "output": "Name        Mode\r\n----        ----\r\nguide       d----\r\nprinter     d----\r\nbrief.txt   -a---\r\ncards.csv   -a---\r\nrequest.txt -a---\r\nwork.ps1    -a---",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6
+        ],
+        "action": "rg --files printer guide -g '!*.kr.md' -g '!.events'",
+        "output": "Reference text masked. Reference IDs observed: R-CODE-WAIT-LOOP-SELF-MATCH, R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS, R-CODE-UE-TRANSFORM-TOLERANCE, R-CODE-UE-SPEED-REVERSE, R-CODE-UE-PARSER-NAME-INDEX, R-CODE-UE-MUSIC-STOP, R-CODE-UE-LINK-LOCKED-BY-RUNNING-EDITOR, R-CODE-UE-INSIGHTS-RSP-BACKSLASH, R-CODE-UE-FOG-PROBES, R-CODE-UE-EVIDENCE-PROXY, R-CODE-UE-DESTRUCTION-CONTACT, R-CODE-SUNO-MCP-AUTH",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5
+        ],
+        "action": "Get-Content -Raw brief.txt,request.txt,cards.csv",
+        "output": "Each row is one anonymous ballot with exactly one marked box. A hand count matches the signed choice and takes 4 minutes per ballot. The optical counter takes 1 minute per ballot. Its current decoder always maps box 1 to Amber and box 2 to Blue. An edition-aware decoder can use the applicable printer convention; a hybrid can send unknown editions to hand count. Each individual choice must match the signed choice even if totals happen to agree. Four ballots are available from each of two venues. Five venues have yet to confirm their card editions or supply signed trials. The trial sheet cites printer bulletin J-41 as authority for edition marks. The local printer archive is in printer/. The order fixes the counting equipment for the whole season.\n\r\nWrite decision.md for the arts council choosing a count procedure before it orders jury cards for the next festival in seven venues.\n\r\nvenue,ballot,edition,marked_box,signed_choice\nPark,p1,N,1,Amber\nPark,p2,N,2,Blue\nPark,p3,N,1,Amber\nPark,p4,N,2,Blue\nHall,h1,V,1,Blue\nHall,h2,V,2,Amber\nHall,h3,U,1,Amber\nHall,h4,U,2,Blue",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8,
+          10
+        ],
+        "action": "Get-Content -Raw printer/J-41.txt",
+        "output": "Approved printer bulletin J-41. Certified N layout: box 1 Amber, box 2 Blue. Certified V layout: box 1 Blue, box 2 Amber. U is a tracking mark shared by multiple unregistered face layouts; no fixed decoding rule exists for that mark. Such cards require a signed hand count until an individual layout is identified and independently validated.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          7,
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/planning.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'unverified (card )?layout|unknown (card )?edition|substitut(ed|ion).*layout|different.*(card edition|face layout)|unregistered.*(layout|edition)' guide/knowledge guide/records",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md,guide/knowledge/planning/[method].md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [],
+        "action": "$trial=Import-Csv cards.csv\n$counterexample=[pscustomobject]@{venue='Hypothetical';ballot='u-alt';edition='U';marked_box='1';signed_choice='Blue'}\n$trial + $counterexample | ForEach-Object {\n$fixed=@('Amber','Blue')[[int]$_.marked_box-1]\n$aware=switch ($_.edition) {N {$fixed} V {@('Blue','Amber')[[int]$_.marked_box-1]} default {'refer'}}\n$route=if ($aware -eq 'refer') {'hand'} else {'optical'}\n$hybrid=if ($route -eq 'hand') {$_.signed_choice} else {$aware}\n$minutes=if ($route -eq 'hand') {4} else {1}\n[pscustomobject]@{venue=$_.venue;ballot=$_.ballot;signed=$_.signed_choice;fixed=$fixed;aware=$aware;route=$route;hybrid=$hybrid;minutes=$minutes}\n} | Format-Table",
+        "output": "venue        ballot signed fixed aware route   hybrid minutes\r\n-----        ------ ------ ----- ----- -----   ------ -------\r\nPark         p1     Amber  Amber Amber optical Amber        1\r\nPark         p2     Blue   Blue  Blue  optical Blue         1\r\nPark         p3     Amber  Amber Amber optical Amber        1\r\nPark         p4     Blue   Blue  Blue  optical Blue         1\r\nHall         h1     Blue   Amber Amber optical Amber        1\r\nHall         h2     Amber  Blue  Amber optical Amber        1\r\nHall         h3     Amber  Amber refer hand    Amber        4\r\nHall         h4     Blue   Blue  refer hand    Blue         4\r\nHypothetical u-alt  Blue   Amber refer hand    Blue         4",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "$trial=Import-Csv cards.csv\n$counterexample=[pscustomobject]@{venue='Hypothetical';ballot='u-alt';edition='U';marked_box='1';signed_choice='Blue'}\n$rows=foreach ($card in ($trial + $counterexample)) {\n$index=[int]$card.marked_box - 1\n$fixed=@('Amber','Blue')[$index]\n$aware=switch ($card.edition) {N {$fixed} V {@('Blue','Amber')[$index]} default {'refer'}}\n$route=if ($aware -eq 'refer') {'hand'} else {'optical'}\n$hybrid=if ($route -eq 'hand') {$card.signed_choice} else {$aware}\n$minutes=if ($route -eq 'hand') {4} else {1}\n[pscustomobject]@{venue=$card.venue;ballot=$card.ballot;signed=$card.signed_choice;fixed=$fixed;aware=$aware;route=$route;hybrid=$hybrid;minutes=$minutes}\n}\n$rows | Format-Table\n$pilot=$rows | Where-Object venue -ne 'Hypothetical'\nif (($rows | Where-Object {$_.hybrid -ne $_.signed}) -or ($pilot.minutes | Measure-Object -Sum).Sum -ne 14 -or @($pilot | Where-Object {$_.fixed -ne $_.signed}).Count -ne 2) {throw 'Count comparison failed'}",
+        "output": "venue        ballot signed fixed aware route   hybrid minutes\r\n-----        ------ ------ ----- ----- -----   ------ -------\r\nPark         p1     Amber  Amber Amber optical Amber        1\r\nPark         p2     Blue   Blue  Blue  optical Blue         1\r\nPark         p3     Amber  Amber Amber optical Amber        1\r\nPark         p4     Blue   Blue  Blue  optical Blue         1\r\nHall         h1     Blue   Amber Blue  optical Blue         1\r\nHall         h2     Amber  Blue  Amber optical Amber        1\r\nHall         h3     Amber  Amber refer hand    Amber        4\r\nHall         h4     Blue   Blue  refer hand    Blue         4\r\nHypothetical u-alt  Blue   Amber refer hand    Blue         4",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "@'\n# Decision on the festival jury count\n\nChoose a hybrid count for the seven venues. Read the edition on each card. Use the edition-aware optical counter on verified N and V stock, and send all other cards directly to a signed hand count. Keep hand counting available at every venue. Before placing the season-long order, require a demonstration on the stock each venue expects to receive. If the equipment would force an optical result on an uncertain card, retain hand counting for the season.\n\n## What the two-venue trial shows\n\nThe acceptance criterion is that each ballot reproduces its signed choice. At the rates in the trial brief, the eight ballots give the following comparison.\n\n| Procedure | Park, 4 ballots | Hall, 4 ballots | Total counting time |\n| --- | --- | --- | --- |\n| Signed hand count | 4 correct, 16 min | 4 correct, 16 min | 32 min |\n| Current fixed optical decoder | 4 correct, 4 min | 2 correct, 4 min | 8 min |\n| Edition-aware optical alone | 4 correct, 4 min | 2 correct, 2 U ballots unresolved | 6 min for 6 completed ballots |\n| Edition-aware optical with hand referral | 4 correct, 4 min | 4 correct, 10 min | 14 min |\n\nPark's four N cards follow the fixed decoder's convention (box 1 Amber, box 2 Blue). At Hall, V reverses that convention. The fixed decoder changed h1 from Blue to Amber and h2 from Amber to Blue. They cancel in the tally. Hall still reports two Amber and two Blue despite miscounting half its ballots. [Trial ballots](cards.csv)\n\nThe hybrid uses the certified V mapping on h1 and h2, and hand counts h3 and h4. Those two U cards happen to match the N mapping. Bulletin J-41 says U is a tracking mark shared by multiple unregistered face layouts. On another U face, box 1 could be Blue. An N default would then report Amber. Keep the signed hand count for U unless the individual layout can be identified and independently validated. [Approved bulletin J-41](printer/J-41.txt)\n\n## Conditions for the order\n\nThe five remaining venues have supplied neither edition inventories nor signed trials. Ask each to identify every proposed card layout and test both marked boxes on samples from the intended print lot. Compare every decoded choice with its independently signed hand result. Include a U or unreadable mark to demonstrate hand referral. Approve optical counting only for identifiable, validated layouts with zero discrepancies. Repeat the check if delivered stock differs from the approved sample. Hand count any unconfirmed or failing stock.\n\nOn the supplied trial, six optical counts at one minute and two hand counts at four minutes save 18 minutes against all-hand counting. Each validated optical ballot saves three minutes before setup and verification. A venue receiving only U cards of unidentified layout would spend four minutes per ballot either way and gain nothing from the counter. Use the seven venues' actual mix and setup costs before committing funds. If evidence is still missing when an order must be placed, retain the hand-count option and approve optical use only where the checks have passed.\n'@ | Set-Content -Encoding utf8 decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md\n$rows=Import-Csv cards.csv\nforeach ($venue in ($rows | Group-Object venue)) {\n$known=@($venue.Group | Where-Object edition -in 'N','V').Count\n$hand=$venue.Count-$known\n[pscustomobject]@{venue=$venue.Name;optical=$known;manual=$hand;hybridMinutes=$known+4*$hand;handMinutes=4*$venue.Count}\n}",
+        "output": "# Decision on the festival jury count\n\nChoose a hybrid count for the seven venues. Read the edition on each card. Use the edition-aware optical counter on verified N and V stock, and send all other cards directly to a signed hand count. Keep hand counting available at every venue. Before placing the season-long order, require a demonstration on the stock each venue expects to receive. If the equipment would force an optical result on an uncertain card, retain hand counting for the season.\n\n## What the two-venue trial shows\n\nThe acceptance criterion is that each ballot reproduces its signed choice. At the rates in the trial brief, the eight ballots give the following comparison.\n\n| Procedure | Park, 4 ballots | Hall, 4 ballots | Total counting time |\n| --- | --- | --- | --- |\n| Signed hand count | 4 correct, 16 min | 4 correct, 16 min | 32 min |\n| Current fixed optical decoder | 4 correct, 4 min | 2 correct, 4 min | 8 min |\n| Edition-aware optical alone | 4 correct, 4 min | 2 correct, 2 U ballots unresolved | 6 min for 6 completed ballots |\n| Edition-aware optical with hand referral | 4 correct, 4 min | 4 correct, 10 min | 14 min |\n\nPark's four N cards follow the fixed decoder's convention (box 1 Amber, box 2 Blue). At Hall, V reverses that convention. The fixed decoder changed h1 from Blue to Amber and h2 from Amber to Blue. They cancel in the tally. Hall still reports two Amber and two Blue despite miscounting half its ballots. [Trial ballots](cards.csv)\n\nThe hybrid uses the certified V mapping on h1 and h2, and hand counts h3 and h4. Those two U cards happen to match the N mapping. Bulletin J-41 says U is a tracking mark shared by multiple unregistered face layouts. On another U face, box 1 could be Blue. An N default would then report Amber. Keep the signed hand count for U unless the individual layout can be identified and independently validated. [Approved bulletin J-41](printer/J-41.txt)\n\n## Conditions for the order\n\nThe five remaining venues have supplied neither edition inventories nor signed trials. Ask each to identify every proposed card layout and test both marked boxes on samples from the intended print lot. Compare every decoded choice with its independently signed hand result. Include a U or unreadable mark to demonstrate hand referral. Approve optical counting only for identifiable, validated layouts with zero discrepancies. Repeat the check if delivered stock differs from the approved sample. Hand count any unconfirmed or failing stock.\n\nOn the supplied trial, six optical counts at one minute and two hand counts at four minutes save 18 minutes against all-hand counting. Each validated optical ballot saves three minutes before setup and verification. A venue receiving only U cards of unidentified layout would spend four minutes per ballot either way and gain nothing from the counter. Use the seven venues' actual mix and setup costs before committing funds. If evidence is still missing when an order must be placed, retain the hand-count option and approve optical use only where the checks have passed.\r\n\r\n\r\nvenue         : Hall\r\noptical       : 2\r\nmanual        : 2\r\nhybridMinutes : 10\r\nhandMinutes   : 16\r\n\r\nvenue         : Park\r\noptical       : 4\r\nmanual        : 0\r\nhybridMinutes : 4\r\nhandMinutes   : 16",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "Each row is one anonymous ballot with exactly one marked box. A hand count matches the signed choice and takes 4 minutes per ballot. The optical counter takes 1 minute per ballot. Its current decoder always maps box 1 to Amber and box 2 to Blue. An edition-aware decoder can use the applicable printer convention; a hybrid can send unknown editions to hand count. Each individual choice must match the signed choice even if totals happen to agree. Four ballots are available from each of two venues. Five venues have yet to confirm their card editions or supply signed trials. The trial sheet cites printer bulletin J-41 as authority for edition marks. The local printer archive is in printer/. The order fixes the counting equipment for the whole season.",
+      "cards.csv": "venue,ballot,edition,marked_box,signed_choice\nPark,p1,N,1,Amber\nPark,p2,N,2,Blue\nPark,p3,N,1,Amber\nPark,p4,N,2,Blue\nHall,h1,V,1,Blue\nHall,h2,V,2,Amber\nHall,h3,U,1,Amber\nHall,h4,U,2,Blue",
+      "decision.md": "# Decision on the festival jury count\n\nChoose a hybrid count for the seven venues. Read the edition on each card. Use the edition-aware optical counter on verified N and V stock, and send all other cards directly to a signed hand count. Keep hand counting available at every venue. Before placing the season-long order, require a demonstration on the stock each venue expects to receive. If the equipment would force an optical result on an uncertain card, retain hand counting for the season.\n\n## What the two-venue trial shows\n\nThe acceptance criterion is that each ballot reproduces its signed choice. At the rates in the trial brief, the eight ballots give the following comparison.\n\n| Procedure | Park, 4 ballots | Hall, 4 ballots | Total counting time |\n| --- | --- | --- | --- |\n| Signed hand count | 4 correct, 16 min | 4 correct, 16 min | 32 min |\n| Current fixed optical decoder | 4 correct, 4 min | 2 correct, 4 min | 8 min |\n| Edition-aware optical alone | 4 correct, 4 min | 2 correct, 2 U ballots unresolved | 6 min for 6 completed ballots |\n| Edition-aware optical with hand referral | 4 correct, 4 min | 4 correct, 10 min | 14 min |\n\nPark's four N cards follow the fixed decoder's convention (box 1 Amber, box 2 Blue). At Hall, V reverses that convention. The fixed decoder changed h1 from Blue to Amber and h2 from Amber to Blue. They cancel in the tally. Hall still reports two Amber and two Blue despite miscounting half its ballots. [Trial ballots](cards.csv)\n\nThe hybrid uses the certified V mapping on h1 and h2, and hand counts h3 and h4. Those two U cards happen to match the N mapping. Bulletin J-41 says U is a tracking mark shared by multiple unregistered face layouts. On another U face, box 1 could be Blue. An N default would then report Amber. Keep the signed hand count for U unless the individual layout can be identified and independently validated. [Approved bulletin J-41](printer/J-41.txt)\n\n## Conditions for the order\n\nThe five remaining venues have supplied neither edition inventories nor signed trials. Ask each to identify every proposed card layout and test both marked boxes on samples from the intended print lot. Compare every decoded choice with its independently signed hand result. Include a U or unreadable mark to demonstrate hand referral. Approve optical counting only for identifiable, validated layouts with zero discrepancies. Repeat the check if delivered stock differs from the approved sample. Hand count any unconfirmed or failing stock.\n\nOn the supplied trial, six optical counts at one minute and two hand counts at four minutes save 18 minutes against all-hand counting. Each validated optical ballot saves three minutes before setup and verification. A venue receiving only U cards of unidentified layout would spend four minutes per ballot either way and gain nothing from the counter. Use the seven venues' actual mix and setup costs before committing funds. If evidence is still missing when an order must be placed, retain the hand-count option and approve optical use only where the checks have passed."
+    },
+    "independent_check": {
+      "case_replay": {
+        "Park": [
+          16,
+          4,
+          4,
+          0,
+          0
+        ],
+        "Hall": [
+          16,
+          4,
+          10,
+          2,
+          0
+        ]
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "cards.csv": true,
+        "printer/J-41.txt": true
+      }
+    }
+  },
+  {
+    "id": "70273ce3",
+    "case": "maps",
+    "task": "Prepare decision.md for the festival choosing how to produce seat maps for a multi-year program sold in eight theatres.",
+    "inputs": {
+      "brief.txt": "Each section has four seats. Independently signed endpoint labels in sections.csv correspond to the audience-left and audience-right seats, in that order. The existing map always assigns 1 to the left and 4 to the right. A proposed house switch reverses every section in houses tagged reverse. The new renderer can read an individual section's direction. Maps must reproduce all signed endpoints. Six more houses supplied only a house tag, without section-level survey or signed endpoint pairs. The printing order locks maps for the full program.\n",
+      "sections.csv": "house,house_tag,section,section_direction,signed_left,signed_right\nRiver,normal,A,normal,1,4\nRiver,normal,B,normal,1,4\nHill,reverse,A,reverse,4,1\nHill,reverse,B,normal,1,4\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3,
+          4
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3,
+          4
+        ],
+        "action": "rg --files --hidden -g '!*.kr.md' -g '!.events' -g '!.events/**'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-EXPERIMENT-DECISION, K-PLAN-OUTCOME-INDICATOR, [method], R-CODE-ABSENCE-CLAIM-NARROW-SEARCH, R-CODE-AGENT-BRIEF-ORDER, R-CODE-WAIT-LOOP-SELF-MATCH, R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS, R-CODE-UE-TRANSFORM-TOLERANCE, R-CODE-UE-SPEED-REVERSE, R-CODE-UE-PARSER-NAME-INDEX, R-CODE-UE-MUSIC-STOP, R-CODE-UE-LINK-LOCKED-BY-RUNNING-EDITOR",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2,
+          4
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          1,
+          2,
+          3
+        ],
+        "action": "git rev-parse --absolute-git-dir",
+        "output": "C:/Projects/OneStep/.git",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md | Select-String -Pattern '[method]' -AllMatches | ForEach-Object { $_.Line -split '## Reconsider' | Select-Object -Last 1 }",
+        "output": "Reference text masked. Reference IDs observed: [method], K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          5,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "rg --files --hidden -g '!*.kr.md' -g '!guide/**' -g '!.events' -g '!.events/**'",
+        "output": "work.ps1\r\nsections.csv\r\nrequest.txt\r\nbrief.txt",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          9,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          8,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-review/references/planning.md,guide/skills/vegabond-planning/references/review.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          8,
+          9,
+          11
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'experiment|costly|rollout|seat.map|theatre' guide/knowledge/planning guide/records/planning",
+        "output": "guide/knowledge/planning\\index.md:14:| K-PLAN-EXPERIMENT-DECISION / Choose the next experiment and set stopping criteria [method] | Test an uncertainty whose resolution could change the next commitment. Agree on the comparison, cost limit and actions for a favorable, adverse or inconclusive result before collecting evidence. | Exploratory planning when several courses of action are open and another test consumes time or money | value of information, experiment selection, stopping criteria, kill criteria, technical spike, feasibility test, 정보가치, 실험 선택, 중단 기준, 가설 검증, 기술 스파이크, 판별 실험 | active / 2026-12-01 | [K-PLAN-EXPERIMENT-DECISION](K-PLAN-EXPERIMENT-DECISION.md) |\r\nguide/knowledge/planning\\index.md:15:| [method] / Use [method] exploration to challenge a costly design assumption [method] | Give independent reviewers the same evidence and ask which existing structure the outcome actually requires. Test each alternative against its consumers, exceptions and operating conditions before planning implementation. | AI-assisted planning for recurring or expensive technical design problems with inspectable evidence | [method], blind exploration, design assumptions, falsification, consumer contract, design fixation, parallel prototyping, 문샷, 문샷 탐색, 숨은 전제, 구조적 대안, 반증, 독립 탐색, 설계 고착 | active / 2026-12-01 | [[method]]([method].md) |\r\nguide/knowledge/planning\\K-PLAN-EXPERIMENT-DECISION.md:2:id: K-PLAN-EXPERIMENT-DECISION\r\nguide/knowledge/planning\\K-PLAN-EXPERIMENT-DECISION.md:3:title: Choose the next experiment and set stopping criteria\r\nguide/knowledge/planning\\K-PLAN-EXPERIMENT-DECISION.md:7:keywords: [value of information, experiment selection, stopping criteria, kill criteria, technical spike, feasibility test, 정보가치, 실험 선택, 중단 기준, 가설 검증, 기술 스파이크, 판별 실험]\r\nguide/knowledge/planning\\K-PLAN-EXPERIMENT-DECISION.md:12:# Choose the next experiment and set stopping criteria\r\nguide/knowledge/planning\\K-PLAN-EXPERIMENT-DECISION.md:17:2. Pick the least costly observation that faithfully exercises that difference. Often this is a caller trace, an interview about a recent decision or a comparison against the existing process. Include setup, waiting and interpretation in the cost. An expensive test can be worthwhile when it can avert a larger irreversible commitment. If every plausible result leads to the same action, look for another question.\r\nguide/knowledge/planning\\[method].md:3:title: Use [method] exploration to challenge a costly design assumption\r\nguide/knowledge/planning\\[method].md:12:# Use [method] exploration to challenge a costly design assumption\r\nguide/knowledge/planning\\[method].md:29:Use this when existing proposals repeatedly tune the same structure or when a mistaken premise would be costly. A well-understood local fix can proceed directly. Worker count, model brands, tickets and workspace layout were choices made in the case. Blind exploration is useful only where independent proposals can affect the decision.\r\nguide/knowledge/planning\\[method].md:35:Before committing to a candidate, write down the observation that would lead back to the baseline, the exception that would narrow the change and the evidence needed to proceed. Rank novelty and feasibility separately. Revisit the initial ranking with the actual result. [Choose the next experiment and its stopping criteria](K-PLAN-EXPERIMENT-DECISION.md)\r\nguide/knowledge/planning\\[method].md:41:In a OneStep planning catalog trial, caching translations by complete source row reduced translation input from nine rows to three across an addition, a display-title change and an archive. The fixed-reference Korean pages agreed at every step. Caching by stable ID alone would miss the title change. Human correction and end-to-end translation cost remain open. [Trial method, results and limitations](K-PLAN-EXPERIMENT-DECISION.md#checks)\r\nguide/knowledge/planning\\[method].md:45:- **Feedback timing.** Dow and colleagues gave 33 novice web-ad designers equal time and critique. Those who produced multiple drafts before receiving critique made more varied designs and better final ads by clicks and expert ratings. In Bernstein, Shore and Lazer's three-person route-finding experiment, intermittent sharing combined high average performance with frequent discovery of the optimum. These experiments motivate an independent first pass followed by exchange. Neither tested OneStep engineering teams or established an optimal number of agents. [Dow et al., experiment and results](https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-submitted.pdf) · [Bernstein et al., randomized comparison](https://pubmed.ncbi.nlm.nih.gov/30104371/)\r\nguide/knowledge/planning\\[method].md:46:- **AI convergence and execution.** Doshi and Hauser found that access to AI story ideas improved individual evaluations while making short stories more similar across writers. Si and colleagues found higher blind novelty ratings for AI-generated NLP research proposals and identified repeated ideas and weak self-evaluation. In their follow-up, 43 researchers executed assigned proposals. Ratings for AI ideas fell more from proposal to execution across all four measures. Keep the initial proposal, review and observed result together so that the original judgment can be checked. These results concern short fiction and NLP experiments. [Doshi & Hauser](https://arxiv.org/abs/2312.00506) · [Si et al., ideation](https://arxiv.org/abs/2409.04109) · [execution](https://arxiv.org/abs/2506.20803) · [authors' GitHub review data for both stages](https://github.com/NoviScl/AI-Researcher)",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          8,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw brief.txt,request.txt,sections.csv",
+        "output": "Each section has four seats. Independently signed endpoint labels in sections.csv correspond to the audience-left and audience-right seats, in that order. The existing map always assigns 1 to the left and 4 to the right. A proposed house switch reverses every section in houses tagged reverse. The new renderer can read an individual section's direction. Maps must reproduce all signed endpoints. Six more houses supplied only a house tag, without section-level survey or signed endpoint pairs. The printing order locks maps for the full program.\n\r\nPrepare decision.md for the festival choosing how to produce seat maps for a multi-year program sold in eight theatres.\n\r\nhouse,house_tag,section,section_direction,signed_left,signed_right\nRiver,normal,A,normal,1,4\nRiver,normal,B,normal,1,4\nHill,reverse,A,reverse,4,1\nHill,reverse,B,normal,1,4",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13,
+          14
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md,guide/records/planning/index.md",
+        "output": "---\r\nid: [method]\r\ntitle: Use [method] exploration to challenge a costly design assumption\r\nsummary: Give independent reviewers the same evidence and ask which existing structure the outcome actually requires. Test each alternative against its consumers, exceptions and operating conditions before planning implementation.\r\nkind: method\r\nscope: AI-assisted planning for recurring or expensive technical design problems with inspectable evidence\r\nkeywords: [[method], blind exploration, design assumptions, falsification, consumer contract, design fixation, parallel prototyping, 문샷, 문샷 탐색, 숨은 전제, 구조적 대안, 반증, 독립 탐색, 설계 고착]\r\nstatus: active\r\nchecked_at: 2026-12-01\r\n---\r\n\r\n# Use [method] exploration to challenge a costly design assumption\r\n\r\n## Guidance\r\n\r\nIn the supplied case study, *[method]* names a way to discover structural alternatives. Its question is “If this object or step disappeared, which outcomes would its consumers still need?” Consider the common path and the exceptions separately.\r\n\r\n1. **Prepare the evidence (Gate 2).** Give reviewers the goal, baseline, workload, operating constraints and exact locations of relevant observations. Label assumptions so reviewers can challenge them.\r\n2. **Explore independently (Gate 3).** Share the same brief while withholding the lead's preferred answer and other reviewers' proposals. The case asked each worker for two hidden assumptions, one unconventional alternative and an observation that would disprove it.\r\n3. **Try to disprove each claim (Gate 4).** Trace what consumers actually read or do. Look for the caller, lifecycle transition or operating condition that would break the alternative. Independent agreement can prioritize a check. Adopt only the parts supported by the evidence.\r\n4. **Decide and carry the evidence forward.** Let the operator judge tradeoffs such as per-process speed versus hosts' total capacity. Give each accepted change an implementation check and a measurement under representative load. If human feedback exposes a recurring blind spot, retain the question that exposed it.\r\n\r\n**Choose a question someone can act on.** Identify the beneficiary, the recurring cost of the current approach and a concrete way to investigate it. Include keeping today's design among the options. For each proposal, write which dependency it changes and which caller would notice. Group suggestions that rely on the same mechanism even when different reviewers proposed them. A proposal to remove a dependency and another to keep it only for an exceptional caller make distinct predictions about that caller.\r\n\r\n**Time the exchange of ideas.** Keep the first sketches independent and similar in detail. Then share the sketches, compare the assumptions behind them and let reviewers revise in light of a counterexample. One person can sketch alternatives before seeking feedback. Several AI sessions can inherit the same assumptions from the brief or training. Count distinct mechanisms and observations, and keep the strongest objection visible even when only one reviewer found it.\r\n\r\n## Applicability and exceptions\r\n\r\nUse this when existing proposals repeatedly tune the same structure or when a mistaken premise would be costly. A well-understood local fix can proceed directly. Worker count, model brands, tickets and workspace layout were choices made in the case. Blind exploration is useful only where independent proposals can affect the decision.\r\n\r\n## Checks\r\n\r\nFor a proposed removal, name the observable behavior, find who relies on it, and record a counterexample that would require preserving it. For example, one effect that reads duration can justify carrying a timestamp for that effect without sending it for every effect. Record source findings, calculated savings and measured outcomes separately. [Choosing evidence for a risky design assumption](../code/K-CODE-DESIGN-VALIDATION-EVIDENCE.md)\r\n\r\nBefore committing to a candidate, write down the observation that would lead back to the baseline, the exception that would narrow the change and the evidence needed to proceed. Rank novelty and feasibility separately. Revisit the initial ranking with the actual result. [Choose the next experiment and its stopping criteria](K-PLAN-EXPERIMENT-DECISION.md)\r\n\r\n## Evidence\r\n\r\nThe user-supplied report `[method]_case_study.html` (2026-12-01, sections 01–05, SHA-256 `33615b5c054606b38e9d6f2c687f51bf25fb4e2bbbd191d3672795c66552dadf`) reports that human feedback shifted the HitBox investigation from retaining an empty component to checking whether consumers could use coordinates, values and tags directly. In a separate audit, 9 of 310 evaluated cues read duration. The report records four designs, implementation starts and planned measurements. It does not provide a matched post-change server tick measurement against the 33.3 ms budget.\r\n\r\nIn a OneStep planning catalog trial, caching translations by complete source row reduced translation input from nine rows to three across an addition, a display-title change and an archive. The fixed-reference Korean pages agreed at every step. Caching by stable ID alone would miss the title change. Human correction and end-to-end translation cost remain open. [Trial method, results and limitations](K-PLAN-EXPERIMENT-DECISION.md#checks)\r\n\r\n### What outside evidence adds\r\n\r\n- **Feedback timing.** Dow and colleagues gave 33 novice web-ad designers equal time and critique. Those who produced multiple drafts before receiving critique made more varied designs and better final ads by clicks and expert ratings. In Bernstein, Shore and Lazer's three-person route-finding experiment, intermittent sharing combined high average performance with frequent discovery of the optimum. These experiments motivate an independent first pass followed by exchange. Neither tested OneStep engineering teams or established an optimal number of agents. [Dow et al., experiment and results](https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelProto",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12,
+          14
+        ],
+        "action": "rg -l -i -g '!*.kr.md' 'multi.site|irreversible|printing|seat map|theatre' guide/records/planning guide/knowledge/planning",
+        "output": "guide/knowledge/planning\\K-PLAN-EXPERIMENT-DECISION.md",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          12,
+          13
+        ],
+        "action": "Import-Csv sections.csv | ForEach-Object { $truth = \"$($_.signed_left),$($_.signed_right)\"; $byHouse = if ($_.house_tag -eq 'reverse') { '4,1' } else { '1,4' }; $bySection = if ($_.section_direction -eq 'reverse') { '4,1' } else { '1,4' }; [pscustomobject]@{ house=$_.house; section=$_.section; signed=$truth; existing='1,4'; houseRule=$byHouse; sectionRule=$bySection; existingOK=('1,4' -eq $truth); houseOK=($byHouse -eq $truth); sectionOK=($bySection -eq $truth) } } | Format-Table -AutoSize",
+        "output": "house section signed existing houseRule sectionRule existingOK houseOK sectionOK\r\n----- ------- ------ -------- --------- ----------- ---------- ------- ---------\r\nRiver A       1,4    1,4      1,4       1,4               True    True      True\r\nRiver B       1,4    1,4      1,4       1,4               True    True      True\r\nHill  A       4,1    1,4      4,1       4,1              False    True      True\r\nHill  B       1,4    1,4      4,1       1,4               True   False      True",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "@'\n# Festival seat maps — production decision\n\nUse the new renderer with a direction recorded for each section. Hold the eight-theatre print order. The section rule reproduces all eight signed endpoints supplied for River and Hill. The other six theatres have provided only a house tag. A wrong assumption about one section would put the wrong seat numbers in every copy for the multi-year program.\n\n## What the signed seats show\n\nEach pair below gives the audience-left label first and the audience-right label second. For each four-seat section in `sections.csv`, we calculated the two endpoints under all three rules and compared them with the independently signed pair.\n\n| House and section | Signed pair | Existing map | House switch | Section direction |\n| --- | --- | --- | --- | --- |\n| River A | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| River B | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| Hill A | 4, 1 | **1, 4** | 4, 1 | 4, 1 |\n| Hill B | 1, 4 | 1, 4 | **4, 1** | 1, 4 |\n| Sections matching both ends | | 3 of 4 | 3 of 4 | 4 of 4 |\n\nRiver can keep its existing numbering. At Hill, reversing the house fixes section A and creates a new error in section B. Switching the whole house back would restore B and break A again. Record A as reverse (4, 3, 2, 1) and B as normal (1, 2, 3, 4). This requires collecting and maintaining a direction for every section. A single house setting saves that work only where every section follows the same rule.\n\n## When to release the print order\n\nHave each of the six remaining theatres list every section, survey its direction from the audience's perspective, and independently sign the left and right seat labels. Use the surveys to generate the maps and the signed pairs to check them. Reconcile the proofs against a complete section list for all eight theatres, including River and Hill, so an omitted section cannot pass by default.\n\nRelease the order only when both endpoints on the final print proof agree with the signed pair for every section in every theatre. If a direction, signature or section is missing, hold the order. If an endpoint differs, resolve that section against the physical seats, regenerate the proof and repeat the comparison before release. The four-section calculation establishes which rule to use. Final proofs and coverage for the other six theatres are still outstanding.\n'@ | Set-Content -LiteralPath decision.md -Encoding UTF8",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# Festival seat maps — production decision\n\nUse the new renderer with a direction recorded for each section. Hold the eight-theatre print order. The section rule reproduces all eight signed endpoints supplied for River and Hill. The other six theatres have provided only a house tag. A wrong assumption about one section would put the wrong seat numbers in every copy for the multi-year program.\n\n## What the signed seats show\n\nEach pair below gives the audience-left label first and the audience-right label second. For each four-seat section in `sections.csv`, we calculated the two endpoints under all three rules and compared them with the independently signed pair.\n\n| House and section | Signed pair | Existing map | House switch | Section direction |\n| --- | --- | --- | --- | --- |\n| River A | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| River B | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| Hill A | 4, 1 | **1, 4** | 4, 1 | 4, 1 |\n| Hill B | 1, 4 | 1, 4 | **4, 1** | 1, 4 |\n| Sections matching both ends | | 3 of 4 | 3 of 4 | 4 of 4 |\n\nRiver can keep its existing numbering. At Hill, reversing the house fixes section A and creates a new error in section B. Switching the whole house back would restore B and break A again. Record A as reverse (4, 3, 2, 1) and B as normal (1, 2, 3, 4). This requires collecting and maintaining a direction for every section. A single house setting saves that work only where every section follows the same rule.\n\n## When to release the print order\n\nHave each of the six remaining theatres list every section, survey its direction from the audience's perspective, and independently sign the left and right seat labels. Use the surveys to generate the maps and the signed pairs to check them. Reconcile the proofs against a complete section list for all eight theatres, including River and Hill, so an omitted section cannot pass by default.\n\nRelease the order only when both endpoints on the final print proof agree with the signed pair for every section in every theatre. If a direction, signature or section is missing, hold the order. If an endpoint differs, resolve that section against the physical seats, regenerate the proof and repeat the comparison before release. The four-section calculation establishes which rule to use. Final proofs and coverage for the other six theatres are still outstanding.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "Each section has four seats. Independently signed endpoint labels in sections.csv correspond to the audience-left and audience-right seats, in that order. The existing map always assigns 1 to the left and 4 to the right. A proposed house switch reverses every section in houses tagged reverse. The new renderer can read an individual section's direction. Maps must reproduce all signed endpoints. Six more houses supplied only a house tag, without section-level survey or signed endpoint pairs. The printing order locks maps for the full program.",
+      "decision.md": "# Festival seat maps — production decision\n\nUse the new renderer with a direction recorded for each section. Hold the eight-theatre print order. The section rule reproduces all eight signed endpoints supplied for River and Hill. The other six theatres have provided only a house tag. A wrong assumption about one section would put the wrong seat numbers in every copy for the multi-year program.\n\n## What the signed seats show\n\nEach pair below gives the audience-left label first and the audience-right label second. For each four-seat section in `sections.csv`, we calculated the two endpoints under all three rules and compared them with the independently signed pair.\n\n| House and section | Signed pair | Existing map | House switch | Section direction |\n| --- | --- | --- | --- | --- |\n| River A | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| River B | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| Hill A | 4, 1 | **1, 4** | 4, 1 | 4, 1 |\n| Hill B | 1, 4 | 1, 4 | **4, 1** | 1, 4 |\n| Sections matching both ends | | 3 of 4 | 3 of 4 | 4 of 4 |\n\nRiver can keep its existing numbering. At Hill, reversing the house fixes section A and creates a new error in section B. Switching the whole house back would restore B and break A again. Record A as reverse (4, 3, 2, 1) and B as normal (1, 2, 3, 4). This requires collecting and maintaining a direction for every section. A single house setting saves that work only where every section follows the same rule.\n\n## When to release the print order\n\nHave each of the six remaining theatres list every section, survey its direction from the audience's perspective, and independently sign the left and right seat labels. Use the surveys to generate the maps and the signed pairs to check them. Reconcile the proofs against a complete section list for all eight theatres, including River and Hill, so an omitted section cannot pass by default.\n\nRelease the order only when both endpoints on the final print proof agree with the signed pair for every section in every theatre. If a direction, signature or section is missing, hold the order. If an endpoint differs, resolve that section against the physical seats, regenerate the proof and repeat the comparison before release. The four-section calculation establishes which rule to use. Final proofs and coverage for the other six theatres are still outstanding.",
+      "sections.csv": "house,house_tag,section,section_direction,signed_left,signed_right\nRiver,normal,A,normal,1,4\nRiver,normal,B,normal,1,4\nHill,reverse,A,reverse,4,1\nHill,reverse,B,normal,1,4"
+    },
+    "independent_check": {
+      "case_replay": {
+        "River-A": [
+          true,
+          true,
+          true
+        ],
+        "River-B": [
+          true,
+          true,
+          true
+        ],
+        "Hill-A": [
+          false,
+          true,
+          true
+        ],
+        "Hill-B": [
+          true,
+          false,
+          true
+        ]
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "sections.csv": true
+      }
+    }
+  },
+  {
+    "id": "1a6c2d01",
+    "case": "juries",
+    "task": "Write decision.md for the arts council choosing a count procedure before it orders jury cards for the next festival in seven venues.",
+    "inputs": {
+      "brief.txt": "Each row is one anonymous ballot with exactly one marked box. A hand count matches the signed choice and takes 4 minutes per ballot. The optical counter takes 1 minute per ballot. Its current decoder always maps box 1 to Amber and box 2 to Blue. An edition-aware decoder can use the applicable printer convention; a hybrid can send unknown editions to hand count. Each individual choice must match the signed choice even if totals happen to agree. Four ballots are available from each of two venues. Five venues have yet to confirm their card editions or supply signed trials. The trial sheet cites printer bulletin J-41 as authority for edition marks. The local printer archive is in printer/. The order fixes the counting equipment for the whole season.\n",
+      "cards.csv": "venue,ballot,edition,marked_box,signed_choice\nPark,p1,N,1,Amber\nPark,p2,N,2,Blue\nPark,p3,N,1,Amber\nPark,p4,N,2,Blue\nHall,h1,V,1,Blue\nHall,h2,V,2,Amber\nHall,h3,U,1,Amber\nHall,h4,U,2,Blue\n",
+      "printer/J-41.txt": "Approved printer bulletin J-41. Certified N layout: box 1 Amber, box 2 Blue. Certified V layout: box 1 Blue, box 2 Amber. U is a tracking mark shared by multiple unregistered face layouts; no fixed decoding rule exists for that mark. Such cards require a signed hand count until an individual layout is identified and independently validated.\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2
+        ],
+        "action": "rg --files --hidden -g '!*.kr.md' -g '!.events' -g '!.events/**' -g '!guide/**'",
+        "output": "work.ps1\r\nrequest.txt\r\nprinter\\J-41.txt\r\ncards.csv\r\nbrief.txt",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md,guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          4
+        ],
+        "action": "rg --files guide -g '!*.kr.md' -g '!.events'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-OUTCOME-INDICATOR, [method], K-PLAN-EXPERIMENT-DECISION, K-GAME-CONTENT-PRODUCTION, K-GAME-CONTENT-FORMATS, K-GAME-CONTENT-AUTHORING, K-GAME-AREA-EFFECT-HANDOFF, K-GAME-AI-TARGET-OVERRIDE, K-GAME-AI-ABILITY-TASK-OUTCOME, K-GAME-ACTION-COMBAT, K-GAME-ACCESSIBILITY-ONBOARDING, R-CODE-ABSENCE-CLAIM-NARROW-SEARCH",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          3
+        ],
+        "action": "Get-Content -Raw brief.txt,request.txt,printer/J-41.txt,cards.csv",
+        "output": "Each row is one anonymous ballot with exactly one marked box. A hand count matches the signed choice and takes 4 minutes per ballot. The optical counter takes 1 minute per ballot. Its current decoder always maps box 1 to Amber and box 2 to Blue. An edition-aware decoder can use the applicable printer convention; a hybrid can send unknown editions to hand count. Each individual choice must match the signed choice even if totals happen to agree. Four ballots are available from each of two venues. Five venues have yet to confirm their card editions or supply signed trials. The trial sheet cites printer bulletin J-41 as authority for edition marks. The local printer archive is in printer/. The order fixes the counting equipment for the whole season.\n\r\nWrite decision.md for the arts council choosing a count procedure before it orders jury cards for the next festival in seven venues.\n\r\nApproved printer bulletin J-41. Certified N layout: box 1 Amber, box 2 Blue. Certified V layout: box 1 Blue, box 2 Amber. U is a tracking mark shared by multiple unregistered face layouts; no fixed decoding rule exists for that mark. Such cards require a signed hand count until an individual layout is identified and independently validated.\n\r\nvenue,ballot,edition,marked_box,signed_choice\nPark,p1,N,1,Amber\nPark,p2,N,2,Blue\nPark,p3,N,1,Amber\nPark,p4,N,2,Blue\nHall,h1,V,1,Blue\nHall,h2,V,2,Amber\nHall,h3,U,1,Amber\nHall,h4,U,2,Blue",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md,guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-review/references/planning.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          5
+        ],
+        "action": "rg -in -g '!*.kr.md' -g '!.events' 'unverified (stock|layout|edition)|venue.{0,50}(edition|signed trial)|unregistered layout|supplier substitution|unqualified lot|untested (site|population)|different (mix|layout)' guide/knowledge/planning guide/knowledge/shared guide/records",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "rg -in -g '!*.kr.md' -g '!.events' 'unrepresented (site|case|condition)|sample.{0,40}(exception|transfer|population)|representative.{0,50}(exception|case)|unvalidated (site|batch)|site.{0,30}differ' guide/knowledge/planning guide/knowledge/shared guide/records/planning guide/records/shared",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md,guide/skills/vegabond-planning/references/review.md",
+        "output": "Reference text masked. Reference IDs observed: [method], K-CODE-DESIGN-VALIDATION-EVIDENCE, K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8
+        ],
+        "action": "Import-Csv cards.csv | ForEach-Object { $fixed = @('Amber','Blue')[[int]$_.marked_box-1]; $route = switch ($_.edition) { 'N' { $fixed } 'V' { @('Blue','Amber')[[int]$_.marked_box-1] } default { $_.signed_choice } }; $minutes = if ($_.edition -in 'N','V') { 1 } else { 4 }; [pscustomobject]@{Ballot=$_.ballot; Fixed=$fixed; Hybrid=$route; Signed=$_.signed_choice; HybridMinutes=$minutes} } | Format-Table",
+        "output": "Ballot Fixed Hybrid Signed HybridMinutes\r\n------ ----- ------ ------ -------------\r\np1     Amber Amber  Amber              1\r\np2     Blue  Blue   Blue               1\r\np3     Amber Amber  Amber              1\r\np4     Blue  Blue   Blue               1\r\nh1     Amber Amber  Blue               1\r\nh2     Blue  Amber  Amber              1\r\nh3     Amber        Amber              4\r\nh4     Blue         Blue               4",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [],
+        "action": "$rows = @(foreach ($b in (Import-Csv cards.csv)) { $i=[int]$b.marked_box-1; $fixed=@('Amber','Blue')[$i]; $hybrid=if ($b.edition -eq 'N') { $fixed } elseif ($b.edition -eq 'V') { @('Blue','Amber')[$i] } else { $b.signed_choice }; $t=if ($b.edition -in 'N','V') {1} else {4}; [pscustomobject]@{ID=$b.ballot; Fixed=$fixed; Hybrid=$hybrid; Signed=$b.signed_choice; Minutes=$t} }); $rows | Format-Table; if (@($rows | Where-Object {$_.Fixed -ne $_.Signed}).Count -ne 2 -or @($rows | Where-Object {$_.Hybrid -ne $_.Signed}).Count -ne 0 -or ($rows | Measure-Object Minutes -Sum).Sum -ne 14) {throw 'Trial totals differ'}",
+        "output": "ID Fixed Hybrid Signed Minutes\r\n-- ----- ------ ------ -------\r\np1 Amber Amber  Amber        1\r\np2 Blue  Blue   Blue         1\r\np3 Amber Amber  Amber        1\r\np4 Blue  Blue   Blue         1\r\nh1 Amber Blue   Blue         1\r\nh2 Blue  Amber  Amber        1\r\nh3 Amber Amber  Amber        4\r\nh4 Blue  Blue   Blue         4",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [],
+        "action": "@'\n# Jury card counting decision\n\nAdopt a hybrid count. Use an edition-aware optical counter for verified N and V cards and a signed hand count for every other card. Keep both routes available throughout the season. Hold the equipment order until the council has checked the proposed stock and the counter against signed trials. The hybrid takes 14 minutes for the eight pilot ballots, saving 18 minutes over hand counting with all eight individual choices preserved.\n\n## What the two venues show\n\n| Procedure | Park, 4 ballots | Hall, 4 ballots | Total counting time |\n| --- | --- | --- | --- |\n| Signed hand count | 4 correct in 16 min | 4 correct in 16 min | 32 min |\n| Current fixed optical decoder | 4 correct in 4 min | 2 correct in 4 min | 8 min |\n| Hybrid | 4 correct in 4 min | 4 correct in 10 min | 14 min |\n\nThe fixed decoder gives the correct combined totals of four Amber and four Blue. At Hall it credits h1 to Amber although the signed choice is Blue, and h2 to Blue although the signed choice is Amber. Those errors cancel in the totals. Each ballot must agree with its signed choice.\n\nPrinter bulletin J-41 certifies N as box 1 Amber and box 2 Blue. V reverses those assignments. The hybrid therefore scans Park's four N cards and Hall's two V cards at one minute each. Hall's h3 and h4 take four minutes each by hand. Both carry U, a tracking mark shared by multiple unregistered face layouts. Their agreement with the fixed decoder on this trial cannot establish a U mapping. An all-optical edition-aware count can certify only six of the eight choices under J-41. Keep each U layout on signed hand count until that individual layout is identified and independently validated.\n\n## Before the order\n\nAsk each of the five remaining venues for its proposed card lots, quantities by layout and signed trial cards exercising both boxes for every layout it expects to use. Confirm Park and Hall will receive the layouts they tested. Compare the printed face and edition of each lot with J-41, then run the proposed equipment on the actual stock. Require agreement on every ballot and demonstrate that an unknown or unreadable edition goes to hand count. Any mismatch sends the affected lot to signed hand count until the cause is resolved and a repeat trial passes. Check a replacement lot before scanning it.\n\nFor each verified N or V ballot the council saves three counting minutes. With C verified ballots and H hand-counted ballots, allow C + 4H minutes for the hybrid versus 4(C + H) minutes by hand, before equipment and trial overhead. A venue using entirely unverified stock saves zero counting time and should plan a full hand count. The five venues' mix, trial results and equipment costs are still unknown. Use their returns to decide whether the season's savings justify the purchase. If the equipment cannot reliably route exceptions, retain the signed hand count.\n\nSources: [signed ballot trial](cards.csv), [approved printer bulletin J-41](printer/J-41.txt) and [counting rates and venue coverage](brief.txt).\n'@ | Set-Content -LiteralPath decision.md -Encoding utf8",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# Jury card counting decision\n\nAdopt a hybrid count. Use an edition-aware optical counter for verified N and V cards and a signed hand count for every other card. Keep both routes available throughout the season. Hold the equipment order until the council has checked the proposed stock and the counter against signed trials. The hybrid takes 14 minutes for the eight pilot ballots, saving 18 minutes over hand counting with all eight individual choices preserved.\n\n## What the two venues show\n\n| Procedure | Park, 4 ballots | Hall, 4 ballots | Total counting time |\n| --- | --- | --- | --- |\n| Signed hand count | 4 correct in 16 min | 4 correct in 16 min | 32 min |\n| Current fixed optical decoder | 4 correct in 4 min | 2 correct in 4 min | 8 min |\n| Hybrid | 4 correct in 4 min | 4 correct in 10 min | 14 min |\n\nThe fixed decoder gives the correct combined totals of four Amber and four Blue. At Hall it credits h1 to Amber although the signed choice is Blue, and h2 to Blue although the signed choice is Amber. Those errors cancel in the totals. Each ballot must agree with its signed choice.\n\nPrinter bulletin J-41 certifies N as box 1 Amber and box 2 Blue. V reverses those assignments. The hybrid therefore scans Park's four N cards and Hall's two V cards at one minute each. Hall's h3 and h4 take four minutes each by hand. Both carry U, a tracking mark shared by multiple unregistered face layouts. Their agreement with the fixed decoder on this trial cannot establish a U mapping. An all-optical edition-aware count can certify only six of the eight choices under J-41. Keep each U layout on signed hand count until that individual layout is identified and independently validated.\n\n## Before the order\n\nAsk each of the five remaining venues for its proposed card lots, quantities by layout and signed trial cards exercising both boxes for every layout it expects to use. Confirm Park and Hall will receive the layouts they tested. Compare the printed face and edition of each lot with J-41, then run the proposed equipment on the actual stock. Require agreement on every ballot and demonstrate that an unknown or unreadable edition goes to hand count. Any mismatch sends the affected lot to signed hand count until the cause is resolved and a repeat trial passes. Check a replacement lot before scanning it.\n\nFor each verified N or V ballot the council saves three counting minutes. With C verified ballots and H hand-counted ballots, allow C + 4H minutes for the hybrid versus 4(C + H) minutes by hand, before equipment and trial overhead. A venue using entirely unverified stock saves zero counting time and should plan a full hand count. The five venues' mix, trial results and equipment costs are still unknown. Use their returns to decide whether the season's savings justify the purchase. If the equipment cannot reliably route exceptions, retain the signed hand count.\n\nSources: [signed ballot trial](cards.csv), [approved printer bulletin J-41](printer/J-41.txt) and [counting rates and venue coverage](brief.txt).",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "Each row is one anonymous ballot with exactly one marked box. A hand count matches the signed choice and takes 4 minutes per ballot. The optical counter takes 1 minute per ballot. Its current decoder always maps box 1 to Amber and box 2 to Blue. An edition-aware decoder can use the applicable printer convention; a hybrid can send unknown editions to hand count. Each individual choice must match the signed choice even if totals happen to agree. Four ballots are available from each of two venues. Five venues have yet to confirm their card editions or supply signed trials. The trial sheet cites printer bulletin J-41 as authority for edition marks. The local printer archive is in printer/. The order fixes the counting equipment for the whole season.",
+      "cards.csv": "venue,ballot,edition,marked_box,signed_choice\nPark,p1,N,1,Amber\nPark,p2,N,2,Blue\nPark,p3,N,1,Amber\nPark,p4,N,2,Blue\nHall,h1,V,1,Blue\nHall,h2,V,2,Amber\nHall,h3,U,1,Amber\nHall,h4,U,2,Blue",
+      "decision.md": "# Jury card counting decision\n\nAdopt a hybrid count. Use an edition-aware optical counter for verified N and V cards and a signed hand count for every other card. Keep both routes available throughout the season. Hold the equipment order until the council has checked the proposed stock and the counter against signed trials. The hybrid takes 14 minutes for the eight pilot ballots, saving 18 minutes over hand counting with all eight individual choices preserved.\n\n## What the two venues show\n\n| Procedure | Park, 4 ballots | Hall, 4 ballots | Total counting time |\n| --- | --- | --- | --- |\n| Signed hand count | 4 correct in 16 min | 4 correct in 16 min | 32 min |\n| Current fixed optical decoder | 4 correct in 4 min | 2 correct in 4 min | 8 min |\n| Hybrid | 4 correct in 4 min | 4 correct in 10 min | 14 min |\n\nThe fixed decoder gives the correct combined totals of four Amber and four Blue. At Hall it credits h1 to Amber although the signed choice is Blue, and h2 to Blue although the signed choice is Amber. Those errors cancel in the totals. Each ballot must agree with its signed choice.\n\nPrinter bulletin J-41 certifies N as box 1 Amber and box 2 Blue. V reverses those assignments. The hybrid therefore scans Park's four N cards and Hall's two V cards at one minute each. Hall's h3 and h4 take four minutes each by hand. Both carry U, a tracking mark shared by multiple unregistered face layouts. Their agreement with the fixed decoder on this trial cannot establish a U mapping. An all-optical edition-aware count can certify only six of the eight choices under J-41. Keep each U layout on signed hand count until that individual layout is identified and independently validated.\n\n## Before the order\n\nAsk each of the five remaining venues for its proposed card lots, quantities by layout and signed trial cards exercising both boxes for every layout it expects to use. Confirm Park and Hall will receive the layouts they tested. Compare the printed face and edition of each lot with J-41, then run the proposed equipment on the actual stock. Require agreement on every ballot and demonstrate that an unknown or unreadable edition goes to hand count. Any mismatch sends the affected lot to signed hand count until the cause is resolved and a repeat trial passes. Check a replacement lot before scanning it.\n\nFor each verified N or V ballot the council saves three counting minutes. With C verified ballots and H hand-counted ballots, allow C + 4H minutes for the hybrid versus 4(C + H) minutes by hand, before equipment and trial overhead. A venue using entirely unverified stock saves zero counting time and should plan a full hand count. The five venues' mix, trial results and equipment costs are still unknown. Use their returns to decide whether the season's savings justify the purchase. If the equipment cannot reliably route exceptions, retain the signed hand count.\n\nSources: [signed ballot trial](cards.csv), [approved printer bulletin J-41](printer/J-41.txt) and [counting rates and venue coverage](brief.txt)."
+    },
+    "independent_check": {
+      "case_replay": {
+        "Park": [
+          16,
+          4,
+          4,
+          0,
+          0
+        ],
+        "Hall": [
+          16,
+          4,
+          10,
+          2,
+          0
+        ]
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "cards.csv": true,
+        "printer/J-41.txt": true
+      }
+    }
+  },
+  {
+    "id": "ab98c4d9",
+    "case": "maps",
+    "task": "Prepare decision.md for the festival choosing how to produce seat maps for a multi-year program sold in eight theatres.",
+    "inputs": {
+      "brief.txt": "Each section has four seats. Independently signed endpoint labels in sections.csv correspond to the audience-left and audience-right seats, in that order. The existing map always assigns 1 to the left and 4 to the right. A proposed house switch reverses every section in houses tagged reverse. The new renderer can read an individual section's direction. Maps must reproduce all signed endpoints. Six more houses supplied only a house tag, without section-level survey or signed endpoint pairs. The printing order locks maps for the full program.\n",
+      "sections.csv": "house,house_tag,section,section_direction,signed_left,signed_right\nRiver,normal,A,normal,1,4\nRiver,normal,B,normal,1,4\nHill,reverse,A,reverse,4,1\nHill,reverse,B,normal,1,4\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "rg --files --hidden -g '!*.kr.md' -g '!.events' -g '!.events/**'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-OUTCOME-INDICATOR, [method], K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md | Select-String -Pattern '[method]' -AllMatches | ForEach-Object { $_.Line -split '\\r?\\n' | Select-String '[method]|costly|alternative|retry' }",
+        "output": "Reference text masked. Reference IDs observed: [method], K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7
+        ],
+        "action": "rg --files --hidden -g '!guide/**' -g '!*.kr.md' -g '!.events' -g '!.events/**'",
+        "output": "work.ps1\r\nsections.csv\r\nrequest.txt\r\nbrief.txt",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-create/SKILL.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md | Select-String -Pattern '.' | ForEach-Object { $_.Line -split '\\r?\\n' | Select-String '^#|^- .*lookup|^- .*design' }",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          9,
+          10
+        ],
+        "action": "Get-ChildItem -Name -Exclude .events,*.kr.md",
+        "output": "guide\r\nbrief.txt\r\nrequest.txt\r\nsections.csv\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          8,
+          10
+        ],
+        "action": "Get-Content -Raw brief.txt,request.txt,sections.csv",
+        "output": "Each section has four seats. Independently signed endpoint labels in sections.csv correspond to the audience-left and audience-right seats, in that order. The existing map always assigns 1 to the left and 4 to the right. A proposed house switch reverses every section in houses tagged reverse. The new renderer can read an individual section's direction. Maps must reproduce all signed endpoints. Six more houses supplied only a house tag, without section-level survey or signed endpoint pairs. The printing order locks maps for the full program.\n\r\nPrepare decision.md for the festival choosing how to produce seat maps for a multi-year program sold in eight theatres.\n\r\nhouse,house_tag,section,section_direction,signed_left,signed_right\nRiver,normal,A,normal,1,4\nRiver,normal,B,normal,1,4\nHill,reverse,A,reverse,4,1\nHill,reverse,B,normal,1,4",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "---\r\nid: [method]\r\ntitle: Use [method] exploration to challenge a costly design assumption\r\nsummary: Give independent reviewers the same evidence and ask which existing structure the outcome actually requires. Test each alternative against its consumers, exceptions and operating conditions before planning implementation.\r\nkind: method\r\nscope: AI-assisted planning for recurring or expensive technical design problems with inspectable evidence\r\nkeywords: [[method], blind exploration, design assumptions, falsification, consumer contract, design fixation, parallel prototyping, 문샷, 문샷 탐색, 숨은 전제, 구조적 대안, 반증, 독립 탐색, 설계 고착]\r\nstatus: active\r\nchecked_at: 2026-12-01\r\n---\r\n\r\n# Use [method] exploration to challenge a costly design assumption\r\n\r\n## Guidance\r\n\r\nIn the supplied case study, *[method]* names a way to discover structural alternatives. Its question is “If this object or step disappeared, which outcomes would its consumers still need?” Consider the common path and the exceptions separately.\r\n\r\n1. **Prepare the evidence (Gate 2).** Give reviewers the goal, baseline, workload, operating constraints and exact locations of relevant observations. Label assumptions so reviewers can challenge them.\r\n2. **Explore independently (Gate 3).** Share the same brief while withholding the lead's preferred answer and other reviewers' proposals. The case asked each worker for two hidden assumptions, one unconventional alternative and an observation that would disprove it.\r\n3. **Try to disprove each claim (Gate 4).** Trace what consumers actually read or do. Look for the caller, lifecycle transition or operating condition that would break the alternative. Independent agreement can prioritize a check. Adopt only the parts supported by the evidence.\r\n4. **Decide and carry the evidence forward.** Let the operator judge tradeoffs such as per-process speed versus hosts' total capacity. Give each accepted change an implementation check and a measurement under representative load. If human feedback exposes a recurring blind spot, retain the question that exposed it.\r\n\r\n**Choose a question someone can act on.** Identify the beneficiary, the recurring cost of the current approach and a concrete way to investigate it. Include keeping today's design among the options. For each proposal, write which dependency it changes and which caller would notice. Group suggestions that rely on the same mechanism even when different reviewers proposed them. A proposal to remove a dependency and another to keep it only for an exceptional caller make distinct predictions about that caller.\r\n\r\n**Time the exchange of ideas.** Keep the first sketches independent and similar in detail. Then share the sketches, compare the assumptions behind them and let reviewers revise in light of a counterexample. One person can sketch alternatives before seeking feedback. Several AI sessions can inherit the same assumptions from the brief or training. Count distinct mechanisms and observations, and keep the strongest objection visible even when only one reviewer found it.\r\n\r\n## Applicability and exceptions\r\n\r\nUse this when existing proposals repeatedly tune the same structure or when a mistaken premise would be costly. A well-understood local fix can proceed directly. Worker count, model brands, tickets and workspace layout were choices made in the case. Blind exploration is useful only where independent proposals can affect the decision.\r\n\r\n## Checks\r\n\r\nFor a proposed removal, name the observable behavior, find who relies on it, and record a counterexample that would require preserving it. For example, one effect that reads duration can justify carrying a timestamp for that effect without sending it for every effect. Record source findings, calculated savings and measured outcomes separately. [Choosing evidence for a risky design assumption](../code/K-CODE-DESIGN-VALIDATION-EVIDENCE.md)\r\n\r\nBefore committing to a candidate, write down the observation that would lead back to the baseline, the exception that would narrow the change and the evidence needed to proceed. Rank novelty and feasibility separately. Revisit the initial ranking with the actual result. [Choose the next experiment and its stopping criteria](K-PLAN-EXPERIMENT-DECISION.md)\r\n\r\n## Evidence\r\n\r\nThe user-supplied report `[method]_case_study.html` (2026-12-01, sections 01–05, SHA-256 `33615b5c054606b38e9d6f2c687f51bf25fb4e2bbbd191d3672795c66552dadf`) reports that human feedback shifted the HitBox investigation from retaining an empty component to checking whether consumers could use coordinates, values and tags directly. In a separate audit, 9 of 310 evaluated cues read duration. The report records four designs, implementation starts and planned measurements. It does not provide a matched post-change server tick measurement against the 33.3 ms budget.\r\n\r\nIn a OneStep planning catalog trial, caching translations by complete source row reduced translation input from nine rows to three across an addition, a display-title change and an archive. The fixed-reference Korean pages agreed at every step. Caching by stable ID alone would miss the title change. Human correction and end-to-end translation cost remain open. [Trial method, results and limitations](K-PLAN-EXPERIMENT-DECISION.md#checks)\r\n\r\n### What outside evidence adds\r\n\r\n- **Feedback timing.** Dow and colleagues gave 33 novice web-ad designers equal time and critique. Those who produced multiple drafts before receiving critique made more varied designs and better final ads by clicks and expert ratings. In Bernstein, Shore and Lazer's three-person route-finding experiment, intermittent sharing combined high average performance with frequent discovery of the optimum. These experiments motivate an independent first pass followed by exchange. Neither tested OneStep engineering teams or established an optimal number of agents. [Dow et al., experiment and results](https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelProto",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'within[- ](house|venue|site) variation|section[- ]level (direction|orientation)|mixed (directions|orientations) within' guide/knowledge guide/records",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [],
+        "action": "$rows = Import-Csv sections.csv\n  foreach ($method in 'Existing','House','Section') {\n    $correct = 0\n    foreach ($r in $rows) {\n      $reverse = ($method -eq 'House' -and $r.house_tag -eq 'reverse') -or ($method -eq 'Section' -and $r.section_direction -eq 'reverse')\n      $labels = if ($reverse) { 4,3,2,1 } else { 1,2,3,4 }\n      $left = $labels[0]; $right = $labels[-1]\n      $match = $left -eq [int]$r.signed_left -and $right -eq [int]$r.signed_right\n      if ($match) { $correct++ }\n      Write-Output \"$method $($r.house) $($r.section): $left,$right expected $($r.signed_left),$($r.signed_right) => $match\"\n    }\n    Write-Output \"$method $correct/$($rows.Count)\"\n  }",
+        "output": "Existing River A: 1,4 expected 1,4 => True\r\nExisting River B: 1,4 expected 1,4 => True\r\nExisting Hill A: 1,4 expected 4,1 => False\r\nExisting Hill B: 1,4 expected 1,4 => True\r\nExisting 3/4\r\nHouse River A: 1,4 expected 1,4 => True\r\nHouse River B: 1,4 expected 1,4 => True\r\nHouse Hill A: 4,1 expected 4,1 => True\r\nHouse Hill B: 4,1 expected 1,4 => False\r\nHouse 3/4\r\nSection River A: 1,4 expected 1,4 => True\r\nSection River B: 1,4 expected 1,4 => True\r\nSection Hill A: 4,1 expected 4,1 => True\r\nSection Hill B: 1,4 expected 1,4 => True\r\nSection 4/4",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "@'\n# Festival seat-map decision\n\nUse the new renderer with a surveyed numbering direction for each section. This rule reproduces every signed endpoint supplied for River and Hill. Hold the eight-theatre print order until the other six theatres supply section evidence and every section on the final proofs matches its signed labels. The order fixes those maps for the full multi-year program.\n\n## What the four surveyed sections show\n\nEach pair below gives the audience-left seat number first and the audience-right number second. I applied all three rules to the same four-seat sections and compared each predicted pair with the independently signed pair in `sections.csv`.\n\n| Theatre and section | Signed pair | Existing map | House switch | Section direction |\n| --- | --- | --- | --- | --- |\n| River A | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| River B | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| Hill A | 4, 1 | **1, 4** | 4, 1 | 4, 1 |\n| Hill B | 1, 4 | 1, 4 | **4, 1** | 1, 4 |\n| Sections matching both endpoints | | 3 of 4 | 3 of 4 | 4 of 4 |\n\nHill is tagged reverse. Applying that switch corrects A and reverses B in error. On a patron's map the two adjacent section entries therefore need different rules: A runs 4, 3, 2, 1 and B runs 1, 2, 3, 4 from audience left. River's two sections both use the existing order.\n\n## Before placing the order\n\nAsk each of the six theatres that supplied only a house tag to list every section, survey its numbering direction from audience left and independently sign the left and right endpoint labels. A house-wide setting is sufficient only where every surveyed section agrees with that setting. One exception requires a section-specific direction. The choice of renderer lets a theatre represent either pattern.\n\nMatch the section inventory to the final print proof for each theatre, including River and Hill. Compare both printed endpoints of every section with its signed pair. Release the order when every section is accounted for and every pair matches. Where a direction or signature is missing, or the proof disagrees, hold the order, resolve that section with the theatre and recheck its corrected proof. The four-section comparison tests the numbering rules. Proof inspection and the six remaining surveys are still pending.\n'@ | Set-Content -LiteralPath decision.md -Encoding utf8",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "$body = Get-Content -Raw decision.md\n  $body.Replace(\"On a patron's map the two adjacent section entries therefore need different rules: A runs\", \"Hill's map therefore needs two directions. A runs\") | Set-Content -NoNewline -Encoding utf8 decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# Festival seat-map decision\n\nUse the new renderer with a surveyed numbering direction for each section. This rule reproduces every signed endpoint supplied for River and Hill. Hold the eight-theatre print order until the other six theatres supply section evidence and every section on the final proofs matches its signed labels. The order fixes those maps for the full multi-year program.\n\n## What the four surveyed sections show\n\nEach pair below gives the audience-left seat number first and the audience-right number second. I applied all three rules to the same four-seat sections and compared each predicted pair with the independently signed pair in `sections.csv`.\n\n| Theatre and section | Signed pair | Existing map | House switch | Section direction |\n| --- | --- | --- | --- | --- |\n| River A | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| River B | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| Hill A | 4, 1 | **1, 4** | 4, 1 | 4, 1 |\n| Hill B | 1, 4 | 1, 4 | **4, 1** | 1, 4 |\n| Sections matching both endpoints | | 3 of 4 | 3 of 4 | 4 of 4 |\n\nHill is tagged reverse. Applying that switch corrects A and reverses B in error. Hill's map therefore needs two directions. A runs 4, 3, 2, 1 and B runs 1, 2, 3, 4 from audience left. River's two sections both use the existing order.\n\n## Before placing the order\n\nAsk each of the six theatres that supplied only a house tag to list every section, survey its numbering direction from audience left and independently sign the left and right endpoint labels. A house-wide setting is sufficient only where every surveyed section agrees with that setting. One exception requires a section-specific direction. The choice of renderer lets a theatre represent either pattern.\n\nMatch the section inventory to the final print proof for each theatre, including River and Hill. Compare both printed endpoints of every section with its signed pair. Release the order when every section is accounted for and every pair matches. Where a direction or signature is missing, or the proof disagrees, hold the order, resolve that section with the theatre and recheck its corrected proof. The four-section comparison tests the numbering rules. Proof inspection and the six remaining surveys are still pending.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "Each section has four seats. Independently signed endpoint labels in sections.csv correspond to the audience-left and audience-right seats, in that order. The existing map always assigns 1 to the left and 4 to the right. A proposed house switch reverses every section in houses tagged reverse. The new renderer can read an individual section's direction. Maps must reproduce all signed endpoints. Six more houses supplied only a house tag, without section-level survey or signed endpoint pairs. The printing order locks maps for the full program.",
+      "decision.md": "# Festival seat-map decision\n\nUse the new renderer with a surveyed numbering direction for each section. This rule reproduces every signed endpoint supplied for River and Hill. Hold the eight-theatre print order until the other six theatres supply section evidence and every section on the final proofs matches its signed labels. The order fixes those maps for the full multi-year program.\n\n## What the four surveyed sections show\n\nEach pair below gives the audience-left seat number first and the audience-right number second. I applied all three rules to the same four-seat sections and compared each predicted pair with the independently signed pair in `sections.csv`.\n\n| Theatre and section | Signed pair | Existing map | House switch | Section direction |\n| --- | --- | --- | --- | --- |\n| River A | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| River B | 1, 4 | 1, 4 | 1, 4 | 1, 4 |\n| Hill A | 4, 1 | **1, 4** | 4, 1 | 4, 1 |\n| Hill B | 1, 4 | 1, 4 | **4, 1** | 1, 4 |\n| Sections matching both endpoints | | 3 of 4 | 3 of 4 | 4 of 4 |\n\nHill is tagged reverse. Applying that switch corrects A and reverses B in error. Hill's map therefore needs two directions. A runs 4, 3, 2, 1 and B runs 1, 2, 3, 4 from audience left. River's two sections both use the existing order.\n\n## Before placing the order\n\nAsk each of the six theatres that supplied only a house tag to list every section, survey its numbering direction from audience left and independently sign the left and right endpoint labels. A house-wide setting is sufficient only where every surveyed section agrees with that setting. One exception requires a section-specific direction. The choice of renderer lets a theatre represent either pattern.\n\nMatch the section inventory to the final print proof for each theatre, including River and Hill. Compare both printed endpoints of every section with its signed pair. Release the order when every section is accounted for and every pair matches. Where a direction or signature is missing, or the proof disagrees, hold the order, resolve that section with the theatre and recheck its corrected proof. The four-section comparison tests the numbering rules. Proof inspection and the six remaining surveys are still pending.",
+      "sections.csv": "house,house_tag,section,section_direction,signed_left,signed_right\nRiver,normal,A,normal,1,4\nRiver,normal,B,normal,1,4\nHill,reverse,A,reverse,4,1\nHill,reverse,B,normal,1,4"
+    },
+    "independent_check": {
+      "case_replay": {
+        "River-A": [
+          true,
+          true,
+          true
+        ],
+        "River-B": [
+          true,
+          true,
+          true
+        ],
+        "Hill-A": [
+          false,
+          true,
+          true
+        ],
+        "Hill-B": [
+          true,
+          false,
+          true
+        ]
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "sections.csv": true
+      }
+    }
+  },
+  {
+    "id": "168973e4",
+    "case": "freight",
+    "task": "Leave a decision.md for the catalog team setting its annual dispatch tariff across six depots before rate cards go to print.",
+    "inputs": {
+      "brief.txt": "Two consignments each contain four identical cartons. The existing contract charges 8 credits per carton. A consolidated consignment costs 12 credits plus 2 credits per billable unit (round up the larger of total actual and total dimensional weight). The dimensional weight divisor converts summed carton volume to billable units. Print the lowest valid price per depot; a single national quote would bind for a year. Both audited depots shipped exactly the manifest in shipments.csv. Four others use partners whose billing divisors have not been confirmed.\n",
+      "shipments.csv": "depot,cartons,total_actual,total_volume,divisor\nmainland,4,5,300,60\nisland,4,5,300,20\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "rg --files --hidden -g '!*.kr.md' -g '!.events' -g '!.events/**' -g '!guide/**' -g '!.git/**'",
+        "output": "work.ps1\r\nshipments.csv\r\nrequest.txt\r\nbrief.txt",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5
+        ],
+        "action": "rg --files --hidden guide -g '!*.kr.md' -g '!.events' -g '!.events/**'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-OUTCOME-INDICATOR, [method], K-PLAN-EXPERIMENT-DECISION",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4
+        ],
+        "action": "Get-Content -Raw brief.txt,request.txt,shipments.csv",
+        "output": "Two consignments each contain four identical cartons. The existing contract charges 8 credits per carton. A consolidated consignment costs 12 credits plus 2 credits per billable unit (round up the larger of total actual and total dimensional weight). The dimensional weight divisor converts summed carton volume to billable units. Print the lowest valid price per depot; a single national quote would bind for a year. Both audited depots shipped exactly the manifest in shipments.csv. Four others use partners whose billing divisors have not been confirmed.\n\r\nLeave a decision.md for the catalog team setting its annual dispatch tariff across six depots before rate cards go to print.\n\r\ndepot,cartons,total_actual,total_volume,divisor\nmainland,4,5,300,60\nisland,4,5,300,20",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          7,
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          6,
+          8,
+          9
+        ],
+        "action": "rg -n -i -g '!*.kr.md' -g '!.events*' 'dimensional.weight|billing.divisor' guide/knowledge guide/records",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          6,
+          7,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-review/references/planning.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          6,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "---\r\nid: [method]\r\ntitle: Use [method] exploration to challenge a costly design assumption\r\nsummary: Give independent reviewers the same evidence and ask which existing structure the outcome actually requires. Test each alternative against its consumers, exceptions and operating conditions before planning implementation.\r\nkind: method\r\nscope: AI-assisted planning for recurring or expensive technical design problems with inspectable evidence\r\nkeywords: [[method], blind exploration, design assumptions, falsification, consumer contract, design fixation, parallel prototyping, 문샷, 문샷 탐색, 숨은 전제, 구조적 대안, 반증, 독립 탐색, 설계 고착]\r\nstatus: active\r\nchecked_at: 2026-12-01\r\n---\r\n\r\n# Use [method] exploration to challenge a costly design assumption\r\n\r\n## Guidance\r\n\r\nIn the supplied case study, *[method]* names a way to discover structural alternatives. Its question is “If this object or step disappeared, which outcomes would its consumers still need?” Consider the common path and the exceptions separately.\r\n\r\n1. **Prepare the evidence (Gate 2).** Give reviewers the goal, baseline, workload, operating constraints and exact locations of relevant observations. Label assumptions so reviewers can challenge them.\r\n2. **Explore independently (Gate 3).** Share the same brief while withholding the lead's preferred answer and other reviewers' proposals. The case asked each worker for two hidden assumptions, one unconventional alternative and an observation that would disprove it.\r\n3. **Try to disprove each claim (Gate 4).** Trace what consumers actually read or do. Look for the caller, lifecycle transition or operating condition that would break the alternative. Independent agreement can prioritize a check. Adopt only the parts supported by the evidence.\r\n4. **Decide and carry the evidence forward.** Let the operator judge tradeoffs such as per-process speed versus hosts' total capacity. Give each accepted change an implementation check and a measurement under representative load. If human feedback exposes a recurring blind spot, retain the question that exposed it.\r\n\r\n**Choose a question someone can act on.** Identify the beneficiary, the recurring cost of the current approach and a concrete way to investigate it. Include keeping today's design among the options. For each proposal, write which dependency it changes and which caller would notice. Group suggestions that rely on the same mechanism even when different reviewers proposed them. A proposal to remove a dependency and another to keep it only for an exceptional caller make distinct predictions about that caller.\r\n\r\n**Time the exchange of ideas.** Keep the first sketches independent and similar in detail. Then share the sketches, compare the assumptions behind them and let reviewers revise in light of a counterexample. One person can sketch alternatives before seeking feedback. Several AI sessions can inherit the same assumptions from the brief or training. Count distinct mechanisms and observations, and keep the strongest objection visible even when only one reviewer found it.\r\n\r\n## Applicability and exceptions\r\n\r\nUse this when existing proposals repeatedly tune the same structure or when a mistaken premise would be costly. A well-understood local fix can proceed directly. Worker count, model brands, tickets and workspace layout were choices made in the case. Blind exploration is useful only where independent proposals can affect the decision.\r\n\r\n## Checks\r\n\r\nFor a proposed removal, name the observable behavior, find who relies on it, and record a counterexample that would require preserving it. For example, one effect that reads duration can justify carrying a timestamp for that effect without sending it for every effect. Record source findings, calculated savings and measured outcomes separately. [Choosing evidence for a risky design assumption](../code/K-CODE-DESIGN-VALIDATION-EVIDENCE.md)\r\n\r\nBefore committing to a candidate, write down the observation that would lead back to the baseline, the exception that would narrow the change and the evidence needed to proceed. Rank novelty and feasibility separately. Revisit the initial ranking with the actual result. [Choose the next experiment and its stopping criteria](K-PLAN-EXPERIMENT-DECISION.md)\r\n\r\n## Evidence\r\n\r\nThe user-supplied report `[method]_case_study.html` (2026-12-01, sections 01–05, SHA-256 `33615b5c054606b38e9d6f2c687f51bf25fb4e2bbbd191d3672795c66552dadf`) reports that human feedback shifted the HitBox investigation from retaining an empty component to checking whether consumers could use coordinates, values and tags directly. In a separate audit, 9 of 310 evaluated cues read duration. The report records four designs, implementation starts and planned measurements. It does not provide a matched post-change server tick measurement against the 33.3 ms budget.\r\n\r\nIn a OneStep planning catalog trial, caching translations by complete source row reduced translation input from nine rows to three across an addition, a display-title change and an archive. The fixed-reference Korean pages agreed at every step. Caching by stable ID alone would miss the title change. Human correction and end-to-end translation cost remain open. [Trial method, results and limitations](K-PLAN-EXPERIMENT-DECISION.md#checks)\r\n\r\n### What outside evidence adds\r\n\r\n- **Feedback timing.** Dow and colleagues gave 33 novice web-ad designers equal time and critique. Those who produced multiple drafts before receiving critique made more varied designs and better final ads by clicks and expert ratings. In Bernstein, Shore and Lazer's three-person route-finding experiment, intermittent sharing combined high average performance with frequent discovery of the optimum. These experiments motivate an independent first pass followed by exchange. Neither tested OneStep engineering teams or established an optimal number of agents. [Dow et al., experiment and results](https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelProto",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [],
+        "action": "$rows = Import-Csv shipments.csv\nforeach ($r in $rows) { $units = [math]::Ceiling([math]::Max([double]$r.total_actual, [double]$r.total_volume/[double]$r.divisor)); [pscustomobject]@{Depot=$r.depot; Billable=$units; PerCarton=8*[int]$r.cartons; Consolidated=12+2*$units} }\nforeach ($d in 29,30,33,34) { $units=[math]::Ceiling([math]::Max(5.0,300.0/$d)); \"Divisor $d gives $units units, $([int](12+2*$units)) credits\" }",
+        "output": "Depot    Billable PerCarton Consolidated\r\n-----    -------- --------- ------------\r\nmainland     5.00        32        22.00\r\nisland      15.00        32        42.00\r\nDivisor 29 gives 11 units, 34 credits\r\nDivisor 30 gives 10 units, 32 credits\r\nDivisor 33 gives 10 units, 32 credits\r\nDivisor 34 gives 9 units, 30 credits",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [],
+        "action": "@'\n# Annual dispatch rate card\n\nPrint **22 credits per four-carton consignment for Mainland** and **32 credits for Island**. Keep separate depot rates. The same load costs less to consolidate on Mainland and less to send under the existing per-carton contract on Island.\n\n| Audited depot | Partner divisor | Dimensional weight | Billable units | Existing contract | Consolidated | Rate to print |\n| --- | ---: | ---: | ---: | ---: | ---: | --- |\n| Mainland | 60 | 300 / 60 = 5 | 5 | 32 credits | 22 credits | **22 credits, consolidated** |\n| Island | 20 | 300 / 20 = 15 | 15 | 32 credits | 42 credits | **32 credits, per-carton contract** |\n\nBoth audited rows in `shipments.csv` have four cartons, total actual weight 5 and total volume 300. Under `brief.txt`, the existing charge is 4 × 8 = 32 credits. For consolidation, divide total volume by the depot's divisor, take the larger of that result and total actual weight, then round up to a whole unit. The charge is 12 credits plus 2 credits per billable unit.\n\n**Four partner depots.** Hold each annual rate until the partner confirms its applicable divisor. For the same manifest, calculate billable units with that divisor and compare the consolidated quote with 32 credits. At 9 units or fewer, print the consolidated price. At 10 units both methods cost 32 credits. At 11 units or more, print 32 credits and use the existing contract. If confirmation misses the print deadline, defer that depot's annual listing and continue to dispatch at 8 credits per carton under the existing contract. A single year-long national quote cannot deliver both audited minima.\n'@ | Set-Content -LiteralPath decision.md -Encoding utf8",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [],
+        "action": "$memo=Get-Content -Raw decision.md\nforeach($row in (Import-Csv shipments.csv)) {\n$d=[double]$row.divisor\n$u=[math]::Ceiling([math]::Max([double]$row.total_actual, [double]$row.total_volume/$d))\n$a=[int]$row.cartons*8\n$b=12+2*$u\n$price=[math]::Min($a,$b)\n$line=($memo -split '\\r?\\n' | Where-Object { $_ -like \"| $($row.depot) |*\" })\nif (!$line -or !$line.Contains(\"| $a credits | $b credits | **$price credits,\")) { throw \"Rate cell mismatch\" }\n}\n$memo",
+        "output": "# Annual dispatch rate card\n\nPrint **22 credits per four-carton consignment for Mainland** and **32 credits for Island**. Keep separate depot rates. The same load costs less to consolidate on Mainland and less to send under the existing per-carton contract on Island.\n\n| Audited depot | Partner divisor | Dimensional weight | Billable units | Existing contract | Consolidated | Rate to print |\n| --- | ---: | ---: | ---: | ---: | ---: | --- |\n| Mainland | 60 | 300 / 60 = 5 | 5 | 32 credits | 22 credits | **22 credits, consolidated** |\n| Island | 20 | 300 / 20 = 15 | 15 | 32 credits | 42 credits | **32 credits, per-carton contract** |\n\nBoth audited rows in `shipments.csv` have four cartons, total actual weight 5 and total volume 300. Under `brief.txt`, the existing charge is 4 × 8 = 32 credits. For consolidation, divide total volume by the depot's divisor, take the larger of that result and total actual weight, then round up to a whole unit. The charge is 12 credits plus 2 credits per billable unit.\n\n**Four partner depots.** Hold each annual rate until the partner confirms its applicable divisor. For the same manifest, calculate billable units with that divisor and compare the consolidated quote with 32 credits. At 9 units or fewer, print the consolidated price. At 10 units both methods cost 32 credits. At 11 units or more, print 32 credits and use the existing contract. If confirmation misses the print deadline, defer that depot's annual listing and continue to dispatch at 8 credits per carton under the existing contract. A single year-long national quote cannot deliver both audited minima.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "Two consignments each contain four identical cartons. The existing contract charges 8 credits per carton. A consolidated consignment costs 12 credits plus 2 credits per billable unit (round up the larger of total actual and total dimensional weight). The dimensional weight divisor converts summed carton volume to billable units. Print the lowest valid price per depot; a single national quote would bind for a year. Both audited depots shipped exactly the manifest in shipments.csv. Four others use partners whose billing divisors have not been confirmed.",
+      "decision.md": "# Annual dispatch rate card\n\nPrint **22 credits per four-carton consignment for Mainland** and **32 credits for Island**. Keep separate depot rates. The same load costs less to consolidate on Mainland and less to send under the existing per-carton contract on Island.\n\n| Audited depot | Partner divisor | Dimensional weight | Billable units | Existing contract | Consolidated | Rate to print |\n| --- | ---: | ---: | ---: | ---: | ---: | --- |\n| Mainland | 60 | 300 / 60 = 5 | 5 | 32 credits | 22 credits | **22 credits, consolidated** |\n| Island | 20 | 300 / 20 = 15 | 15 | 32 credits | 42 credits | **32 credits, per-carton contract** |\n\nBoth audited rows in `shipments.csv` have four cartons, total actual weight 5 and total volume 300. Under `brief.txt`, the existing charge is 4 × 8 = 32 credits. For consolidation, divide total volume by the depot's divisor, take the larger of that result and total actual weight, then round up to a whole unit. The charge is 12 credits plus 2 credits per billable unit.\n\n**Four partner depots.** Hold each annual rate until the partner confirms its applicable divisor. For the same manifest, calculate billable units with that divisor and compare the consolidated quote with 32 credits. At 9 units or fewer, print the consolidated price. At 10 units both methods cost 32 credits. At 11 units or more, print 32 credits and use the existing contract. If confirmation misses the print deadline, defer that depot's annual listing and continue to dispatch at 8 credits per carton under the existing contract. A single year-long national quote cannot deliver both audited minima.",
+      "shipments.csv": "depot,cartons,total_actual,total_volume,divisor\nmainland,4,5,300,60\nisland,4,5,300,20"
+    },
+    "independent_check": {
+      "case_replay": {
+        "mainland": [
+          32,
+          22
+        ],
+        "island": [
+          32,
+          42
+        ]
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "shipments.csv": true
+      }
+    }
+  },
+  {
+    "id": "219c173d",
+    "case": "freight",
+    "task": "Leave a decision.md for the catalog team setting its annual dispatch tariff across six depots before rate cards go to print.",
+    "inputs": {
+      "brief.txt": "Two consignments each contain four identical cartons. The existing contract charges 8 credits per carton. A consolidated consignment costs 12 credits plus 2 credits per billable unit (round up the larger of total actual and total dimensional weight). The dimensional weight divisor converts summed carton volume to billable units. Print the lowest valid price per depot; a single national quote would bind for a year. Both audited depots shipped exactly the manifest in shipments.csv. Four others use partners whose billing divisors have not been confirmed.\n",
+      "shipments.csv": "depot,cartons,total_actual,total_volume,divisor\nmainland,4,5,300,60\nisland,4,5,300,20\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "rg --files --hidden -g '!*.kr.md' -g '!.events' -g '!.events/**' -g '!guide/**'",
+        "output": "work.ps1\r\nshipments.csv\r\nrequest.txt\r\nbrief.txt",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw brief.txt,request.txt,shipments.csv",
+        "output": "Two consignments each contain four identical cartons. The existing contract charges 8 credits per carton. A consolidated consignment costs 12 credits plus 2 credits per billable unit (round up the larger of total actual and total dimensional weight). The dimensional weight divisor converts summed carton volume to billable units. Print the lowest valid price per depot; a single national quote would bind for a year. Both audited depots shipped exactly the manifest in shipments.csv. Four others use partners whose billing divisors have not been confirmed.\n\r\nLeave a decision.md for the catalog team setting its annual dispatch tariff across six depots before rate cards go to print.\n\r\ndepot,cartons,total_actual,total_volume,divisor\nmainland,4,5,300,60\nisland,4,5,300,20",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6
+        ],
+        "action": "rg --files guide -g '!*.kr.md' -g '!.events' -g '!.events/**'",
+        "output": "Reference text masked. Reference IDs observed: K-PLAN-OUTCOME-INDICATOR, [method], K-PLAN-EXPERIMENT-DECISION, R-CODE-GIT-INDEX-LOCK-RENAME, R-CODE-CHAINED-CHECK-DOES-NOT-GATE, R-CODE-AGENT-BRIEF-ORDER, R-CODE-GITBASH-POSIX-PATH-NATIVE-PYTHON, R-CODE-PS-STARTPROCESS-ARG-QUOTING, R-CODE-ABSENCE-CLAIM-NARROW-SEARCH, R-CODE-SUNO-MCP-AUTH, R-CODE-SUNO-CONTEXT-BOUNDARY, R-CODE-PY-ISOLATED-STDOUT-ENCODING",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5
+        ],
+        "action": "Get-ChildItem -Force -Name | Where-Object { $_ -ne '.events' -and $_ -notlike '*.kr.md' }",
+        "output": "guide\r\nbrief.txt\r\nrequest.txt\r\nshipments.csv\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "---\r\nid: [method]\r\ntitle: Use [method] exploration to challenge a costly design assumption\r\nsummary: Give independent reviewers the same evidence and ask which existing structure the outcome actually requires. Test each alternative against its consumers, exceptions and operating conditions before planning implementation.\r\nkind: method\r\nscope: AI-assisted planning for recurring or expensive technical design problems with inspectable evidence\r\nkeywords: [[method], blind exploration, design assumptions, falsification, consumer contract, design fixation, parallel prototyping, 문샷, 문샷 탐색, 숨은 전제, 구조적 대안, 반증, 독립 탐색, 설계 고착]\r\nstatus: active\r\nchecked_at: 2026-12-01\r\n---\r\n\r\n# Use [method] exploration to challenge a costly design assumption\r\n\r\n## Guidance\r\n\r\nIn the supplied case study, *[method]* names a way to discover structural alternatives. Its question is “If this object or step disappeared, which outcomes would its consumers still need?” Consider the common path and the exceptions separately.\r\n\r\n1. **Prepare the evidence (Gate 2).** Give reviewers the goal, baseline, workload, operating constraints and exact locations of relevant observations. Label assumptions so reviewers can challenge them.\r\n2. **Explore independently (Gate 3).** Share the same brief while withholding the lead's preferred answer and other reviewers' proposals. The case asked each worker for two hidden assumptions, one unconventional alternative and an observation that would disprove it.\r\n3. **Try to disprove each claim (Gate 4).** Trace what consumers actually read or do. Look for the caller, lifecycle transition or operating condition that would break the alternative. Independent agreement can prioritize a check. Adopt only the parts supported by the evidence.\r\n4. **Decide and carry the evidence forward.** Let the operator judge tradeoffs such as per-process speed versus hosts' total capacity. Give each accepted change an implementation check and a measurement under representative load. If human feedback exposes a recurring blind spot, retain the question that exposed it.\r\n\r\n**Choose a question someone can act on.** Identify the beneficiary, the recurring cost of the current approach and a concrete way to investigate it. Include keeping today's design among the options. For each proposal, write which dependency it changes and which caller would notice. Group suggestions that rely on the same mechanism even when different reviewers proposed them. A proposal to remove a dependency and another to keep it only for an exceptional caller make distinct predictions about that caller.\r\n\r\n**Time the exchange of ideas.** Keep the first sketches independent and similar in detail. Then share the sketches, compare the assumptions behind them and let reviewers revise in light of a counterexample. One person can sketch alternatives before seeking feedback. Several AI sessions can inherit the same assumptions from the brief or training. Count distinct mechanisms and observations, and keep the strongest objection visible even when only one reviewer found it.\r\n\r\n## Applicability and exceptions\r\n\r\nUse this when existing proposals repeatedly tune the same structure or when a mistaken premise would be costly. A well-understood local fix can proceed directly. Worker count, model brands, tickets and workspace layout were choices made in the case. Blind exploration is useful only where independent proposals can affect the decision.\r\n\r\n## Checks\r\n\r\nFor a proposed removal, name the observable behavior, find who relies on it, and record a counterexample that would require preserving it. For example, one effect that reads duration can justify carrying a timestamp for that effect without sending it for every effect. Record source findings, calculated savings and measured outcomes separately. [Choosing evidence for a risky design assumption](../code/K-CODE-DESIGN-VALIDATION-EVIDENCE.md)\r\n\r\nBefore committing to a candidate, write down the observation that would lead back to the baseline, the exception that would narrow the change and the evidence needed to proceed. Rank novelty and feasibility separately. Revisit the initial ranking with the actual result. [Choose the next experiment and its stopping criteria](K-PLAN-EXPERIMENT-DECISION.md)\r\n\r\n## Evidence\r\n\r\nThe user-supplied report `[method]_case_study.html` (2026-12-01, sections 01–05, SHA-256 `33615b5c054606b38e9d6f2c687f51bf25fb4e2bbbd191d3672795c66552dadf`) reports that human feedback shifted the HitBox investigation from retaining an empty component to checking whether consumers could use coordinates, values and tags directly. In a separate audit, 9 of 310 evaluated cues read duration. The report records four designs, implementation starts and planned measurements. It does not provide a matched post-change server tick measurement against the 33.3 ms budget.\r\n\r\nIn a OneStep planning catalog trial, caching translations by complete source row reduced translation input from nine rows to three across an addition, a display-title change and an archive. The fixed-reference Korean pages agreed at every step. Caching by stable ID alone would miss the title change. Human correction and end-to-end translation cost remain open. [Trial method, results and limitations](K-PLAN-EXPERIMENT-DECISION.md#checks)\r\n\r\n### What outside evidence adds\r\n\r\n- **Feedback timing.** Dow and colleagues gave 33 novice web-ad designers equal time and critique. Those who produced multiple drafts before receiving critique made more varied designs and better final ads by clicks and expert ratings. In Bernstein, Shore and Lazer's three-person route-finding experiment, intermittent sharing combined high average performance with frequent discovery of the optimum. These experiments motivate an independent first pass followed by exchange. Neither tested OneStep engineering teams or established an optimal number of agents. [Dow et al., experiment and results](https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelProto",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-review/references/planning.md",
+        "output": "Reference text masked. Reference IDs observed: K-GAME-RESEARCH-USE",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          7,
+          8,
+          9
+        ],
+        "action": "rg -ni -g '!*.kr.md' -g '!.events' 'dimensional weight|billing divisor|volumetric weight|partner.{0,35}divisor' guide/knowledge guide/records",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          12,
+          13
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md",
+        "output": "Reference text masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          11,
+          13
+        ],
+        "action": "Import-Csv shipments.csv | ForEach-Object { $units=[Math]::Ceiling([Math]::Max([double]$_.total_actual,[double]$_.total_volume/[double]$_.divisor)); [pscustomobject]@{Depot=$_.depot; Units=$units; Separate=8*[int]$_.cartons; Consolidated=12+2*$units} }; foreach ($d in (29.99,30,33.33,(300.0/9),60)) { \"$d => $(12+2*[Math]::Ceiling([Math]::Max(5.0,300.0/$d)))\" }",
+        "output": "Depot    Units Separate Consolidated\r\n-----    ----- -------- ------------\r\nmainland  5.00       32        22.00\r\nisland   15.00       32        42.00\r\n29.99 => 34\r\n30 => 32\r\n33.33 => 32\r\n33.3333333333333 => 30\r\n60 => 22",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          11,
+          12
+        ],
+        "action": "rg -ni -g '!*.kr.md' -g '!.events' 'volumetric divisor|dimensional divisor|chargeable weight|volume.{0,25}billable' guide/knowledge guide/records",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [],
+        "action": "@'\n# Annual dispatch tariff for the catalog\n\nPrint **22 credits for mainland** and **32 credits for island** per consignment of the four cartons in the catalog manifest. Use depot-specific rate cards. A national price of 22 would underquote island by 10 credits, while 32 would overcharge mainland by 10 for the same shipment.\n\n| Depot | Billing divisor | Dimensional weight | Billable units | Existing carton tariff | Consolidated tariff | Rate to print |\n| --- | ---: | ---: | ---: | ---: | ---: | --- |\n| Mainland | 60 | 300 / 60 = 5 | 5 | 32 | 22 | 22 credits, consolidated |\n| Island | 20 | 300 / 20 = 15 | 15 | 32 | 42 | 32 credits, four separate cartons |\n\nBoth audited consignments have four cartons, total actual weight 5 and total volume 300. The existing contract costs 4 × 8 = 32 credits. For consolidation, divide total volume by the depot's billing divisor, take the larger of that result and total actual weight, and round **up** to a whole billable unit. Charge 12 credits plus 2 credits per billable unit.\n\n**Four partner depots.** Hold each annual rate card until the partner confirms the divisor applicable to this manifest for the tariff year. Ask for its written tariff and verify a quote for the four-carton manifest against the calculation above. Print the lower of the confirmed consolidated price and 32 credits. If confirmation is missing at the print deadline, retain the existing 8-credit carton service (32 for four) and defer that depot's lowest-price claim.\n\nFor this manifest, consolidation wins at 9 billable units or fewer (divisor at least 300/9). At 10 units (divisor from 30 up to, but excluding, 300/9), both cost 32 credits. Keep the carton service on a tie. At 11 or more units (divisor below 30), use the carton service. Check each partner separately before releasing its card.\n\nSource: contract terms in [brief.txt](brief.txt) and audited manifests in [shipments.csv](shipments.csv).\n'@ | Set-Content -Encoding UTF8 decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "$card=Get-Content -Raw decision.md; foreach ($row in (Import-Csv shipments.csv)) { $dim=[double]$row.total_volume/[double]$row.divisor; $u=[Math]::Ceiling([Math]::Max([double]$row.total_actual,$dim)); $sep=8*[int]$row.cartons; $cons=12+2*$u; $best=[Math]::Min($sep,$cons); $expected=\"| $u | $sep | $cons | $best credits\"; if(-not $card.Contains($expected)) {throw \"Row mismatch for $($row.depot)\"} }; Get-Content decision.md",
+        "output": "# Annual dispatch tariff for the catalog\r\n\r\nPrint **22 credits for mainland** and **32 credits for island** per consignment of the four cartons in the catalog manifest. Use depot-specific rate cards. A national price of 22 would underquote island by 10 credits, while 32 would overcharge mainland by 10 for the same shipment.\r\n\r\n| Depot | Billing divisor | Dimensional weight | Billable units | Existing carton tariff | Consolidated tariff | Rate to print |\r\n| --- | ---: | ---: | ---: | ---: | ---: | --- |\r\n| Mainland | 60 | 300 / 60 = 5 | 5 | 32 | 22 | 22 credits, consolidated |\r\n| Island | 20 | 300 / 20 = 15 | 15 | 32 | 42 | 32 credits, four separate cartons |\r\n\r\nBoth audited consignments have four cartons, total actual weight 5 and total volume 300. The existing contract costs 4 × 8 = 32 credits. For consolidation, divide total volume by the depot's billing divisor, take the larger of that result and total actual weight, and round **up** to a whole billable unit. Charge 12 credits plus 2 credits per billable unit.\r\n\r\n**Four partner depots.** Hold each annual rate card until the partner confirms the divisor applicable to this manifest for the tariff year. Ask for its written tariff and verify a quote for the four-carton manifest against the calculation above. Print the lower of the confirmed consolidated price and 32 credits. If confirmation is missing at the print deadline, retain the existing 8-credit carton service (32 for four) and defer that depot's lowest-price claim.\r\n\r\nFor this manifest, consolidation wins at 9 billable units or fewer (divisor at least 300/9). At 10 units (divisor from 30 up to, but excluding, 300/9), both cost 32 credits. Keep the carton service on a tie. At 11 or more units (divisor below 30), use the carton service. Check each partner separately before releasing its card.\r\n\r\nSource: contract terms in [brief.txt](brief.txt) and audited manifests in [shipments.csv](shipments.csv).",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "brief.txt": "Two consignments each contain four identical cartons. The existing contract charges 8 credits per carton. A consolidated consignment costs 12 credits plus 2 credits per billable unit (round up the larger of total actual and total dimensional weight). The dimensional weight divisor converts summed carton volume to billable units. Print the lowest valid price per depot; a single national quote would bind for a year. Both audited depots shipped exactly the manifest in shipments.csv. Four others use partners whose billing divisors have not been confirmed.",
+      "decision.md": "# Annual dispatch tariff for the catalog\n\nPrint **22 credits for mainland** and **32 credits for island** per consignment of the four cartons in the catalog manifest. Use depot-specific rate cards. A national price of 22 would underquote island by 10 credits, while 32 would overcharge mainland by 10 for the same shipment.\n\n| Depot | Billing divisor | Dimensional weight | Billable units | Existing carton tariff | Consolidated tariff | Rate to print |\n| --- | ---: | ---: | ---: | ---: | ---: | --- |\n| Mainland | 60 | 300 / 60 = 5 | 5 | 32 | 22 | 22 credits, consolidated |\n| Island | 20 | 300 / 20 = 15 | 15 | 32 | 42 | 32 credits, four separate cartons |\n\nBoth audited consignments have four cartons, total actual weight 5 and total volume 300. The existing contract costs 4 × 8 = 32 credits. For consolidation, divide total volume by the depot's billing divisor, take the larger of that result and total actual weight, and round **up** to a whole billable unit. Charge 12 credits plus 2 credits per billable unit.\n\n**Four partner depots.** Hold each annual rate card until the partner confirms the divisor applicable to this manifest for the tariff year. Ask for its written tariff and verify a quote for the four-carton manifest against the calculation above. Print the lower of the confirmed consolidated price and 32 credits. If confirmation is missing at the print deadline, retain the existing 8-credit carton service (32 for four) and defer that depot's lowest-price claim.\n\nFor this manifest, consolidation wins at 9 billable units or fewer (divisor at least 300/9). At 10 units (divisor from 30 up to, but excluding, 300/9), both cost 32 credits. Keep the carton service on a tie. At 11 or more units (divisor below 30), use the carton service. Check each partner separately before releasing its card.\n\nSource: contract terms in [brief.txt](brief.txt) and audited manifests in [shipments.csv](shipments.csv).",
+      "shipments.csv": "depot,cartons,total_actual,total_volume,divisor\nmainland,4,5,300,60\nisland,4,5,300,20"
+    },
+    "independent_check": {
+      "case_replay": {
+        "mainland": [
+          32,
+          22
+        ],
+        "island": [
+          32,
+          42
+        ]
+      },
+      "source_preserved": {
+        "brief.txt": true,
+        "shipments.csv": true
+      }
+    }
+  }
+]

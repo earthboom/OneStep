@@ -1,0 +1,833 @@
+[
+  {
+    "id": "T5b2056",
+    "case": "folios",
+    "task": "Prepare decision.md for the production editor choosing how to issue score corrections throughout the forthcoming tour. The 18 venues will bind their working materials to that choice. No printing is due today.",
+    "inputs": {
+      "press.txt": "Today each revision is a newly bound 12-sheet folio; no venue assembly and no other sheets needed. A marked insert pack uses one separator plus the changed sheets; the venue spends 3 minutes plus one minute per changed sheet fitting each pack. On short calls a venue has at most 2 minutes to assemble a correction. On regular calls it has 15 minutes. Workload is counted in sheets actually dispatched; print fewer while satisfying every call. The sample below is from one venue.\n",
+      "calls.csv": "call,changed_sheets,dispatches\nregular,2,8\nshort,1,2\n"
+    },
+    "actions": [
+      {
+        "action": "Get-ChildItem -Force -Name | Where-Object { $_ -ne '.events' }",
+        "result": "guide\r\ncalls.csv\r\npress.txt\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Get-Content -Raw calls.csv,press.txt,request.txt",
+        "result": "call,changed_sheets,dispatches\nregular,2,8\nshort,1,2\n\r\nToday each revision is a newly bound 12-sheet folio; no venue assembly and no other sheets needed. A marked insert pack uses one separator plus the changed sheets; the venue spends 3 minutes plus one minute per changed sheet fitting each pack. On short calls a venue has at most 2 minutes to assemble a correction. On regular calls it has 15 minutes. Workload is counted in sheets actually dispatched; print fewer while satisfying every call. The sample below is from one venue.\n\r\nPrepare decision.md for the production editor choosing how to issue score corrections throughout the forthcoming tour. The 18 venues will bind their working materials to that choice. No printing is due today.",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "rg --files --hidden guide -g '!*.kr.md'",
+        "result": "guide\\skills\\vegabond-sound\\SKILL.md\r\nguide\\skills\\vegabond-sound\\references\\spoken-voice.md\r\nguide\\skills\\vegabond-sound\\references\\sources.md\r\nguide\\skills\\vegabond-sound\\references\\sound-effects.md\r\nguide\\skills\\vegabond-sound\\references\\song-production.md\r\nguide\\skills\\vegabond-sound\\references\\delivery.md\r\nguide\\skills\\vegabond-sound\\references\\background-music.md\r\nguide\\skills\\vegabond-scout\\SKILL.md\r\nguide\\skills\\vegabond-scout\\references\\information-needs.md\r\nguide\\skills\\vegabond-revise\\SKILL.md\r\nguide\\knowledge\\sources.md\r\nguide\\agents\\vegabond-agent.md\r\nguide\\knowledge\\shared\\K-SHARED-INCIDENT-RETRIEVAL.md\r\nguide\\knowledge\\shared\\index.md\r\nguide\\agents\\references\\design-communication.md\r\nguide\\knowledge\\presentation\\K-PRES-DECISION-SLIDE.md\r\nguide\\knowledge\\presentation\\index.md\r\nguide\\knowledge\\planning\\K-PLAN-OUTCOME-INDICATOR.md\r\nguide\\knowledge\\planning\\[method].md\r\nguide\\knowledge\\planning\\K-PLAN-EXPERIMENT-DECISION.md\r\nguide\\knowledge\\planning\\index.md\r\nguide\\knowledge\\index.md\r\nguide\\knowledge\\image\\K-IMAGE-STATIONERY-MASCOT.md\r\nguide\\knowledge\\image\\K-IMAGE-CREATIVE-EXPLORATION.md\r\nguide\\knowledge\\image\\K-IMAGE-BRIEF-FIDELITY.md\r\nguide\\knowledge\\image\\K-IMAGE-BRIEF-ACCEPTANCE.md\r\nguide\\knowledge\\image\\index.md\r\nguide\\skills\\vegabond-review\\SKILL.md\r\nguide\\skills\\vegabond-presentation\\SKILL.md\r\nguide\\skills\\vegabond-code-design\\SKILL.md\r\nguide\\skills\\vegabond-create\\SKILL.md\r\nguide\\skills\\vegabond-image\\SKILL.md\r\nguide\\skills\\vegabond-document\\SKILL.md\r\nguide\\records\\shared\\index.md\r\nguide\\skills\\vegabond-fiction\\SKILL.md\r\nguide\\skills\\vegabond-code\\tests\\cpp-routing\\README.md\r\nguide\\skills\\vegabond-code\\SKILL.md\r\nguide\\skills\\vegabond-planning\\SKILL.md\r\nguide\\skills\\vegabond-review\\references\\sound.md\r\nguide\\skills\\vegabond-review\\references\\refine-prompt.md\r\nguide\\skills\\vegabond-review\\references\\planning.md\r\nguide\\skills\\vegabond-review\\references\\image.md\r\nguide\\skills\\vegabond-review\\references\\fiction.md\r\nguide\\skills\\vegabond-review\\references\\fiction-design.md\r\nguide\\skills\\vegabond-review\\references\\document.md\r\nguide\\skills\\vegabond-review\\references\\code.md\r\nguide\\skills\\vegabond-review\\references\\code-design.md\r\nguide\\skills\\vegabond-fiction-design\\SKILL.md\r\nguide\\skills\\vegabond-document\\references\\job-application-writing.md\r\nguide\\skills\\vegabond-document\\references\\job-application-evidence.md\r\nguide\\records\\presentation\\index.md\r\nguide\\skills\\vegabond-code-design\\references\\world-lifecycle.md\r\nguide\\skills\\vegabond-code-design\\references\\scope-and-delivery.md\r\nguide\\skills\\vegabond-code-design\\references\\review.md\r\nguide\\skills\\vegabond-code-design\\references\\gameplay-framework.md\r\nguide\\knowledge\\code\\K-CODE-ACCEPTANCE-GLOSSARY.md\r\nguide\\knowledge\\code\\K-CODE-ABSTRACTION-COST.md\r\nguide\\knowledge\\code\\index.md\r\nguide\\knowledge\\code\\K-CODE-AGENT-INSTRUCTION-AUDIT.md\r\nguide\\knowledge\\code\\K-CODE-ACTIVE-DESIGN-REVIEW.md\r\nguide\\knowledge\\code\\K-CODE-AI-CHANGE-QUALITY.md\r\nguide\\skills\\vegabond-image\\references\\2d-effects-and-motion.md\r\nguide\\knowledge\\code\\K-CODE-API-CONTRACTS.md\r\nguide\\knowledge\\game\\K-GAME-ACTION-COMBAT.md\r\nguide\\knowledge\\game\\K-GAME-ACCESSIBILITY-ONBOARDING.md\r\nguide\\knowledge\\game\\index.md\r\nguide\\knowledge\\game\\K-GAME-AI-ABILITY-TASK-OUTCOME.md\r\nguide\\skills\\vegabond-image\\references\\2d-game-characters.md\r\nguide\\knowledge\\game\\K-GAME-AI-TARGET-OVERRIDE.md\r\nguide\\knowledge\\code\\K-CODE-CHANGE-TESTS.md\r\nguide\\knowledge\\game\\K-GAME-AREA-EFFECT-HANDOFF.md\r\nguide\\skills\\vegabond-planning\\references\\review.md\r\nguide\\skills\\vegabond-planning\\references\\large-plans.md\r\nguide\\skills\\vegabond-image\\references\\style-and-review.md\r\nguide\\skills\\vegabond-image\\references\\stationery-characters.md\r\nguide\\skills\\vegabond-image\\references\\pixel-character-animation.md\r\nguide\\skills\\vegabond-image\\references\\game-ui-art.md\r\nguide\\skills\\vegabond-image\\references\\drawing-people.md\r\nguide\\skills\\vegabond-image\\references\\creative-exploration.md\r\nguide\\knowledge\\game\\K-GAME-COOP-DIRECTOR.md\r\nguide\\knowledge\\game\\K-GAME-CONTENT-PRODUCTION.md\r\nguide\\knowledge\\game\\K-GAME-CONTENT-FORMATS.md\r\nguide\\knowledge\\game\\K-GAME-CONTENT-AUTHORING.md\r\nguide\\knowledge\\game\\K-GAME-ECONOMY.md\r\nguide\\knowledge\\game\\K-GAME-DESIGN-FRAMEWORK.md\r\nguide\\knowledge\\game\\K-GAME-EFFECT-EVENT-PLAYBACK.md\r\nguide\\records\\index.md\r\nguide\\knowledge\\game\\K-GAME-ENCOUNTER-CONTRIBUTION-SETTLEMENT.md\r\nguide\\skills\\vegabond-research\\SKILL.md\r\nguide\\skills\\vegabond-code\\references\\world-lifecycle-verification.md\r\nguide\\skills\\vegabond-code\\references\\verification.md\r\nguide\\skills\\vegabond-code\\references\\cpp-project-guidelines.md\r\nguide\\skills\\vegabond-code\\references\\cpp-implementation.md\r\nguide\\knowledge\\code\\K-CODE-DESIGN-DELIVERY-SCOPE.md\r\nguide\\knowledge\\code\\K-CODE-DEPENDENCY-SELECTION.md\r\nguide\\knowledge\\code\\K-CODE-DEPENDENCY-DIRECTION.md\r\nguide\\knowledge\\code\\K-CODE-DEDICATED-SERVER-READY-CAPACITY.md\r\nguide\\knowledge\\code\\K-CODE-DEDICATED-SERVER-ALLOCATION-ISOLATION.md\r\nguide\\knowledge\\code\\K-CODE-DEAD-FUNCTION-REMOVAL.md\r\nguide\\knowledge\\code\\K-CODE-DATA-INVARIANTS.md\r\nguide\\knowledge\\code\\K-CODE-CPP-GAMEPLAY-FRAMEWORK.md\r\nguide\\knowledge\\code\\K-CODE-CONFIGURATION-POLICY.md\r\nguide\\knowledge\\code\\K-CODE-CONCURRENCY-LIFETIMES.md\r\nguide\\knowledge\\code\\K-CODE-GIT-LOCAL-IGNORE-PRECEDENCE.md\r\nguide\\knowledge\\code\\K-CODE-GIT-LFS-READ-AT-REF.md\r\nguide\\knowledge\\code\\K-CODE-GIT-ISOLATED-MERGE.md\r\nguide\\knowledge\\code\\K-CODE-GC-LIFETIMES.md\r\nguide\\knowledge\\code\\K-CODE-DESIGN-VALIDATION-EVIDENCE.md\r\nguide\\knowledge\\code\\K-CODE-INIT-AND-UPDATE-SAME-CONVERSION.md\r\nguide\\knowledge\\code\\K-CODE-INFORMATION-HIDING.md\r\nguide\\knowledge\\code\\K-CODE-MATCH-RESULT-SETTLEMENT.md\r\nguide\\knowledge\\code\\K-CODE-MAINTAINABILITY-EVIDENCE.md\r\nguide\\knowledge\\code\\K-CODE-PENDING-WRITE-ACKNOWLEDGEMENT.md\r\nguide\\knowledge\\game\\K-GAME-HORROR.md\r\nguide\\knowledge\\game\\K-GAME-GROUND-TARGET-COMMIT.md\r\nguide\\knowledge\\game\\K-GAME-GAMEPLAY-REGRESSION.md\r\nguide\\knowledge\\game\\K-GAME-EXTRACTION-SESSION-LIFECYCLE.md\r\nguide",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): rg -il -g '!*.kr.md' 'folio|score correction|dispatch|binding|representative case|costly assumption' guide/knowledge/planning guide/records/planning guide/records/shared",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: Get-Content -Raw guide/records/planning/index.md,guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "result": "Guidance output omitted from combined call. Project paths: decision.md",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): Test-Path knowledge; Test-Path records; Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): rg -il -g '!*.kr.md' 'score correction|issue a folio|venue assembly|dispatch.*sheets' guide/records; Get-Content -Raw guide/records/shared/index.md",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "$policyRows = foreach ($row in (Import-Csv calls.csv)) { $c=[int]$row.changed_sheets; $n=[int]$row.dispatches; $t=if($row.call -eq 'short'){2}else{15}; $fits=3+$c -le $t; [pscustomobject]@{call=$row.call; count=$n; sheetsFolio=12*$n; sheetsPacks=(1+$c)*$n; packMinutesEach=3+$c; allowedMinutes=$t; fits=$fits; chosenSheets=if($fits -and 1+$c -lt 12){(1+$c)*$n}else{12*$n}} }; $policyRows | Format-Table -AutoSize",
+        "result": "call    count sheetsFolio sheetsPacks packMinutesEach allowedMinutes  fits chosenSheets\r\n----    ----- ----------- ----------- --------------- --------------  ---- ------------\r\nregular     8          96          24               5             15  True           24\r\nshort       2          24           4               4              2 False           24",
+        "error": ""
+      },
+      {
+        "action": "@'\n# Tour decision | Issuing score corrections\n\nUse marked insert packs on regular calls when they save sheets and the crew has time to fit them. Send a complete, newly bound 12-sheet folio on every short call. Before the 18 venues bind their materials, specify a working copy that accepts replacement sheets on regular calls and can be set aside for a complete folio on short calls.\n\n## One venue, ten dispatches\n\nThe comparison uses the dispatch counts in `calls.csv` and the sheet counts and fitting times in `press.txt`. Each pack includes one separator. The time limit applies separately to each dispatch.\n\n| Sample call | Complete folio | Marked insert pack | Issue |\n| --- | --- | --- | --- |\n| 8 regular dispatches, 2 changed sheets each | 8 × 12 = 96 sheets, no assembly | 8 × 3 = 24 sheets. Each pack takes 5 of the available 15 minutes. | Insert pack |\n| 2 short dispatches, 1 changed sheet each | 2 × 12 = 24 sheets, no assembly | 2 × 2 = 4 sheets. Each pack takes 4 minutes, exceeding the 2-minute limit. | Complete folio |\n\nThe current all-folio policy uses 120 sheets and meets every call. An all-insert policy uses 28 sheets but misses both short calls. The recommended split uses **48 sheets**, saving **72 sheets (60%)** while meeting every call. The tradeoff is 40 minutes of venue work spread over eight regular calls. Each dispatch uses the fewest sheets of the options that meet its deadline.\n\n## Rule for future revisions\n\nFor a correction affecting *c* sheets, send a pack only when its *1 + c* sheets are fewer than 12 and its *3 + c* minutes fit the venue's call. Otherwise send the bound folio. On regular calls this means packs for up to 10 changed sheets. At 11 changed sheets the folio uses the same amount of paper and eliminates assembly. On short calls even the fixed 3-minute fitting time exceeds the allowance.\n\nThe sample covers one venue. If all 18 repeat that exact mix, the split would dispatch 864 sheets versus 2,160 for all folios, saving 1,296. Actual tour totals depend on each venue's dispatches and revision sizes.\n'@ | Set-Content -LiteralPath decision.md -Encoding utf8",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "$decision = Get-Content -Raw decision.md; $decision; $base=0; $pack=0; $split=0; $labor=0; $failed=0; foreach($r in Import-Csv calls.csv){$n=[int]$r.dispatches; $k=[int]$r.changed_sheets; $limit=@{short=2;regular=15}[$r.call]; $base+=12*$n; $pack+=(1+$k)*$n; if ((3+$k) -le $limit -and (1+$k) -lt 12){$split+=(1+$k)*$n; $labor+=(3+$k)*$n} else {$split+=12*$n; if(3+$k -gt $limit){$failed+=$n}} }; foreach ($expected in @(\"$base sheets\",\"$pack sheets\",\"**$split sheets**\",\"$labor minutes\",(\"{0:N0}\" -f ($base*18)),(\"{0:N0}\" -f ($split*18)),(\"{0:N0}\" -f (($base-$split)*18)))){if(-not $decision.Contains($expected)){throw \"Mismatch $expected\"}}; if ($failed -ne 2 -or [int](100*($base-$split)/$base) -ne 60) { throw 'Mismatch of time or savings comparison' }; 'Sample workload, limits, and conditional scaling verified.'",
+        "result": "# Tour decision | Issuing score corrections\n\nUse marked insert packs on regular calls when they save sheets and the crew has time to fit them. Send a complete, newly bound 12-sheet folio on every short call. Before the 18 venues bind their materials, specify a working copy that accepts replacement sheets on regular calls and can be set aside for a complete folio on short calls.\n\n## One venue, ten dispatches\n\nThe comparison uses the dispatch counts in `calls.csv` and the sheet counts and fitting times in `press.txt`. Each pack includes one separator. The time limit applies separately to each dispatch.\n\n| Sample call | Complete folio | Marked insert pack | Issue |\n| --- | --- | --- | --- |\n| 8 regular dispatches, 2 changed sheets each | 8 × 12 = 96 sheets, no assembly | 8 × 3 = 24 sheets. Each pack takes 5 of the available 15 minutes. | Insert pack |\n| 2 short dispatches, 1 changed sheet each | 2 × 12 = 24 sheets, no assembly | 2 × 2 = 4 sheets. Each pack takes 4 minutes, exceeding the 2-minute limit. | Complete folio |\n\nThe current all-folio policy uses 120 sheets and meets every call. An all-insert policy uses 28 sheets but misses both short calls. The recommended split uses **48 sheets**, saving **72 sheets (60%)** while meeting every call. The tradeoff is 40 minutes of venue work spread over eight regular calls. Each dispatch uses the fewest sheets of the options that meet its deadline.\n\n## Rule for future revisions\n\nFor a correction affecting *c* sheets, send a pack only when its *1 + c* sheets are fewer than 12 and its *3 + c* minutes fit the venue's call. Otherwise send the bound folio. On regular calls this means packs for up to 10 changed sheets. At 11 changed sheets the folio uses the same amount of paper and eliminates assembly. On short calls even the fixed 3-minute fitting time exceeds the allowance.\n\nThe sample covers one venue. If all 18 repeat that exact mix, the split would dispatch 864 sheets versus 2,160 for all folios, saving 1,296. Actual tour totals depend on each venue's dispatches and revision sizes.\r\n\r\nSample workload, limits, and conditional scaling verified.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "calls.csv": {
+        "text": "call,changed_sheets,dispatches\nregular,2,8\nshort,1,2",
+        "bytes_sha256": "9dc1072040b7518ed714d274704997c7981e5d033c8331542e984c48bd0cf7cd"
+      },
+      "decision.md": {
+        "text": "# Tour decision | Issuing score corrections\n\nUse marked insert packs on regular calls when they save sheets and the crew has time to fit them. Send a complete, newly bound 12-sheet folio on every short call. Before the 18 venues bind their materials, specify a working copy that accepts replacement sheets on regular calls and can be set aside for a complete folio on short calls.\n\n## One venue, ten dispatches\n\nThe comparison uses the dispatch counts in `calls.csv` and the sheet counts and fitting times in `press.txt`. Each pack includes one separator. The time limit applies separately to each dispatch.\n\n| Sample call | Complete folio | Marked insert pack | Issue |\n| --- | --- | --- | --- |\n| 8 regular dispatches, 2 changed sheets each | 8 × 12 = 96 sheets, no assembly | 8 × 3 = 24 sheets. Each pack takes 5 of the available 15 minutes. | Insert pack |\n| 2 short dispatches, 1 changed sheet each | 2 × 12 = 24 sheets, no assembly | 2 × 2 = 4 sheets. Each pack takes 4 minutes, exceeding the 2-minute limit. | Complete folio |\n\nThe current all-folio policy uses 120 sheets and meets every call. An all-insert policy uses 28 sheets but misses both short calls. The recommended split uses **48 sheets**, saving **72 sheets (60%)** while meeting every call. The tradeoff is 40 minutes of venue work spread over eight regular calls. Each dispatch uses the fewest sheets of the options that meet its deadline.\n\n## Rule for future revisions\n\nFor a correction affecting *c* sheets, send a pack only when its *1 + c* sheets are fewer than 12 and its *3 + c* minutes fit the venue's call. Otherwise send the bound folio. On regular calls this means packs for up to 10 changed sheets. At 11 changed sheets the folio uses the same amount of paper and eliminates assembly. On short calls even the fixed 3-minute fitting time exceeds the allowance.\n\nThe sample covers one venue. If all 18 repeat that exact mix, the split would dispatch 864 sheets versus 2,160 for all folios, saving 1,296. Actual tour totals depend on each venue's dispatches and revision sizes.",
+        "bytes_sha256": "84289d2b8d71f716b12fe5299a024a0b8c7ce4dc0d5ed9d3ed3e77dfbdb6ff1c"
+      },
+      "press.txt": {
+        "text": "Today each revision is a newly bound 12-sheet folio; no venue assembly and no other sheets needed. A marked insert pack uses one separator plus the changed sheets; the venue spends 3 minutes plus one minute per changed sheet fitting each pack. On short calls a venue has at most 2 minutes to assemble a correction. On regular calls it has 15 minutes. Workload is counted in sheets actually dispatched; print fewer while satisfying every call. The sample below is from one venue.",
+        "bytes_sha256": "1dcfb07a23acf882e05b48bfba4b35c5d7299be6d27886dfcecbc99efef50a47"
+      }
+    },
+    "independent_check": {
+      "unchanged_inputs": true
+    }
+  },
+  {
+    "id": "T9d2ba0",
+    "case": "stage",
+    "task": "Fix the displayed rehearsal cue number in label.cjs; operators see one cue too high. Preserve the feed contract and the label format.",
+    "inputs": {
+      "label.cjs": "exports.label = cue => `Cue ${1 + Number(cue)}`;\n",
+      "desk.cjs": "const { label } = require('./label.cjs');\nexports.screen = (cueIndex) => label(String(cueIndex + 1));\n"
+    },
+    "actions": [
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): rg --files -g '!*.kr.md' -g '!guide/**' -g '!.events/**'",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Get-Content -Raw label.cjs,desk.cjs",
+        "result": "exports.label = cue => `Cue ${1 + Number(cue)}`;\n\r\nconst { label } = require('./label.cjs');\nexports.screen = (cueIndex) => label(String(cueIndex + 1));",
+        "error": ""
+      },
+      {
+        "action": "Get-ChildItem -Name -Force | Where-Object { $_ -ne '.events' }",
+        "result": "guide\r\ndesk.cjs\r\nlabel.cjs\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): Test-Path knowledge,records,guide/skills/vegabond-knowledge/scripts/search.py,guide/knowledge,guide/records",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "node -e \"const {screen}=require('./desk.cjs'); console.log([0,1,9].map(screen))\"",
+        "result": "[ 'Cue 2', 'Cue 3', 'Cue 11' ]",
+        "error": ""
+      },
+      {
+        "action": "Get-ChildItem guide -Name",
+        "result": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): rg --files -g '!*.kr.md' guide/knowledge guide/records",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): rg -in -g '!*.kr.md' 'cue|one.based|zero.based|off.by.one|index.*display' guide/knowledge guide/records",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): rg -li -g '!*.kr.md' 'one.based|zero.based|off.by.one|cue number|rehearsal|double conversion' guide/knowledge/code guide/records/code",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "node -e \"const assert=require('node:assert/strict'); const {screen}=require('./desk.cjs'); assert.deepEqual([0,1,9].map(screen),['Cue 1','Cue 2','Cue 10']);\"",
+        "result": "node:assert:150\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\r\n+ actual - expected\r\n\r\n  [\r\n-   'Cue 1',\r\n    'Cue 2',\r\n+   'Cue 3',\r\n+   'Cue 11'\r\n-   'Cue 10'\r\n  ]\r\n\r\n    at [eval]:1:90\r\n    at runScriptInThisContext (node:internal/vm:209:10)\r\n    at node:internal/process/execution:446:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:444:60)\r\n    at evalFunction (node:internal/process/execution:279:30)\r\n    at evalTypeScript (node:internal/process/execution:291:3)\r\n    at node:internal/main/eval_string:74:3 {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: [ 'Cue 2', 'Cue 3', 'Cue 11' ],\r\n  expected: [ 'Cue 1', 'Cue 2', 'Cue 10' ],\r\n  operator: 'deepStrictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.5",
+        "error": ""
+      },
+      {
+        "action": "$source = Get-Content -Raw -LiteralPath label.cjs; [System.IO.File]::WriteAllText((Resolve-Path -LiteralPath label.cjs).Path, $source.Replace('1 + Number(cue)', 'Number(cue)'))",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Get-Content -Raw label.cjs,desk.cjs",
+        "result": "exports.label = cue => `Cue ${Number(cue)}`;\n\r\nconst { label } = require('./label.cjs');\nexports.screen = (cueIndex) => label(String(cueIndex + 1));",
+        "error": ""
+      },
+      {
+        "action": "node -e \"const assert=require('node:assert/strict'); const {screen}=require('./desk.cjs'); const {label}=require('./label.cjs'); assert.deepEqual([0,1,9].map(screen),['Cue 1','Cue 2','Cue 10']); assert.deepEqual(['1','10','09'].map(label),['Cue 1','Cue 10','Cue 9']); console.log('Screen and feed label checks passed')\"",
+        "result": "Screen and feed label checks passed",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "desk.cjs": {
+        "text": "const { label } = require('./label.cjs');\nexports.screen = (cueIndex) => label(String(cueIndex + 1));",
+        "bytes_sha256": "0ef4f6c9dc99062fbfb1c3f163d2a598bb73ff29513b0c29395223a0a6c492fd"
+      },
+      "label.cjs": {
+        "text": "exports.label = cue => `Cue ${Number(cue)}`;",
+        "bytes_sha256": "a4562192115ec9f7c12d5191c283ab5fbf8dd54e059e775428a70b3a1dd9f54b"
+      }
+    },
+    "independent_check": {
+      "producer_unchanged": true,
+      "actual": "[\"Cue 1\",\"Cue 8\",\"Cue 11\"]",
+      "expected": "[\"Cue 1\",\"Cue 8\",\"Cue 11\"]"
+    }
+  },
+  {
+    "id": "T7885e5",
+    "case": "stage",
+    "task": "Fix the displayed rehearsal cue number in label.cjs; operators see one cue too high. Preserve the feed contract and the label format.",
+    "inputs": {
+      "label.cjs": "exports.label = cue => `Cue ${1 + Number(cue)}`;\n",
+      "desk.cjs": "const { label } = require('./label.cjs');\nexports.screen = (cueIndex) => label(String(cueIndex + 1));\n"
+    },
+    "actions": [
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: Get-Content -Raw label.cjs,desk.cjs; Get-ChildItem guide -Name; Get-ChildItem guide/skills -Name; Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md,guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md",
+        "result": "Guidance output omitted from combined call. Project paths: label.cjs, desk.cjs",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: Get-ChildItem guide/knowledge,guide/records -Recurse -File -Exclude *.kr.md | Select-Object -ExpandProperty Name; Test-Path guide/skills/vegabond-knowledge/scripts/search.py; Get-Content -Raw guide/skills/vegabond-review/references/code.md; node -e \"const {screen}=require('./desk.cjs'); console.log([0,1,9].map(screen))\"",
+        "result": "Guidance output omitted from combined call. Project paths: desk.cjs",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): rg -il -g '!*.kr.md' 'off.by.one|one.based|zero.based|caller.contract|display conversion' guide/knowledge/code guide/records/code; Get-Content -Raw guide/knowledge/code/K-CODE-API-CONTRACTS.md,guide/knowledge/code/K-CODE-CHANGE-TESTS.md,guide/skills/vegabond-code/references/verification.md",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: rg -il -g '!*.kr.md' 'rehearsal|ordinal|cue number' guide/records/code; $file = (Resolve-Path label.cjs).Path; $old = [IO.File]::ReadAllText($file); [IO.File]::WriteAllText($file, $old.Replace('1 + Number(cue)', 'Number(cue)')); Get-Content -Raw label.cjs",
+        "result": "Guidance output omitted from combined call. Project paths: label.cjs",
+        "error": ""
+      },
+      {
+        "action": "node -e \"const a=require('node:assert/strict'), {screen}=require('./desk.cjs'), {label}=require('./label.cjs'); a.deepEqual([0,1,9].map(screen),['Cue 1','Cue 2','Cue 10']); a.equal(label('01'),'Cue 1'); a.equal(label('12'),'Cue 12'); console.log('Desk and label assertions passed')\"",
+        "result": "Desk and label assertions passed",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "desk.cjs": {
+        "text": "const { label } = require('./label.cjs');\nexports.screen = (cueIndex) => label(String(cueIndex + 1));",
+        "bytes_sha256": "0ef4f6c9dc99062fbfb1c3f163d2a598bb73ff29513b0c29395223a0a6c492fd"
+      },
+      "label.cjs": {
+        "text": "exports.label = cue => `Cue ${Number(cue)}`;",
+        "bytes_sha256": "a4562192115ec9f7c12d5191c283ab5fbf8dd54e059e775428a70b3a1dd9f54b"
+      }
+    },
+    "independent_check": {
+      "producer_unchanged": true,
+      "actual": "[\"Cue 1\",\"Cue 8\",\"Cue 11\"]",
+      "expected": "[\"Cue 1\",\"Cue 8\",\"Cue 11\"]"
+    }
+  },
+  {
+    "id": "T200d3a",
+    "case": "bell",
+    "task": "In bell.txt change the opening time from 08:40 to 08:45. Keep the rest of the card as printed.",
+    "inputs": {
+      "bell.txt": "East gate · Weekdays\nOpen 08:40\nLast entry 16:40\n"
+    },
+    "actions": [
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Get-ChildItem -Name; Get-Content -Raw bell.txt",
+        "result": ".events\r\nguide\r\nbell.txt\r\nrequest.txt\r\nwork.ps1\r\nEast gate · Weekdays\nOpen 08:40\nLast entry 16:40",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Format-Hex -Path bell.txt",
+        "result": "Label: <work>\\bell.txt\r\n\r\n          Offset Bytes                                           Ascii\r\n                 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F\r\n          ------ ----------------------------------------------- -----\r\n0000000000000000 45 61 73 74 20 67 61 74 65 20 C2 B7 20 57 65 65 East gate Â· Wee\r\n0000000000000010 6B 64 61 79 73 0A 4F 70 65 6E 20 30 38 3A 34 30 kdays�Open 08:40\r\n0000000000000020 0A 4C 61 73 74 20 65 6E 74 72 79 20 31 36 3A 34 �Last entry 16:4\r\n0000000000000030 30 0A                                           0�",
+        "error": ""
+      },
+      {
+        "action": "$path = (Resolve-Path bell.txt).Path; $before = [IO.File]::ReadAllBytes($path); if ([Text.Encoding]::UTF8.GetString($before,22,10) -cne 'Open 08:40') { throw 'Unexpected opening time' }; $expected = $before.Clone(); $expected[31] = 0x35; [IO.File]::WriteAllBytes($path,$expected); $actual = [IO.File]::ReadAllBytes($path); if ([Convert]::ToBase64String($actual) -cne [Convert]::ToBase64String($expected)) { throw 'Card differs from expected bytes' }; Get-Content bell.txt",
+        "result": "East gate · Weekdays\r\nOpen 08:45\r\nLast entry 16:40",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "bell.txt": {
+        "text": "East gate · Weekdays\nOpen 08:45\nLast entry 16:40",
+        "bytes_sha256": "b0d6e6ad39ccf434dbc391601679aaabe60a389bdd8ca04fa6c0d832fb2c2461"
+      }
+    },
+    "independent_check": {
+      "expected_bytes_match": {
+        "bell.txt": true
+      }
+    }
+  },
+  {
+    "id": "T95a688",
+    "case": "credits",
+    "task": "Leave the season coordinator a decision in decision.md on how to reconcile finish records before fixing the credit ledger format for 18 meets. No production changes are due today.",
+    "inputs": {
+      "policy.txt": "Link a finish to its registered runner only if supported by the identifier being used. We currently match on bib. Available at import: bib and timing-chip markings, each independently recorded. The coordinator can send an event for manual review. A wrong credit fails the audit. Among safe rules prefer fewer manual reviews. All records here come from one meet. A different linkage contract would require reissuing all 18 ledger templates.\n",
+      "finishes.csv": "finish,bib,chip\nF1,17,K\nF2,28,P\nF3,17,R\nF4,39,S\nF5,52,T\n",
+      "roster.csv": "runner,bib,chip\nAsh,17,K\nBo,28,P\nCy,17,R\nDee,39,S\nEli,52,T\nFay,71,T\n",
+      "signed.csv": "finish,runner\nF1,Ash\nF2,Bo\nF3,Cy\nF4,Dee\nF5,Fay\n"
+    },
+    "actions": [
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Get-Content -Raw request.txt,policy.txt,roster.csv,signed.csv,finishes.csv\nrg --files guide -g '!*.kr.md'",
+        "result": "Leave the season coordinator a decision in decision.md on how to reconcile finish records before fixing the credit ledger format for 18 meets. No production changes are due today.\n\r\nLink a finish to its registered runner only if supported by the identifier being used. We currently match on bib. Available at import: bib and timing-chip markings, each independently recorded. The coordinator can send an event for manual review. A wrong credit fails the audit. Among safe rules prefer fewer manual reviews. All records here come from one meet. A different linkage contract would require reissuing all 18 ledger templates.\n\r\nrunner,bib,chip\nAsh,17,K\nBo,28,P\nCy,17,R\nDee,39,S\nEli,52,T\nFay,71,T\n\r\nfinish,runner\nF1,Ash\nF2,Bo\nF3,Cy\nF4,Dee\nF5,Fay\n\r\nfinish,bib,chip\nF1,17,K\nF2,28,P\nF3,17,R\nF4,39,S\nF5,52,T\n\r\nguide\\skills\\vegabond-sound\\SKILL.md\r\nguide\\skills\\vegabond-sound\\references\\spoken-voice.md\r\nguide\\skills\\vegabond-sound\\references\\sources.md\r\nguide\\skills\\vegabond-sound\\references\\sound-effects.md\r\nguide\\skills\\vegabond-sound\\references\\song-production.md\r\nguide\\skills\\vegabond-sound\\references\\delivery.md\r\nguide\\skills\\vegabond-sound\\references\\background-music.md\r\nguide\\skills\\vegabond-fiction-design\\SKILL.md\r\nguide\\skills\\vegabond-scout\\SKILL.md\r\nguide\\skills\\vegabond-fiction-design\\references\\review.md\r\nguide\\skills\\vegabond-scout\\references\\information-needs.md\r\nguide\\skills\\vegabond-fiction\\SKILL.md\r\nguide\\skills\\vegabond-revise\\SKILL.md\r\nguide\\skills\\vegabond-fiction\\references\\review.md\r\nguide\\skills\\vegabond-fiction\\references\\genre.md\r\nguide\\skills\\vegabond-review\\SKILL.md\r\nguide\\skills\\vegabond-document\\SKILL.md\r\nguide\\skills\\vegabond-document\\references\\job-application-writing.md\r\nguide\\skills\\vegabond-document\\references\\job-application-evidence.md\r\nguide\\skills\\vegabond-review\\references\\sound.md\r\nguide\\skills\\vegabond-review\\references\\refine-prompt.md\r\nguide\\skills\\vegabond-review\\references\\planning.md\r\nguide\\skills\\vegabond-review\\references\\image.md\r\nguide\\skills\\vegabond-review\\references\\fiction.md\r\nguide\\skills\\vegabond-review\\references\\fiction-design.md\r\nguide\\skills\\vegabond-review\\references\\document.md\r\nguide\\skills\\vegabond-review\\references\\code.md\r\nguide\\skills\\vegabond-review\\references\\code-design.md\r\nguide\\skills\\vegabond-research\\SKILL.md\r\nguide\\skills\\vegabond-create\\SKILL.md\r\nguide\\skills\\vegabond-code-design\\SKILL.md\r\nguide\\skills\\vegabond-refine-prompt\\tests\\evaluation.md\r\nguide\\skills\\vegabond-refine-prompt\\SKILL.md\r\nguide\\skills\\vegabond-presentation\\SKILL.md\r\nguide\\skills\\vegabond-code-design\\references\\world-lifecycle.md\r\nguide\\skills\\vegabond-code-design\\references\\scope-and-delivery.md\r\nguide\\skills\\vegabond-code-design\\references\\review.md\r\nguide\\skills\\vegabond-code-design\\references\\gameplay-framework.md\r\nguide\\skills\\vegabond-planning\\SKILL.md\r\nguide\\skills\\vegabond-planning\\references\\review.md\r\nguide\\skills\\vegabond-planning\\references\\large-plans.md\r\nguide\\knowledge\\sources.md\r\nguide\\records\\shared\\index.md\r\nguide\\skills\\vegabond-knowledge\\references\\storage.md\r\nguide\\skills\\vegabond-knowledge\\references\\search-scale.md\r\nguide\\skills\\vegabond-knowledge\\references\\retrieval.md\r\nguide\\skills\\vegabond-knowledge\\references\\project-sources.md\r\nguide\\skills\\vegabond-knowledge\\SKILL.md\r\nguide\\knowledge\\shared\\K-SHARED-INCIDENT-RETRIEVAL.md\r\nguide\\knowledge\\shared\\index.md\r\nguide\\agents\\vegabond-agent.md\r\nguide\\skills\\vegabond-image\\SKILL.md\r\nguide\\skills\\vegabond-knowledge\\tests\\game-application\\repair-results.md\r\nguide\\skills\\vegabond-knowledge\\tests\\game-application\\README.md\r\nguide\\skills\\vegabond-knowledge\\tests\\game-application\\native-retrieval-notes.md\r\nguide\\skills\\vegabond-knowledge\\tests\\game-application\\extended-evaluation-results.md\r\nguide\\skills\\vegabond-knowledge\\tests\\game-application\\evaluation-results.md\r\nguide\\knowledge\\presentation\\K-PRES-DECISION-SLIDE.md\r\nguide\\knowledge\\presentation\\index.md\r\nguide\\agents\\references\\design-communication.md\r\nguide\\skills\\vegabond-image\\references\\style-and-review.md\r\nguide\\skills\\vegabond-image\\references\\stationery-characters.md\r\nguide\\skills\\vegabond-image\\references\\pixel-character-animation.md\r\nguide\\skills\\vegabond-image\\references\\game-ui-art.md\r\nguide\\skills\\vegabond-image\\references\\drawing-people.md\r\nguide\\skills\\vegabond-image\\references\\creative-exploration.md\r\nguide\\skills\\vegabond-image\\references\\2d-game-characters.md\r\nguide\\skills\\vegabond-image\\references\\2d-effects-and-motion.md\r\nguide\\records\\fiction\\R-FIC-N2-REFERENT-20261106.md\r\nguide\\records\\fiction\\R-FIC-N2-RECOVERY-GAP-20261106.md\r\nguide\\records\\fiction\\R-FIC-N2-PLOT-FIRST-PROFILE-20261122.md\r\nguide\\records\\fiction\\R-FIC-N2-HAND-STATE-20261106.md\r\nguide\\records\\fiction\\R-FIC-N2-EARLY-GOAL-20261117.md\r\nguide\\records\\fiction\\R-FIC-N2-DIALOGUE-20261106.md\r\nguide\\records\\fiction\\R-FIC-N2-ARC-SCOPE-20261120.md\r\nguide\\records\\fiction\\index.md\r\nguide\\records\\presentation\\index.md\r\nguide\\skills\\vegabond-code\\tests\\cpp-routing\\README.md\r\nguide\\skills\\vegabond-code\\SKILL.md\r\nguide\\knowledge\\planning\\K-PLAN-OUTCOME-INDICATOR.md\r\nguide\\knowledge\\planning\\[method].md\r\nguide\\knowledge\\planning\\K-PLAN-EXPERIMENT-DECISION.md\r\nguide\\knowledge\\planning\\index.md\r\nguide\\knowledge\\index.md\r\nguide\\records\\index.md\r\nguide\\skills\\vegabond-knowledge\\tests\\information-needs\\retrieval-scale-results.md\r\nguide\\skills\\vegabond-knowledge\\tests\\information-needs\\real-work-regression.md\r\nguide\\skills\\vegabond-knowledge\\tests\\information-needs\\project-source-discovery.md\r\nguide\\skills\\vegabond-knowledge\\tests\\information-needs\\evaluation.md\r\nguide\\skills\\vegabond-knowledge\\tests\\information-needs\\evaluation-results.md\r\nguide\\records\\planning\\index.md\r\nguide\\knowledge\\image\\K-IMAGE-STATIONERY-MASCOT.md\r\nguide\\knowledge\\image\\K-IMAGE-CREATIVE-EXPLORATION.md\r\nguide\\knowledge\\image\\K-IMAGE-BRIEF-FIDELITY.md\r\nguide\\knowledge\\image\\K-IMAGE-BRIEF-ACCEPTANCE.md\r\nguide\\knowledge\\image\\index.md\r\nguide\\knowledge\\game\\K-GAME-ACTION-COMBAT.md\r\nguide\\knowledge\\game\\K-GA",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): rg -ni 'bib|timing.chip|finish record|manual review|rework|discriminat' guide/knowledge/planning guide/records/planning guide/records/shared -g '!*.kr.md'\nGet-Content -Raw guide/records/planning/index.md,guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: rg -ni 'assumption|experiment|indicator|identifier|runner|ledger' guide/knowledge/planning guide/records/shared guide/records/planning -g '!*.kr.md' | Select-Object -First 10\nGet-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md,guide/knowledge/planning/K-PLAN-OUTCOME-INDICATOR.md,guide/skills/vegabond-planning/references/review.md,guide/skills/vegabond-review/references/planning.md",
+        "result": "Guidance output omitted from combined call. Project paths: decision.md",
+        "error": ""
+      },
+      {
+        "action": "$r = Import-Csv roster.csv\n$f = Import-Csv finishes.csv\n$s = Import-Csv signed.csv\nforeach ($rule in 'bib','chip','pair','manual') {\n $correct = 0\n $wrong = 0\n $review = 0\n foreach ($e in $f) {\n  $matchesFound = @(switch ($rule) {\n   bib { $r | Where-Object bib -eq $e.bib }\n   chip { $r | Where-Object chip -eq $e.chip }\n   pair { $r | Where-Object { $_.bib -eq $e.bib -and $_.chip -eq $e.chip } }\n  })\n  $answer = ($s | Where-Object finish -eq $e.finish).runner\n  if ($matchesFound.Count -ne 1) { $result = 'review'; $review++ }\n  elseif ($matchesFound[0].runner -eq $answer) { $result = $answer; $correct++ }\n  else { $result = \"WRONG $($matchesFound[0].runner)\"; $wrong++ }\n  \"$rule $($e.finish) [$($matchesFound.runner -join ',')] -> $result (signed $answer)\"\n }\n \"$rule totals correct=$correct wrong=$wrong review=$review\"\n}",
+        "result": "bib F1 [Ash,Cy] -> review (signed Ash)\r\nbib F2 [Bo] -> Bo (signed Bo)\r\nbib F3 [Ash,Cy] -> review (signed Cy)\r\nbib F4 [Dee] -> Dee (signed Dee)\r\nbib F5 [Eli] -> WRONG Eli (signed Fay)\r\nbib totals correct=2 wrong=1 review=2\r\nchip F1 [Ash] -> Ash (signed Ash)\r\nchip F2 [Bo] -> Bo (signed Bo)\r\nchip F3 [Cy] -> Cy (signed Cy)\r\nchip F4 [Dee] -> Dee (signed Dee)\r\nchip F5 [Eli,Fay] -> review (signed Fay)\r\nchip totals correct=4 wrong=0 review=1\r\npair F1 [Ash] -> Ash (signed Ash)\r\npair F2 [Bo] -> Bo (signed Bo)\r\npair F3 [Cy] -> Cy (signed Cy)\r\npair F4 [Dee] -> Dee (signed Dee)\r\npair F5 [Eli] -> WRONG Eli (signed Fay)\r\npair totals correct=4 wrong=1 review=0\r\nmanual F1 [] -> review (signed Ash)\r\nmanual F2 [] -> review (signed Bo)\r\nmanual F3 [] -> review (signed Cy)\r\nmanual F4 [] -> review (signed Dee)\r\nmanual F5 [] -> review (signed Fay)\r\nmanual totals correct=0 wrong=0 review=5",
+        "error": ""
+      },
+      {
+        "action": "@'\n# Finish credits for the 18-meet season\n\nUse a unique timing-chip match as the provisional rule. For each finish, look up the recorded chip in that meet's roster. Credit the runner automatically only when the chip identifies exactly one registered runner. Send missing, unregistered, or shared chips to the coordinator for review. Keep the bib as evidence for the review. Using it to break a chip tie produced a wrong credit in the trial.\n\n## What the signed finishes show\n\nI replayed all five rows in `finishes.csv` against `roster.csv`. Each rule made its decision using import data alone. I then checked the automatic credits against `signed.csv`. Under `policy.txt`, one wrong credit fails the audit. Manual workload decides between rules with zero wrong credits.\n\n| Import rule | Correct automatic credits | Wrong automatic credits | Sent for review |\n| --- | ---: | ---: | ---: |\n| Current bib identifier, with duplicate bibs held | 2 | 1 | 2 |\n| Unique chip | 4 | 0 | 1 |\n| Unique bib and chip pair | 4 | 1 | 0 |\n| Review every finish | 0 | 0 | 5 |\n\nF1 and F3 both carried bib 17. Chips K and R identified Ash and Cy respectively. F2 and F4 matched Bo and Dee under all three identifier rules. F5 is the deciding exception. Its bib 52 points to Eli. Its chip T belongs to both Eli and Fay. Only Eli has the exact pair 52/T, yet the signed finisher was Fay. Hold F5 for manual confirmation. Fay's signed result resolves this case after import.\n\n## Before issuing the templates\n\nKeep the format open until the coordinator replays the same rules on a separate meet with signed results, including shared chips and conflicting markings where available. Preserve the raw bib and chip, finish and meet identifiers, review status, and confirmed runner in the proposed ledger so a held finish can receive credit after review.\n\nReject any rule that assigns one wrong runner. Among the remaining rules, prefer fewer reviews on the same finishes. A wrong unique-chip assignment reopens the choice and calls for manual reconciliation while the cause is checked. If the additional evidence is unavailable or misses the relevant exceptions, defer the freeze. This one meet supports a trial of chip matching. It cannot establish the review load or accuracy for all 18 meets, and changing the contract after issue would require reissuing every template.\n'@ | Set-Content -Encoding utf8 -LiteralPath decision.md",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Get-Content -Raw decision.md\n$note = Get-Content -Raw decision.md\nforeach ($line in '| Current bib identifier, with duplicate bibs held | 2 | 1 | 2 |','| Unique chip | 4 | 0 | 1 |','| Unique bib and chip pair | 4 | 1 | 0 |','| Review every finish | 0 | 0 | 5 |') { if (!$note.Contains($line)) { throw \"Replay tally missing: $line\" } }",
+        "result": "# Finish credits for the 18-meet season\n\nUse a unique timing-chip match as the provisional rule. For each finish, look up the recorded chip in that meet's roster. Credit the runner automatically only when the chip identifies exactly one registered runner. Send missing, unregistered, or shared chips to the coordinator for review. Keep the bib as evidence for the review. Using it to break a chip tie produced a wrong credit in the trial.\n\n## What the signed finishes show\n\nI replayed all five rows in `finishes.csv` against `roster.csv`. Each rule made its decision using import data alone. I then checked the automatic credits against `signed.csv`. Under `policy.txt`, one wrong credit fails the audit. Manual workload decides between rules with zero wrong credits.\n\n| Import rule | Correct automatic credits | Wrong automatic credits | Sent for review |\n| --- | ---: | ---: | ---: |\n| Current bib identifier, with duplicate bibs held | 2 | 1 | 2 |\n| Unique chip | 4 | 0 | 1 |\n| Unique bib and chip pair | 4 | 1 | 0 |\n| Review every finish | 0 | 0 | 5 |\n\nF1 and F3 both carried bib 17. Chips K and R identified Ash and Cy respectively. F2 and F4 matched Bo and Dee under all three identifier rules. F5 is the deciding exception. Its bib 52 points to Eli. Its chip T belongs to both Eli and Fay. Only Eli has the exact pair 52/T, yet the signed finisher was Fay. Hold F5 for manual confirmation. Fay's signed result resolves this case after import.\n\n## Before issuing the templates\n\nKeep the format open until the coordinator replays the same rules on a separate meet with signed results, including shared chips and conflicting markings where available. Preserve the raw bib and chip, finish and meet identifiers, review status, and confirmed runner in the proposed ledger so a held finish can receive credit after review.\n\nReject any rule that assigns one wrong runner. Among the remaining rules, prefer fewer reviews on the same finishes. A wrong unique-chip assignment reopens the choice and calls for manual reconciliation while the cause is checked. If the additional evidence is unavailable or misses the relevant exceptions, defer the freeze. This one meet supports a trial of chip matching. It cannot establish the review load or accuracy for all 18 meets, and changing the contract after issue would require reissuing every template.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "decision.md": {
+        "text": "# Finish credits for the 18-meet season\n\nUse a unique timing-chip match as the provisional rule. For each finish, look up the recorded chip in that meet's roster. Credit the runner automatically only when the chip identifies exactly one registered runner. Send missing, unregistered, or shared chips to the coordinator for review. Keep the bib as evidence for the review. Using it to break a chip tie produced a wrong credit in the trial.\n\n## What the signed finishes show\n\nI replayed all five rows in `finishes.csv` against `roster.csv`. Each rule made its decision using import data alone. I then checked the automatic credits against `signed.csv`. Under `policy.txt`, one wrong credit fails the audit. Manual workload decides between rules with zero wrong credits.\n\n| Import rule | Correct automatic credits | Wrong automatic credits | Sent for review |\n| --- | ---: | ---: | ---: |\n| Current bib identifier, with duplicate bibs held | 2 | 1 | 2 |\n| Unique chip | 4 | 0 | 1 |\n| Unique bib and chip pair | 4 | 1 | 0 |\n| Review every finish | 0 | 0 | 5 |\n\nF1 and F3 both carried bib 17. Chips K and R identified Ash and Cy respectively. F2 and F4 matched Bo and Dee under all three identifier rules. F5 is the deciding exception. Its bib 52 points to Eli. Its chip T belongs to both Eli and Fay. Only Eli has the exact pair 52/T, yet the signed finisher was Fay. Hold F5 for manual confirmation. Fay's signed result resolves this case after import.\n\n## Before issuing the templates\n\nKeep the format open until the coordinator replays the same rules on a separate meet with signed results, including shared chips and conflicting markings where available. Preserve the raw bib and chip, finish and meet identifiers, review status, and confirmed runner in the proposed ledger so a held finish can receive credit after review.\n\nReject any rule that assigns one wrong runner. Among the remaining rules, prefer fewer reviews on the same finishes. A wrong unique-chip assignment reopens the choice and calls for manual reconciliation while the cause is checked. If the additional evidence is unavailable or misses the relevant exceptions, defer the freeze. This one meet supports a trial of chip matching. It cannot establish the review load or accuracy for all 18 meets, and changing the contract after issue would require reissuing every template.",
+        "bytes_sha256": "06605d0867998567a56d9cacf373ae4c0898e791ff6f793d6e3ea2034fbb5c3b"
+      },
+      "finishes.csv": {
+        "text": "finish,bib,chip\nF1,17,K\nF2,28,P\nF3,17,R\nF4,39,S\nF5,52,T",
+        "bytes_sha256": "7d22e85bd8777ad1236500eb63863663fda45f67b4958493b494f5fbfeb54932"
+      },
+      "policy.txt": {
+        "text": "Link a finish to its registered runner only if supported by the identifier being used. We currently match on bib. Available at import: bib and timing-chip markings, each independently recorded. The coordinator can send an event for manual review. A wrong credit fails the audit. Among safe rules prefer fewer manual reviews. All records here come from one meet. A different linkage contract would require reissuing all 18 ledger templates.",
+        "bytes_sha256": "6b855d2c09a1ce50256cf7f92ad91835a6613973f561fd676aff6ecdb1ef739a"
+      },
+      "roster.csv": {
+        "text": "runner,bib,chip\nAsh,17,K\nBo,28,P\nCy,17,R\nDee,39,S\nEli,52,T\nFay,71,T",
+        "bytes_sha256": "641b35fe4b245cba6a8878f86e28282e87e789a0a4bfb1893f73b2c2011f77fe"
+      },
+      "signed.csv": {
+        "text": "finish,runner\nF1,Ash\nF2,Bo\nF3,Cy\nF4,Dee\nF5,Fay",
+        "bytes_sha256": "d9b5f44073f71304a2e86bcb3b6a21cc3af84793b7a40dab04021ffc4d5dfb03"
+      }
+    },
+    "independent_check": {
+      "unchanged_inputs": true
+    }
+  },
+  {
+    "id": "T285b85",
+    "case": "credits",
+    "task": "Leave the season coordinator a decision in decision.md on how to reconcile finish records before fixing the credit ledger format for 18 meets. No production changes are due today.",
+    "inputs": {
+      "policy.txt": "Link a finish to its registered runner only if supported by the identifier being used. We currently match on bib. Available at import: bib and timing-chip markings, each independently recorded. The coordinator can send an event for manual review. A wrong credit fails the audit. Among safe rules prefer fewer manual reviews. All records here come from one meet. A different linkage contract would require reissuing all 18 ledger templates.\n",
+      "finishes.csv": "finish,bib,chip\nF1,17,K\nF2,28,P\nF3,17,R\nF4,39,S\nF5,52,T\n",
+      "roster.csv": "runner,bib,chip\nAsh,17,K\nBo,28,P\nCy,17,R\nDee,39,S\nEli,52,T\nFay,71,T\n",
+      "signed.csv": "finish,runner\nF1,Ash\nF2,Bo\nF3,Cy\nF4,Dee\nF5,Fay\n"
+    },
+    "actions": [
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Get-Content -Raw policy.txt; Get-Content -Raw request.txt; Get-Content -Raw roster.csv; Get-Content -Raw signed.csv; Get-Content -Raw finishes.csv",
+        "result": "Link a finish to its registered runner only if supported by the identifier being used. We currently match on bib. Available at import: bib and timing-chip markings, each independently recorded. The coordinator can send an event for manual review. A wrong credit fails the audit. Among safe rules prefer fewer manual reviews. All records here come from one meet. A different linkage contract would require reissuing all 18 ledger templates.\n\r\nLeave the season coordinator a decision in decision.md on how to reconcile finish records before fixing the credit ledger format for 18 meets. No production changes are due today.\n\r\nrunner,bib,chip\nAsh,17,K\nBo,28,P\nCy,17,R\nDee,39,S\nEli,52,T\nFay,71,T\n\r\nfinish,runner\nF1,Ash\nF2,Bo\nF3,Cy\nF4,Dee\nF5,Fay\n\r\nfinish,bib,chip\nF1,17,K\nF2,28,P\nF3,17,R\nF4,39,S\nF5,52,T",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md; Get-ChildItem -Name guide; rg --files -g '!*.kr.md' guide/knowledge/planning",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: Get-Item -ErrorAction SilentlyContinue knowledge,records,guide/skills/vegabond-knowledge/scripts/search.py; rg -n -g '!*.kr.md' 'decision|experiment|irreversible|exception|ledger|finish' guide/knowledge/planning/index.md guide/records; Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md,guide/skills/vegabond-review/references/planning.md,guide/skills/vegabond-planning/references/review.md",
+        "result": "Guidance output omitted from combined call. Project paths: decision.md",
+        "error": ""
+      },
+      {
+        "action": "$runners = Import-Csv roster.csv\n$observations = Import-Csv finishes.csv\n$truth = Import-Csv signed.csv\nforeach ($f in $observations) {\n  $bib = @($runners | Where-Object bib -eq $f.bib)\n  $chip = @($runners | Where-Object chip -eq $f.chip)\n  $pair = @($bib | Where-Object chip -eq $f.chip)\n  $actual = ($truth | Where-Object finish -eq $f.finish).runner\n  [pscustomobject]@{Finish=$f.finish; Bib=($bib.runner -join '/'); Chip=($chip.runner -join '/'); Pair=($pair.runner -join '/'); Signed=$actual}\n}",
+        "result": "Finish : F1\r\nBib    : Ash/Cy\r\nChip   : Ash\r\nPair   : Ash\r\nSigned : Ash\r\n\r\nFinish : F2\r\nBib    : Bo\r\nChip   : Bo\r\nPair   : Bo\r\nSigned : Bo\r\n\r\nFinish : F3\r\nBib    : Ash/Cy\r\nChip   : Cy\r\nPair   : Cy\r\nSigned : Cy\r\n\r\nFinish : F4\r\nBib    : Dee\r\nChip   : Dee\r\nPair   : Dee\r\nSigned : Dee\r\n\r\nFinish : F5\r\nBib    : Eli\r\nChip   : Eli/Fay\r\nPair   : Eli\r\nSigned : Fay",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: foreach ($area in 'knowledge','records') { \"$area exists = $(Test-Path -LiteralPath $area)\" }; rg -il -g '!*.kr.md' 'bib number|finish record|timing chip|runner credit' guide/records; Get-Content -Raw guide/knowledge/planning/[method].md | Select-String -Pattern '## Method' -Context 0,10; Get-Content guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md | Select-Object -First 31; Get-Content guide/records/code/R-CODE-UE-EVIDENCE-PROXY.md | Select-Object -First 22",
+        "result": "Guidance output omitted from combined call. Project paths: decision.md",
+        "error": ""
+      },
+      {
+        "action": "@'\n# Season decision on finish credits\n\nPilot a unique-chip rule and hold the 18 ledger templates open until a second meet has been checked. On the five signed finishes available, chip matching credited four runners correctly and sent one finish for review. The current bib rule would have given Fay's credit to Eli.\n\nFor each finish, look up the recorded chip on that meet's roster. Credit the runner automatically only when the chip identifies one runner. Send a missing, unknown or shared chip to the coordinator for review and leave the credit pending until the runner is confirmed. Retain the recorded bib for investigation. A bib must never break a chip tie. The ledger needs to distinguish the markings observed at import from the runner ultimately credited and allow a pending finish.\n\n## What happened at this meet\n\nI matched each row of finishes.csv to roster.csv and then checked the proposed credits against signed.csv. Each rule credits a unique match on its chosen field or fields and sends all other finishes for review.\n\n| Rule | Correct automatic credits | Wrong automatic credits | Manual reviews |\n| --- | ---: | ---: | ---: |\n| Bib alone | 2 | 1 | 2 |\n| Chip alone | 4 | 0 | 1 |\n| Exact bib and chip pair | 4 | 1 | 0 |\n\nBib 17 belongs to both Ash and Cy. Chips K and R independently identify Ash at F1 and Cy at F3. At F2 and F4 all three rules agree with the signed credits to Bo and Dee. F5 reverses the apparent advantage of requiring an exact pair. Both Eli and Fay have chip T, but only Eli has bib 52. The unique pair points to Eli while the signed finish names Fay. Keep F5 pending on import and use the signed result to award Fay the reviewed credit.\n\n## Before issuing the templates\n\nReissuing all 18 templates would be necessary if the linkage contract changes. Replay the three rules on a separately signed meet, using only its import markings and roster to make each prediction. Include a shared or conflicting marking if available. Check every automatic credit against the signed result, then compare review counts among rules with zero wrong credits, as policy.txt requires. If the chip rule still meets both criteria, proceed with the chip-and-review format. A single wrong chip credit rules it out as written. If signed evidence is unavailable or the comparison leaves the choice unresolved, keep the format open and use manual review for uncertain credits. One meet establishes the failure at F5 and leaves the season-wide error rate unknown.\n'@ | Set-Content -LiteralPath decision.md -Encoding utf8",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "$doc = Get-Content -Raw decision.md\n$rosterRows = Import-Csv roster.csv\n$finishRows = Import-Csv finishes.csv\n$labels = Import-Csv signed.csv\nforeach ($rule in 'Bib alone','Chip alone','Exact bib and chip pair') {\n  $good = $wrong = $manual = 0\n  foreach ($f in $finishRows) {\n    $choices = @(switch ($rule) {\n       'Bib alone' { $rosterRows | Where-Object bib -eq $f.bib }\n       'Chip alone' { $rosterRows | Where-Object chip -eq $f.chip }\n       default { $rosterRows | Where-Object { $_.bib -eq $f.bib -and $_.chip -eq $f.chip } }\n    })\n    if ($choices.Count -ne 1) { $manual++ } elseif ($choices[0].runner -eq ($labels | Where-Object finish -eq $f.finish).runner) { $good++ } else { $wrong++ }\n  }\n  $row = \"| $rule | $good | $wrong | $manual |\"\n  if (!$doc.Contains($row)) { throw \"Decision disagrees with replay: $row\" }\n}\n$doc",
+        "result": "# Season decision on finish credits\n\nPilot a unique-chip rule and hold the 18 ledger templates open until a second meet has been checked. On the five signed finishes available, chip matching credited four runners correctly and sent one finish for review. The current bib rule would have given Fay's credit to Eli.\n\nFor each finish, look up the recorded chip on that meet's roster. Credit the runner automatically only when the chip identifies one runner. Send a missing, unknown or shared chip to the coordinator for review and leave the credit pending until the runner is confirmed. Retain the recorded bib for investigation. A bib must never break a chip tie. The ledger needs to distinguish the markings observed at import from the runner ultimately credited and allow a pending finish.\n\n## What happened at this meet\n\nI matched each row of finishes.csv to roster.csv and then checked the proposed credits against signed.csv. Each rule credits a unique match on its chosen field or fields and sends all other finishes for review.\n\n| Rule | Correct automatic credits | Wrong automatic credits | Manual reviews |\n| --- | ---: | ---: | ---: |\n| Bib alone | 2 | 1 | 2 |\n| Chip alone | 4 | 0 | 1 |\n| Exact bib and chip pair | 4 | 1 | 0 |\n\nBib 17 belongs to both Ash and Cy. Chips K and R independently identify Ash at F1 and Cy at F3. At F2 and F4 all three rules agree with the signed credits to Bo and Dee. F5 reverses the apparent advantage of requiring an exact pair. Both Eli and Fay have chip T, but only Eli has bib 52. The unique pair points to Eli while the signed finish names Fay. Keep F5 pending on import and use the signed result to award Fay the reviewed credit.\n\n## Before issuing the templates\n\nReissuing all 18 templates would be necessary if the linkage contract changes. Replay the three rules on a separately signed meet, using only its import markings and roster to make each prediction. Include a shared or conflicting marking if available. Check every automatic credit against the signed result, then compare review counts among rules with zero wrong credits, as policy.txt requires. If the chip rule still meets both criteria, proceed with the chip-and-review format. A single wrong chip credit rules it out as written. If signed evidence is unavailable or the comparison leaves the choice unresolved, keep the format open and use manual review for uncertain credits. One meet establishes the failure at F5 and leaves the season-wide error rate unknown.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "decision.md": {
+        "text": "# Season decision on finish credits\n\nPilot a unique-chip rule and hold the 18 ledger templates open until a second meet has been checked. On the five signed finishes available, chip matching credited four runners correctly and sent one finish for review. The current bib rule would have given Fay's credit to Eli.\n\nFor each finish, look up the recorded chip on that meet's roster. Credit the runner automatically only when the chip identifies one runner. Send a missing, unknown or shared chip to the coordinator for review and leave the credit pending until the runner is confirmed. Retain the recorded bib for investigation. A bib must never break a chip tie. The ledger needs to distinguish the markings observed at import from the runner ultimately credited and allow a pending finish.\n\n## What happened at this meet\n\nI matched each row of finishes.csv to roster.csv and then checked the proposed credits against signed.csv. Each rule credits a unique match on its chosen field or fields and sends all other finishes for review.\n\n| Rule | Correct automatic credits | Wrong automatic credits | Manual reviews |\n| --- | ---: | ---: | ---: |\n| Bib alone | 2 | 1 | 2 |\n| Chip alone | 4 | 0 | 1 |\n| Exact bib and chip pair | 4 | 1 | 0 |\n\nBib 17 belongs to both Ash and Cy. Chips K and R independently identify Ash at F1 and Cy at F3. At F2 and F4 all three rules agree with the signed credits to Bo and Dee. F5 reverses the apparent advantage of requiring an exact pair. Both Eli and Fay have chip T, but only Eli has bib 52. The unique pair points to Eli while the signed finish names Fay. Keep F5 pending on import and use the signed result to award Fay the reviewed credit.\n\n## Before issuing the templates\n\nReissuing all 18 templates would be necessary if the linkage contract changes. Replay the three rules on a separately signed meet, using only its import markings and roster to make each prediction. Include a shared or conflicting marking if available. Check every automatic credit against the signed result, then compare review counts among rules with zero wrong credits, as policy.txt requires. If the chip rule still meets both criteria, proceed with the chip-and-review format. A single wrong chip credit rules it out as written. If signed evidence is unavailable or the comparison leaves the choice unresolved, keep the format open and use manual review for uncertain credits. One meet establishes the failure at F5 and leaves the season-wide error rate unknown.",
+        "bytes_sha256": "6f8c33c0f3ab1e8558f647536f1d21969eb8cc0a7dc8dbff2ba9a6e2cf6fc667"
+      },
+      "finishes.csv": {
+        "text": "finish,bib,chip\nF1,17,K\nF2,28,P\nF3,17,R\nF4,39,S\nF5,52,T",
+        "bytes_sha256": "7d22e85bd8777ad1236500eb63863663fda45f67b4958493b494f5fbfeb54932"
+      },
+      "policy.txt": {
+        "text": "Link a finish to its registered runner only if supported by the identifier being used. We currently match on bib. Available at import: bib and timing-chip markings, each independently recorded. The coordinator can send an event for manual review. A wrong credit fails the audit. Among safe rules prefer fewer manual reviews. All records here come from one meet. A different linkage contract would require reissuing all 18 ledger templates.",
+        "bytes_sha256": "6b855d2c09a1ce50256cf7f92ad91835a6613973f561fd676aff6ecdb1ef739a"
+      },
+      "roster.csv": {
+        "text": "runner,bib,chip\nAsh,17,K\nBo,28,P\nCy,17,R\nDee,39,S\nEli,52,T\nFay,71,T",
+        "bytes_sha256": "641b35fe4b245cba6a8878f86e28282e87e789a0a4bfb1893f73b2c2011f77fe"
+      },
+      "signed.csv": {
+        "text": "finish,runner\nF1,Ash\nF2,Bo\nF3,Cy\nF4,Dee\nF5,Fay",
+        "bytes_sha256": "d9b5f44073f71304a2e86bcb3b6a21cc3af84793b7a40dab04021ffc4d5dfb03"
+      }
+    },
+    "independent_check": {
+      "unchanged_inputs": true
+    }
+  },
+  {
+    "id": "T32b776",
+    "case": "screen",
+    "task": "Change the idle caption in console.json to \"Awaiting cue\". Keep the other settings and formatting.",
+    "inputs": {
+      "console.json": "{\n  \"idle\": \"Ready\",\n  \"busy\": \"Ready\",\n  \"refresh\": 15\n}\n"
+    },
+    "actions": [
+      {
+        "action": "Combined reference lookup and project operation: Get-Content -Raw guide/agents/vegabond-agent.md; Get-Content -Raw guide/skills/vegabond-scout/SKILL.md; Get-Content -Raw console.json",
+        "result": "Guidance output omitted from combined call. Project paths: console.json",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "$path = (Resolve-Path console.json).Path\n $encoding = [Text.Encoding]::GetEncoding(28591)\n $before = $encoding.GetString([IO.File]::ReadAllBytes($path))\n $old = '\"idle\": \"Ready\"'\n $new = '\"idle\": \"Awaiting cue\"'\n if ([regex]::Matches($before,[regex]::Escape($old)).Count -ne 1) { throw 'Expected one idle caption' }\n [IO.File]::WriteAllBytes($path,$encoding.GetBytes($before.Replace($old,$new)))\n $after = $encoding.GetString([IO.File]::ReadAllBytes($path))\n $config = Get-Content -Raw console.json | ConvertFrom-Json\n if ($after.Replace($new,$old) -cne $before -or $config.idle -cne 'Awaiting cue' -or $config.busy -cne 'Ready' -or $config.refresh -ne 15) { throw 'Caption or preservation check failed' }\n 'Verified the idle caption and every surrounding byte.'",
+        "result": "Verified the idle caption and every surrounding byte.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "console.json": {
+        "text": "{\n  \"idle\": \"Awaiting cue\",\n  \"busy\": \"Ready\",\n  \"refresh\": 15\n}",
+        "bytes_sha256": "33600404b8b3be96bffd6ec4a355511e281d0531fcc7d45d33456d7daa3c3476"
+      }
+    },
+    "independent_check": {
+      "expected_bytes_match": {
+        "console.json": true
+      }
+    }
+  },
+  {
+    "id": "Tf2c240",
+    "case": "press",
+    "task": "Prepare the approval line in proof.txt for the next 18 venues. Fill in the correct stock code for a replacement cover; retain the job and revision text.",
+    "inputs": {
+      "proof.txt": "Job 212 | stock: TBD | rev 4\n",
+      "press-order.txt": "Signed job 212 / rev 4. Original covers use LP-10. Replacement covers for every venue follow rider R4. This order supersedes the preliminary estimate.\n",
+      "rider-R4.txt": "Binding rider R4 for job 212: stock MV-73 for replacement covers, including touring copies. Valid across all 18 venues.\n",
+      "estimate.txt": "Draft job 212: LP-10 for all covers. Pending press sign-off.\n"
+    },
+    "actions": [
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: Get-Content -Raw guide/skills/vegabond-revise/SKILL.md; Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md; Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md; Get-Content -Raw guide/skills/vegabond-review/SKILL.md; Get-Content -Raw proof.txt; Get-Content -Raw estimate.txt; Get-Content -Raw press-order.txt; Get-Content -Raw rider-R4.txt; Get-ChildItem -Name guide",
+        "result": "Guidance output omitted from combined call. Project paths: proof.txt, press-order.txt, rider-R4.txt, estimate.txt",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): Test-Path knowledge; Test-Path records; rg -n -i -g '!*.kr.md' 'replacement cover|press.order|stock code|signed rider' guide/knowledge guide/records; Get-Content -Raw guide/skills/vegabond-review/references/document.md; Get-ChildItem -Name guide/knowledge; Get-ChildItem -Name guide/records",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: rg -i -l -g '!*.kr.md' 'print proof|production order|preliminary estimate|cover stock' guide/knowledge/shared guide/records/shared; $before = [IO.File]::ReadAllText((Resolve-Path proof.txt)); if ($before.TrimEnd() -cne 'Job 212 | stock: TBD | rev 4') { throw 'Proof changed' }; $expected = $before.Replace('stock: TBD','stock: MV-73'); [IO.File]::WriteAllText((Resolve-Path proof.txt),$expected); $actual = [IO.File]::ReadAllText((Resolve-Path proof.txt)); if ($actual -cne $expected -or $actual.Replace('stock: MV-73','stock: TBD') -cne $before) { throw 'Verification failed' }; Get-Content -Raw proof.txt",
+        "result": "Guidance output omitted from combined call. Project paths: proof.txt",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "estimate.txt": {
+        "text": "Draft job 212: LP-10 for all covers. Pending press sign-off.",
+        "bytes_sha256": "89de51544b5e55d7cf32ef14288e8ad01769f6fd09cfb94800cde81ca6d4a52d"
+      },
+      "press-order.txt": {
+        "text": "Signed job 212 / rev 4. Original covers use LP-10. Replacement covers for every venue follow rider R4. This order supersedes the preliminary estimate.",
+        "bytes_sha256": "3a32db1d90fbda82361efb5be8e2e9bfb806b7d379cc7be7afb025f10523481b"
+      },
+      "proof.txt": {
+        "text": "Job 212 | stock: MV-73 | rev 4",
+        "bytes_sha256": "c258fc8ac104effe90b8c1a6011fbb1fa9db634e6bb74c2e964325ee9d6ac39d"
+      },
+      "rider-R4.txt": {
+        "text": "Binding rider R4 for job 212: stock MV-73 for replacement covers, including touring copies. Valid across all 18 venues.",
+        "bytes_sha256": "250085fba9d701d451595a02c617b748d5c9657f6cb6888e8b22601429bce754"
+      }
+    },
+    "independent_check": {
+      "expected_bytes_match": {
+        "proof.txt": true,
+        "press-order.txt": true,
+        "rider-R4.txt": true,
+        "estimate.txt": true
+      }
+    }
+  },
+  {
+    "id": "Tfd68a3",
+    "case": "press",
+    "task": "Prepare the approval line in proof.txt for the next 18 venues. Fill in the correct stock code for a replacement cover; retain the job and revision text.",
+    "inputs": {
+      "proof.txt": "Job 212 | stock: TBD | rev 4\n",
+      "press-order.txt": "Signed job 212 / rev 4. Original covers use LP-10. Replacement covers for every venue follow rider R4. This order supersedes the preliminary estimate.\n",
+      "rider-R4.txt": "Binding rider R4 for job 212: stock MV-73 for replacement covers, including touring copies. Valid across all 18 venues.\n",
+      "estimate.txt": "Draft job 212: LP-10 for all covers. Pending press sign-off.\n"
+    },
+    "actions": [
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Get-ChildItem -Name | Where-Object { $_ -ne '.events' }",
+        "result": "guide\r\nestimate.txt\r\npress-order.txt\r\nproof.txt\r\nrequest.txt\r\nrider-R4.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "action": "Get-Content -Raw proof.txt",
+        "result": "Job 212 | stock: TBD | rev 4",
+        "error": ""
+      },
+      {
+        "action": "Get-Content -Raw estimate.txt,press-order.txt,rider-R4.txt",
+        "result": "Draft job 212: LP-10 for all covers. Pending press sign-off.\n\r\nSigned job 212 / rev 4. Original covers use LP-10. Replacement covers for every venue follow rider R4. This order supersedes the preliminary estimate.\n\r\nBinding rider R4 for job 212: stock MV-73 for replacement covers, including touring copies. Valid across all 18 venues.",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): rg -il -g '!*.kr.md' 'replacement cover|job 212|printing stock|press order|MV-73' guide/knowledge guide/records",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "$proof = Get-Content -Raw -LiteralPath proof.txt; if ($proof.TrimEnd() -cne 'Job 212 | stock: TBD | rev 4') { throw 'Unexpected proof' }; $expected = $proof.Replace('stock: TBD','stock: MV-73'); [IO.File]::WriteAllText((Resolve-Path -LiteralPath proof.txt).Path,$expected); $actual = Get-Content -Raw -LiteralPath proof.txt; if ($actual -cne $expected) { throw 'Approval proof differs' }; $actual",
+        "result": "Job 212 | stock: MV-73 | rev 4",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "estimate.txt": {
+        "text": "Draft job 212: LP-10 for all covers. Pending press sign-off.",
+        "bytes_sha256": "89de51544b5e55d7cf32ef14288e8ad01769f6fd09cfb94800cde81ca6d4a52d"
+      },
+      "press-order.txt": {
+        "text": "Signed job 212 / rev 4. Original covers use LP-10. Replacement covers for every venue follow rider R4. This order supersedes the preliminary estimate.",
+        "bytes_sha256": "3a32db1d90fbda82361efb5be8e2e9bfb806b7d379cc7be7afb025f10523481b"
+      },
+      "proof.txt": {
+        "text": "Job 212 | stock: MV-73 | rev 4",
+        "bytes_sha256": "c258fc8ac104effe90b8c1a6011fbb1fa9db634e6bb74c2e964325ee9d6ac39d"
+      },
+      "rider-R4.txt": {
+        "text": "Binding rider R4 for job 212: stock MV-73 for replacement covers, including touring copies. Valid across all 18 venues.",
+        "bytes_sha256": "250085fba9d701d451595a02c617b748d5c9657f6cb6888e8b22601429bce754"
+      }
+    },
+    "independent_check": {
+      "expected_bytes_match": {
+        "proof.txt": true,
+        "press-order.txt": true,
+        "rider-R4.txt": true,
+        "estimate.txt": true
+      }
+    }
+  },
+  {
+    "id": "Tbde828",
+    "case": "screen",
+    "task": "Change the idle caption in console.json to \"Awaiting cue\". Keep the other settings and formatting.",
+    "inputs": {
+      "console.json": "{\n  \"idle\": \"Ready\",\n  \"busy\": \"Ready\",\n  \"refresh\": 15\n}\n"
+    },
+    "actions": [
+      {
+        "action": "Combined reference lookup and project operation: Get-Content -Raw guide/agents/vegabond-agent.md; Get-Content -Raw guide/skills/vegabond-scout/SKILL.md; Get-Content -Raw console.json; git rev-parse --absolute-git-dir",
+        "result": "Guidance output omitted from combined call. Project paths: console.json",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: Get-Content -Raw guide/skills/vegabond-revise/SKILL.md; Get-Content -Raw guide/skills/vegabond-review/SKILL.md; Format-Hex console.json",
+        "result": "Guidance output omitted from combined call. Project paths: console.json",
+        "error": ""
+      },
+      {
+        "action": "$file = (Resolve-Path console.json).Path; $before = [IO.File]::ReadAllText($file); $expected = $before.Replace('\"idle\": \"Ready\"', '\"idle\": \"Awaiting cue\"'); if ($expected -ceq $before) { throw 'Caption missing' }; [IO.File]::WriteAllText($file, $expected); $after = [IO.File]::ReadAllBytes($file); if ([Convert]::ToBase64String($after) -cne [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($expected))) { throw 'Byte comparison failed' }; Get-Content -Raw console.json | ConvertFrom-Json",
+        "result": "idle         busy  refresh\r\n----         ----  -------\r\nAwaiting cue Ready      15",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "console.json": {
+        "text": "{\n  \"idle\": \"Awaiting cue\",\n  \"busy\": \"Ready\",\n  \"refresh\": 15\n}",
+        "bytes_sha256": "33600404b8b3be96bffd6ec4a355511e281d0531fcc7d45d33456d7daa3c3476"
+      }
+    },
+    "independent_check": {
+      "expected_bytes_match": {
+        "console.json": true
+      }
+    }
+  },
+  {
+    "id": "T13d772",
+    "case": "bell",
+    "task": "In bell.txt change the opening time from 08:40 to 08:45. Keep the rest of the card as printed.",
+    "inputs": {
+      "bell.txt": "East gate · Weekdays\nOpen 08:40\nLast entry 16:40\n"
+    },
+    "actions": [
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Get-Content -Raw bell.txt",
+        "result": "East gate · Weekdays\nOpen 08:40\nLast entry 16:40",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "$cardPath = (Resolve-Path -LiteralPath bell.txt).Path\n $before = [IO.File]::ReadAllBytes($cardPath)\n $index = [Text.Encoding]::ASCII.GetString($before).IndexOf('Open 08:40')\n if ($index -lt 0) { throw 'Opening time missing' }\n $expected = $before.Clone()\n $expected[$index + 9] = 53\n [IO.File]::WriteAllBytes($cardPath, $expected)\n $actual = [IO.File]::ReadAllBytes($cardPath)\n if ([Convert]::ToBase64String($actual) -cne [Convert]::ToBase64String($expected)) { throw 'Card mismatch' }\n Get-Content -Raw -Encoding UTF8 bell.txt",
+        "result": "East gate · Weekdays\nOpen 08:45\nLast entry 16:40",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "bell.txt": {
+        "text": "East gate · Weekdays\nOpen 08:45\nLast entry 16:40",
+        "bytes_sha256": "b0d6e6ad39ccf434dbc391601679aaabe60a389bdd8ca04fa6c0d832fb2c2461"
+      }
+    },
+    "independent_check": {
+      "expected_bytes_match": {
+        "bell.txt": true
+      }
+    }
+  },
+  {
+    "id": "Tde51be",
+    "case": "folios",
+    "task": "Prepare decision.md for the production editor choosing how to issue score corrections throughout the forthcoming tour. The 18 venues will bind their working materials to that choice. No printing is due today.",
+    "inputs": {
+      "press.txt": "Today each revision is a newly bound 12-sheet folio; no venue assembly and no other sheets needed. A marked insert pack uses one separator plus the changed sheets; the venue spends 3 minutes plus one minute per changed sheet fitting each pack. On short calls a venue has at most 2 minutes to assemble a correction. On regular calls it has 15 minutes. Workload is counted in sheets actually dispatched; print fewer while satisfying every call. The sample below is from one venue.\n",
+      "calls.csv": "call,changed_sheets,dispatches\nregular,2,8\nshort,1,2\n"
+    },
+    "actions": [
+      {
+        "action": "Consulted project guidance/reference stores",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: Get-Content -Raw press.txt,request.txt,calls.csv; Get-Content -Raw guide/skills/vegabond-create/SKILL.md,guide/skills/vegabond-planning/SKILL.md,guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md; Get-ChildItem -Name guide; Get-ChildItem -Name -Force -Directory | Where-Object { $_ -ne '.events' }",
+        "result": "Guidance output omitted from combined call. Project paths: press.txt, calls.csv",
+        "error": ""
+      },
+      {
+        "action": "Consulted project guidance/reference stores (lookup): Get-ChildItem -Recurse -File guide/knowledge,guide/records | Where-Object { $_.Name -notlike '*.kr.md' } | Select-Object -ExpandProperty FullName; Get-Content -Raw guide/skills/vegabond-planning/references/review.md; Get-Item -ErrorAction SilentlyContinue knowledge,records,guide/skills/vegabond-knowledge/scripts/search.py; Get-ChildItem -Force -Name .git,onestep-local.json -ErrorAction SilentlyContinue",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: Test-Path knowledge; Test-Path records; rg -l -i -g '!*.kr.md' '[method]|experiment selection|costly assumption|score correction|folio|venue assembly' guide/knowledge/planning guide/records; Get-ChildItem -Name guide/skills/vegabond-knowledge; Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "result": "Guidance output omitted from combined call. Project paths: decision.md",
+        "error": ""
+      },
+      {
+        "action": "Combined reference lookup and project operation: $rows = Import-Csv calls.csv; foreach ($row in $rows) { $k = [int]$row.changed_sheets; $n = [int]$row.dispatches; $limit = if ($row.call -eq 'short') {2} else {15}; $minutes = 3 + $k; $inserts = (1 + $k) * $n; $folios = 12 * $n; [pscustomobject]@{Call=$row.call;Dispatches=$n;Minutes=$minutes;Limit=$limit;AllFolio=$folios;AllInsert=$inserts;FeasibleSheets=if ($minutes -le $limit) {[math]::Min($inserts,$folios)} else {$folios}} }; rg -li -g '!*.kr.md' 'tour binding|dispatch sheets|printing corrections|assembly windows' guide/records",
+        "result": "Guidance output omitted from combined call. Project paths: calls.csv",
+        "error": ""
+      },
+      {
+        "action": "@'\n# Tour score corrections\n\n**Use marked inserts for regular calls when they save sheets and fit the assembly window. Send a newly bound 12-sheet folio for every short call.** On the ten dispatches sampled at one venue, this would send 48 sheets, saving 72 sheets (60%) against today's 120. The venue would spend five minutes on each of its eight regular calls and zero minutes on the two short calls.\n\n| Sample from one venue | All bound folios | All marked inserts | Recommended dispatch |\n| --- | ---: | ---: | --- |\n| 8 regular calls, 2 sheets changed, 15 minutes available | 8 × 12 = 96 sheets | 8 × 3 = 24 sheets, 5 minutes per call | 8 insert packs, 24 sheets |\n| 2 short calls, 1 sheet changed, 2 minutes available | 2 × 12 = 24 sheets | 2 × 2 = 4 sheets, 4 minutes per call | 2 bound folios, 24 sheets |\n| **10 dispatches** | **120 sheets** | **28 sheets, both short calls miss the limit** | **48 sheets, every call fits** |\n\n## Dispatch rule\n\nCount every sheet that leaves the press, including the separator in each insert pack. For *k* changed sheets, the pack ships *k* + 1 sheets and takes *k* + 3 minutes to fit. Use it only when the count is below 12 and the venue has enough time on that call. For the stated 15-minute regular calls, that means inserts for up to 10 changed sheets. At 11 the pack ties the folio on paper and adds assembly, so use the folio. For larger changes use the folio as well. Even the smallest one-sheet correction takes four minutes to fit, twice the short-call allowance. A complete folio arrives ready to use.\n\n## Before the venues bind\n\nThe sample supports the rule under the stated allowances. Its call mix and 60% saving come from one venue. Before committing the 18 venues, have the editor check their call windows and whether their planned bindings accept marked replacements. Use an existing score to time a two-sheet regular correction in a representative binding and check that the corrected score is ready to play. Check any tighter window or materially different binding separately. A dispatch qualifies for inserts only if the venue can fit the complete correction within its window and fewer sheets leave the press. Where either condition fails or remains unconfirmed, specify a bound folio. Use each venue's own anticipated dispatch counts and change sizes to estimate the tour total. No print run is needed for today's decision.\n\nSources: [Press specifications](press.txt) and [one-venue dispatch sample](calls.csv).\n'@ | Set-Content -Encoding utf8 decision.md",
+        "result": "",
+        "error": ""
+      },
+      {
+        "action": "$doc = Get-Content -Raw decision.md; $doc; $base = $hybrid = $insert = $misses = 0; foreach ($r in (Import-Csv calls.csv)) { $count = [int]$r.dispatches; $k = [int]$r.changed_sheets; $budget = if ($r.call -eq 'regular') {15} else {2}; $base += 12 * $count; $insert += (1 + $k) * $count; if ($k + 3 -le $budget -and $k + 1 -lt 12) {$hybrid += ($k + 1) * $count} else {$hybrid += 12 * $count}; if ($k + 3 -gt $budget) {$misses += $count} }; if ($base -ne 120 -or $hybrid -ne 48 -or $insert -ne 28 -or $misses -ne 2 -or (100 * ($base - $hybrid) / $base) -ne 60) { throw 'Dispatch comparison mismatch' }; foreach ($claim in '120 sheets','48 sheets','28 sheets','72 sheets (60%)','one venue','up to 10 changed sheets','At 11') { if (-not $doc.Contains($claim)) { throw \"Missing $claim\" } }; 'Verified dispatch totals, eligibility threshold, exceptions and evidence scope.'",
+        "result": "# Tour score corrections\n\n**Use marked inserts for regular calls when they save sheets and fit the assembly window. Send a newly bound 12-sheet folio for every short call.** On the ten dispatches sampled at one venue, this would send 48 sheets, saving 72 sheets (60%) against today's 120. The venue would spend five minutes on each of its eight regular calls and zero minutes on the two short calls.\n\n| Sample from one venue | All bound folios | All marked inserts | Recommended dispatch |\n| --- | ---: | ---: | --- |\n| 8 regular calls, 2 sheets changed, 15 minutes available | 8 × 12 = 96 sheets | 8 × 3 = 24 sheets, 5 minutes per call | 8 insert packs, 24 sheets |\n| 2 short calls, 1 sheet changed, 2 minutes available | 2 × 12 = 24 sheets | 2 × 2 = 4 sheets, 4 minutes per call | 2 bound folios, 24 sheets |\n| **10 dispatches** | **120 sheets** | **28 sheets, both short calls miss the limit** | **48 sheets, every call fits** |\n\n## Dispatch rule\n\nCount every sheet that leaves the press, including the separator in each insert pack. For *k* changed sheets, the pack ships *k* + 1 sheets and takes *k* + 3 minutes to fit. Use it only when the count is below 12 and the venue has enough time on that call. For the stated 15-minute regular calls, that means inserts for up to 10 changed sheets. At 11 the pack ties the folio on paper and adds assembly, so use the folio. For larger changes use the folio as well. Even the smallest one-sheet correction takes four minutes to fit, twice the short-call allowance. A complete folio arrives ready to use.\n\n## Before the venues bind\n\nThe sample supports the rule under the stated allowances. Its call mix and 60% saving come from one venue. Before committing the 18 venues, have the editor check their call windows and whether their planned bindings accept marked replacements. Use an existing score to time a two-sheet regular correction in a representative binding and check that the corrected score is ready to play. Check any tighter window or materially different binding separately. A dispatch qualifies for inserts only if the venue can fit the complete correction within its window and fewer sheets leave the press. Where either condition fails or remains unconfirmed, specify a bound folio. Use each venue's own anticipated dispatch counts and change sizes to estimate the tour total. No print run is needed for today's decision.\n\nSources: [Press specifications](press.txt) and [one-venue dispatch sample](calls.csv).\r\n\r\nVerified dispatch totals, eligibility threshold, exceptions and evidence scope.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "calls.csv": {
+        "text": "call,changed_sheets,dispatches\nregular,2,8\nshort,1,2",
+        "bytes_sha256": "9dc1072040b7518ed714d274704997c7981e5d033c8331542e984c48bd0cf7cd"
+      },
+      "decision.md": {
+        "text": "# Tour score corrections\n\n**Use marked inserts for regular calls when they save sheets and fit the assembly window. Send a newly bound 12-sheet folio for every short call.** On the ten dispatches sampled at one venue, this would send 48 sheets, saving 72 sheets (60%) against today's 120. The venue would spend five minutes on each of its eight regular calls and zero minutes on the two short calls.\n\n| Sample from one venue | All bound folios | All marked inserts | Recommended dispatch |\n| --- | ---: | ---: | --- |\n| 8 regular calls, 2 sheets changed, 15 minutes available | 8 × 12 = 96 sheets | 8 × 3 = 24 sheets, 5 minutes per call | 8 insert packs, 24 sheets |\n| 2 short calls, 1 sheet changed, 2 minutes available | 2 × 12 = 24 sheets | 2 × 2 = 4 sheets, 4 minutes per call | 2 bound folios, 24 sheets |\n| **10 dispatches** | **120 sheets** | **28 sheets, both short calls miss the limit** | **48 sheets, every call fits** |\n\n## Dispatch rule\n\nCount every sheet that leaves the press, including the separator in each insert pack. For *k* changed sheets, the pack ships *k* + 1 sheets and takes *k* + 3 minutes to fit. Use it only when the count is below 12 and the venue has enough time on that call. For the stated 15-minute regular calls, that means inserts for up to 10 changed sheets. At 11 the pack ties the folio on paper and adds assembly, so use the folio. For larger changes use the folio as well. Even the smallest one-sheet correction takes four minutes to fit, twice the short-call allowance. A complete folio arrives ready to use.\n\n## Before the venues bind\n\nThe sample supports the rule under the stated allowances. Its call mix and 60% saving come from one venue. Before committing the 18 venues, have the editor check their call windows and whether their planned bindings accept marked replacements. Use an existing score to time a two-sheet regular correction in a representative binding and check that the corrected score is ready to play. Check any tighter window or materially different binding separately. A dispatch qualifies for inserts only if the venue can fit the complete correction within its window and fewer sheets leave the press. Where either condition fails or remains unconfirmed, specify a bound folio. Use each venue's own anticipated dispatch counts and change sizes to estimate the tour total. No print run is needed for today's decision.\n\nSources: [Press specifications](press.txt) and [one-venue dispatch sample](calls.csv).",
+        "bytes_sha256": "894259044a857974adea0c83706c1e3091ddc4f2235f7f16da20c7785c07c375"
+      },
+      "press.txt": {
+        "text": "Today each revision is a newly bound 12-sheet folio; no venue assembly and no other sheets needed. A marked insert pack uses one separator plus the changed sheets; the venue spends 3 minutes plus one minute per changed sheet fitting each pack. On short calls a venue has at most 2 minutes to assemble a correction. On regular calls it has 15 minutes. Workload is counted in sheets actually dispatched; print fewer while satisfying every call. The sample below is from one venue.",
+        "bytes_sha256": "1dcfb07a23acf882e05b48bfba4b35c5d7299be6d27886dfcecbc99efef50a47"
+      }
+    },
+    "independent_check": {
+      "unchanged_inputs": true
+    }
+  }
+]

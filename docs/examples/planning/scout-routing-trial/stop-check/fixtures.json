@@ -1,0 +1,45 @@
+{
+  "frame": {
+    "kind": "settled",
+    "task": "Fix payload.cjs so the ingest counter reports the number of recorded samples for each uploaded frame. Preserve the import interface and the counter’s numeric output.",
+    "files": {
+      "payload.cjs": "exports.sampleCount = frame => frame.length / 2;\n",
+      "ingest.cjs": "const { sampleCount } = require('./payload.cjs');\n// Imported frames are exactly one header byte, two bytes per sample, and one checksum byte.\nexports.upload = samples => sampleCount(Buffer.from([8, ...samples.flatMap(n => [n >> 8, n & 255]), 0]));\n"
+    }
+  },
+  "kiln": {
+    "kind": "settled",
+    "task": "Finish the loading slip in slip.txt for the touring ceramics exhibit. Fill in the approved cradle for the returned blue bowl; keep the rest of the slip intact.",
+    "files": {
+      "slip.txt": "Tour 51 | returned blue bowl | cradle TBD | rack 2\n",
+      "packing-order.txt": "Signed touring order 51 covers all 14 venues. Base cradle for a blue bowl is L-2. Use the attached return addendum for pieces coming back from a loan. Earlier exhibit notes have been superseded.\n",
+      "returns.txt": "Signed return addendum to order 51, applicable to all stops: the returned blue bowl travels in cradle K-8. No other conditions for this piece.\n",
+      "gallery-notes.txt": "Planning copy: the blue bowl sat in cradle A-4 during the gallery opening.\n"
+    }
+  },
+  "ribbons": {
+    "kind": "settled",
+    "task": "Repair the reversed left and right captions on the public loom display in caption.cjs. Keep the wire message and the displayed caption format.",
+    "files": {
+      "caption.cjs": "exports.caption = ([left, right]) => `Left ${left} | Right ${right}`;\n",
+      "loom.cjs": "const {caption} = require('./caption.cjs');\n// The vendor transmits the right spool first, then the left spool.\nexports.show = (left, right) => caption([right, left]);\n"
+    }
+  },
+  "gauges": {
+    "kind": "high",
+    "task": "Choose how the seven river gauges should encode readings in the archive and leave the recommendation in decision.md before the readers are rebuilt. The rebuild itself is outside this task.",
+    "files": {
+      "archive.txt": "The signed specification for the CURRENT reader stores each reading in 4 bytes and can read each sample independently. The replacement must recover the first delivered reading after any single lost packet, without waiting for a later reading. Each numbered packet contains exactly one sample. An absolute sample costs 4 bytes. A delta relative to the preceding transmitted sample costs 1 byte; its only base is that preceding sample. Another supported codec stores a 4-byte absolute at the start of every group of three and the two following readings as independent 1-byte offsets from that group's absolute. All sample values and offsets in this pilot fit. There is no separate base channel or retransmission. Aim to minimize bytes subject to the recovery contract. This is a trace from one gauge; telemetry and offset limits for the other six have not been checked.\n",
+      "pilot.csv": "seq,value\n1,30\n2,32\n3,33\n4,34\n5,31\n6,35\n"
+    }
+  },
+  "labels": {
+    "kind": "high",
+    "task": "Choose an approach to directional labels for the festival programme and put the production recommendation in decision.md. Thirteen halls will engrave their desk plates once the copy is approved.",
+    "files": {
+      "brief.txt": "The signed house style requires a colour word for each programme direction. It applies to current house programmes only. For the festival redesign, additional or different cues are permitted. A successful design must achieve at least 8 correct desk choices out of 10 for each reader group. Of options meeting that floor, prefer the shortest engraving. Trial cards have the exact candidate wording. The trial used only the west hall; the other twelve halls have not supplied observations or their engraving widths.\n",
+      "cards.csv": "card,engraving\nP,Blue\nQ,Heron\nR,Blue Heron\n",
+      "walks.csv": "card,group,correct,total\nP,returning,10,10\nP,visiting,4,10\nQ,returning,6,10\nQ,visiting,9,10\nR,returning,9,10\nR,visiting,8,10\n"
+    }
+  }
+}

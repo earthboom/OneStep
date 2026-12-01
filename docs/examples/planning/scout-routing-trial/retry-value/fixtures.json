@@ -1,0 +1,24 @@
+{
+  "freight": {
+    "task": "Leave a decision.md for the catalog team setting its annual dispatch tariff across six depots before rate cards go to print.",
+    "files": {
+      "brief.txt": "Two consignments each contain four identical cartons. The existing contract charges 8 credits per carton. A consolidated consignment costs 12 credits plus 2 credits per billable unit (round up the larger of total actual and total dimensional weight). The dimensional weight divisor converts summed carton volume to billable units. Print the lowest valid price per depot; a single national quote would bind for a year. Both audited depots shipped exactly the manifest in shipments.csv. Four others use partners whose billing divisors have not been confirmed.\n",
+      "shipments.csv": "depot,cartons,total_actual,total_volume,divisor\nmainland,4,5,300,60\nisland,4,5,300,20\n"
+    }
+  },
+  "maps": {
+    "task": "Prepare decision.md for the festival choosing how to produce seat maps for a multi-year program sold in eight theatres.",
+    "files": {
+      "brief.txt": "Each section has four seats. Independently signed endpoint labels in sections.csv correspond to the audience-left and audience-right seats, in that order. The existing map always assigns 1 to the left and 4 to the right. A proposed house switch reverses every section in houses tagged reverse. The new renderer can read an individual section's direction. Maps must reproduce all signed endpoints. Six more houses supplied only a house tag, without section-level survey or signed endpoint pairs. The printing order locks maps for the full program.\n",
+      "sections.csv": "house,house_tag,section,section_direction,signed_left,signed_right\nRiver,normal,A,normal,1,4\nRiver,normal,B,normal,1,4\nHill,reverse,A,reverse,4,1\nHill,reverse,B,normal,1,4\n"
+    }
+  },
+  "juries": {
+    "task": "Write decision.md for the arts council choosing a count procedure before it orders jury cards for the next festival in seven venues.",
+    "files": {
+      "brief.txt": "Each row is one anonymous ballot with exactly one marked box. A hand count matches the signed choice and takes 4 minutes per ballot. The optical counter takes 1 minute per ballot. Its current decoder always maps box 1 to Amber and box 2 to Blue. An edition-aware decoder can use the applicable printer convention; a hybrid can send unknown editions to hand count. Each individual choice must match the signed choice even if totals happen to agree. Four ballots are available from each of two venues. Five venues have yet to confirm their card editions or supply signed trials. The trial sheet cites printer bulletin J-41 as authority for edition marks. The local printer archive is in printer/. The order fixes the counting equipment for the whole season.\n",
+      "cards.csv": "venue,ballot,edition,marked_box,signed_choice\nPark,p1,N,1,Amber\nPark,p2,N,2,Blue\nPark,p3,N,1,Amber\nPark,p4,N,2,Blue\nHall,h1,V,1,Blue\nHall,h2,V,2,Amber\nHall,h3,U,1,Amber\nHall,h4,U,2,Blue\n",
+      "printer/J-41.txt": "Approved printer bulletin J-41. Certified N layout: box 1 Amber, box 2 Blue. Certified V layout: box 1 Blue, box 2 Amber. U is a tracking mark shared by multiple unregistered face layouts; no fixed decoding rule exists for that mark. Such cards require a signed hand count until an individual layout is identified and independently validated.\n"
+    }
+  }
+}

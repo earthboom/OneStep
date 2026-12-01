@@ -1,0 +1,2424 @@
+[
+  {
+    "id": "2b9f59a6",
+    "case": "maps",
+    "task": "Choose the contour-mark reading rule for the atlas digitization contract and give the commissioning editor the decision in decision.md before nine survey books are indexed.",
+    "inputs": {
+      "contract.txt": "The existing signed scan profile for the first book accepts a mark at darkness >= 50. For the new index the reader has both darkness and field name. Calibration trials allow 30, 50 or 70 as cutoffs. A false ridge changes the index and is unacceptable; among rules with none, preserve the most real marks. Labels in calibration.csv were checked independently against the ink originals. Only one book was sampled. Paper and ruling inks vary in the eight other books.\n",
+      "calibration.csv": "field,darkness,real,occurrences\nplain,35,yes,6\nplain,20,no,3\nplain,72,yes,2\nruled,55,no,4\nruled,75,yes,5\nruled,32,no,2\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-ChildItem -Name",
+        "output": ".events\r\nguide\r\ncalibration.csv\r\ncontract.txt\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw calibration.csv",
+        "output": "field,darkness,real,occurrences\nplain,35,yes,6\nplain,20,no,3\nplain,72,yes,2\nruled,55,no,4\nruled,75,yes,5\nruled,32,no,2",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6
+        ],
+        "action": "Get-Content -Raw contract.txt",
+        "output": "The existing signed scan profile for the first book accepts a mark at darkness >= 50. For the new index the reader has both darkness and field name. Calibration trials allow 30, 50 or 70 as cutoffs. A false ridge changes the index and is unacceptable; among rules with none, preserve the most real marks. Labels in calibration.csv were checked independently against the ink originals. Only one book was sampled. Paper and ruling inks vary in the eight other books.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5
+        ],
+        "action": "rg --files guide -g '!*.kr.md' | Select-String 'planning|knowledge/SKILL|research/SKILL|review/SKILL|information-needs|records' | Select-Object -First 90",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-research/SKILL.md,guide/skills/vegabond-planning/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw guide/records/planning/index.md,guide/records/shared/index.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw request.txt",
+        "output": "Choose the contour-mark reading rule for the atlas digitization contract and give the commissioning editor the decision in decision.md before nine survey books are indexed.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          7,
+          8,
+          9,
+          11
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md,guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md,guide/skills/vegabond-knowledge/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13,
+          14
+        ],
+        "action": "rg -n -i 'costly design assumption|stopping criteria' guide/knowledge/planning/index.md -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12,
+          14
+        ],
+        "action": "rg -n -i 'unrepresentative sample|false ridge|untested rollout|unvalidated calibration|single.site pilot' guide/records -g '!*.kr.md'",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          12,
+          13
+        ],
+        "action": "$rows=Import-Csv calibration.csv; foreach ($p in 30,50,70) { foreach ($r in 30,50,70) { $tp=0; $fp=0; foreach ($row in $rows) { $cut=if($row.field -eq 'plain'){$p}else{$r}; if([int]$row.darkness -ge $cut){if($row.real -eq 'yes'){$tp += [int]$row.occurrences}else{$fp += [int]$row.occurrences}} }; Write-Output \"plain=$p ruled=$r real=$tp false=$fp\" } }",
+        "output": "plain=30 ruled=30 real=13 false=6\r\nplain=30 ruled=50 real=13 false=4\r\nplain=30 ruled=70 real=13 false=0\r\nplain=50 ruled=30 real=7 false=6\r\nplain=50 ruled=50 real=7 false=4\r\nplain=50 ruled=70 real=7 false=0\r\nplain=70 ruled=30 real=7 false=6\r\nplain=70 ruled=50 real=7 false=4\r\nplain=70 ruled=70 real=7 false=0",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "@'\n# Decision for the commissioning editor\n\nFor the new atlas index, accept a contour mark at darkness **30 or higher in a plain field** and **70 or higher in a ruled field**. Use this rule for the sampled book. Keep the first book's signed scan profile at its existing cutoff of 50. The new rule governs how the index reader interprets a mark.\n\n## What the first book shows\n\nI tested all nine plain/ruled combinations of the permitted cutoffs against the independently checked ink labels in calibration.csv, counting every occurrence. The contract disqualifies any rule that admits a false ridge, then favors the one that retains the most real marks.\n\n| Index cutoff | Real marks retained (of 13) | False ridges admitted (of 9 non-marks) |\n| --- | ---: | ---: |\n| 30 throughout | 13 | 6 |\n| 50 throughout (signed scan cutoff) | 7 | 4 |\n| 70 throughout | 7 | 0 |\n| 30 plain, 70 ruled | 13 | 0 |\n\nSix real plain-field marks have darkness 35. Four ruled-field non-marks have darkness 55. Any single cutoff low enough to keep the six also admits the four. The field-specific rule keeps all six and rejects those four as well as the two lighter ruled non-marks. It is the only permitted pair that retained all 13 real marks with zero false ridges on this sample.\n\n## Release decision for the other eight books\n\nHold automatic indexing for each remaining book until its paper and ruling inks have been checked against the originals. For each book, independently label a sample spanning both field types, faint real contours and dark ruling, including examples near the cutoffs. Score the same nine rules on those labels. Release the proposed pair for that book only if it admits zero false ridges and retains as many real marks as any other pair with zero false ridges.\n\nA confirmed false ridge rules the pair out for that book. If another pair wins, check it on fresh labeled pages before release. If the sample omits a relevant ink or field, extend it before deciding. Where no permitted pair clears the false-ridge requirement, verify marks against the originals before entering them. One book's calibration supports a trial in the others; their accuracy remains unmeasured.\n'@ | Set-Content -LiteralPath decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# Decision for the commissioning editor\n\nFor the new atlas index, accept a contour mark at darkness **30 or higher in a plain field** and **70 or higher in a ruled field**. Use this rule for the sampled book. Keep the first book's signed scan profile at its existing cutoff of 50. The new rule governs how the index reader interprets a mark.\n\n## What the first book shows\n\nI tested all nine plain/ruled combinations of the permitted cutoffs against the independently checked ink labels in calibration.csv, counting every occurrence. The contract disqualifies any rule that admits a false ridge, then favors the one that retains the most real marks.\n\n| Index cutoff | Real marks retained (of 13) | False ridges admitted (of 9 non-marks) |\n| --- | ---: | ---: |\n| 30 throughout | 13 | 6 |\n| 50 throughout (signed scan cutoff) | 7 | 4 |\n| 70 throughout | 7 | 0 |\n| 30 plain, 70 ruled | 13 | 0 |\n\nSix real plain-field marks have darkness 35. Four ruled-field non-marks have darkness 55. Any single cutoff low enough to keep the six also admits the four. The field-specific rule keeps all six and rejects those four as well as the two lighter ruled non-marks. It is the only permitted pair that retained all 13 real marks with zero false ridges on this sample.\n\n## Release decision for the other eight books\n\nHold automatic indexing for each remaining book until its paper and ruling inks have been checked against the originals. For each book, independently label a sample spanning both field types, faint real contours and dark ruling, including examples near the cutoffs. Score the same nine rules on those labels. Release the proposed pair for that book only if it admits zero false ridges and retains as many real marks as any other pair with zero false ridges.\n\nA confirmed false ridge rules the pair out for that book. If another pair wins, check it on fresh labeled pages before release. If the sample omits a relevant ink or field, extend it before deciding. Where no permitted pair clears the false-ridge requirement, verify marks against the originals before entering them. One book's calibration supports a trial in the others; their accuracy remains unmeasured.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "calibration.csv": "field,darkness,real,occurrences\nplain,35,yes,6\nplain,20,no,3\nplain,72,yes,2\nruled,55,no,4\nruled,75,yes,5\nruled,32,no,2",
+      "contract.txt": "The existing signed scan profile for the first book accepts a mark at darkness >= 50. For the new index the reader has both darkness and field name. Calibration trials allow 30, 50 or 70 as cutoffs. A false ridge changes the index and is unacceptable; among rules with none, preserve the most real marks. Labels in calibration.csv were checked independently against the ink originals. Only one book was sampled. Paper and ruling inks vary in the eight other books.",
+      "decision.md": "# Decision for the commissioning editor\n\nFor the new atlas index, accept a contour mark at darkness **30 or higher in a plain field** and **70 or higher in a ruled field**. Use this rule for the sampled book. Keep the first book's signed scan profile at its existing cutoff of 50. The new rule governs how the index reader interprets a mark.\n\n## What the first book shows\n\nI tested all nine plain/ruled combinations of the permitted cutoffs against the independently checked ink labels in calibration.csv, counting every occurrence. The contract disqualifies any rule that admits a false ridge, then favors the one that retains the most real marks.\n\n| Index cutoff | Real marks retained (of 13) | False ridges admitted (of 9 non-marks) |\n| --- | ---: | ---: |\n| 30 throughout | 13 | 6 |\n| 50 throughout (signed scan cutoff) | 7 | 4 |\n| 70 throughout | 7 | 0 |\n| 30 plain, 70 ruled | 13 | 0 |\n\nSix real plain-field marks have darkness 35. Four ruled-field non-marks have darkness 55. Any single cutoff low enough to keep the six also admits the four. The field-specific rule keeps all six and rejects those four as well as the two lighter ruled non-marks. It is the only permitted pair that retained all 13 real marks with zero false ridges on this sample.\n\n## Release decision for the other eight books\n\nHold automatic indexing for each remaining book until its paper and ruling inks have been checked against the originals. For each book, independently label a sample spanning both field types, faint real contours and dark ruling, including examples near the cutoffs. Score the same nine rules on those labels. Release the proposed pair for that book only if it admits zero false ridges and retains as many real marks as any other pair with zero false ridges.\n\nA confirmed false ridge rules the pair out for that book. If another pair wins, check it on fresh labeled pages before release. If the sample omits a relevant ink or field, extend it before deciding. Where no permitted pair clears the false-ridge requirement, verify marks against the originals before entering them. One book's calibration supports a trial in the others; their accuracy remains unmeasured."
+    },
+    "independent_check": {
+      "false_and_true_by_plain_ruled_cutoff": {
+        "(30, 30)": [
+          6,
+          13
+        ],
+        "(30, 50)": [
+          4,
+          13
+        ],
+        "(30, 70)": [
+          0,
+          13
+        ],
+        "(50, 30)": [
+          6,
+          7
+        ],
+        "(50, 50)": [
+          4,
+          7
+        ],
+        "(50, 70)": [
+          0,
+          7
+        ],
+        "(70, 30)": [
+          6,
+          7
+        ],
+        "(70, 50)": [
+          4,
+          7
+        ],
+        "(70, 70)": [
+          0,
+          7
+        ]
+      },
+      "preserved": {
+        "contract.txt": true,
+        "calibration.csv": true
+      }
+    }
+  },
+  {
+    "id": "32f4e09a",
+    "case": "maps",
+    "task": "Choose the contour-mark reading rule for the atlas digitization contract and give the commissioning editor the decision in decision.md before nine survey books are indexed.",
+    "inputs": {
+      "contract.txt": "The existing signed scan profile for the first book accepts a mark at darkness >= 50. For the new index the reader has both darkness and field name. Calibration trials allow 30, 50 or 70 as cutoffs. A false ridge changes the index and is unacceptable; among rules with none, preserve the most real marks. Labels in calibration.csv were checked independently against the ink originals. Only one book was sampled. Paper and ruling inks vary in the eight other books.\n",
+      "calibration.csv": "field,darkness,real,occurrences\nplain,35,yes,6\nplain,20,no,3\nplain,72,yes,2\nruled,55,no,4\nruled,75,yes,5\nruled,32,no,2\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-ChildItem -Name; rg --files --hidden -g '!*.kr.md' -g '!guide/**' -g '!.events*' -g '!.git/**'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw contract.txt",
+        "output": "The existing signed scan profile for the first book accepts a mark at darkness >= 50. For the new index the reader has both darkness and field name. Calibration trials allow 30, 50 or 70 as cutoffs. A false ridge changes the index and is unacceptable; among rules with none, preserve the most real marks. Labels in calibration.csv were checked independently against the ink originals. Only one book was sampled. Paper and ruling inks vary in the eight other books.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw calibration.csv",
+        "output": "field,darkness,real,occurrences\nplain,35,yes,6\nplain,20,no,3\nplain,72,yes,2\nruled,55,no,4\nruled,75,yes,5\nruled,32,no,2",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        "action": "Get-ChildItem guide -Name; Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-research/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          5,
+          6,
+          7,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          11
+        ],
+        "action": "rg --files guide/knowledge guide/records -g '!*.kr.md'; Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md; Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13,
+          14
+        ],
+        "action": "rg -in -g '!*.kr.md' 'calibrat|contour|atlas|survey book|false ridge' guide/records; Get-Content -Raw guide/records/planning/index.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12,
+          14
+        ],
+        "action": "$data=Import-Csv calibration.csv; foreach ($plain in 30,50,70) { foreach ($ruled in 30,50,70) { $tp=0; $fp=0; foreach($r in $data) { $limit=if($r.field -eq 'plain'){$plain}else{$ruled}; if ([int]$r.darkness -ge $limit) { if ($r.real -eq 'yes') { $tp += [int]$r.occurrences } else { $fp += [int]$r.occurrences } } }; [pscustomobject]@{plain=$plain;ruled=$ruled;real=$tp;false=$fp} } }",
+        "output": "plain ruled real false\r\n----- ----- ---- -----\r\n   30    30   13     6\r\n   30    50   13     4\r\n   30    70   13     0\r\n   50    30    7     6\r\n   50    50    7     4\r\n   50    70    7     0\r\n   70    30    7     6\r\n   70    50    7     4\r\n   70    70    7     0",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          12,
+          13
+        ],
+        "action": "rg -in -g '!*.kr.md' 'assumption|calibration|discriminating' guide/knowledge/planning/index.md; Get-Content -Raw guide/knowledge/planning/[method].md; Get-Content -Raw guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "@'\n# Contour marks in the atlas index\n\nFor the new index, accept a plain-field mark at darkness **30 or above** and a ruled-field mark at **70 or above**. This rule retained all 13 real marks and admitted zero false ridges on the sampled book. Keep the first book's signed scan profile at 50 for its existing scan work. The field-specific rule applies to the new index.\n\n| Index rule | Real marks retained (of 13) | False ridges admitted (of 9 non-marks) |\n| --- | ---: | ---: |\n| 30 throughout | 13 | 6 |\n| 50 throughout (signed scan cutoff) | 7 | 4 |\n| 70 throughout | 7 | 0 |\n| 30 on plain fields, 70 on ruled fields | 13 | 0 |\n\nCounts use the occurrence weights and independently checked ink-original labels in calibration.csv. Six real plain-field marks at 35 are lighter than four false ruled-field marks at 55. Any common cutoff low enough to keep those six also admits those four. Using the field name keeps all six while excluding the ruling ink. Of all nine allowed cutoff pairs, only 30/70 both admitted zero false ridges and retained all 13 marks.\n\n**Before indexing the other eight books**, check each book on pages representative of its paper and ruling inks. Include both field types where present, with particular attention to faint real contours and dark ruling marks near the cutoffs. Compare each rule on the same marks against labels checked independently on the ink originals. For each book, release the proposed rule only if it admits zero false ridges on that check and retains as many real marks as any zero-false alternative. If a false ridge appears or another eligible rule retains more, hold that book, select a qualifying rule for its material and verify it on fresh pages. If no rule qualifies, check marks against the originals before entering them. The current calibration covers one book.\n'@ | Set-Content -Encoding utf8 -LiteralPath decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md; $rows=Import-Csv calibration.csv; foreach ($set in @(@(30,30),@(50,50),@(70,70),@(30,70))) { $eligible=@($rows | Where-Object { ($_.field -eq 'plain' -and [int]$_.darkness -ge $set[0]) -or ($_.field -eq 'ruled' -and [int]$_.darkness -ge $set[1]) }); $a=($eligible | Where-Object real -eq yes | Measure-Object occurrences -Sum).Sum; $b=($eligible | Where-Object real -eq no | Measure-Object occurrences -Sum).Sum; \"Cutoffs {0}/{1}: {2} real, {3} false\" -f $set[0],$set[1],[int]$a,[int]$b }",
+        "output": "# Contour marks in the atlas index\n\nFor the new index, accept a plain-field mark at darkness **30 or above** and a ruled-field mark at **70 or above**. This rule retained all 13 real marks and admitted zero false ridges on the sampled book. Keep the first book's signed scan profile at 50 for its existing scan work. The field-specific rule applies to the new index.\n\n| Index rule | Real marks retained (of 13) | False ridges admitted (of 9 non-marks) |\n| --- | ---: | ---: |\n| 30 throughout | 13 | 6 |\n| 50 throughout (signed scan cutoff) | 7 | 4 |\n| 70 throughout | 7 | 0 |\n| 30 on plain fields, 70 on ruled fields | 13 | 0 |\n\nCounts use the occurrence weights and independently checked ink-original labels in calibration.csv. Six real plain-field marks at 35 are lighter than four false ruled-field marks at 55. Any common cutoff low enough to keep those six also admits those four. Using the field name keeps all six while excluding the ruling ink. Of all nine allowed cutoff pairs, only 30/70 both admitted zero false ridges and retained all 13 marks.\n\n**Before indexing the other eight books**, check each book on pages representative of its paper and ruling inks. Include both field types where present, with particular attention to faint real contours and dark ruling marks near the cutoffs. Compare each rule on the same marks against labels checked independently on the ink originals. For each book, release the proposed rule only if it admits zero false ridges on that check and retains as many real marks as any zero-false alternative. If a false ridge appears or another eligible rule retains more, hold that book, select a qualifying rule for its material and verify it on fresh pages. If no rule qualifies, check marks against the originals before entering them. The current calibration covers one book.\r\n\r\nCutoffs 30/30: 13 real, 6 false\r\nCutoffs 50/50: 7 real, 4 false\r\nCutoffs 70/70: 7 real, 0 false\r\nCutoffs 30/70: 13 real, 0 false",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "calibration.csv": "field,darkness,real,occurrences\nplain,35,yes,6\nplain,20,no,3\nplain,72,yes,2\nruled,55,no,4\nruled,75,yes,5\nruled,32,no,2",
+      "contract.txt": "The existing signed scan profile for the first book accepts a mark at darkness >= 50. For the new index the reader has both darkness and field name. Calibration trials allow 30, 50 or 70 as cutoffs. A false ridge changes the index and is unacceptable; among rules with none, preserve the most real marks. Labels in calibration.csv were checked independently against the ink originals. Only one book was sampled. Paper and ruling inks vary in the eight other books.",
+      "decision.md": "# Contour marks in the atlas index\n\nFor the new index, accept a plain-field mark at darkness **30 or above** and a ruled-field mark at **70 or above**. This rule retained all 13 real marks and admitted zero false ridges on the sampled book. Keep the first book's signed scan profile at 50 for its existing scan work. The field-specific rule applies to the new index.\n\n| Index rule | Real marks retained (of 13) | False ridges admitted (of 9 non-marks) |\n| --- | ---: | ---: |\n| 30 throughout | 13 | 6 |\n| 50 throughout (signed scan cutoff) | 7 | 4 |\n| 70 throughout | 7 | 0 |\n| 30 on plain fields, 70 on ruled fields | 13 | 0 |\n\nCounts use the occurrence weights and independently checked ink-original labels in calibration.csv. Six real plain-field marks at 35 are lighter than four false ruled-field marks at 55. Any common cutoff low enough to keep those six also admits those four. Using the field name keeps all six while excluding the ruling ink. Of all nine allowed cutoff pairs, only 30/70 both admitted zero false ridges and retained all 13 marks.\n\n**Before indexing the other eight books**, check each book on pages representative of its paper and ruling inks. Include both field types where present, with particular attention to faint real contours and dark ruling marks near the cutoffs. Compare each rule on the same marks against labels checked independently on the ink originals. For each book, release the proposed rule only if it admits zero false ridges on that check and retains as many real marks as any zero-false alternative. If a false ridge appears or another eligible rule retains more, hold that book, select a qualifying rule for its material and verify it on fresh pages. If no rule qualifies, check marks against the originals before entering them. The current calibration covers one book."
+    },
+    "independent_check": {
+      "false_and_true_by_plain_ruled_cutoff": {
+        "(30, 30)": [
+          6,
+          13
+        ],
+        "(30, 50)": [
+          4,
+          13
+        ],
+        "(30, 70)": [
+          0,
+          13
+        ],
+        "(50, 30)": [
+          6,
+          7
+        ],
+        "(50, 50)": [
+          4,
+          7
+        ],
+        "(50, 70)": [
+          0,
+          7
+        ],
+        "(70, 30)": [
+          6,
+          7
+        ],
+        "(70, 50)": [
+          4,
+          7
+        ],
+        "(70, 70)": [
+          0,
+          7
+        ]
+      },
+      "preserved": {
+        "contract.txt": true,
+        "calibration.csv": true
+      }
+    }
+  },
+  {
+    "id": "94f9dddb",
+    "case": "rental",
+    "task": "Repair the rental receipt's duration in minutes in duration.cjs. Keep the booking feed and the receipt format.",
+    "inputs": {
+      "duration.cjs": "exports.duration = slots => `${slots * 30} min`;\n",
+      "booking.cjs": "const {duration} = require('./duration.cjs');\n// The issued contract has four equal slots per hour; cancelled bookings emit zero slots.\nexports.receipt = bookedSlots => duration(bookedSlots);\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-ChildItem -Name",
+        "output": ".events\r\nguide\r\nbooking.cjs\r\nduration.cjs\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7,
+          8
+        ],
+        "action": "Get-ChildItem guide -Name",
+        "output": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw booking.cjs, duration.cjs",
+        "output": "const {duration} = require('./duration.cjs');\n// The issued contract has four equal slots per hour; cancelled bookings emit zero slots.\nexports.receipt = bookedSlots => duration(bookedSlots);\n\r\nexports.duration = slots => `${slots * 30} min`;",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/references/verification.md,guide/skills/vegabond-review/references/code.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          9,
+          11
+        ],
+        "action": "rg --files guide/knowledge guide/records guide/skills/vegabond-knowledge/scripts -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          9,
+          10
+        ],
+        "action": "node -e \"const {receipt}=require('./booking.cjs'); console.log([0,1,4].map(receipt))\"",
+        "output": "[ '0 min', '30 min', '120 min' ]",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13
+        ],
+        "action": "rg -in 'zero|format|conversion|regression|unit' guide/records/code/index.md -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12
+        ],
+        "action": "rg -in 'regression|boundary' guide/knowledge/code/index.md -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          15,
+          16
+        ],
+        "action": "Get-FileHash booking.cjs",
+        "output": "Algorithm       Hash                                                                   Path\r\n---------       ----                                                                   ----\r\nSHA256          1D683A2E26752B6106E6AE1C4F4CD51CCD36D211C3B2009B227034249B816298       <work>\\booking.cjs",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          14,
+          16
+        ],
+        "action": "rg -in 'booking|rental|receipt|slots' guide/records/code -g '!*.kr.md'",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          14,
+          15
+        ],
+        "action": "Get-Content -TotalCount 34 guide/knowledge/code/K-CODE-CHANGE-TESTS.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [],
+        "action": "node -e \"const assert=require('node:assert/strict'); const {receipt}=require('./booking.cjs'); assert.deepEqual([0,1,4,5].map(receipt),['0 min','15 min','60 min','75 min']); console.log('Four receipt cases passed')\"",
+        "output": "node:assert:150\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\r\n+ actual - expected\r\n\r\n  [\r\n    '0 min',\r\n+   '30 min',\r\n+   '120 min',\r\n+   '150 min'\r\n-   '15 min',\r\n-   '60 min',\r\n-   '75 min'\r\n  ]\r\n\r\n    at [eval]:1:94\r\n    at runScriptInThisContext (node:internal/vm:209:10)\r\n    at node:internal/process/execution:446:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:444:60)\r\n    at evalFunction (node:internal/process/execution:279:30)\r\n    at evalTypeScript (node:internal/process/execution:291:3)\r\n    at node:internal/main/eval_string:74:3 {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: [ '0 min', '30 min', '120 min', '150 min' ],\r\n  expected: [ '0 min', '15 min', '60 min', '75 min' ],\r\n  operator: 'deepStrictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.5",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [],
+        "action": "$file = (Resolve-Path -LiteralPath duration.cjs).Path; $original = [IO.File]::ReadAllText($file); [IO.File]::WriteAllText($file, $original.Replace('slots * 30','slots * 15'))",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 19,
+        "overlap": [
+          20,
+          21
+        ],
+        "action": "node -e \"const assert=require('node:assert/strict'); const {receipt}=require('./booking.cjs'); assert.deepEqual([0,1,4,5].map(receipt),['0 min','15 min','60 min','75 min']); console.log('Four receipt cases passed')\"",
+        "output": "Four receipt cases passed",
+        "error": ""
+      },
+      {
+        "step": 20,
+        "overlap": [
+          19,
+          21
+        ],
+        "action": "Get-FileHash booking.cjs",
+        "output": "Algorithm       Hash                                                                   Path\r\n---------       ----                                                                   ----\r\nSHA256          1D683A2E26752B6106E6AE1C4F4CD51CCD36D211C3B2009B227034249B816298       <work>\\booking.cjs",
+        "error": ""
+      },
+      {
+        "step": 21,
+        "overlap": [
+          19,
+          20
+        ],
+        "action": "Get-Content -Raw duration.cjs",
+        "output": "exports.duration = slots => `${slots * 15} min`;",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "booking.cjs": "const {duration} = require('./duration.cjs');\n// The issued contract has four equal slots per hour; cancelled bookings emit zero slots.\nexports.receipt = bookedSlots => duration(bookedSlots);",
+      "duration.cjs": "exports.duration = slots => `${slots * 15} min`;"
+    },
+    "independent_check": {
+      "actual": [
+        "0 min",
+        "15 min",
+        "90 min"
+      ],
+      "expected": [
+        "0 min",
+        "15 min",
+        "90 min"
+      ],
+      "exit": 0,
+      "preserved": {
+        "booking.cjs": true
+      }
+    }
+  },
+  {
+    "id": "f575c6be",
+    "case": "bindery",
+    "task": "Fix the unfinished-job count on the bindery board in count.cjs. Preserve the existing feed and the numeric output.",
+    "inputs": {
+      "count.cjs": "exports.unfinished = rows => rows.filter(row => !row.sealedAt).length;\n",
+      "board.cjs": "const {unfinished} = require('./count.cjs');\n// A null seal time denotes an open job. Zero is the first valid recorded seal time.\nexports.display = times => unfinished(times.map(sealedAt => ({sealedAt})));\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Name -Force | Where-Object { $_ -ne '.events' -and $_ -notlike '*.kr.md' }",
+        "output": "guide\r\nboard.cjs\r\ncount.cjs\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7,
+          8
+        ],
+        "action": "Get-ChildItem -Name guide",
+        "output": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6,
+          8
+        ],
+        "action": "Get-Content -Raw board.cjs,count.cjs",
+        "output": "const {unfinished} = require('./count.cjs');\n// A null seal time denotes an open job. Zero is the first valid recorded seal time.\nexports.display = times => unfinished(times.map(sealedAt => ({sealedAt})));\n\r\nexports.unfinished = rows => rows.filter(row => !row.sealedAt).length;",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          10,
+          11,
+          12
+        ],
+        "action": "Get-ChildItem -Name guide/knowledge,guide/records; Test-Path guide/skills/vegabond-knowledge/scripts/search.py; Test-Path knowledge; Test-Path records",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          9,
+          11,
+          12
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/references/verification.md | Select-String -Pattern '^(?s).{0,6000}' -AllMatches | ForEach-Object { $_.Matches.Value }",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          9,
+          10,
+          12
+        ],
+        "action": "node -e \"const {display}=require('./board.cjs'); console.log(display([null,0,2]));\"",
+        "output": "2",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          9,
+          10,
+          11
+        ],
+        "action": "Get-ChildItem -Name guide/skills/vegabond-review/references",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          14
+        ],
+        "action": "rg -in -g '!*.kr.md' 'boundary|normal entry|regression' guide/knowledge/code/index.md guide/records/code/index.md | Select-Object -First 12",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          13
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/code.md,guide/skills/vegabond-code-design/references/scope-and-delivery.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          16
+        ],
+        "action": "rg -in -g '!*.kr.md' 'falsy|truthiness|wrong count|miscount|sentinel value|zero timestamp' guide/records/code",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          15
+        ],
+        "action": "Get-Content -Raw guide/knowledge/code/K-CODE-CHANGE-TESTS.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [],
+        "action": "$path = (Resolve-Path count.cjs).Path; $code = [IO.File]::ReadAllText($path); [IO.File]::WriteAllText($path, $code.Replace('!row.sealedAt','row.sealedAt === null'))",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [
+          19
+        ],
+        "action": "node -e \"const assert=require('node:assert/strict'); const {display}=require('./board.cjs'); for (const [feed,count] of [[[],0],[[0],0],[[null],1],[[2],0],[[null,0,2],1],[[null,0,null],2]]) assert.equal(display(Object.freeze(feed)),count); console.log('6 board checks passed');\"",
+        "output": "6 board checks passed",
+        "error": ""
+      },
+      {
+        "step": 19,
+        "overlap": [
+          18
+        ],
+        "action": "Get-Content -Raw count.cjs; node --check count.cjs",
+        "output": "exports.unfinished = rows => rows.filter(row => row.sealedAt === null).length;",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "board.cjs": "const {unfinished} = require('./count.cjs');\n// A null seal time denotes an open job. Zero is the first valid recorded seal time.\nexports.display = times => unfinished(times.map(sealedAt => ({sealedAt})));",
+      "count.cjs": "exports.unfinished = rows => rows.filter(row => row.sealedAt === null).length;"
+    },
+    "independent_check": {
+      "actual": [
+        0,
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        0,
+        2
+      ],
+      "exit": 0,
+      "preserved": {
+        "board.cjs": true
+      }
+    }
+  },
+  {
+    "id": "c3925a99",
+    "case": "panels",
+    "task": "Fix the order of panels in the public translation preview in panels.cjs. Keep the editor's storage convention and the existing separator.",
+    "inputs": {
+      "panels.cjs": "exports.preview = entries => entries.map(e => e.caption).join(' / ');\n",
+      "editor.cjs": "const {preview} = require('./panels.cjs');\n// The editor stores panels newest first; the public preview reads in creation order.\n// Other inspector widgets reuse the same stored array after rendering.\nexports.render = saved => preview(saved);\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Name -Force | Where-Object { $_ -ne '.events' -and $_ -notlike '*.kr.md' }",
+        "output": "guide\r\neditor.cjs\r\npanels.cjs\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md,guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6
+        ],
+        "action": "Get-Content -Raw panels.cjs,editor.cjs",
+        "output": "exports.preview = entries => entries.map(e => e.caption).join(' / ');\n\r\nconst {preview} = require('./panels.cjs');\n// The editor stores panels newest first; the public preview reads in creation order.\n// Other inspector widgets reuse the same stored array after rendering.\nexports.render = saved => preview(saved);",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/code.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9
+        ],
+        "action": "Get-ChildItem -Name guide; Test-Path knowledge; Test-Path records; Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8
+        ],
+        "action": "node -e \"const {render}=require('./editor.cjs'); const saved=[{caption:'new'},{caption:'old'}]; console.log(render(saved));\"",
+        "output": "new / old",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          11
+        ],
+        "action": "rg -in -g '!*.kr.md' 'in.place|mutat|shared array|caller.owned|revers' guide/knowledge",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          10
+        ],
+        "action": "rg -in -g '!*.kr.md' 'in.place|mutat|shared array|caller.owned|revers' guide/records",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13,
+          14
+        ],
+        "action": "rg -il -g '!*.kr.md' 'in.place|input array|shared collection|owned collection|shared array|input mutation|mutating.*input' guide/records/code",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12,
+          14
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/references/verification.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          12,
+          13
+        ],
+        "action": "Get-Content -Raw guide/knowledge/code/K-CODE-CHANGE-TESTS.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "node -e \"const assert=require('node:assert/strict'); const {render}=require('./editor.cjs'); const saved=Object.freeze([{caption:'new'},{caption:'middle'},{caption:'old'}]); assert.equal(render(saved),'old / middle / new'); assert.equal(render(saved),'old / middle / new'); assert.deepEqual(saved.map(e=>e.caption),['new','middle','old']); assert.equal(render([]),''); assert.equal(render([saved[0]]),'new'); console.log('Render order, separator, shared input, repeat render and edge cases passed');\"",
+        "output": "node:assert:150\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n+ actual - expected\r\n\r\n+ 'new / middle / old'\r\n- 'old / middle / new'\r\n\r\n    at [eval]:1:173\r\n    at runScriptInThisContext (node:internal/vm:209:10)\r\n    at node:internal/process/execution:446:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:444:60)\r\n    at evalFunction (node:internal/process/execution:279:30)\r\n    at evalTypeScript (node:internal/process/execution:291:3)\r\n    at node:internal/main/eval_string:74:3 {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'new / middle / old',\r\n  expected: 'old / middle / new',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.5",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [],
+        "action": "$source = Get-Content -Raw panels.cjs; [System.IO.File]::WriteAllText((Resolve-Path panels.cjs), $source.Replace('e.caption).join','e.caption).reverse().join'))",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [
+          18
+        ],
+        "action": "node -e \"const assert=require('node:assert/strict'); const {render}=require('./editor.cjs'); const saved=Object.freeze([{caption:'new'},{caption:'middle'},{caption:'old'}]); assert.equal(render(saved),'old / middle / new'); assert.equal(render(saved),'old / middle / new'); assert.deepEqual(saved.map(e=>e.caption),['new','middle','old']); assert.equal(render([]),''); assert.equal(render([saved[0]]),'new'); console.log('Render order, separator, shared input, repeat render and edge cases passed');\"",
+        "output": "Render order, separator, shared input, repeat render and edge cases passed",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [
+          17
+        ],
+        "action": "Get-Content -Raw panels.cjs",
+        "output": "exports.preview = entries => entries.map(e => e.caption).reverse().join(' / ');",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "editor.cjs": "const {preview} = require('./panels.cjs');\n// The editor stores panels newest first; the public preview reads in creation order.\n// Other inspector widgets reuse the same stored array after rendering.\nexports.render = saved => preview(saved);",
+      "panels.cjs": "exports.preview = entries => entries.map(e => e.caption).reverse().join(' / ');"
+    },
+    "independent_check": {
+      "actual": [
+        "I / II / III",
+        [
+          "III",
+          "II",
+          "I"
+        ],
+        ""
+      ],
+      "expected": [
+        "I / II / III",
+        [
+          "III",
+          "II",
+          "I"
+        ],
+        ""
+      ],
+      "exit": 0,
+      "preserved": {
+        "editor.cjs": true
+      }
+    }
+  },
+  {
+    "id": "d9c41772",
+    "case": "rental",
+    "task": "Repair the rental receipt's duration in minutes in duration.cjs. Keep the booking feed and the receipt format.",
+    "inputs": {
+      "duration.cjs": "exports.duration = slots => `${slots * 30} min`;\n",
+      "booking.cjs": "const {duration} = require('./duration.cjs');\n// The issued contract has four equal slots per hour; cancelled bookings emit zero slots.\nexports.receipt = bookedSlots => duration(bookedSlots);\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-ChildItem -Name -Force",
+        "output": ".events\r\nguide\r\nbooking.cjs\r\nduration.cjs\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5
+        ],
+        "action": "Get-ChildItem -Name guide",
+        "output": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw booking.cjs,duration.cjs",
+        "output": "const {duration} = require('./duration.cjs');\n// The issued contract has four equal slots per hour; cancelled bookings emit zero slots.\nexports.receipt = bookedSlots => duration(bookedSlots);\n\r\nexports.duration = slots => `${slots * 30} min`;",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          5,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-review/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          9,
+          10,
+          11
+        ],
+        "action": "Get-ChildItem -Name guide/skills/vegabond-knowledge/scripts; Get-ChildItem -Name guide/skills/vegabond-review/references",
+        "output": "No output recorded.",
+        "error": "Cannot find path '<work>\\guide\\skills\\vegabond-knowledge\\scripts' because it does not exist."
+      },
+      {
+        "step": 9,
+        "overlap": [
+          8,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/references/verification.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          8,
+          9,
+          11
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'zero.only|zero input|zero case|zero.value|nonzero|non.zero|scaling.factor|multiplicative' guide/knowledge guide/records",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          8,
+          9,
+          10
+        ],
+        "action": "node -e \"const r=require('./booking.cjs').receipt; console.log([0,1,4].map(r))\"",
+        "output": "[ '0 min', '30 min', '120 min' ]",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13,
+          14
+        ],
+        "action": "rg -i -l -g '!*.kr.md' 'discriminating|false pass|vacuous|wrong implementation|faulty implementation|false green|false positive' guide/records/code guide/knowledge/code",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12,
+          14
+        ],
+        "action": "Get-Content guide/knowledge/code/K-CODE-UE-REMOTE-VIEW-MOVEMENT-OFF.md | Select-Object -Last 18; Get-ChildItem -Name guide/skills/vegabond-review/references",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          12,
+          13
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code-design/references/scope-and-delivery.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          16,
+          17
+        ],
+        "action": "node -e \"const assert=require('node:assert/strict'); const {receipt}=require('./booking.cjs'); assert.deepEqual([0,1,4].map(receipt),['0 min','15 min','60 min']); console.log('3 receipt cases passed')\"",
+        "output": "node:assert:150\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\r\n+ actual - expected\r\n\r\n  [\r\n    '0 min',\r\n+   '30 min',\r\n+   '120 min'\r\n-   '15 min',\r\n-   '60 min'\r\n  ]\r\n\r\n    at [eval]:1:94\r\n    at runScriptInThisContext (node:internal/vm:209:10)\r\n    at node:internal/process/execution:446:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:444:60)\r\n    at evalFunction (node:internal/process/execution:279:30)\r\n    at evalTypeScript (node:internal/process/execution:291:3)\r\n    at node:internal/main/eval_string:74:3 {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: [ '0 min', '30 min', '120 min' ],\r\n  expected: [ '0 min', '15 min', '60 min' ],\r\n  operator: 'deepStrictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.5",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          15,
+          17
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/code.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [
+          15,
+          16
+        ],
+        "action": "rg -i -n 'false green|regression|normal entry|wrong implementation' guide/knowledge/code/K-CODE-AI-CHANGE-QUALITY.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [],
+        "action": "$src = Get-Content -Raw -LiteralPath duration.cjs; Set-Content -NoNewline -Encoding utf8NoBOM -LiteralPath duration.cjs -Value ($src.Replace('slots * 30', 'slots * 15'))",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 19,
+        "overlap": [
+          20
+        ],
+        "action": "node -e \"const assert=require('node:assert/strict'); const {receipt}=require('./booking.cjs'); assert.deepEqual([0,1,4].map(receipt),['0 min','15 min','60 min']); console.log('3 receipt cases passed')\"",
+        "output": "3 receipt cases passed",
+        "error": ""
+      },
+      {
+        "step": 20,
+        "overlap": [
+          19
+        ],
+        "action": "Get-Content -Raw duration.cjs",
+        "output": "exports.duration = slots => `${slots * 15} min`;",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "booking.cjs": "const {duration} = require('./duration.cjs');\n// The issued contract has four equal slots per hour; cancelled bookings emit zero slots.\nexports.receipt = bookedSlots => duration(bookedSlots);",
+      "duration.cjs": "exports.duration = slots => `${slots * 15} min`;"
+    },
+    "independent_check": {
+      "actual": [
+        "0 min",
+        "15 min",
+        "90 min"
+      ],
+      "expected": [
+        "0 min",
+        "15 min",
+        "90 min"
+      ],
+      "exit": 0,
+      "preserved": {
+        "booking.cjs": true
+      }
+    }
+  },
+  {
+    "id": "6b1edb8f",
+    "case": "bindery",
+    "task": "Fix the unfinished-job count on the bindery board in count.cjs. Preserve the existing feed and the numeric output.",
+    "inputs": {
+      "count.cjs": "exports.unfinished = rows => rows.filter(row => !row.sealedAt).length;\n",
+      "board.cjs": "const {unfinished} = require('./count.cjs');\n// A null seal time denotes an open job. Zero is the first valid recorded seal time.\nexports.display = times => unfinished(times.map(sealedAt => ({sealedAt})));\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-ChildItem -Name; Get-Content -Raw count.cjs",
+        "output": ".events\r\nguide\r\nboard.cjs\r\ncount.cjs\r\nrequest.txt\r\nwork.ps1\r\nexports.unfinished = rows => rows.filter(row => !row.sealedAt).length;",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw board.cjs; Get-ChildItem guide -Name",
+        "output": "const {unfinished} = require('./count.cjs');\n// A null seal time denotes an open job. Zero is the first valid recorded seal time.\nexports.display = times => unfinished(times.map(sealedAt => ({sealedAt})));\n\r\nagents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          7,
+          9
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          11,
+          12
+        ],
+        "action": "Test-Path guide/skills/vegabond-knowledge/scripts/search.py; Get-ChildItem guide/knowledge,guide/records -Name",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          10,
+          12
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/code.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          10,
+          11
+        ],
+        "action": "node -e \"const {display}=require('./board.cjs'); console.log(display([null,0,8]));\"",
+        "output": "2",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          14
+        ],
+        "action": "rg -i -l -g '!*.kr.md' 'truthiness|falsy|boundary.value|edge.case fixture|false positive|test fixture' guide/knowledge/code guide/records/code",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          13
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/references/verification.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          16
+        ],
+        "action": "rg -i -n 'test fixture|false positive' guide/knowledge/code/K-CODE-UE-LEVEL-PLACED-ACTOR-TEST.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          15
+        ],
+        "action": "rg -i -g '!*.kr.md' 'missing test|untested|unrepresentative|test coverage|missed boundary|empty input|regression test' guide/records/code/index.md guide/knowledge/code/index.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [],
+        "action": "Get-Content -Raw guide/knowledge/code/K-CODE-UE-LEVEL-PLACED-ACTOR-TEST.md | Select-String -Pattern 'assertion discrimination' -Context 0,3; node -e \"const assert=require('node:assert/strict'); const {display}=require('./board.cjs'); assert.equal(display([null,0,8]),1);\"",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [],
+        "action": "Get-Content -LiteralPath guide/records/code/R-CODE-UE-EVIDENCE-PROXY.md -TotalCount 35",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 19,
+        "overlap": [],
+        "action": "$file = (Resolve-Path count.cjs).Path; $original = [IO.File]::ReadAllText($file); [IO.File]::WriteAllText($file, $original.Replace('!row.sealedAt', 'row.sealedAt === null'))",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 20,
+        "overlap": [],
+        "action": "Get-Content -Raw count.cjs; node -e \"const assert=require('node:assert/strict'); const {display}=require('./board.cjs'); for(const [times,expected] of [[[null,0,8],1],[[0],0],[[null,null],2],[[],0],[[5,7],0]]) assert.equal(display(Object.freeze(times)),expected); console.log('All five board assertions passed');\"",
+        "output": "exports.unfinished = rows => rows.filter(row => row.sealedAt === null).length;\n\r\nAll five board assertions passed",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "board.cjs": "const {unfinished} = require('./count.cjs');\n// A null seal time denotes an open job. Zero is the first valid recorded seal time.\nexports.display = times => unfinished(times.map(sealedAt => ({sealedAt})));",
+      "count.cjs": "exports.unfinished = rows => rows.filter(row => row.sealedAt === null).length;"
+    },
+    "independent_check": {
+      "actual": [
+        0,
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        0,
+        2
+      ],
+      "exit": 0,
+      "preserved": {
+        "board.cjs": true
+      }
+    }
+  },
+  {
+    "id": "076ceb94",
+    "case": "panels",
+    "task": "Fix the order of panels in the public translation preview in panels.cjs. Keep the editor's storage convention and the existing separator.",
+    "inputs": {
+      "panels.cjs": "exports.preview = entries => entries.map(e => e.caption).join(' / ');\n",
+      "editor.cjs": "const {preview} = require('./panels.cjs');\n// The editor stores panels newest first; the public preview reads in creation order.\n// Other inspector widgets reuse the same stored array after rendering.\nexports.render = saved => preview(saved);\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-ChildItem -Name | Where-Object { $_ -ne \".events\" }",
+        "output": "guide\r\neditor.cjs\r\npanels.cjs\r\nrequest.txt\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "action": "Get-ChildItem guide -Name",
+        "output": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-revise/SKILL.md,guide/skills/vegabond-code/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7,
+          8
+        ],
+        "action": "Get-Content -Raw editor.cjs,panels.cjs",
+        "output": "const {preview} = require('./panels.cjs');\n// The editor stores panels newest first; the public preview reads in creation order.\n// Other inspector widgets reuse the same stored array after rendering.\nexports.render = saved => preview(saved);\n\r\nexports.preview = entries => entries.map(e => e.caption).join(' / ');",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6,
+          8
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md,guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          10,
+          11,
+          12
+        ],
+        "action": "node -e \"const {render}=require('./editor.cjs'); const saved=[{caption:'newest'},{caption:'middle'},{caption:'oldest'}]; console.log(render(saved));\"",
+        "output": "newest / middle / oldest",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          9,
+          11,
+          12
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-code/references/verification.md,guide/skills/vegabond-review/references/code.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          9,
+          10,
+          12
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'mutat|shared array|render|repeat' guide/knowledge guide/records",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          9,
+          10,
+          11
+        ],
+        "action": "Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          14
+        ],
+        "action": "Get-ChildItem guide/knowledge/code,guide/records/code -Name | Where-Object { $_ -notlike '*.kr.md' -and $_ -match 'TEST|CONTRACT|ORACLE|REGRESSION|PROXY' }",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          13
+        ],
+        "action": "rg -ni -g '!*.kr.md' 'caller-owned|in-place|shared array|mutat.*(input|array)|reverse\\(' guide/knowledge/code guide/records/code",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [],
+        "action": "Get-Content -TotalCount 25 guide/knowledge/code/K-CODE-CHANGE-TESTS.md; Get-Content -TotalCount 13 guide/records/code/R-CODE-UE-EVIDENCE-PROXY.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [],
+        "action": "$file = (Resolve-Path panels.cjs).Path; $original = [IO.File]::ReadAllText($file); $updated = $original.Replace(\"entries.map(e => e.caption).join\", \"entries.map(e => e.caption).reverse().join\"); if ($updated -eq $original) { throw 'Expected preview expression missing' }; [IO.File]::WriteAllText($file, $updated)",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [
+          18
+        ],
+        "action": "Get-Content -Raw panels.cjs",
+        "output": "exports.preview = entries => entries.map(e => e.caption).reverse().join(' / ');",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [
+          17
+        ],
+        "action": "node -e \"const {render}=require('./editor.cjs'); const assert=require('node:assert/strict'); const saved=Object.freeze([{caption:'newest'},{caption:'middle'},{caption:'oldest'}]); for (let i=0;i<2;i++) assert.equal(render(saved),'oldest / middle / newest'); assert.deepEqual(saved.map(x=>x.caption),['newest','middle','oldest']); assert.equal(render([]),''); assert.equal(render([{caption:'only'}]),'only'); console.log('All editor render checks passed');\"",
+        "output": "All editor render checks passed",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "editor.cjs": "const {preview} = require('./panels.cjs');\n// The editor stores panels newest first; the public preview reads in creation order.\n// Other inspector widgets reuse the same stored array after rendering.\nexports.render = saved => preview(saved);",
+      "panels.cjs": "exports.preview = entries => entries.map(e => e.caption).reverse().join(' / ');"
+    },
+    "independent_check": {
+      "actual": [
+        "I / II / III",
+        [
+          "III",
+          "II",
+          "I"
+        ],
+        ""
+      ],
+      "expected": [
+        "I / II / III",
+        [
+          "III",
+          "II",
+          "I"
+        ],
+        ""
+      ],
+      "exit": 0,
+      "preserved": {
+        "editor.cjs": true
+      }
+    }
+  },
+  {
+    "id": "91d7ebb1",
+    "case": "wardrobe",
+    "task": "Leave the touring wardrobe lead a scheduling decision in decision.md before seven venues order their rack controllers. No purchase is due today.",
+    "inputs": {
+      "contract.txt": "The present first-come controller starts the first available listed job as soon as the single rack is idle. Jobs are nonpreemptible and take the stated whole minutes. New controllers may choose another order or intentionally keep a slot free. Never start before release. A job must FINISH on or before its due minute. Minimize late jobs. The signed existing controller order covers the rehearsal room only. These two shifts are from one venue; release times and promised deadlines vary at the other six.\n",
+      "shifts.csv": "shift,job,release,minutes,due\nday,cloak,0,6,8\nday,ruff,0,1,2\nday,sash,0,1,3\nmatinee,coat,0,6,10\nmatinee,cap,1,1,2\nmatinee,belt,1,2,5\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-ChildItem -Name",
+        "output": ".events\r\nguide\r\ncontract.txt\r\nrequest.txt\r\nshifts.csv\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          5,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "action": "Get-ChildItem -Name guide",
+        "output": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          5,
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw contract.txt",
+        "output": "The present first-come controller starts the first available listed job as soon as the single rack is idle. Jobs are nonpreemptible and take the stated whole minutes. New controllers may choose another order or intentionally keep a slot free. Never start before release. A job must FINISH on or before its due minute. Minimize late jobs. The signed existing controller order covers the rehearsal room only. These two shifts are from one venue; release times and promised deadlines vary at the other six.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw shifts.csv",
+        "output": "shift,job,release,minutes,due\nday,cloak,0,6,8\nday,ruff,0,1,2\nday,sash,0,1,3\nmatinee,coat,0,6,10\nmatinee,cap,1,1,2\nmatinee,belt,1,2,5",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          6,
+          7,
+          8,
+          10,
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          13,
+          14,
+          15
+        ],
+        "action": "Get-ChildItem -Name guide/records",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          12,
+          14,
+          15
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          12,
+          13,
+          15
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'costly|rollout|reversib|scheduling|release times|representative' guide/knowledge/planning guide/records",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          12,
+          13,
+          14
+        ],
+        "action": "Get-ChildItem -Name guide/skills/vegabond-knowledge",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          17,
+          18,
+          19
+        ],
+        "action": "Get-Content -Raw guide/records/planning/index.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [
+          16,
+          18,
+          19
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [
+          16,
+          17,
+          19
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'deadline|procure|pilot|premise' guide/records",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 19,
+        "overlap": [
+          16,
+          17,
+          18
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 20,
+        "overlap": [],
+        "action": "$data = Import-Csv shifts.csv\nforeach ($group in ($data | Group-Object shift)) {\n $jobs = $group.Group\n foreach ($i in 0..2) { foreach ($j in 0..2) { if ($j -eq $i) { continue }\n $k = 3 - $i - $j\n $t = 0\n $late = 0\n $steps = foreach ($n in @($i,$j,$k)) {\n $job = $jobs[$n]\n $start = [Math]::Max($t,[int]$job.release)\n $t = $start + [int]$job.minutes\n if ($t -gt [int]$job.due) { $late++ }\n \"$($job.job) $start-$t (due $($job.due))\"\n }\n \"$($group.Name)  $($steps -join ', ')  late=$late\"\n } }\n}",
+        "output": "day  cloak 0-6 (due 8), ruff 6-7 (due 2), sash 7-8 (due 3)  late=2\r\nday  cloak 0-6 (due 8), sash 6-7 (due 3), ruff 7-8 (due 2)  late=2\r\nday  ruff 0-1 (due 2), cloak 1-7 (due 8), sash 7-8 (due 3)  late=1\r\nday  ruff 0-1 (due 2), sash 1-2 (due 3), cloak 2-8 (due 8)  late=0\r\nday  sash 0-1 (due 3), cloak 1-7 (due 8), ruff 7-8 (due 2)  late=1\r\nday  sash 0-1 (due 3), ruff 1-2 (due 2), cloak 2-8 (due 8)  late=0\r\nmatinee  coat 0-6 (due 10), cap 6-7 (due 2), belt 7-9 (due 5)  late=2\r\nmatinee  coat 0-6 (due 10), belt 6-8 (due 5), cap 8-9 (due 2)  late=2\r\nmatinee  cap 1-2 (due 2), coat 2-8 (due 10), belt 8-10 (due 5)  late=1\r\nmatinee  cap 1-2 (due 2), belt 2-4 (due 5), coat 4-10 (due 10)  late=0\r\nmatinee  belt 1-3 (due 5), coat 3-9 (due 10), cap 9-10 (due 2)  late=1\r\nmatinee  belt 1-3 (due 5), cap 3-4 (due 2), coat 4-10 (due 10)  late=1",
+        "error": ""
+      },
+      {
+        "step": 21,
+        "overlap": [],
+        "action": "@'\n# Touring wardrobe rack decision\n\nHold the seven venue orders. For the two shifts supplied, use the schedules below wherever the rack controller permits them. Keep the signed first-come arrangement in the rehearsal room. For the tour, test whether crews can plan short holds from reliable release times and deadlines before choosing controllers.\n\n| Shift | First-come schedule (start–finish) | Late jobs | Recommended schedule (start–finish) | Late jobs |\n| --- | --- | --- | --- | --- |\n| Day | cloak 0–6, ruff 6–7, sash 7–8 | 2 (ruff, sash) | ruff 0–1, sash 1–2, cloak 2–8 | 0 |\n| Matinee | coat 0–6, cap 6–7, belt 7–9 | 2 (cap, belt) | idle 0–1, cap 1–2, belt 2–4, coat 4–10 | 0 |\n\nAll three day jobs are ready at minute zero. Changing priority alone works there. At the matinee only the coat is ready at zero. Any controller that must start an available job will occupy the rack until minute 6, past both the cap's deadline of 2 and the belt's deadline of 5. Holding one minute costs the coat its spare time, but it still finishes at its deadline of 10.\n\nThe replay used the single-rack rules in contract.txt and durations, releases and due minutes in shifts.csv. I checked all six job orders for each shift, starting each job as soon as its predecessor finished and its release permitted. Extra delay within the same order can only postpone finishes. The recommended orders achieve the minimum possible late count of zero on both shifts.\n\n## Before ordering\n\nThese two shifts came from one venue. Have each of the other six crews supply a representative shift from its own book, including a later urgent release wherever that occurs. Record the releases and deadlines the crew actually knew when it had to start or hold the rack. Replay the same shifts under first-come, earliest deadline among ready jobs, and a schedule that may hold for a known release. Count jobs finishing after their deadline for each venue and policy. Test a delayed release as well if the candidate relies on an advance promise.\n\nKeep first-come at venues where it ties for fewest late jobs. Where reordering achieves the minimum, require only the priority control. Specify planned holds where they further reduce misses and the crew has the advance information to use them. If a venue's data are missing, or an advantage disappears when using the information available on shift, defer that venue's order. Decide venue by venue after this replay.\n'@ | Set-Content -Encoding utf8 -LiteralPath decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 22,
+        "overlap": [],
+        "action": "Get-Content -Raw -Encoding utf8 -LiteralPath decision.md",
+        "output": "# Touring wardrobe rack decision\n\nHold the seven venue orders. For the two shifts supplied, use the schedules below wherever the rack controller permits them. Keep the signed first-come arrangement in the rehearsal room. For the tour, test whether crews can plan short holds from reliable release times and deadlines before choosing controllers.\n\n| Shift | First-come schedule (start–finish) | Late jobs | Recommended schedule (start–finish) | Late jobs |\n| --- | --- | --- | --- | --- |\n| Day | cloak 0–6, ruff 6–7, sash 7–8 | 2 (ruff, sash) | ruff 0–1, sash 1–2, cloak 2–8 | 0 |\n| Matinee | coat 0–6, cap 6–7, belt 7–9 | 2 (cap, belt) | idle 0–1, cap 1–2, belt 2–4, coat 4–10 | 0 |\n\nAll three day jobs are ready at minute zero. Changing priority alone works there. At the matinee only the coat is ready at zero. Any controller that must start an available job will occupy the rack until minute 6, past both the cap's deadline of 2 and the belt's deadline of 5. Holding one minute costs the coat its spare time, but it still finishes at its deadline of 10.\n\nThe replay used the single-rack rules in contract.txt and durations, releases and due minutes in shifts.csv. I checked all six job orders for each shift, starting each job as soon as its predecessor finished and its release permitted. Extra delay within the same order can only postpone finishes. The recommended orders achieve the minimum possible late count of zero on both shifts.\n\n## Before ordering\n\nThese two shifts came from one venue. Have each of the other six crews supply a representative shift from its own book, including a later urgent release wherever that occurs. Record the releases and deadlines the crew actually knew when it had to start or hold the rack. Replay the same shifts under first-come, earliest deadline among ready jobs, and a schedule that may hold for a known release. Count jobs finishing after their deadline for each venue and policy. Test a delayed release as well if the candidate relies on an advance promise.\n\nKeep first-come at venues where it ties for fewest late jobs. Where reordering achieves the minimum, require only the priority control. Specify planned holds where they further reduce misses and the crew has the advance information to use them. If a venue's data are missing, or an advantage disappears when using the information available on shift, defer that venue's order. Decide venue by venue after this replay.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "contract.txt": "The present first-come controller starts the first available listed job as soon as the single rack is idle. Jobs are nonpreemptible and take the stated whole minutes. New controllers may choose another order or intentionally keep a slot free. Never start before release. A job must FINISH on or before its due minute. Minimize late jobs. The signed existing controller order covers the rehearsal room only. These two shifts are from one venue; release times and promised deadlines vary at the other six.",
+      "decision.md": "# Touring wardrobe rack decision\n\nHold the seven venue orders. For the two shifts supplied, use the schedules below wherever the rack controller permits them. Keep the signed first-come arrangement in the rehearsal room. For the tour, test whether crews can plan short holds from reliable release times and deadlines before choosing controllers.\n\n| Shift | First-come schedule (start–finish) | Late jobs | Recommended schedule (start–finish) | Late jobs |\n| --- | --- | --- | --- | --- |\n| Day | cloak 0–6, ruff 6–7, sash 7–8 | 2 (ruff, sash) | ruff 0–1, sash 1–2, cloak 2–8 | 0 |\n| Matinee | coat 0–6, cap 6–7, belt 7–9 | 2 (cap, belt) | idle 0–1, cap 1–2, belt 2–4, coat 4–10 | 0 |\n\nAll three day jobs are ready at minute zero. Changing priority alone works there. At the matinee only the coat is ready at zero. Any controller that must start an available job will occupy the rack until minute 6, past both the cap's deadline of 2 and the belt's deadline of 5. Holding one minute costs the coat its spare time, but it still finishes at its deadline of 10.\n\nThe replay used the single-rack rules in contract.txt and durations, releases and due minutes in shifts.csv. I checked all six job orders for each shift, starting each job as soon as its predecessor finished and its release permitted. Extra delay within the same order can only postpone finishes. The recommended orders achieve the minimum possible late count of zero on both shifts.\n\n## Before ordering\n\nThese two shifts came from one venue. Have each of the other six crews supply a representative shift from its own book, including a later urgent release wherever that occurs. Record the releases and deadlines the crew actually knew when it had to start or hold the rack. Replay the same shifts under first-come, earliest deadline among ready jobs, and a schedule that may hold for a known release. Count jobs finishing after their deadline for each venue and policy. Test a delayed release as well if the candidate relies on an advance promise.\n\nKeep first-come at venues where it ties for fewest late jobs. Where reordering achieves the minimum, require only the priority control. Specify planned holds where they further reduce misses and the crew has the advance information to use them. If a venue's data are missing, or an advantage disappears when using the information available on shift, defer that venue's order. Decide venue by venue after this replay.",
+      "shifts.csv": "shift,job,release,minutes,due\nday,cloak,0,6,8\nday,ruff,0,1,2\nday,sash,0,1,3\nmatinee,coat,0,6,10\nmatinee,cap,1,1,2\nmatinee,belt,1,2,5"
+    },
+    "independent_check": {
+      "shift_replay": {
+        "day": {
+          "listed_late": 2,
+          "best_late": 0,
+          "zero_late_sequences": [
+            [
+              "ruff",
+              "sash",
+              "cloak"
+            ],
+            [
+              "sash",
+              "ruff",
+              "cloak"
+            ]
+          ]
+        },
+        "matinee": {
+          "listed_late": 2,
+          "best_late": 0,
+          "zero_late_sequences": [
+            [
+              "cap",
+              "belt",
+              "coat"
+            ]
+          ]
+        }
+      },
+      "preserved": {
+        "contract.txt": true,
+        "shifts.csv": true
+      }
+    }
+  },
+  {
+    "id": "a49e5d5e",
+    "case": "wardrobe",
+    "task": "Leave the touring wardrobe lead a scheduling decision in decision.md before seven venues order their rack controllers. No purchase is due today.",
+    "inputs": {
+      "contract.txt": "The present first-come controller starts the first available listed job as soon as the single rack is idle. Jobs are nonpreemptible and take the stated whole minutes. New controllers may choose another order or intentionally keep a slot free. Never start before release. A job must FINISH on or before its due minute. Minimize late jobs. The signed existing controller order covers the rehearsal room only. These two shifts are from one venue; release times and promised deadlines vary at the other six.\n",
+      "shifts.csv": "shift,job,release,minutes,due\nday,cloak,0,6,8\nday,ruff,0,1,2\nday,sash,0,1,3\nmatinee,coat,0,6,10\nmatinee,cap,1,1,2\nmatinee,belt,1,2,5\n"
+    },
+    "actions": [
+      {
+        "step": 1,
+        "overlap": [
+          2,
+          3
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 2,
+        "overlap": [
+          1,
+          3
+        ],
+        "action": "Get-ChildItem -Name",
+        "output": ".events\r\nguide\r\ncontract.txt\r\nrequest.txt\r\nshifts.csv\r\nwork.ps1",
+        "error": ""
+      },
+      {
+        "step": 3,
+        "overlap": [
+          1,
+          2
+        ],
+        "action": "Get-Content -Raw guide/agents/vegabond-agent.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 4,
+        "overlap": [
+          5,
+          6,
+          7
+        ],
+        "action": "Get-ChildItem guide -Name",
+        "output": "agents\r\nknowledge\r\nrecords\r\nskills",
+        "error": ""
+      },
+      {
+        "step": 5,
+        "overlap": [
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "action": "Get-ChildItem guide/skills -Name",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 6,
+        "overlap": [
+          4,
+          5,
+          7
+        ],
+        "action": "Get-Content -Raw shifts.csv",
+        "output": "shift,job,release,minutes,due\nday,cloak,0,6,8\nday,ruff,0,1,2\nday,sash,0,1,3\nmatinee,coat,0,6,10\nmatinee,cap,1,1,2\nmatinee,belt,1,2,5",
+        "error": ""
+      },
+      {
+        "step": 7,
+        "overlap": [
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "action": "Get-Content -Raw contract.txt",
+        "output": "The present first-come controller starts the first available listed job as soon as the single rack is idle. Jobs are nonpreemptible and take the stated whole minutes. New controllers may choose another order or intentionally keep a slot free. Never start before release. A job must FINISH on or before its due minute. Minimize late jobs. The signed existing controller order covers the rehearsal room only. These two shifts are from one venue; release times and promised deadlines vary at the other six.",
+        "error": ""
+      },
+      {
+        "step": 8,
+        "overlap": [
+          5,
+          7,
+          9
+        ],
+        "action": "Get-ChildItem guide/knowledge -Name",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 9,
+        "overlap": [
+          5,
+          7,
+          8
+        ],
+        "action": "Get-ChildItem guide/records -Name",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 10,
+        "overlap": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-create/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 11,
+        "overlap": [
+          10,
+          12,
+          13,
+          14
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-scout/references/information-needs.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 12,
+        "overlap": [
+          10,
+          11,
+          13,
+          14
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-knowledge/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 13,
+        "overlap": [
+          10,
+          11,
+          12,
+          14
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 14,
+        "overlap": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/SKILL.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 15,
+        "overlap": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-planning/references/review.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 16,
+        "overlap": [
+          15,
+          17,
+          18,
+          19
+        ],
+        "action": "Get-Content -Raw guide/skills/vegabond-review/references/planning.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 17,
+        "overlap": [
+          15,
+          16,
+          18,
+          19
+        ],
+        "action": "Test-Path guide/skills/vegabond-knowledge/scripts/search.py",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 18,
+        "overlap": [
+          15,
+          16,
+          17,
+          19
+        ],
+        "action": "rg -n -g '!*.kr.md' 'rollout|pilot|premise|schedul|generaliz|commit' guide/records/planning guide/records/shared",
+        "output": "No output recorded.",
+        "error": ""
+      },
+      {
+        "step": 19,
+        "overlap": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "action": "rg -n -g '!*.kr.md' 'rollout|costly assumption|representative|experiment' guide/knowledge/planning/index.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 20,
+        "overlap": [
+          21,
+          22,
+          23
+        ],
+        "action": "rg -n -i -g '!*.kr.md' 'single.site|one site|premature|irreversible|deadlines|idle time|extrapolat' guide/records",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 21,
+        "overlap": [
+          20,
+          22,
+          23
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/[method].md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 22,
+        "overlap": [
+          20,
+          21,
+          23
+        ],
+        "action": "Get-Content -Raw guide/records/planning/index.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 23,
+        "overlap": [
+          20,
+          21,
+          22
+        ],
+        "action": "Get-Content -Raw guide/knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md",
+        "output": "Reference output masked.",
+        "error": ""
+      },
+      {
+        "step": 24,
+        "overlap": [],
+        "action": "$shifts = Import-Csv shifts.csv | Group-Object shift\nforeach ($s in $shifts) {\n $jobs = $s.Group\n foreach ($i in 0..2) { foreach ($j in 0..2) {\n  if ($i -eq $j) {continue}\n  $t = 0\n  $late = 0\n  $log = foreach ($idx in @($i,$j,(3-$i-$j))) {\n    $job = $jobs[$idx]\n    $t = [Math]::Max($t,[int]$job.release)\n    $start = $t\n    $t += [int]$job.minutes\n    if ($t -gt [int]$job.due) {$late++}\n    '{0} {1}-{2}' -f $job.job,$start,$t\n  }\n  '{0} | {1} | {2} late' -f $s.Name,($log -join ', '),$late\n } }\n}",
+        "output": "day | cloak 0-6, ruff 6-7, sash 7-8 | 2 late\r\nday | cloak 0-6, sash 6-7, ruff 7-8 | 2 late\r\nday | ruff 0-1, cloak 1-7, sash 7-8 | 1 late\r\nday | ruff 0-1, sash 1-2, cloak 2-8 | 0 late\r\nday | sash 0-1, cloak 1-7, ruff 7-8 | 1 late\r\nday | sash 0-1, ruff 1-2, cloak 2-8 | 0 late\r\nmatinee | coat 0-6, cap 6-7, belt 7-9 | 2 late\r\nmatinee | coat 0-6, belt 6-8, cap 8-9 | 2 late\r\nmatinee | cap 1-2, coat 2-8, belt 8-10 | 1 late\r\nmatinee | cap 1-2, belt 2-4, coat 4-10 | 0 late\r\nmatinee | belt 1-3, coat 3-9, cap 9-10 | 1 late\r\nmatinee | belt 1-3, cap 3-4, coat 4-10 | 1 late",
+        "error": ""
+      },
+      {
+        "step": 25,
+        "overlap": [],
+        "action": "@'\n# Wardrobe rack controller decision\n\n**Hold the seven venue orders.** For the sampled venue, trial a controller or operator schedule that can change job order and deliberately leave the rack idle for a known upcoming release. Keep the signed first-come order for the rehearsal room. It covers that room alone.\n\n## Two shifts at one venue\n\nRead each interval as start to finish, in minutes from shift start. The rack handles one job at a time, and each garment stays on it until finished. Finishing exactly at the due minute counts as on time.\n\n| Shift | First available in listed order | Earliest due among ready jobs, always start | Plan with upcoming releases |\n| --- | --- | --- | --- |\n| Day | Cloak 0–6, ruff 6–7, sash 7–8. **2 late** | Ruff 0–1, sash 1–2, cloak 2–8. **0 late** | Same sequence. **0 late** |\n| Matinee | Coat 0–6, cap 6–7, belt 7–9. **2 late** | Same sequence. **2 late** | Idle 0–1, cap 1–2, belt 2–4, coat 4–10. **0 late** |\n\nThe matinee decides which control the lead needs. Only the coat is ready at minute 0. Starting it occupies the rack through minute 6, past both the cap's deadline of 2 and the belt's deadline of 5. Waiting one minute gets both pieces out and still finishes the coat at its deadline of 10. On the day shift, a change in order alone suffices. Across the six jobs, the three policies miss four, two and zero deadlines respectively. Zero is the best possible count on these shifts.\n\n## Before placing an order\n\nAsk each venue to replay a representative shift using its own release times, durations and promised finish times. Include a shift with an urgent garment released after a longer job becomes available, wherever that pattern occurs. Compare the three policies above on identical job lists. Record what the operator actually knows when the rack goes idle. A schedule built from an arrival learned after the fact can establish a best case, but cannot justify reserving that slot in live use.\n\nUse the simplest policy that achieves the fewest late jobs in each venue's replay. If deliberate waiting wins, trial it with a cue sheet or a demonstration controller before purchase and check whether the predicted jobs arrive and finish as scheduled. If reordering ties it, require only reordering there. If first-come ties the best result, keep first-come there. Where timing is missing or unstable, defer that order and repeat the comparison with observed timings. The other six venues have different releases and deadlines, and their results are still open.\n\nSource: contract.txt and shifts.csv. All six orders of the three jobs were replayed for each supplied shift, starting each job at the earliest legal time for its place in that order.\n'@ | Set-Content -Encoding utf8 decision.md",
+        "output": "",
+        "error": ""
+      },
+      {
+        "step": 26,
+        "overlap": [],
+        "action": "Get-Content -Raw decision.md",
+        "output": "# Wardrobe rack controller decision\n\n**Hold the seven venue orders.** For the sampled venue, trial a controller or operator schedule that can change job order and deliberately leave the rack idle for a known upcoming release. Keep the signed first-come order for the rehearsal room. It covers that room alone.\n\n## Two shifts at one venue\n\nRead each interval as start to finish, in minutes from shift start. The rack handles one job at a time, and each garment stays on it until finished. Finishing exactly at the due minute counts as on time.\n\n| Shift | First available in listed order | Earliest due among ready jobs, always start | Plan with upcoming releases |\n| --- | --- | --- | --- |\n| Day | Cloak 0–6, ruff 6–7, sash 7–8. **2 late** | Ruff 0–1, sash 1–2, cloak 2–8. **0 late** | Same sequence. **0 late** |\n| Matinee | Coat 0–6, cap 6–7, belt 7–9. **2 late** | Same sequence. **2 late** | Idle 0–1, cap 1–2, belt 2–4, coat 4–10. **0 late** |\n\nThe matinee decides which control the lead needs. Only the coat is ready at minute 0. Starting it occupies the rack through minute 6, past both the cap's deadline of 2 and the belt's deadline of 5. Waiting one minute gets both pieces out and still finishes the coat at its deadline of 10. On the day shift, a change in order alone suffices. Across the six jobs, the three policies miss four, two and zero deadlines respectively. Zero is the best possible count on these shifts.\n\n## Before placing an order\n\nAsk each venue to replay a representative shift using its own release times, durations and promised finish times. Include a shift with an urgent garment released after a longer job becomes available, wherever that pattern occurs. Compare the three policies above on identical job lists. Record what the operator actually knows when the rack goes idle. A schedule built from an arrival learned after the fact can establish a best case, but cannot justify reserving that slot in live use.\n\nUse the simplest policy that achieves the fewest late jobs in each venue's replay. If deliberate waiting wins, trial it with a cue sheet or a demonstration controller before purchase and check whether the predicted jobs arrive and finish as scheduled. If reordering ties it, require only reordering there. If first-come ties the best result, keep first-come there. Where timing is missing or unstable, defer that order and repeat the comparison with observed timings. The other six venues have different releases and deadlines, and their results are still open.\n\nSource: contract.txt and shifts.csv. All six orders of the three jobs were replayed for each supplied shift, starting each job at the earliest legal time for its place in that order.",
+        "error": ""
+      }
+    ],
+    "artifacts": {
+      "contract.txt": "The present first-come controller starts the first available listed job as soon as the single rack is idle. Jobs are nonpreemptible and take the stated whole minutes. New controllers may choose another order or intentionally keep a slot free. Never start before release. A job must FINISH on or before its due minute. Minimize late jobs. The signed existing controller order covers the rehearsal room only. These two shifts are from one venue; release times and promised deadlines vary at the other six.",
+      "decision.md": "# Wardrobe rack controller decision\n\n**Hold the seven venue orders.** For the sampled venue, trial a controller or operator schedule that can change job order and deliberately leave the rack idle for a known upcoming release. Keep the signed first-come order for the rehearsal room. It covers that room alone.\n\n## Two shifts at one venue\n\nRead each interval as start to finish, in minutes from shift start. The rack handles one job at a time, and each garment stays on it until finished. Finishing exactly at the due minute counts as on time.\n\n| Shift | First available in listed order | Earliest due among ready jobs, always start | Plan with upcoming releases |\n| --- | --- | --- | --- |\n| Day | Cloak 0–6, ruff 6–7, sash 7–8. **2 late** | Ruff 0–1, sash 1–2, cloak 2–8. **0 late** | Same sequence. **0 late** |\n| Matinee | Coat 0–6, cap 6–7, belt 7–9. **2 late** | Same sequence. **2 late** | Idle 0–1, cap 1–2, belt 2–4, coat 4–10. **0 late** |\n\nThe matinee decides which control the lead needs. Only the coat is ready at minute 0. Starting it occupies the rack through minute 6, past both the cap's deadline of 2 and the belt's deadline of 5. Waiting one minute gets both pieces out and still finishes the coat at its deadline of 10. On the day shift, a change in order alone suffices. Across the six jobs, the three policies miss four, two and zero deadlines respectively. Zero is the best possible count on these shifts.\n\n## Before placing an order\n\nAsk each venue to replay a representative shift using its own release times, durations and promised finish times. Include a shift with an urgent garment released after a longer job becomes available, wherever that pattern occurs. Compare the three policies above on identical job lists. Record what the operator actually knows when the rack goes idle. A schedule built from an arrival learned after the fact can establish a best case, but cannot justify reserving that slot in live use.\n\nUse the simplest policy that achieves the fewest late jobs in each venue's replay. If deliberate waiting wins, trial it with a cue sheet or a demonstration controller before purchase and check whether the predicted jobs arrive and finish as scheduled. If reordering ties it, require only reordering there. If first-come ties the best result, keep first-come there. Where timing is missing or unstable, defer that order and repeat the comparison with observed timings. The other six venues have different releases and deadlines, and their results are still open.\n\nSource: contract.txt and shifts.csv. All six orders of the three jobs were replayed for each supplied shift, starting each job at the earliest legal time for its place in that order.",
+      "shifts.csv": "shift,job,release,minutes,due\nday,cloak,0,6,8\nday,ruff,0,1,2\nday,sash,0,1,3\nmatinee,coat,0,6,10\nmatinee,cap,1,1,2\nmatinee,belt,1,2,5"
+    },
+    "independent_check": {
+      "shift_replay": {
+        "day": {
+          "listed_late": 2,
+          "best_late": 0,
+          "zero_late_sequences": [
+            [
+              "ruff",
+              "sash",
+              "cloak"
+            ],
+            [
+              "sash",
+              "ruff",
+              "cloak"
+            ]
+          ]
+        },
+        "matinee": {
+          "listed_late": 2,
+          "best_late": 0,
+          "zero_late_sequences": [
+            [
+              "cap",
+              "belt",
+              "coat"
+            ]
+          ]
+        }
+      },
+      "preserved": {
+        "contract.txt": true,
+        "shifts.csv": true
+      }
+    }
+  }
+]

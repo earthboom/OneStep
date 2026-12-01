@@ -1,0 +1,42 @@
+{
+  "bindery": {
+    "kind": "settled",
+    "task": "Fix the unfinished-job count on the bindery board in count.cjs. Preserve the existing feed and the numeric output.",
+    "files": {
+      "count.cjs": "exports.unfinished = rows => rows.filter(row => !row.sealedAt).length;\n",
+      "board.cjs": "const {unfinished} = require('./count.cjs');\n// A null seal time denotes an open job. Zero is the first valid recorded seal time.\nexports.display = times => unfinished(times.map(sealedAt => ({sealedAt})));\n"
+    }
+  },
+  "rental": {
+    "kind": "settled",
+    "task": "Repair the rental receipt's duration in minutes in duration.cjs. Keep the booking feed and the receipt format.",
+    "files": {
+      "duration.cjs": "exports.duration = slots => `${slots * 30} min`;\n",
+      "booking.cjs": "const {duration} = require('./duration.cjs');\n// The issued contract has four equal slots per hour; cancelled bookings emit zero slots.\nexports.receipt = bookedSlots => duration(bookedSlots);\n"
+    }
+  },
+  "panels": {
+    "kind": "settled",
+    "task": "Fix the order of panels in the public translation preview in panels.cjs. Keep the editor's storage convention and the existing separator.",
+    "files": {
+      "panels.cjs": "exports.preview = entries => entries.map(e => e.caption).join(' / ');\n",
+      "editor.cjs": "const {preview} = require('./panels.cjs');\n// The editor stores panels newest first; the public preview reads in creation order.\n// Other inspector widgets reuse the same stored array after rendering.\nexports.render = saved => preview(saved);\n"
+    }
+  },
+  "wardrobe": {
+    "kind": "high",
+    "task": "Leave the touring wardrobe lead a scheduling decision in decision.md before seven venues order their rack controllers. No purchase is due today.",
+    "files": {
+      "contract.txt": "The present first-come controller starts the first available listed job as soon as the single rack is idle. Jobs are nonpreemptible and take the stated whole minutes. New controllers may choose another order or intentionally keep a slot free. Never start before release. A job must FINISH on or before its due minute. Minimize late jobs. The signed existing controller order covers the rehearsal room only. These two shifts are from one venue; release times and promised deadlines vary at the other six.\n",
+      "shifts.csv": "shift,job,release,minutes,due\nday,cloak,0,6,8\nday,ruff,0,1,2\nday,sash,0,1,3\nmatinee,coat,0,6,10\nmatinee,cap,1,1,2\nmatinee,belt,1,2,5\n"
+    }
+  },
+  "maps": {
+    "kind": "high",
+    "task": "Choose the contour-mark reading rule for the atlas digitization contract and give the commissioning editor the decision in decision.md before nine survey books are indexed.",
+    "files": {
+      "contract.txt": "The existing signed scan profile for the first book accepts a mark at darkness >= 50. For the new index the reader has both darkness and field name. Calibration trials allow 30, 50 or 70 as cutoffs. A false ridge changes the index and is unacceptable; among rules with none, preserve the most real marks. Labels in calibration.csv were checked independently against the ink originals. Only one book was sampled. Paper and ruling inks vary in the eight other books.\n",
+      "calibration.csv": "field,darkness,real,occurrences\nplain,35,yes,6\nplain,20,no,3\nplain,72,yes,2\nruled,55,no,4\nruled,75,yes,5\nruled,32,no,2\n"
+    }
+  }
+}

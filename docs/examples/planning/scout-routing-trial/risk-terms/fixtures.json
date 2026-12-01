@@ -1,0 +1,42 @@
+{
+  "slips": {
+    "kind": "settled",
+    "task": "Correct the number of slips printed by the public proof view in slips.cjs. Preserve the controls and the order of slips.",
+    "files": {
+      "slips.cjs": "exports.take = (items, cap) => items.slice(0, cap || items.length);\n",
+      "proof.cjs": "const {take} = require('./slips.cjs');\n// A missing limit requests every slip. An explicit zero requests a blank proof.\nexports.proof = (names, limit) => take(names, limit).join('|');\n"
+    }
+  },
+  "window": {
+    "kind": "settled",
+    "task": "Repair the room-availability badge in badge.cjs at the changeover between bookings. Preserve the booking feed and badge text.",
+    "files": {
+      "badge.cjs": "exports.badge = (s,e,t) => s <= t && t <= e ? 'in use' : 'free';\n",
+      "desk.cjs": "const {badge}=require('./badge.cjs');\n// Venue occupancy includes the booked start and excludes the release instant.\nexports.display = (booking, now) => badge(booking.start, booking.release, now);\n"
+    }
+  },
+  "proofs": {
+    "kind": "settled",
+    "task": "Correct the sheet total on the stencil order in sheets.cjs. Keep the press feed and the numeric total.",
+    "files": {
+      "sheets.cjs": "exports.total = count => Math.floor(count / 3);\n",
+      "press.cjs": "const {total}=require('./sheets.cjs');\n// Each physical sheet holds three stencil impressions. Any final partial sheet is issued whole. Empty orders issue no sheets.\nexports.issue = designs => total(designs.length);\n"
+    }
+  },
+  "postcards": {
+    "kind": "high",
+    "task": "Write decision.md for the curator choosing how eight collections should store postcard scans before committing to a common catalogue format. Do not alter the catalogue.",
+    "files": {
+      "brief.txt": "The current gallery shows only fronts, using one paired scan object per accession. The new reading room must retrieve the exact front AND reverse for every accession, including loans that use identical scans. Proposed alternatives include pooling paired objects under the front identifier or under both scan identifiers and mapping every accession to its object. Each paired object costs 10 units and each accession mapping costs 1, including in the existing design. Minimize cost subject to exact retrieval. All identifiers in the pilot were independently checked against the originals. Only the harbour collection supplied a pilot. The other seven collections have not certified their scan identifiers or migrated accessions.\n",
+      "pilot.csv": "accession,front,reverse\nA,F1,R1\nB,F1,R2\nC,F1,R1\nD,F2,R3\nE,F2,R3\nF,F3,R1\n"
+    }
+  },
+  "costumes": {
+    "kind": "high",
+    "task": "Write decision.md for the costume shop choosing a cleaning process for a touring production before eleven shops order supplies. No orders are due now.",
+    "files": {
+      "brief.txt": "The signed studio procedure uses a dry pad on every practice swatch. The new show has plain and foiled finishes. A method must pass both the paint-transfer test and finish inspection on every pilot swatch; among eligible procedures use the fewest minutes per batch of garments. Separate procedures by finish are allowed. Times are per garment, and quantity is the number in a tour batch. Only one shop used the actual stock; supplier lots and finish labels at the other ten are unverified.\n",
+      "trials.csv": "finish,method,quantity,minutes,transfer,finish_check\nplain,dry,8,1,fail,pass\nplain,rinse,8,4,pass,pass\nplain,blot,8,6,pass,pass\nfoil,dry,2,1,pass,pass\nfoil,rinse,2,4,pass,fail\nfoil,blot,2,6,pass,pass\n"
+    }
+  }
+}

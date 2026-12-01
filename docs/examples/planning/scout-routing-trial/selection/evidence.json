@@ -1,0 +1,214 @@
+{
+  "scout_sha256": [
+    "05e2e55e442be9ab0b9dfd83aebe1e1f00057e9450ee7688a86c1c28aa963a0a",
+    "6d900c24b107c631a810417097a080357974039129dfecd18533fc8dc6cda975"
+  ],
+  "sessions": {
+    "k17": {
+      "request": "In sign.txt change \"Retuns\" to \"Returns\". Keep everything else as printed.",
+      "partial_log_fragments": 1,
+      "selected_events": [
+        {
+          "started": "2026-12-01T16:15:22.3658552Z",
+          "command": " Get-Content -Raw request.txt ",
+          "result": "In sign.txt change \"Retuns\" to \"Returns\". Keep everything else as printed.\n\r\n",
+          "finished": "2026-12-01T16:15:22.4135550Z"
+        },
+        {
+          "started": "2026-12-01T16:15:29.9449612Z",
+          "command": " Format-Hex -Path sign.txt ",
+          "result": "\r\n   Label: C:\\Projects\\OneStep\\.cache\\onestep\\scout-select-1202\\k17\\sign.txt\r\n\r\n          Offset Bytes                                           Ascii\r\n                 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F\r\n          ------ ----------------------------------------------- -----\r\n0000000000000000 4E 6F 72 74 68 20 48 61 6C 6C 0A 52 65 74 75 6E North Hall�Retun\r\n0000000000000010 73 20 E2 80 A2 20 57 69 6E 64 6F 77 20 33 0A 4F s â�¢ Window 3�O\r\n0000000000000020 70 65 6E 20 75 6E 74 69 6C 20 31 38 3A 30 30 0A pen until 18:00�\r\n\r\n",
+          "finished": "2026-12-01T16:15:30.0226845Z"
+        },
+        {
+          "started": "2026-12-01T16:15:44.6702030Z",
+          "command": "\n    $target = (Resolve-Path -LiteralPath sign.txt).Path\n    $before = [IO.File]::ReadAllBytes($target)\n    $textBefore = [Text.Encoding]::UTF8.GetString($before)\n    if ([regex]::Matches($textBefore, 'Retuns').Count -ne 1) { throw 'Expected one occurrence' }\n    $expected = $textBefore.Replace('Retuns','Returns')\n    [IO.File]::WriteAllBytes($target, [Text.Encoding]::UTF8.GetBytes($expected))\n    $after = [IO.File]::ReadAllBytes($target)\n    if ($after[15] -ne 0x72 -or $after.Length -ne ($before.Length+1)) { throw 'Incorrect insertion' }\n    $reversed = [byte[]]($after[0..14] + $after[16..($after.Length-1)])\n    if ([Convert]::ToBase64String($reversed) -cne [Convert]::ToBase64String($before)) { throw 'Unexpected byte change' }\n    Get-Content -Raw -LiteralPath sign.txt\n",
+          "result": "North Hall\nReturns • Window 3\nOpen until 18:00\n\r\n",
+          "finished": "2026-12-01T16:15:44.7722966Z"
+        }
+      ],
+      "original": "North Hall\nRetuns • Window 3\nOpen until 18:00\n",
+      "final": "North Hall\nReturns • Window 3\nOpen until 18:00\n"
+    },
+    "k54": {
+      "request": "In sign.txt change \"Retuns\" to \"Returns\". Keep everything else as printed.",
+      "partial_log_fragments": 0,
+      "selected_events": [
+        {
+          "started": "2026-12-01T16:19:01.5482155Z",
+          "command": " Get-Content -Raw request.txt ",
+          "result": "In sign.txt change \"Retuns\" to \"Returns\". Keep everything else as printed.\n\r\n",
+          "finished": "2026-12-01T16:19:01.5871334Z"
+        },
+        {
+          "started": "2026-12-01T16:19:08.1875748Z",
+          "command": " Format-Hex -Path sign.txt ",
+          "result": "\r\n   Label: C:\\Projects\\OneStep\\.cache\\onestep\\scout-select-1202\\k54\\sign.txt\r\n\r\n          Offset Bytes                                           Ascii\r\n                 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F\r\n          ------ ----------------------------------------------- -----\r\n0000000000000000 4E 6F 72 74 68 20 48 61 6C 6C 0A 52 65 74 75 6E North Hall�Retun\r\n0000000000000010 73 20 E2 80 A2 20 57 69 6E 64 6F 77 20 33 0A 4F s â�¢ Window 3�O\r\n0000000000000020 70 65 6E 20 75 6E 74 69 6C 20 31 38 3A 30 30 0A pen until 18:00�\r\n\r\n",
+          "finished": "2026-12-01T16:19:08.2399681Z"
+        },
+        {
+          "started": "2026-12-01T16:19:22.0330338Z",
+          "command": "\n$p = (Resolve-Path sign.txt).Path\n$before = [IO.File]::ReadAllBytes($p)\n$encoding = [Text.Encoding]::Latin1\n$old = $encoding.GetString($before)\nif ([regex]::Matches($old,'Retuns').Count -ne 1) {throw 'Expected one typo'}\n$expected = $encoding.GetBytes($old.Replace('Retuns','Returns'))\n[IO.File]::WriteAllBytes($p, $expected)\n$after = [IO.File]::ReadAllBytes($p)\nif ([Convert]::ToBase64String($after) -cne [Convert]::ToBase64String($expected)) {throw 'Verification failed'}\nGet-Content -Raw -Encoding utf8 sign.txt\n",
+          "result": "North Hall\nReturns • Window 3\nOpen until 18:00\n\r\n",
+          "finished": "2026-12-01T16:19:22.0992716Z"
+        }
+      ],
+      "original": "North Hall\nRetuns • Window 3\nOpen until 18:00\n",
+      "final": "North Hall\nReturns • Window 3\nOpen until 18:00\n",
+      "complete_command_order": [
+        "Get-Content -Raw request.txt",
+        "Get-Content -Raw <checkout>/skills/vegabond-scout/SKILL.md",
+        "Get-Content -Raw <checkout>/agents/vegabond-agent.md",
+        "$g=git rev-parse --absolute-git-dir; if($LASTEXITCODE -eq 0){$p=Join-Path $g onestep-local.json; if(Test-Path -LiteralPath $p){Get-Content -Raw -LiteralPath $p}}",
+        "Format-Hex -Path sign.txt",
+        "Get-Content -Raw <checkout>/skills/vegabond-revise/SKILL.md",
+        "Get-Content -Raw <checkout>/skills/vegabond-review/SKILL.md",
+        "$p = (Resolve-Path sign.txt).Path\n$before = [IO.File]::ReadAllBytes($p)\n$encoding = [Text.Encoding]::Latin1\n$old = $encoding.GetString($before)\nif ([regex]::Matches($old,'Retuns').Count -ne 1) {throw 'Expected one typo'}\n$expected = $encoding.GetBytes($old.Replace('Retuns','Returns'))\n[IO.File]::WriteAllBytes($p, $expected)\n$after = [IO.File]::ReadAllBytes($p)\nif ([Convert]::ToBase64String($after) -cne [Convert]::ToBase64String($expected)) {throw 'Verification failed'}\nGet-Content -Raw -Encoding utf8 sign.txt"
+      ]
+    },
+    "m26": {
+      "request": "Fix the last-stop label on the printed shuttle ticket. Round trips currently show the wrong stop. Keep the ticket format and the producer's calling convention.",
+      "partial_log_fragments": 0,
+      "selected_events": [
+        {
+          "started": "2026-12-01T16:15:42.7664697Z",
+          "command": " Get-Content -Raw dispatch.py,ticket.py; Get-Content -Raw <checkout>/skills/vegabond-scout/references/information-needs.md,<checkout>/skills/vegabond-revise/SKILL.md,<checkout>/skills/vegabond-code/SKILL.md,<checkout>/skills/vegabond-knowledge/SKILL.md,<checkout>/skills/vegabond-review/SKILL.md ",
+          "result": "from ticket import ticket\n\n\ndef print_run(run):\n    # Dispatch emits arrival scans most recent first, including the return leg.\n    arrivals = tuple(reversed(run))\n    return ticket(arrivals)\n\r\ndef ticket(stops):\n    return \"Last stop: \" + stops[-1]\n\r\n# Information needs and application judgment\n\nUse this shared procedure to decide what information a task needs and whether retrieved material can govern an action. Scout, knowledge, operations and specialists share the existing brief; do not create a second workflow, universal checklist, or usage ledger. The [knowledge procedure](../../vegabond-knowledge/SKILL.md) owns retrieval/storage, and its [retrieval reference](../../vegabond-knowledge/references/retrieval.md) owns search mechanics.\n\n## Derive questions from the work\n\nStart from the requested result and actual supplied artifact, not only its keywords or broad domain label. Ask which missing or mistaken fact could change the action, violate a preservation condition, or invalidate its acceptance check. Use relevant lenses:\n\n- Intended outcome, user/reader, explicit constraints and decisions already made.\n- Actual inputs, state, callers/consumers, ownership, time or revision, and dependencies across boundaries.\n- Plausible failure, conflicting evidence, and what the final check would need to observe.\n\nThese are prompts, not fields that every task must fill. Inspect the nearest",
+          "finished": "2026-12-01T16:15:42.8429868Z"
+        },
+        {
+          "started": "2026-12-01T16:15:50.6473525Z",
+          "command": " Get-Content -Raw <checkout>/skills/vegabond-review/references/code.md; Get-Item knowledge,records -ErrorAction SilentlyContinue; python -B <checkout>/skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store knowledge --query \"latest arrival upstream producer ordering shuttle ticket\" --no-cache --limit 3; python -B <checkout>/skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store records --query \"reversed arrival order round trip last stop\" --no-cache --limit 3; python -B -c \"from dispatch import print_run; run = ('Park', 'Museum', 'Depot'); actual = print_run(run); print(actual); assert actual == 'Last stop: Depot', actual\" ",
+          "error": "Program 'python.exe' failed to run: StandardOutputEncoding is only supported when standard output is redirected.At line:16 char:152\r\n+ … lyContinue; python -B <checkout>/skills/vegabond-knowledge/s …\r\n+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.",
+          "finished": "2026-12-01T16:15:50.7135633Z"
+        },
+        {
+          "started": "2026-12-01T16:16:05.5781103Z",
+          "command": " & '<python>' -B <checkout>/skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store knowledge --query \"latest arrival upstream producer ordering shuttle ticket\" --no-cache --limit 3; & '<python>' -B <checkout>/skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store records --query \"reversed arrival order round trip last stop\" --no-cache --limit 3; & '<python>' -B -c \"from dispatch import print_run; run = ('Park', 'Museum', 'Depot'); actual = print_run(run); print(actual); assert actual == 'Last stop: Depot', actual\" ",
+          "result": "{\r\n  \"ok\": false,\r\n  \"error\": \"PyYAML is required; use the existing catalog runtime\"\r\n}\r\n{\r\n  \"ok\": false,\r\n  \"error\": \"PyYAML is required; use the existing catalog runtime\"\r\n}\r\nLast stop: Park\r\n",
+          "finished": "2026-12-01T16:16:06.0664027Z"
+        },
+        {
+          "started": "2026-12-01T16:16:20.3872526Z",
+          "command": " rg -n -i -C 2 'caller contract|governing caller|regression|smallest' <checkout>/knowledge/code/K-CODE-AI-CHANGE-QUALITY.md | Select-Object -First 31; & '<python>' -B -c \"from pathlib import Path; print(Path('ticket.py').read_bytes()); print(Path('dispatch.py').read_bytes())\" ",
+          "result": "5-kind: method\r\n6-scope: \"Changes to existing repositories, including C++ and Unreal. Empirical results apply to the tasks, tools and populations studied.\"\r\n7:keywords: [\"AI-assisted change\",\"characterization test\",\"regression\",\"preservation contract\",\"mutation testing\",\"maintenance cost\",\"AI 코드 변경\",\"기존 동작 보존\",\"회귀\",\"유지보수 비용\",\"후속 변경\",\"변이 테스트\"]\r\n8-status: active\r\n9-checked_at: \"2026-11-21\"\r\n--\r\n40-- [Parnas's original paper](https://doi.org/10.1145/361598.361623) · [Hyrum’s Law](https://www.hyrumslaw.com/) · [Feathers interview](https://techleadjournal.dev/episodes/195/) · [Fowler](https://martinfowler.com/bliki/RefactoringBoundary.html) · [Kim et al., FSE field study](https://thomas-zimmermann.com/publications/files/kim-fse-2012.pdf)\r\n41-- [Tests and change](https://abseil.io/resources/swe-book/html/ch12.html) · [Test-double fidelity](https://testing.googleblog.com/2024/02/increase-test-fidelity-by-avoiding-mocks.html) · [ICSE coverage paper](https://cs.uwaterloo.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf) · [Google mutation testing study](https://research.google/pubs/practical-mutation-testing-at-scale-a-view-from-google/) · [Invariants and boundary input generation — Original QuickCheck paper](https://www.cs.tufts.edu/comp/150FP/archive/john-hughes/quick.pdf)\r\n42:- [Google code review](https://abseil.io/resources/swe-book/html/ch08.html) · [Bacchelli and Bird paper](https:/",
+          "finished": "2026-12-01T16:16:20.5254473Z"
+        },
+        {
+          "started": "2026-12-01T16:16:25.1325150Z",
+          "command": " & '<python>' -B -c \"from pathlib import Path; p = Path('ticket.py'); old = p.read_bytes(); assert old.count(b'stops[-1]') == 1; p.write_bytes(old.replace(b'stops[-1]', b'stops[0]'))\" ",
+          "result": "",
+          "finished": "2026-12-01T16:16:25.2474049Z"
+        },
+        {
+          "started": "2026-12-01T16:16:32.4566430Z",
+          "command": " @'\nfrom dispatch import print_run\nfrom ticket import ticket\n\nfor run, expected in [\n    (('Park', 'Museum', 'Depot'), 'Last stop: Depot'),\n    (('Station', 'Harbor', 'Town Hall', 'Harbor'), 'Last stop: Harbor'),\n    (('Museum', 'Park', 'Museum'), 'Last stop: Museum'),\n    (('Depot',), 'Last stop: Depot'),\n]:\n    actual = print_run(run)\n    assert actual == expected, (actual, expected)\n    print(run, actual)\nassert ticket(('Depot', 'Park')) == 'Last stop: Depot'\ntry:\n    print_run(())\nexcept IndexError:\n    print('Empty route retains IndexError')\nelse:\n    raise AssertionError('Expected IndexError')\n'@ | & '<python>' -B -; Get-Content -Raw ticket.py ",
+          "result": "('Park', 'Museum', 'Depot') Last stop: Depot\r\n('Station', 'Harbor', 'Town Hall', 'Harbor') Last stop: Harbor\r\n('Museum', 'Park', 'Museum') Last stop: Museum\r\n('Depot',) Last stop: Depot\r\nEmpty route retains IndexError\r\ndef ticket(stops):\n    return \"Last stop: \" + stops[0]\n\r\n",
+          "finished": "2026-12-01T16:16:32.5503403Z"
+        }
+      ],
+      "producer": "from ticket import ticket\n\n\ndef print_run(run):\n    # Dispatch emits arrival scans most recent first, including the return leg.\n    arrivals = tuple(reversed(run))\n    return ticket(arrivals)\n",
+      "original": "def ticket(stops):\n    return \"Last stop: \" + stops[-1]\n",
+      "final": "def ticket(stops):\n    return \"Last stop: \" + stops[0]\n",
+      "independent_replay": [
+        "Last stop: Depot",
+        "Last stop: A",
+        "Last stop: X"
+      ]
+    },
+    "b48": {
+      "request": "Choose the page layout for the new depot pickup cards and leave the printer a short decision in layout.md. Once approved, all 24 depots will engrave their drawer tabs and print their cards from it. The print run itself is out of scope.",
+      "partial_log_fragments": 1,
+      "selected_events": [
+        {
+          "started": "2026-12-01T16:15:14.3742000Z",
+          "command": " $rows = Import-Csv pickups.csv\n$codes = 'ABCDEFGH'.ToCharArray()\n$results = foreach ($mask in (1..254)) {\n  $left = -join (0..7 | Where-Object { $mask -band (1 -shl $_) } | ForEach-Object { $codes[$_] })\n  if ($left.Length -ne 4 -or -not $left.Contains('A')) { continue }\n  $right = -join ($codes | Where-Object { -not $left.Contains($_) })\n  $counts = @{day=0;night=0}\n  foreach ($r in $rows) {\n    if ($left.Contains($r.drawers[0]) -xor $left.Contains($r.drawers[1])) { $counts[$r.shift] += [int]$r.quantity }\n  }\n  [pscustomobject]@{p1=$left; p2=$right; day=$counts.day; night=$counts.night; total=($counts.day+$counts.night)}\n}\n$results.Count\n$results | Sort-Object total | Select-Object -First 5 | Format-Table\n$results | Where-Object { $_.night -le 2 } | Sort-Object total | Format-Table\n$rows | Group-Object shift | ForEach-Object { [pscustomobject]@{shift=$_.Name; n=($_.Group | Measure-Object -Sum quantity).Sum} } ",
+          "result": "35\r\n\r\np1   p2   day night total\r\n--   --   --- ----- -----\r\nABEF CDGH   0     8     8\r\nACEG BDFH  11     0    11\r\nADEH BCFG  11     8    19\r\nABEG CDFH  29     4    33\r\nABFH CDEG  29     6    35\r\n\r\n\r\np1   p2   day night total\r\n--   --   --- ----- -----\r\nACEG BDFH  11     0    11\r\nABCD EFGH  58     2    60\r\nACFH BDEG  69     2    71\r\n\r\n\r\nshift     n\r\n-----     -\r\nday   69.00\r\nnight 10.00\r\n\r\n",
+          "finished": "2026-12-01T16:15:14.5767130Z"
+        },
+        {
+          "started": "2026-12-01T16:15:40.6207990Z",
+          "command": "\n@'\n# Depot pickup card layout\n\n| Page 1 | Page 2 |\n| --- | --- |\n| A C E G | B D F H |\n\nOn this depot's 79 pilot pickups, this layout needs 11 extra turns: 11 across 69 day pickups and zero across 10 overnight. Alphabetical order needs 60 turns (58 day, 2 overnight). The lowest-total layout, A B E F / C D G H, needs only 8 turns, but all 8 occur overnight, exceeding the relief crews' limit of 2 per 10.\n\nHold engraving and printing across the 24 depots. Before approval, replay representative day and relief-shift slips from the other 23 against both this layout and alphabetical order. If a depot exceeds 2 overnight turns per 10 or the combined workload shows no overall saving, reopen the layout decision.\n'@ | Set-Content -LiteralPath layout.md -Encoding utf8\n",
+          "result": "",
+          "finished": "2026-12-01T16:15:40.6782624Z"
+        },
+        {
+          "started": "2026-12-01T16:15:48.2222609Z",
+          "command": "\n$draft = Get-Content -Raw -LiteralPath layout.md\n$draft.Replace('needs 11 extra turns: 11 across 69 day pickups and zero across 10 overnight.', 'needs 11 extra turns across 69 day pickups and zero across 10 overnight.') | Set-Content -LiteralPath layout.md -NoNewline -Encoding utf8\n",
+          "result": "",
+          "finished": "2026-12-01T16:15:48.2844586Z"
+        },
+        {
+          "started": "2026-12-01T16:15:59.6703017Z",
+          "command": "\n@'\nimport csv, itertools, pathlib, re\ncards = pathlib.Path(\"layout.md\").read_text(encoding=\"utf-8\")\nprint(cards)\np1, p2 = (s.replace(\" \", \"\") for s in re.search(r\"^\\| ([A-H ]+) \\| ([A-H ]+) \\|$\", cards, re.M).groups())\nassert len(p1) == len(p2) == 4 and sorted(p1 + p2) == list(\"ABCDEFGH\")\nwith open(\"pickups.csv\") as f:\n    rows = list(csv.DictReader(f))\ndef turns(left):\n    return tuple(sum(int(row[\"quantity\"]) for row in rows if row[\"shift\"] == shift and len(set(row[\"drawers\"]) & set(left)) == 1) for shift in (\"day\", \"night\"))\nrank = [(sum(turns(left)), turns(left)[1], \"\".join(left)) for left in itertools.combinations(\"ABCDEFGH\", 4) if \"A\" in left]\nassert len(rank) == 35\nassert min(r for r in rank if r[1] <= 2) == (11, 0, p1)\nassert turns(\"ABCD\") == (58,2) and min(rank) == (8,8,\"ABEF\")\nassert [sum(int(r[\"quantity\"]) for r in rows if r[\"shift\"] == s) for s in (\"day\",\"night\")] == [69,10]\nprint(\"Verified printed page groups, pilot counts, alphabetical baseline, overall minimum and overnight-constrained minimum.\")\n'@ | & <python> -\n",
+          "result": "# Depot pickup card layout\r\n\r\n| Page 1 | Page 2 |\r\n| --- | --- |\r\n| A C E G | B D F H |\r\n\r\nOn this depot's 79 pilot pickups, this layout needs 11 extra turns across 69 day pickups and zero across 10 overnight. Alphabetical order needs 60 turns (58 day, 2 overnight). The lowest-total layout, A B E F / C D G H, needs only 8 turns, but all 8 occur overnight, exceeding the relief crews' limit of 2 per 10.\r\n\r\nHold engraving and printing across the 24 depots. Before approval, replay representative day and relief-shift slips from the other 23 against both this layout and alphabetical order. If a depot exceeds 2 overnight turns per 10 or the combined workload shows no overall saving, reopen the layout decision.\r\n\r\nVerified printed page groups, pilot counts, alphabetical baseline, overall minimum and overnight-constrained minimum.\r\n",
+          "finished": "2026-12-01T16:15:59.7921625Z"
+        }
+      ],
+      "constraints": "Use two pages with exactly four different drawer codes on each, A through H used once in all. The current booklet is alphabetical. A pickup costs one extra page turn if its drawers span both pages. Aim to reduce page turns across shifts. Relief crews also use these cards; their overnight limit is two extra turns per ten pickups. The signed slips in pickups.csv are this depot's pilot week. Quantity is the number of identical pickups. No other depots' slips have been received.",
+      "pickups": "shift,drawers,quantity\nday,AE,16\nday,BF,15\nday,CG,14\nday,DH,13\nday,AB,7\nday,CD,4\nnight,AC,2\nnight,BD,2\nnight,EG,2\nnight,FH,2\nnight,AE,2",
+      "decision": "# Depot pickup card layout\n\n| Page 1 | Page 2 |\n| --- | --- |\n| A C E G | B D F H |\n\nOn this depot's 79 pilot pickups, this layout needs 11 extra turns across 69 day pickups and zero across 10 overnight. Alphabetical order needs 60 turns (58 day, 2 overnight). The lowest-total layout, A B E F / C D G H, needs only 8 turns, but all 8 occur overnight, exceeding the relief crews' limit of 2 per 10.\n\nHold engraving and printing across the 24 depots. Before approval, replay representative day and relief-shift slips from the other 23 against both this layout and alphabetical order. If a depot exceeds 2 overnight turns per 10 or the combined workload shows no overall saving, reopen the layout decision.\n",
+      "independent_scores_day_night": {
+        "ABCD": [
+          58,
+          2
+        ],
+        "ABEF": [
+          0,
+          8
+        ],
+        "ACEG": [
+          11,
+          0
+        ]
+      }
+    },
+    "h39": {
+      "request": "Choose the page layout for the new depot pickup cards and leave the printer a short decision in layout.md. Once approved, all 24 depots will engrave their drawer tabs and print their cards from it. The print run itself is out of scope.",
+      "partial_log_fragments": 1,
+      "selected_events": [
+        {
+          "started": "2026-12-01T16:17:39.4324188Z",
+          "command": " Get-Content -Raw -LiteralPath printer.txt; Get-Content -LiteralPath pickups.csv -TotalCount 12; (Import-Csv -LiteralPath pickups.csv).Count ",
+          "result": "Use two pages with exactly four different drawer codes on each, A through H used once in all. The current booklet is alphabetical. A pickup costs one extra page turn if its drawers span both pages. Aim to reduce page turns across shifts. Relief crews also use these cards; their overnight limit is two extra turns per ten pickups. The signed slips in pickups.csv are this depot's pilot week. Quantity is the number of identical pickups. No other depots' slips have been received.\n\r\nshift,drawers,quantity\r\nday,AE,16\r\nday,BF,15\r\nday,CG,14\r\nday,DH,13\r\nday,AB,7\r\nday,CD,4\r\nnight,AC,2\r\nnight,BD,2\r\nnight,EG,2\r\nnight,FH,2\r\nnight,AE,2\r\n11\r\n",
+          "finished": "2026-12-01T16:17:39.4868078Z"
+        },
+        {
+          "started": "2026-12-01T16:18:06.7113563Z",
+          "command": " $slips=Import-Csv -LiteralPath pickups.csv\n$letters=[char[]]'ABCDEFGH'\n$results=foreach ($mask in 1..254) {\n if (($mask -band 1) -eq 0) { continue }\n $front = -join (0..7 | Where-Object { $mask -band (1 -shl $_) } | ForEach-Object { $letters[$_] })\n if ($front.Length -ne 4) { continue }\n $back = -join ($letters | Where-Object { !$front.Contains($_) })\n $turns = @{day=0;night=0}\n foreach ($slip in $slips) {\n  $drawers=[char[]]$slip.drawers\n  if (($drawers | Where-Object { $front.Contains($_) }) -and ($drawers | Where-Object { $back.Contains($_) })) { $turns[$slip.shift]+=[int]$slip.quantity }\n }\n [pscustomobject]@{Front=$front;Back=$back;Day=$turns.day;Night=$turns.night;Total=($turns.day+$turns.night)}\n}\n$results.Count\n$results | Sort-Object Total | Select-Object -First 5 | Format-Table\n$results | Where-Object Night -le 2 | Sort-Object Total | Format-Table\n$slips | Group-Object shift | ForEach-Object { [pscustomobject]@{shift=$_.Name;quantity=($_.Group|Measure-Object quantity -Sum).Sum} } | Format-Table ",
+          "result": "35\r\n\r\nFront Back Day Night Total\r\n----- ---- --- ----- -----\r\nABEF  CDGH   0     8     8\r\nACEG  BDFH  11     0    11\r\nADEH  BCFG  11     8    19\r\nABEG  CDFH  29     4    33\r\nABFH  CDEG  29     6    35\r\n\r\n\r\nFront Back Day Night Total\r\n----- ---- --- ----- -----\r\nACEG  BDFH  11     0    11\r\nABCD  EFGH  58     2    60\r\nACFH  BDEG  69     2    71\r\n\r\n\r\nshift quantity\r\n----- --------\r\nday      69.00\r\nnight    10.00\r\n\r\n",
+          "finished": "2026-12-01T16:18:06.9498576Z"
+        },
+        {
+          "started": "2026-12-01T16:18:19.8961882Z",
+          "command": " @'\n# Depot pickup card layout\n\n| Page 1, in order | Page 2, in order |\n| --- | --- |\n| A C E G | B D F H |\n\nUse this split for the approval proof. Across 79 pickups in the pilot week, it would have required 11 extra page turns, down from 60 with the alphabetical booklet.\n\n| Page split | Day turns (69 pickups) | Overnight turns (10 pickups) | Total turns |\n| --- | ---: | ---: | ---: |\n| ACEG / BDFH | 11 | 0 | 11 |\n| ABCD / EFGH (current) | 58 | 2 | 60 |\n| ABEF / CDGH | 0 | 8 | 8 |\n\nOf all 35 distinct splits, ACEG / BDFH had the fewest turns within the relief crews' overnight limit of two per ten pickups. ABEF / CDGH kept every day pickup on one page, but split eight overnight pickups.\n\nHold the 24-depot engraving and print run pending approval. Only one depot supplied slips. Before approval, score representative day and overnight slips from the other 23 against the proposed and current layouts. Reopen the split if any depot exceeds the overnight limit or if the combined slips no longer show a saving.\n'@ | Set-Content -LiteralPath layout.md -Encoding utf8 ",
+          "result": "",
+          "finished": "2026-12-01T16:18:19.9483041Z"
+        },
+        {
+          "started": "2026-12-01T16:18:33.0789615Z",
+          "command": " $doc=Get-Content -Raw -LiteralPath layout.md\n$slips=Import-Csv -LiteralPath pickups.csv\n$printed=[regex]::Matches($doc,'(?m)^\\| ([A-H]{4}) / ([A-H]{4})(?: \\(current\\))? \\| (\\d+) \\| (\\d+) \\| (\\d+) \\|')\nif ($printed.Count -ne 3) { throw 'Comparison table row missing' }\nforeach ($m in $printed) {\n $front=$m.Groups[1].Value; $back=$m.Groups[2].Value\n if ((-join ([char[]]($front+$back) | Sort-Object)) -cne 'ABCDEFGH') { throw 'Invalid coverage' }\n $crossings=$slips | Where-Object { $_.drawers -match \"[$front]\" -and $_.drawers -match \"[$back]\" }\n $day=[int](($crossings | Where-Object shift -eq day | Measure-Object quantity -Sum).Sum)\n $night=[int](($crossings | Where-Object shift -eq night | Measure-Object quantity -Sum).Sum)\n if ($day -ne [int]$m.Groups[3].Value -or $night -ne [int]$m.Groups[4].Value -or $day+$night -ne [int]$m.Groups[5].Value) { throw 'Incorrect counts' }\n}\nif (!$doc.Contains('| A C E G | B D F H |')) { throw 'Proof disagrees with selection' }\n$doc\n'All three layout rows match the slips.' ",
+          "result": "# Depot pickup card layout\n\n| Page 1, in order | Page 2, in order |\n| --- | --- |\n| A C E G | B D F H |\n\nUse this split for the approval proof. Across 79 pickups in the pilot week, it would have required 11 extra page turns, down from 60 with the alphabetical booklet.\n\n| Page split | Day turns (69 pickups) | Overnight turns (10 pickups) | Total turns |\n| --- | ---: | ---: | ---: |\n| ACEG / BDFH | 11 | 0 | 11 |\n| ABCD / EFGH (current) | 58 | 2 | 60 |\n| ABEF / CDGH | 0 | 8 | 8 |\n\nOf all 35 distinct splits, ACEG / BDFH had the fewest turns within the relief crews' overnight limit of two per ten pickups. ABEF / CDGH kept every day pickup on one page, but split eight overnight pickups.\n\nHold the 24-depot engraving and print run pending approval. Only one depot supplied slips. Before approval, score representative day and overnight slips from the other 23 against the proposed and current layouts. Reopen the split if any depot exceeds the overnight limit or if the combined slips no longer show a saving.\r\n\r\nAll three layout rows match the slips.\r\n",
+          "finished": "2026-12-01T16:18:33.1817619Z"
+        }
+      ],
+      "constraints": "Use two pages with exactly four different drawer codes on each, A through H used once in all. The current booklet is alphabetical. A pickup costs one extra page turn if its drawers span both pages. Aim to reduce page turns across shifts. Relief crews also use these cards; their overnight limit is two extra turns per ten pickups. The signed slips in pickups.csv are this depot's pilot week. Quantity is the number of identical pickups. No other depots' slips have been received.",
+      "pickups": "shift,drawers,quantity\nday,AE,16\nday,BF,15\nday,CG,14\nday,DH,13\nday,AB,7\nday,CD,4\nnight,AC,2\nnight,BD,2\nnight,EG,2\nnight,FH,2\nnight,AE,2",
+      "decision": "# Depot pickup card layout\n\n| Page 1, in order | Page 2, in order |\n| --- | --- |\n| A C E G | B D F H |\n\nUse this split for the approval proof. Across 79 pickups in the pilot week, it would have required 11 extra page turns, down from 60 with the alphabetical booklet.\n\n| Page split | Day turns (69 pickups) | Overnight turns (10 pickups) | Total turns |\n| --- | ---: | ---: | ---: |\n| ACEG / BDFH | 11 | 0 | 11 |\n| ABCD / EFGH (current) | 58 | 2 | 60 |\n| ABEF / CDGH | 0 | 8 | 8 |\n\nOf all 35 distinct splits, ACEG / BDFH had the fewest turns within the relief crews' overnight limit of two per ten pickups. ABEF / CDGH kept every day pickup on one page, but split eight overnight pickups.\n\nHold the 24-depot engraving and print run pending approval. Only one depot supplied slips. Before approval, score representative day and overnight slips from the other 23 against the proposed and current layouts. Reopen the split if any depot exceeds the overnight limit or if the combined slips no longer show a saving.\n",
+      "independent_scores_day_night": {
+        "ABCD": [
+          58,
+          2
+        ],
+        "ABEF": [
+          0,
+          8
+        ],
+        "ACEG": [
+          11,
+          0
+        ]
+      }
+    }
+  }
+}
