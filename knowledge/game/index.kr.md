@@ -196,3 +196,19 @@
 | --- | --- | --- | --- | --- | --- |
 | K-GAME-PROP-BURST-PARTICLE-SPRITES / 상자·폭발·파티클의 종료 상태와 노출 시간 [방법] | 열린 소품은 상태를 유지하고 폭발은 한 번 재생한 뒤 비운다. 입자는 각자의 수명으로 재생한다. 셀 노출표로 작화·슬라이스·재생 오류를 구분한다. | 2D 게임 소품, 단발 효과, 바람 먼지와 방출기 | sprite sheet, exposure sheet, hinge, burst, particle lifetime, windblown dust, 상자 열기, 폭발 이펙트, 바람 먼지, 파티클 수명, 노출표 | 활성 / 2026-11-24 | [K-GAME-PROP-BURST-PARTICLE-SPRITES](K-GAME-PROP-BURST-PARTICLE-SPRITES.kr.md) |
 | K-GAME-UI-ART-PRODUCTION / 축소와 상태 변경을 견디는 게임 UI 이미지 제작 [방법] | 최소 표시 크기에서의 식별, 나인슬라이스의 절단 여백과 내용 여백, 포커스·선택 오버레이를 각각 확인한다. | HUD, 인벤토리, 메뉴, 입력 기호와 상태별 래스터 부품 | game UI, HUD, inventory icon, nine-slice, antidote, focus overlay, atlas alpha, 게임 UI, 인벤토리 아이콘, 나인슬라이스, 포커스, 해독제 | 활성 / 2026-11-24 | [K-GAME-UI-ART-PRODUCTION](K-GAME-UI-ART-PRODUCTION.kr.md) |
+
+## 탈출 게임의 세션 흐름
+
+- [탈출 게임에서 로비 선택부터 다음 로그인의 장비까지 추적하기](K-GAME-EXTRACTION-SESSION-LIFECYCLE.kr.md). 매칭, 서버 배정, 월드 준비, 개인의 탈출과 계정 정산을 구분하고 입장 전, 탈출 순간, 다음 로그인 후의 장비를 비교한다.
+
+- [다른 게임에서 재사용할 프레임워크를 고르는 기준](K-GAME-PORTABLE-SYSTEM-SELECTION.kr.md) | 데이터, 리소스, 전투, NPC, UI, 맵 생성, 서비스, 측정 도구의 적용 조건과 검수 기준
+
+## 전투, AI, 아이템 설계의 이식 기준
+
+- [지면을 지정한 능력은 언제 설치 가능 여부를 다시 확인하는가](K-GAME-GROUND-TARGET-COMMIT.kr.md) 조준 표시에 쓰인 위치는 입력이 확정될 때 바뀔 수 있다. 확정 시 후보를 다시 구하고 실제 효과를 설치할 위치를 서버가 검사한다.
+- [겹친 지속 효과에서 대상별 제공자를 어떻게 인계하는가](K-GAME-AREA-EFFECT-HANDOFF.kr.md) 대상과 효과 채널별로 후보 제공자와 실제 적용된 효과를 기록한다. 현재 제공자가 빠지면 그 효과를 제거하고 남은 후보에서 다음 효과를 적용한다.
+- [AI의 일시적인 표적 선택 규칙을 어떻게 적용하는가](K-GAME-AI-TARGET-OVERRIDE.kr.md) 명령, 상태 효과, 평상시 선택의 우선순위를 정한다. 후보를 거른 뒤 선택한 분기가 현재 표적을 기록하거나 지우도록 한다.
+- [몬스터가 상태 전환을 공유하면서 전투 행동만 교체하려면?](K-GAME-AI-ABILITY-TASK-OUTCOME.kr.md) 공통 루트가 상태 진입과 중단을 맡고, 몬스터별 데이터는 전투 상태에서 실행할 하위 행동을 고른다. 여러 공격이 하나의 요청 태스크를 공유할 수 있다.
+- [두 플레이어가 같은 보관함을 열었을 때 내용물을 어떻게 맞추는가](K-GAME-LOOT-CONTAINER-VIEWERS.kr.md) 원본 인벤토리는 하나로 유지한다. 열람 시작 때 내용물을 보내고, 열어 둔 동안 변경을 알려 주며, 종료나 대상 전환 때 이전 원본과 연결을 끊는다.
+- [학습한 주문과 두루마리가 효과를 공유할 때 어느 쪽의 비용을 쓸 것인가](K-GAME-ITEM-ABILITY-SOURCE-COST.kr.md) 효과 정의를 공유하고 발동을 요청한 아이템 또는 슬롯 인스턴스를 전달한다. 비용을 확정할 시점과 실제 수량을 바꾸는 쪽을 분명히 한다.
+- [전투 기여도를 언제 보상 우선권으로 확정하는가](K-GAME-ENCOUNTER-CONTRIBUTION-SETTLEMENT.kr.md) 전투 중에는 안정적인 식별자로 유효한 기여를 누적한다. 정산 시점에 결과를 한 번 결정하고 임시 기록을 비우며 보상 상호작용에 필요한 값만 전달한다.
