@@ -124,6 +124,18 @@ def game_library():
     return {**indexes, **entries}
 
 
+def runtime_helpers():
+    """Keep referenced executable helpers and their local templates together."""
+    files = {}
+    for directory, suffixes in (
+            ('skills/vegabond-knowledge/scripts', ('.py', '.json')),
+            ('skills/vegabond-image/scripts', ('.py', '.js', '.html'))):
+        for path in sorted((ROOT / directory).iterdir()):
+            if path.is_file() and path.suffix in suffixes:
+                files['onestep-strategy/' + path.relative_to(ROOT).as_posix()] = path.read_text(encoding='utf-8')
+    return files
+
+
 def build():
     sections = dict(sources())
     sections.update(game_library())
@@ -137,10 +149,7 @@ def build():
     (HERE / "OneStep-Web.txt").write_bytes(web.encode("utf-8"))
 
     files = {f"onestep-strategy/{key}": value for key, value in sections.items()}
-    helper = ROOT / "skills/vegabond-knowledge/scripts"
-    for path in sorted(helper.iterdir()):
-        if path.suffix in (".py", ".json") and path.is_file():
-            files["onestep-strategy/" + path.relative_to(ROOT).as_posix()] = path.read_text(encoding="utf-8")
+    files.update(runtime_helpers())
     for name in ("AGENTS.md", "CLAUDE.md", "GEMINI.md"):
         files[name] = ADAPTER
     files["install.py"] = (HERE / "install.py").read_text(encoding="utf-8")

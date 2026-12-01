@@ -33,6 +33,8 @@ For an expressive brief, describe what the delivered image communicates before c
 
 For a 2D game character portrait, gameplay image or animated sprite, use the [2D character asset guide](references/2d-game-characters.md) when defining the brief. Choose the requested deliverable, reuse character landmarks across views, and judge the result at its display size or playback speed.
 
+For pixel-art characters and idle, walk or attack animation, also use the [pixel-character production guide](references/pixel-character-animation.md). Separate visual candidates from native-grid exports; verify the actual palette, alpha, cells and playback before calling a sheet game-ready.
+
 For a 2D game effect or a sprite action that triggers one, use [drawing effects in motion](references/2d-effects-and-motion.md) to plan the key drawings, connect the effect to the gameplay event and review the exported layers in motion.
 
 For an opening prop, a standalone burst, or windblown particles, use the [sprite production guide](references/2d-effects-and-motion.md#draw-a-prop-a-burst-or-an-animated-particle). Specify what moves within each cel, what moves through the game world, and what appears after playback ends.

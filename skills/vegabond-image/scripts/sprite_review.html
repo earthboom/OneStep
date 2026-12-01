@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>스프라이트 검토</title>
+<style>
+body{max-width:1100px;margin:28px auto;padding:0 20px;background:#182231;color:#edf0f4;font:16px/1.6 system-ui}button,select,input{font:inherit}button,select{padding:7px 12px;margin:4px}canvas{image-rendering:pixelated;background:#8995a5}.row{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}.panel{padding:18px;background:#253247;border-radius:10px}p{max-width:900px}.warning{color:#ffd68a}pre{white-space:pre-wrap}img{max-width:100%;background:#8995a5}label{display:inline-block;margin:8px}
+</style>
+<h1 id="title"></h1>
+<p class="warning">검토용 화면입니다. 재생 성공은 그림·동작 품질이나 엔진 적용의 통과 판정이 아닙니다. 화면 축소는 실제 픽셀 PNG 출력이 아닙니다.</p>
+<div><button id="play">재생</button><button id="prev">이전</button><button id="next">다음</button><button id="reset">처음</button>
+<select id="speed" aria-label="속도"><option value="0.5">0.5배</option><option value="1" selected>1배</option><option value="2">2배</option></select></div>
+<div><label><input id="onion" type="checkbox">이전 자세 겹치기</label><label><input id="silhouette" type="checkbox">실루엣</label><label><input id="guides" type="checkbox" checked>공통 원점</label><label><input id="light" type="checkbox">밝은 배경</label></div>
+<div class="row"><div class="panel"><canvas id="large"></canvas><p>정수 배율 확대</p><canvas id="small"></canvas><p>목표 표시 크기</p></div><div class="panel"><p id="frame"></p><pre id="metadata"></pre><p>검토: 외형·실루엣·무기 손잡이·접지·의도한 정지·루프 경계</p><p>월드 이동과 충돌 신호는 대상 게임에서 별도로 확인합니다.</p></div></div>
+<input id="scrub" type="range" aria-label="프레임" min="0" value="0" step="1" style="width:100%">
+<h2>변경하지 않은 원본</h2><img id="source" alt="원본 시트">
+<script>
+/* REVIEW_RUNTIME */
+const data = /* REVIEW_DATA */;
+const $ = id => document.getElementById(id);
+let time=0, playing=false, last=null, ready=false;
+const picture = new Image();
+$('title').textContent=data.title;
+$('scrub').max=data.frames.length-1;
+$('source').src=picture.src=data.image;
+for (const id of ['large','small']) {const c=$(id); c.width=data.canvas[0]; c.height=data.canvas[1];}
+const zoom=Math.max(1,Math.min(5,Math.floor(480/Math.max(...data.canvas))));
+$('large').style.width=data.canvas[0]*zoom+'px'; $('large').style.height=data.canvas[1]*zoom+'px';
+$('metadata').textContent=`원본: ${data.source_name}\n시트: ${data.source_size.join('×')}\n셀: ${data.cell_size.join('×')}\n표시: ${data.canvas.join('×')}\n원본 셀=목표 크기: ${data.native_size?'예':'아니오'}\n총 시간: ${data.total_ms}ms\n종료: ${data.loop?'반복':'마지막 자세 유지'}\n팔레트·알파: sprite_audit 별도 확인`;
+function frameStart(index){return data.frames.slice(0,index).reduce((sum,f)=>sum+f.ms,0);}
+function stamp(ctx,index,alpha){const [x,y,w,h]=data.frames[index].rect; const scale=Math.min(data.canvas[0]/w,data.canvas[1]/h); ctx.globalAlpha=alpha;ctx.drawImage(picture,x,y,w,h,(data.canvas[0]-w*scale)/2,(data.canvas[1]-h*scale)/2,w*scale,h*scale);ctx.globalAlpha=1;}
+function draw(){if(!ready)return;const index=spriteFrameAt(data.frames,time,data.loop);
+for(const id of ['large','small']){const c=$(id),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.imageSmoothingEnabled=false;stamp(ctx,index,1);
+if($('silhouette').checked){ctx.globalCompositeOperation='source-in';ctx.fillStyle='#16141e';ctx.fillRect(0,0,c.width,c.height);ctx.globalCompositeOperation='source-over';}
+if($('onion').checked&&(index>0||data.loop))stamp(ctx,(index+data.frames.length-1)%data.frames.length,.3);
+if($('guides').checked){const [x,y]=data.pivot;ctx.strokeStyle='#ff479c';ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(c.width,y);ctx.moveTo(x,0);ctx.lineTo(x,c.height);ctx.stroke();}
+c.style.background=$('light').checked?'#f4f1e8':'#8995a5';}
+$('frame').textContent=`${index+1}/${data.frames.length}: ${data.frames[index].label} · ${data.frames[index].ms}ms`;$('scrub').value=index;}
+function pause(){playing=false;$('play').textContent='재생';}
+function seek(index){pause();time=frameStart(index);draw();}
+$('play').onclick=()=>{if(!playing&&!data.loop&&time>=data.total_ms)time=0;playing=!playing;last=null;$('play').textContent=playing?'일시정지':'재생';};
+$('prev').onclick=()=>seek(Math.max(0,spriteFrameAt(data.frames,time,data.loop)-1));
+$('next').onclick=()=>seek(Math.min(data.frames.length-1,spriteFrameAt(data.frames,time,data.loop)+1));
+$('reset').onclick=()=>seek(0);$('scrub').oninput=()=>seek(Number($('scrub').value));
+for(const id of ['onion','silhouette','guides','light'])$(id).onchange=draw;
+function tick(now){if(playing&&ready&&last!==null){time+=(now-last)*Number($('speed').value);if(!data.loop&&time>=data.total_ms){time=data.total_ms;pause();}draw();}last=now;requestAnimationFrame(tick);}
+document.addEventListener('visibilitychange',()=>{last=null;});
+picture.onload=()=>{ready=true;draw();};picture.onerror=()=>{$('frame').textContent='이미지를 읽지 못했습니다.';};
+// Cached data URLs may have loaded before the handlers were attached.
+if(picture.complete&&picture.naturalWidth){ready=true;draw();}
+requestAnimationFrame(tick);
+</script></html>
