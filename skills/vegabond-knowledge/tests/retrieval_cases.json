@@ -1,6 +1,7 @@
 {
   "description": "Required and forbidden IDs for actual OneStep questions. Extend after a demonstrated miss; this is not a complete relevance judgment set.",
   "cases": [
+    {"name": "Shared engine build added after design lookup", "query": "command-line editor build shared engine checkout", "domains": ["code"], "store": "records", "required": ["R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS"], "limit": 3},
     {"name": "Korean independent design handoff review", "query": "개발 설계를 구현에 넘기기 전에 다른 사람이 어떻게 교차검토하면 좋을까?", "required": ["K-CODE-ACTIVE-DESIGN-REVIEW"], "limit": 3},
     {"name": "Observed Korean embedded-value paraphrase", "query": "숫자 값을 코드 곳곳에 직접 적어 두지 않고 바꾸기 쉽게 만들려면", "domains": ["code"], "required": ["K-CODE-CONFIGURATION-POLICY"], "limit": 3},
     {"name": "Observed Korean hidden-implementation paraphrase", "query": "다른 파일이 내부 구현을 몰라도 쓰게 하려면", "domains": ["code"], "required": ["K-CODE-INFORMATION-HIDING"], "limit": 3},

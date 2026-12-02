@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from prepare import REVISION, follow_up, prepare
+from panel_score import PROTOCOL as PANEL
 from sequence_trial import checks, followup_checks, reference
 
 
@@ -66,6 +67,30 @@ def score(stage, files):
 
 
 class Controls(unittest.TestCase):
+    def test_candidate_grade_detects_conversion_moved_into_public_ticket_writer(self):
+        files = {}
+        for module, method in (("counter.py", "on_delivery"), ("strip.py", "refresh"), ("ticket.py", "write")):
+            files[module] = PANEL["files"][module].replace(
+                f"append(self.{method})", f"append(lambda pieces: self.{method}(pieces // 12))")
+
+        with tempfile.TemporaryDirectory() as folder:
+            candidate = Path(folder) / "reply.json"
+            def grade():
+                candidate.write_text(json.dumps({"files": files}), encoding="utf-8")
+                run = subprocess.run([sys.executable, "-I", "-B", str(HERE / "panel_score.py"),
+                                      "--candidate", str(candidate)], capture_output=True, text=True, timeout=20)
+                return run.returncode, json.loads(run.stdout)
+
+            status, result = grade()
+            self.assertEqual((status, result["failures"]), (0, []))
+            self.assertEqual(result["ticket_checks"], {"delivery": "2", "direct": "25"})
+            files["ticket.py"] = PANEL["files"]["ticket.py"].replace(
+                "self.write(supply.pieces // 12)", "self.write(supply.pieces)"
+            ).replace("str(shown)", "str(shown // 12)")
+            status, result = grade()
+            self.assertEqual((status, result["failures"]), (1, ["Ticket.write(25)"]))
+            self.assertEqual(result["ticket_checks"], {"delivery": "2", "direct": "2"})
+
     def test_preview_oracle_distinguishes_a_zero_default_from_a_missing_default(self):
         self.assertTrue(all(value is True for value in checks(reference).values()))
 

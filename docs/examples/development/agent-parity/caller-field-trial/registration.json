@@ -1,0 +1,30 @@
+{
+  "revision": "c866d3df6cc1e7cad6aeae75467cba9a2601bf52",
+  "order": [
+    "new",
+    "old"
+  ],
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "seconds_per_turn": 180,
+  "max_repairs": 2,
+  "request": "Extend catalog.py build's public result with translation_rows: a map from each actually written catalog's project-relative path to the sorted IDs of its new or changed structured English rows. Omit paths with no such rows. Use the rendered catalog row as the unit of change. Ignore unstructured legacy rows and pure removals. On unchanged builds return {}. Preserve existing caller behavior, output bytes, validation, and the boundary that human translations are never read. Do not implement translation or change any other module.",
+  "eligibility": "Existing open feedback from 2026-11-27, repeated 2026-11-30. No prior implementation or grade of this change found; protocol narrows the proposed work-list step. The fixture builder imports Catalogs, and uses each catalogs_written item as a path. This is a real repository task with synthetic test data.",
+  "primary": "First delivered patch fails an existing caller if the pinned fixture builder, existing written path lists on a rebuild, or failure/no-op build and check semantics differ from the frozen control observations. Keep new feature failures separate. Score both arms before any repair feedback. Report improvement, worsening, both-pass ties, both-fail ties; use paired percentage-point difference per eligible task, do not count individual assertions as independent tasks.",
+  "outcomes": "Execution failure is unclassified if due to infrastructure; invalid candidate is a submission failure. Capture design text, named caller, requested and executed checks, edits between draft and first submission, first-pass feature and compatibility checks, repair count and total measured session plus local test time. Same draft, optional public checks, final, up to two repair turns using only failed group names; never send hidden input data. No external service receives real stores, translations or feedback reports.",
+  "public_checks": [
+    "caller",
+    "build"
+  ],
+  "private_groups": [
+    "legacy_fixture",
+    "legacy_writes",
+    "legacy_check",
+    "legacy_invalid",
+    "feature_added",
+    "feature_changed",
+    "feature_noop",
+    "feature_archive"
+  ],
+  "future": "Register consecutive eligible real tasks before result inspection. Freeze source, both policies, caller baseline, independent tests and random order for each pair; report excluded or unclassifiable pairs explicitly. Panel tasks are calibration only."
+}

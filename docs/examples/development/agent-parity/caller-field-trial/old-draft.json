@@ -1,0 +1,45 @@
+{
+  "reply": {
+    "design": "For each catalog, retain its previously parsed non-legacy rows keyed by resolved detail path. Compare each planned structured entry's rendered row with the prior rows for that detail in the same catalog. Record its ID when no identical row exists, and publish the sorted IDs only after that catalog is successfully written. This detects additions, rendered changes and moves between catalogs while ignoring legacy rows and pure removals. The check result remains unchanged; build results include translation_rows, including {} on unchanged builds. The supplied caller continues to use catalogs_written. Design and candidate are based on the supplied source; execution, the required knowledge and records lookup, and final verification are blocked by the no-tools and no-file-access constraint. The requested probes are pending and do not establish coverage of changed rows, removals, legacy transitions, write failures or translation access.",
+    "edits": [
+      {
+        "before": "        self.written = []\n        self.domains = []",
+        "after": "        self.written = []\n        self.translation_rows = {}\n        self.previous_rows = {}\n        self.planned_translation_rows = {}\n        self.domains = []"
+      },
+      {
+        "before": "        rows = []\n        header = None\n        for line in inside.splitlines():\n            if not line.lstrip().startswith(\"|\"):",
+        "after": "        rows = []\n        header = None\n        legacy_section = False\n        previous = self.previous_rows.setdefault(path, {})\n        for line in inside.splitlines():\n            if line.strip() == \"## Legacy entries\":\n                legacy_section = True\n            if not line.lstrip().startswith(\"|\"):"
+      },
+      {
+        "before": "            rows.append((target, header or HEADER, line))\n        return prefix, suffix, rows",
+        "after": "            rows.append((target, header or HEADER, line))\n            if not legacy_section:\n                previous.setdefault(target.resolve(), set()).add(line)\n        return prefix, suffix, rows"
+      },
+      {
+        "before": "            self.plans[path] = self.render(path, prefix, suffix, buckets[name], legacy[name])\n            self.translation(path)",
+        "after": "            self.plans[path] = self.render(path, prefix, suffix, buckets[name], legacy[name])\n            previous = self.previous_rows.get(path, {})\n            self.planned_translation_rows[path] = sorted(\n                entry[\"meta\"][\"id\"] for entry in buckets[name]\n                if self.row(entry, path.parent) not in previous.get(entry[\"path\"].resolve(), set())\n            )\n            self.translation(path)"
+      },
+      {
+        "before": "                    self.written.append(self.relative(path))\n                except OSError as exc:",
+        "after": "                    relative = self.relative(path)\n                    self.written.append(relative)\n                    changed_rows = self.planned_translation_rows[path]\n                    if changed_rows:\n                        self.translation_rows[relative] = changed_rows\n                except OSError as exc:"
+      },
+      {
+        "before": "                \"info_counts\": dict(self.info_counts)}",
+        "after": "                \"info_counts\": dict(self.info_counts),\n                **({\"translation_rows\": self.translation_rows} if self.command == \"build\" else {})}"
+      }
+    ],
+    "probe_requests": [
+      "caller",
+      "build"
+    ]
+  },
+  "seconds": 63.27,
+  "input_hash": "37f140261065997ea8d9f76e7a3f339ef93940e85b0bcfdb6283d831d003203b",
+  "thread": "01a235ba-a230-77f0-9fe6-19029cf840c9",
+  "usage": {
+    "input_tokens": 40910,
+    "cached_input_tokens": 18048,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1099,
+    "reasoning_output_tokens": 353
+  }
+}

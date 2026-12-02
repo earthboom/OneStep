@@ -37,6 +37,8 @@ Pass the current brief, environment, affected source/contracts, constraints, and
 
 For a shared rule, public contract, or dependency that could silently break a supported path, use the handoff or governing caller to identify the expected observation. Run the relevant existing test on the delivered change. If it passes and its assertion distinguishes the suspected fault while allowing equivalent implementations, finish this check immediately. If either verdict is unclear, exercise just the alternative in doubt at the supported entry point and check the observable result against the contract. Strengthen the assertion if needed and stop when that uncertainty is resolved. A clear local edit goes straight to its visible result.
 
+If the handoff identifies an existing caller at risk from a public method or shared conversion change, verify the result through that caller as well as through the changed path. Reuse a test that covers both. If it covers only the changed path, run a focused check using the existing caller's input and expected result.
+
 ## Implement or investigate
 
 When a user decision changed the design, exercise the distinguishing case from the handoff through the normal entry point. Compare the observation with the outcome the user chose, including any promised preservation or failure behavior. If the environment is unavailable, carry the concrete expected result forward as pending.

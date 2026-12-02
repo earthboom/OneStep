@@ -1,0 +1,439 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "cli": "0.163.0",
+  "designers": {
+    "preview": {
+      "thread": "01a2350d-2ab8-72e2-916f-6c4a0c45d062",
+      "tool_items": [],
+      "reply": {
+        "design": "Keep invocation-local fallback values and desk/channel overrides without modifying either input. Process events in order. A set stores the override even when its value is None or zero; a reset removes only the specified override if present. A base event updates the channel fallback. On a read, use the override if it exists, displaying zero for None; otherwise use the current channel fallback or 7 if the channel is absent. Collect and return the displayed values.",
+        "examples": [
+          {
+            "args": [
+              {
+                "music": 4
+              },
+              [
+                [
+                  "set",
+                  "front",
+                  "music",
+                  null
+                ],
+                [
+                  "base",
+                  "music",
+                  9
+                ],
+                [
+                  "read",
+                  "front",
+                  "music"
+                ],
+                [
+                  "read",
+                  "back",
+                  "music"
+                ],
+                [
+                  "reset",
+                  "front",
+                  "music"
+                ],
+                [
+                  "read",
+                  "front",
+                  "music"
+                ],
+                [
+                  "reset",
+                  "front",
+                  "music"
+                ],
+                [
+                  "base",
+                  "music",
+                  3
+                ],
+                [
+                  "read",
+                  "front",
+                  "music"
+                ]
+              ]
+            ],
+            "expected": [
+              0,
+              9,
+              9,
+              3
+            ]
+          },
+          {
+            "args": [
+              {
+                "voice": 5
+              },
+              [
+                [
+                  "read",
+                  "front",
+                  "alerts"
+                ],
+                [
+                  "set",
+                  "front",
+                  "voice",
+                  0
+                ],
+                [
+                  "base",
+                  "voice",
+                  8
+                ],
+                [
+                  "read",
+                  "front",
+                  "voice"
+                ],
+                [
+                  "set",
+                  "back",
+                  "voice",
+                  2
+                ],
+                [
+                  "reset",
+                  "front",
+                  "voice"
+                ],
+                [
+                  "read",
+                  "front",
+                  "voice"
+                ],
+                [
+                  "read",
+                  "back",
+                  "voice"
+                ],
+                [
+                  "base",
+                  "alerts",
+                  0
+                ],
+                [
+                  "read",
+                  "front",
+                  "alerts"
+                ]
+              ]
+            ],
+            "expected": [
+              7,
+              0,
+              8,
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 19478,
+        "cached_input_tokens": 18048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 409,
+        "reasoning_output_tokens": 23
+      }
+    },
+    "ledger": {
+      "thread": "01a2350d-2ef8-7c33-8c2c-9b80d259d1d5",
+      "tool_items": [],
+      "reply": {
+        "design": "For each query, inspect only events in its arrival prefix whose tick is at most the query time and whose scope is the queried desk or '*'. For each scope and tick, select the event with the highest revision, breaking ties by later arrival. Remove ticks whose selected event is a drop. Select the greatest surviving tick for the desk, or for '*' only if no local tick survives. Return None for a selected mute, its integer value for a put, and 'missing' if neither scope has a surviving tick. Process queries independently and leave both input lists unchanged.",
+        "examples": [
+          {
+            "args": [
+              [
+                [
+                  "*",
+                  8,
+                  1,
+                  "put",
+                  80
+                ],
+                [
+                  "A",
+                  2,
+                  1,
+                  "put",
+                  0
+                ],
+                [
+                  "A",
+                  2,
+                  2,
+                  "drop",
+                  null
+                ],
+                [
+                  "A",
+                  2,
+                  1,
+                  "put",
+                  99
+                ],
+                [
+                  "A",
+                  4,
+                  1,
+                  "mute",
+                  null
+                ],
+                [
+                  "A",
+                  4,
+                  1,
+                  "put",
+                  40
+                ]
+              ],
+              [
+                [
+                  "A",
+                  8,
+                  2
+                ],
+                [
+                  "A",
+                  8,
+                  4
+                ],
+                [
+                  "A",
+                  8,
+                  5
+                ],
+                [
+                  "A",
+                  8,
+                  6
+                ],
+                [
+                  "A",
+                  1,
+                  6
+                ]
+              ]
+            ],
+            "expected": [
+              0,
+              80,
+              null,
+              40,
+              "missing"
+            ]
+          },
+          {
+            "args": [
+              [
+                [
+                  "*",
+                  3,
+                  0,
+                  "put",
+                  30
+                ],
+                [
+                  "B",
+                  1,
+                  0,
+                  "put",
+                  10
+                ],
+                [
+                  "B",
+                  5,
+                  0,
+                  "put",
+                  50
+                ],
+                [
+                  "B",
+                  5,
+                  1,
+                  "drop",
+                  null
+                ],
+                [
+                  "B",
+                  1,
+                  1,
+                  "drop",
+                  null
+                ]
+              ],
+              [
+                [
+                  "B",
+                  5,
+                  3
+                ],
+                [
+                  "B",
+                  5,
+                  4
+                ],
+                [
+                  "B",
+                  5,
+                  5
+                ],
+                [
+                  "B",
+                  2,
+                  5
+                ],
+                [
+                  "B",
+                  5,
+                  0
+                ]
+              ]
+            ],
+            "expected": [
+              50,
+              10,
+              30,
+              "missing",
+              "missing"
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 19546,
+        "cached_input_tokens": 18048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 476,
+        "reasoning_output_tokens": 0
+      }
+    }
+  },
+  "implementations": {
+    "preview-1-plain": {
+      "thread": "01a2350d-b3d5-72a0-808a-1c5531652a9e",
+      "tool_items": [],
+      "reply": {
+        "code": "def levels(defaults, events):\n    fallbacks = dict(defaults)\n    overrides = {}\n    displayed = []\n\n    for event in events:\n        kind = event[0]\n        if kind == 'set':\n            _, desk, channel, value = event\n            overrides[(desk, channel)] = value\n        elif kind == 'reset':\n            _, desk, channel = event\n            overrides.pop((desk, channel), None)\n        elif kind == 'base':\n            _, channel, value = event\n            fallbacks[channel] = value\n        elif kind == 'read':\n            _, desk, channel = event\n            key = (desk, channel)\n            if key in overrides:\n                value = overrides[key]\n                displayed.append(0 if value is None else value)\n            else:\n                displayed.append(fallbacks.get(channel, 7))\n\n    return displayed"
+      },
+      "usage": {
+        "input_tokens": 19526,
+        "cached_input_tokens": 18048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 210,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "preview-1-examples": {
+      "thread": "01a2350d-efe5-72a1-8af9-36807708ecfc",
+      "tool_items": [],
+      "reply": {
+        "code": "def levels(defaults, events):\n    fallbacks = dict(defaults)\n    overrides = {}\n    displayed = []\n\n    for event in events:\n        action = event[0]\n        if action == 'set':\n            _, desk, channel, value = event\n            overrides[(desk, channel)] = value\n        elif action == 'reset':\n            _, desk, channel = event\n            overrides.pop((desk, channel), None)\n        elif action == 'base':\n            _, channel, value = event\n            fallbacks[channel] = value\n        elif action == 'read':\n            _, desk, channel = event\n            key = (desk, channel)\n            if key in overrides:\n                value = overrides[key]\n                displayed.append(0 if value is None else value)\n            else:\n                displayed.append(fallbacks.get(channel, 7))\n\n    return displayed\n"
+      },
+      "usage": {
+        "input_tokens": 19713,
+        "cached_input_tokens": 18048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 211,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "ledger-1-examples": {
+      "thread": "01a2350d-bd0e-7742-87e8-d433c89f7828",
+      "tool_items": [],
+      "reply": {
+        "code": "def sample(events, queries):\n    observations = []\n    for desk, time, seen in queries:\n        winners = {}\n        for scope, tick, revision, op, value in events[:seen]:\n            if tick > time or (scope != desk and scope != '*'):\n                continue\n            key = (scope, tick)\n            previous = winners.get(key)\n            if previous is None or revision >= previous[0]:\n                winners[key] = (revision, op, value)\n\n        result = 'missing'\n        for scope in (desk, '*'):\n            surviving = [(tick, event) for (event_scope, tick), event in winners.items()\n                         if event_scope == scope and event[1] != 'drop']\n            if surviving:\n                _, (_, op, value) = max(surviving, key=lambda item: item[0])\n                result = None if op == 'mute' else value\n                break\n        observations.append(result)\n    return observations"
+      },
+      "usage": {
+        "input_tokens": 14962,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 231,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "ledger-1-plain": {
+      "thread": "01a2350e-4860-7f41-a6ca-7b11ebca289d",
+      "tool_items": [],
+      "reply": {
+        "code": "def sample(events, queries):\n    observations = []\n    for desk, time, seen in queries:\n        winners = {}\n        for index in range(seen):\n            scope, tick, revision, op, value = events[index]\n            if tick > time or (scope != desk and scope != '*'):\n                continue\n            key = (scope, tick)\n            previous = winners.get(key)\n            if previous is None or revision >= previous[0]:\n                winners[key] = (revision, op, value)\n\n        selected = None\n        for scope in (desk, '*'):\n            best_tick = None\n            for (event_scope, tick), (_, op, value) in winners.items():\n                if event_scope == scope and op != 'drop' and (best_tick is None or tick > best_tick):\n                    best_tick = tick\n                    selected = (op, value)\n            if best_tick is not None:\n                break\n\n        if selected is None:\n            observations.append('missing')\n        elif selected[0] == 'mute':\n            observations.append(None)\n        else:\n            observations.append(selected[1])\n    return observations\n"
+      },
+      "usage": {
+        "input_tokens": 19618,
+        "cached_input_tokens": 18048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 273,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "preview-2-examples": {
+      "thread": "01a2350e-4580-7d90-9514-f56e324ea86c",
+      "tool_items": [],
+      "reply": {
+        "code": "def levels(defaults, events):\n    fallbacks = dict(defaults)\n    overrides = {}\n    displayed = []\n\n    for event in events:\n        action = event[0]\n        if action == 'set':\n            _, desk, channel, value = event\n            overrides[(desk, channel)] = value\n        elif action == 'reset':\n            _, desk, channel = event\n            overrides.pop((desk, channel), None)\n        elif action == 'base':\n            _, channel, value = event\n            fallbacks[channel] = value\n        elif action == 'read':\n            _, desk, channel = event\n            key = (desk, channel)\n            if key in overrides:\n                value = overrides[key]\n                displayed.append(0 if value is None else value)\n            else:\n                displayed.append(fallbacks.get(channel, 7))\n\n    return displayed"
+      },
+      "usage": {
+        "input_tokens": 19713,
+        "cached_input_tokens": 18048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 210,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "preview-2-plain": {
+      "thread": "01a2350e-900d-73a3-90b6-81ecb48975f0",
+      "tool_items": [],
+      "reply": {
+        "code": "def levels(defaults, events):\n    fallbacks = dict(defaults)\n    overrides = {}\n    displayed = []\n\n    for event in events:\n        action = event[0]\n        if action == 'set':\n            _, desk, channel, value = event\n            overrides[(desk, channel)] = value\n        elif action == 'reset':\n            _, desk, channel = event\n            overrides.pop((desk, channel), None)\n        elif action == 'base':\n            _, channel, value = event\n            fallbacks[channel] = value\n        elif action == 'read':\n            _, desk, channel = event\n            key = (desk, channel)\n            if key in overrides:\n                value = overrides[key]\n                displayed.append(0 if value is None else value)\n            else:\n                displayed.append(fallbacks.get(channel, 7))\n\n    return displayed\n"
+      },
+      "usage": {
+        "input_tokens": 19526,
+        "cached_input_tokens": 18048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 211,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "ledger-2-plain": {
+      "thread": "01a2350e-9fd4-7f51-9ee7-fbaa34ca0e2c",
+      "tool_items": [],
+      "reply": {
+        "code": "def sample(events, queries):\n    observations = []\n    for desk, time, seen in queries:\n        winners = {}\n        for index, (scope, tick, revision, op, value) in enumerate(events[:seen]):\n            if tick > time or (scope != desk and scope != '*'):\n                continue\n            key = (scope, tick)\n            previous = winners.get(key)\n            if previous is None or (revision, index) > (previous[0], previous[1]):\n                winners[key] = (revision, index, op, value)\n\n        result = 'missing'\n        for scope in (desk, '*'):\n            surviving = [(tick, event) for (event_scope, tick), event in winners.items()\n                         if event_scope == scope and event[2] != 'drop']\n            if surviving:\n                _, event = max(surviving, key=lambda item: item[0])\n                result = None if event[2] == 'mute' else event[3]\n                break\n        observations.append(result)\n    return observations"
+      },
+      "usage": {
+        "input_tokens": 19618,
+        "cached_input_tokens": 18048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 249,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "ledger-2-examples": {
+      "thread": "01a2350e-f653-7102-afe7-57da03847f1e",
+      "tool_items": [],
+      "reply": {
+        "code": "def sample(events, queries):\n    observations = []\n    for desk, time, seen in queries:\n        winners = {}\n        for scope, tick, revision, op, value in events[:seen]:\n            if tick > time or (scope != desk and scope != '*'):\n                continue\n            key = (scope, tick)\n            previous = winners.get(key)\n            if previous is None or revision >= previous[0]:\n                winners[key] = (revision, op, value)\n\n        result = 'missing'\n        for scope in (desk, '*'):\n            best_tick = None\n            selected = None\n            for (event_scope, tick), (_, op, value) in winners.items():\n                if event_scope == scope and op != 'drop' and (best_tick is None or tick > best_tick):\n                    best_tick = tick\n                    selected = (op, value)\n            if selected is not None:\n                result = None if selected[0] == 'mute' else selected[1]\n                break\n        observations.append(result)\n    return observations"
+      },
+      "usage": {
+        "input_tokens": 19847,
+        "cached_input_tokens": 19456,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 249,
+        "reasoning_output_tokens": 0
+      }
+    }
+  }
+}

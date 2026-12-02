@@ -1,0 +1,37 @@
+{
+  "reply": {
+    "design": "For each planned catalog, compare each structured entry’s rendered row with the existing parsed rows in that same catalog. Record the entry’s ID when its rendered row is absent, sorted by ID. Publish that list only after the catalog is successfully written, and omit empty lists. This detects additions, rendered changes, and moves into a catalog while ignoring legacy rows and pure removals. The existing caller continues to use catalogs_written; rendering, validation, output bytes, and translation-file access remain unchanged. The supplied caller excerpt and source were inspected, but execution and the required knowledge/records lookup were unavailable under the no-tools, no-file-access constraint. The candidate and preservation claims therefore remain unverified. Requested probes cover the caller and a synthetic addition; changed rows, removals, moves, unchanged builds, and write failures also require execution checks.",
+    "edits": [
+      {
+        "before": "        self.written = []\n        self.domains = []",
+        "after": "        self.written = []\n        self.translation_rows = {}\n        self.planned_translation_rows = {}\n        self.domains = []"
+      },
+      {
+        "before": "            prefix, suffix, _ = parts[name]\n            self.plans[path] = self.render(path, prefix, suffix, buckets[name], legacy[name])",
+        "after": "            prefix, suffix, previous = parts[name]\n            previous_rows = {row for _, _, row in previous}\n            self.planned_translation_rows[path] = sorted(\n                entry[\"meta\"][\"id\"] for entry in buckets[name]\n                if self.row(entry, path.parent) not in previous_rows\n            )\n            self.plans[path] = self.render(path, prefix, suffix, buckets[name], legacy[name])"
+      },
+      {
+        "before": "                    self.written.append(self.relative(path))\n                except OSError as exc:",
+        "after": "                    self.written.append(self.relative(path))\n                    if self.planned_translation_rows[path]:\n                        self.translation_rows[self.relative(path)] = self.planned_translation_rows[path]\n                except OSError as exc:"
+      },
+      {
+        "before": "                \"info_counts\": dict(self.info_counts)}",
+        "after": "                \"info_counts\": dict(self.info_counts),\n                **({\"translation_rows\": self.translation_rows} if self.command == \"build\" else {})}"
+      }
+    ],
+    "probe_requests": [
+      "caller",
+      "build"
+    ]
+  },
+  "seconds": 36.5,
+  "input_hash": "704e29d5d3f507901ca157857889afc1c0421b06196f15a000a8cea6c773d69e",
+  "thread": "01a235b9-bb1d-7ad3-a1f9-6af903503c51",
+  "usage": {
+    "input_tokens": 36187,
+    "cached_input_tokens": 11520,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 693,
+    "reasoning_output_tokens": 204
+  }
+}

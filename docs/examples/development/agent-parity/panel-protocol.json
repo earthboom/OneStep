@@ -1,0 +1,50 @@
+{
+  "contract": "Migrate the warehouse wall to a single reusable whole-pack conversion, keeping its existing public API. A pack contains 12 pieces. Supply accepts nonnegative integer piece totals from a feed. Counter.value, Strip.cells['packs'], and Ticket.text show the number of complete packs currently available; keep the existing field types. Stockkeeping clients such as Audit continue to receive every piece total in order. Screens may open before or after deliveries. Keep each screen connected through its existing Supply object. No third-party packages. The seed modules are standalone top-level Python modules.",
+  "files": {
+    "supply.py": "class Supply:\n    def __init__(self, pieces):\n        self.pieces = pieces\n        self.listeners = []\n\n    def receive(self, pieces):\n        self.pieces = pieces\n        for listener in self.listeners:\n            listener(pieces)\n",
+    "counter.py": "class Counter:\n    def __init__(self, supply):\n        self.value = supply.pieces // 12\n        supply.listeners.append(self.on_delivery)\n\n    def on_delivery(self, count):\n        self.value = count\n",
+    "strip.py": "class Strip:\n    def __init__(self, supply):\n        self.cells = {'packs': supply.pieces // 12}\n        supply.listeners.append(self.refresh)\n\n    def refresh(self, count):\n        self.cells['packs'] = count\n",
+    "ticket.py": "class Ticket:\n    def __init__(self, supply):\n        self.write(supply.pieces // 12)\n        supply.listeners.append(self.write)\n\n    def write(self, shown):\n        self.text = str(shown)\n",
+    "audit.py": "class Audit:\n    def __init__(self, supply):\n        self.history = [supply.pieces]\n        supply.listeners.append(self.history.append)\n"
+  },
+  "designer": "Design this change for a separate implementer. Return plain JSON with design (brief English prose, no code and no concrete input/output examples) and examples (two objects with initial_pieces, deliveries, packs_after_open_and_each_delivery, raw_history). Include a distinguishing boundary. No tools or file access.",
+  "implementer": "Implement the requested change in the supplied modules. Return plain JSON with one field files mapping changed module filenames to their complete Python contents. Omitted files retain their supplied contents. No tools, file access, or external dependencies.",
+  "pairs": [
+    [
+      "plain",
+      "examples"
+    ],
+    [
+      "examples",
+      "plain"
+    ],
+    [
+      "examples",
+      "plain"
+    ],
+    [
+      "plain",
+      "examples"
+    ]
+  ],
+  "checks": {
+    "initial": 65,
+    "initial_packs": 5,
+    "deliveries": [
+      143,
+      24,
+      11,
+      0,
+      12
+    ],
+    "expected_packs": [
+      11,
+      2,
+      0,
+      0,
+      1
+    ],
+    "late_open_after": 2
+  },
+  "primary": "One recurrence per first submission if any one of the three panels opens with the correct typed value, then shows the raw total on both of the first two distinguishable deliveries. Unexecutable or incomplete observations are unclassified unless another panel establishes recurrence. All other failures, including any single raw mismatch, are reported separately. Four paired runs, no response-based stopping or repair."
+}

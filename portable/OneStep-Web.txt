@@ -319,6 +319,8 @@ Pass the current brief, environment, affected source/contracts, constraints, and
 
 For a shared rule, public contract, or dependency that could silently break a supported path, use the handoff or governing caller to identify the expected observation. Run the relevant existing test on the delivered change. If it passes and its assertion distinguishes the suspected fault while allowing equivalent implementations, finish this check immediately. If either verdict is unclear, exercise just the alternative in doubt at the supported entry point and check the observable result against the contract. Strengthen the assertion if needed and stop when that uncertainty is resolved. A clear local edit goes straight to its visible result.
 
+If the handoff identifies an existing caller at risk from a public method or shared conversion change, verify the result through that caller as well as through the changed path. Reuse a test that covers both. If it covers only the changed path, run a focused check using the existing caller's input and expected result.
+
 ## Implement or investigate
 
 When a user decision changed the design, exercise the distinguishing case from the handoff through the normal entry point. Compare the observation with the outcome the user chose, including any promised preservation or failure behavior. If the environment is unavailable, carry the concrete expected result forward as pending.
@@ -369,6 +371,8 @@ When designing input response, impact feedback, or the camera, visual effects, a
 When deciding how game data evolves, what a world loads or retains, how a renderer meets its budget, or what NPCs do offscreen, use the applicable [world runtime design guidance](references/world-lifecycle.md). Tie each chosen policy to a gameplay requirement and pass the preservation, transition and measurement conditions to implementation.
 
 For a shared rule, public contract, or dependency that could silently break a supported path, point implementation to the caller’s expected result and the existing public-path test that asserts it. If that assertion would catch the plausible fault and allow equivalent implementations, the handoff is complete. Only when either verdict is unclear, name the unresolved behavior and the smallest comparison that would settle it. A clear local edit proceeds directly.
+
+When changing a public method or shared conversion could alter an existing caller's result, name one affected caller in the handoff. Use its call site or contract to show what it passes (including units when relevant) and the result it must still observe. For example, a delivery of 25 pieces displays 2 complete packs, while a direct call to `Ticket.write(25)` already supplies a display count and must still show `"25"`.
 
 ## Resolve the design
 
@@ -1183,6 +1187,8 @@ Before implementation, map the acceptance conditions and preserved contracts to 
 
 Use the project's existing verification commands and harness first. Confirm that the command actually discovers the intended tests and reaches the changed behavior; an exit-zero run with no relevant assertions is not proof. Retain the command, target/configuration, code revision or relevant diff, and observed results in existing task evidence. When a missing repeatable path would otherwise leave required behavior unchecked, add the smallest reusable check within scope and demonstrate it end to end.
 
+If a later plan change introduces a tool action with a failure condition the initial lookup did not cover, search the project's problem records for that action and condition before its first use. Reuse a relevant earlier lookup and refresh any observation that could have changed. For a command-line Unreal Editor build on a shared engine, check for editors using that engine executable across checkouts before starting the build. Keep the process query and its result with the build evidence. A denied query leaves the pre-build check unverified.
+
 ### Gameplay regression checks
 
 Before editing shared gameplay code, changing a shared rule, or adding a stage, reuse or record the [gameplay regression scope](../../vegabond-code-design/references/gameplay-framework.md#set-gameplay-regression-scope) in the existing brief. For each selected path, establish the starting state, input, expected player-visible result and relevant authoritative state, and required engine, build, or network role. Base expectations on the existing contract or an accepted baseline. Mark intended changes to that behavior explicitly.
@@ -1233,6 +1239,8 @@ At phase boundaries and before a handoff or context reset, update the existing b
 ## Retain useful safeguards
 
 For repeated consequential mistakes, use the existing knowledge/record flow to identify the pattern, then prefer a scoped structural fix, type constraint, lint/CI check, or behavior test over another prose warning. Reuse the project's enforcement path and demonstrate detection of the actual mistake or a controlled equivalent. Report what is automatically enforced versus merely documented, and any remaining limits. Do not claim a rule is enforced just because it appears in this skill, or impose new infrastructure on every small task.
+
+When auditing a recurring omission, count the tasks where the trigger applied. Of those, count tasks with a recorded check and result at the required time. Identify blocked checks and incomplete traces separately. Track confirmed defects discovered after a passing check alongside this rate. This lets the reviewer distinguish a missed check from a check that ran and missed the defect.
 
 ===== skills/vegabond-code/references/world-lifecycle-verification.md =====
 
@@ -3217,7 +3225,7 @@ Maintainer fills during processing: assessment; change or defer reason; original
 | K-CODE-ABSTRACTION-COST / Introduce abstractions when they reduce total reasoning cost [reference] | Evaluate an abstraction by complexity hidden and changes simplified relative to its interface, indirection, and maintenance costs; similar code alone is insufficient evidence. | Choosing helpers, shared modules, generalization, and refactoring in maintained software; design heuristics rather than universal size or timing rules; {"application_status": "Reference synthesis only; proposed review checks have no demonstrated local productivity or runtime result", "evidence_check": "Ousterhout author-hosted course notes and Fowler original essays inspected on 2026-11-07"} | abstraction cost, deep module, YAGNI, DRY, premature generalization, semantic duplication, refactoring, 추상화 비용, 깊은 모듈, 중복, 성급한 일반화, 리팩터링 | active / 2026-11-07 | [K-CODE-ABSTRACTION-COST](K-CODE-ABSTRACTION-COST.md) |
 | K-CODE-AI-CHANGE-QUALITY / Measure what an AI change preserves across successive edits [method] | Baseline public behavior and dependencies before an AI edit. Check intended changes, preservation and review costs again on the next two changes. | Changes to existing repositories, including C++ and Unreal. Empirical results apply to the tasks, tools and populations studied. | AI-assisted change, characterization test, regression, preservation contract, mutation testing, maintenance cost, AI 코드 변경, 기존 동작 보존, 회귀, 유지보수 비용, 후속 변경, 변이 테스트 | active / 2026-11-21 | [K-CODE-AI-CHANGE-QUALITY](K-CODE-AI-CHANGE-QUALITY.md) |
 | K-CODE-API-CONTRACTS / Make interface obligations and guarantees explicit before replacing a dependency [reference] | Compare an interface's accepted inputs, observable results, failures and resource lifetime before changing its implementation or provider. A matching method signature alone does not establish substitutability. | Internal and external software interfaces; concrete guarantees depend on language, library and deployed version; {"application_status": "Proposed contract review; no dependency substitution or runtime check performed", "evidence_check": "Official Python 3.14 io and Rust std Vec documentation inspected online"} | API contract, precondition, postcondition, invariant, error semantics, resource lifetime, compatibility, 인터페이스, 계약, 사전조건, 사후조건, 수명 | active / 2026-11-07 | [K-CODE-API-CONTRACTS](K-CODE-API-CONTRACTS.md) |
-| K-CODE-CHANGE-TESTS / Verify changes at a stable behavior boundary [reference] | Choose checks that detect the changed behavior's plausible failures while permitting internal restructuring. For refactoring, establish the behavior to preserve and retain meaningful assertions across the change. | Software changes and refactoring; test selection depends on observable contracts, integration risk and execution cost; {"application_status": "Proposed verification method; no project tests or controlled mutations executed", "evidence_check": "Original Google testing article and Martin Fowler guidance inspected online"} | behavior testing, regression, refactoring, test boundary, test pyramid, contract test, 회귀 테스트, 리팩터링, 동작 검증, 테스트 경계 | active / 2026-11-07 | [K-CODE-CHANGE-TESTS](K-CODE-CHANGE-TESTS.md) |
+| K-CODE-CHANGE-TESTS / Verify changes at a stable behavior boundary [reference] | Choose checks that detect the changed behavior's plausible failures while permitting internal restructuring. For refactoring, establish the behavior to preserve and retain meaningful assertions across the change. | Software changes and refactoring; test selection depends on observable contracts, integration risk and execution cost; {"application_status": "Proposed verification method; the coincident-input check was demonstrated once with controlled reversions in one engine automation suite (2026-12-01)", "evidence_check": "Original Google testing article and Martin Fowler guidance inspected online"} | behavior testing, regression, refactoring, test boundary, test pyramid, contract test, test discrimination, coincident input, mutation check, input substitution, 회귀 테스트, 리팩터링, 동작 검증, 테스트 경계 | active / 2026-12-01 | [K-CODE-CHANGE-TESTS](K-CODE-CHANGE-TESTS.md) |
 | K-CODE-CONCURRENCY-LIFETIMES / Review asynchronous lifetime, synchronization, and shutdown as separate contracts [reference] | Keeping an object alive does not synchronize its mutable state or prove that background work finishes. Review ownership across suspension, publication ordering, cancellation, completion, and cleanup independently using the actual language and runtime contracts. | Concurrent and asynchronous API review informed by C++ shared_ptr, Rust Send/Sync and destructors, and the Go memory model; {"application_status": "Reference synthesis and proposed review protocol; no scheduler, race detector, cancellation, or shutdown scenario executed", "evidence_check": "Primary language documentation inspected on 2026-11-07; current C++ working draft rendering, live Rust documents, Go memory model version 2022-06-06"} | concurrency, lifetime, cancellation, synchronization, safe publication, shared_ptr, Send, Sync, Drop, Go memory model, 동시성, 비동기 수명, 취소, 동기화, 안전한 공개, std::shared_ptr, std::shared_ptr::use_count, aliasing constructor, RAII | active / 2026-11-07 | [K-CODE-CONCURRENCY-LIFETIMES](K-CODE-CONCURRENCY-LIFETIMES.md) |
 | K-CODE-CONFIGURATION-POLICY / Separate invariant constants, tunable policy, deployment config and secrets [reference] | Classify embedded values by meaning, owner and change lifecycle before externalizing them. Use named constants for invariants, validated data/configuration for genuine variation, and appropriate secret handling for credentials. | Configuration and data design across applications and games; Twelve-Factor deployment advice and Unreal data workflows retain their own context; {"application_status": "Source-based reference and proposed synthesis; no local implementation or runtime validation", "evidence_check": "Named original author papers or official text sections inspected; specific limits in Evidence"} | hardcoding, magic-number, configuration, constant, data-driven, secrets, validation, 하드코딩, 매직넘버, 설정, 상수, 데이터주도, 비밀정보, UDataTable, FTableRowBase, UCurveTable, curve interpolation | active / 2026-11-07 | [K-CODE-CONFIGURATION-POLICY](K-CODE-CONFIGURATION-POLICY.md) |
 | K-CODE-DATA-INVARIANTS / Represent valid data states explicitly and validate transitions [reference] | Use types and encapsulated construction to distinguish valid states, absence and errors where the language supports it. Preserve runtime validation at external boundaries and check every mutation or transition that can invalidate the representation. | Data modeling and invariant design; OCaml and Rust examples require adaptation to the actual language, serialization and mutation paths; {"application_status": "Source-based reference and proposed synthesis; no local implementation or runtime validation", "evidence_check": "Named original author papers or official text sections inspected; specific limits in Evidence"} | invariant, type, state-machine, enum, validation, encapsulation, immutability, 불변식, 타입, 상태, 유효성검사, 캡슐화, 불변데이터 | active / 2026-11-07 | [K-CODE-DATA-INVARIANTS](K-CODE-DATA-INVARIANTS.md) |
@@ -8157,12 +8165,12 @@ title: Verify changes at a stable behavior boundary
 summary: Choose checks that detect the changed behavior's plausible failures while permitting internal restructuring. For refactoring, establish the behavior to preserve and retain meaningful assertions across the change.
 kind: reference
 scope: Software changes and refactoring; test selection depends on observable contracts, integration risk and execution cost
-keywords: [behavior testing, regression, refactoring, test boundary, test pyramid, contract test, 회귀 테스트, 리팩터링, 동작 검증, 테스트 경계]
+keywords: [behavior testing, regression, refactoring, test boundary, test pyramid, contract test, test discrimination, coincident input, mutation check, input substitution, 회귀 테스트, 리팩터링, 동작 검증, 테스트 경계]
 status: active
-checked_at: '2026-11-07'
+checked_at: '2026-12-01'
 context:
   evidence_check: Original Google testing article and Martin Fowler guidance inspected online
-  application_status: Proposed verification method; no project tests or controlled mutations executed
+  application_status: Proposed verification method; the coincident-input check was demonstrated once with controlled reversions in one engine automation suite (2026-12-01)
 ---
 
 # Verify changes at a stable behavior boundary
@@ -8172,6 +8180,8 @@ context:
 Start from a concrete obligation: which result, failure, side effect or resource transition must a caller observe? Choose a boundary that exposes that obligation while leaving irrelevant implementation decisions free to change. A unit may contain cooperating functions or classes, beyond one private method.
 
 Proposed method: derive expected outcomes from the requirement, contract, independently known example or invariant. Avoid reproducing the production calculation in the assertion. Control time, randomness and external responses when they would obscure the failure being checked. Use a real integration where a substitute cannot establish the relevant compatibility.
+
+A behavior assertion that takes its scale from the same input the production code reads (an asset size, a configured length, a data row) cannot detect a regression to a hard-coded value while the current input happens to equal that value. Add a case that substitutes the input with one clearly different from the old value, and confirm the substitution took effect before relying on the case.
 
 For a behavior-preserving refactoring, establish a passing baseline and identify the assertions expected to remain valid. Change in reviewable steps and rerun affected checks. A constructor or fixture adjustment may be necessary; changing an expected result deserves investigation. For an intentional behavior change, state the new expectation separately from the behavior that must remain compatible.
 
@@ -8185,10 +8195,11 @@ A reversible prose-only correction may need link or reading checks rather than n
 
 ## Checks
 
-Proposed checks, untested locally:
+Proposed checks; only the substituted-input check was exercised locally:
 
 - Name the plausible failure and the assertion or observation that would expose it; check important boundaries and failures.
 - Where consequential and practical, show that a known broken case fails before relying on a regression check.
+- When a change replaces a constant with a value read from an input, check whether the current input equals the old constant within the assertion's tolerance. If it does, add a substituted-input case, assert in its precondition that the code under test actually read the substituted value, and revert the change once to see that case fail.
 - Review failures after restructuring: distinguish broken behavior, changed setup and unnecessary implementation coupling. Record executed checks and remaining gaps.
 
 ## Evidence
@@ -8197,6 +8208,7 @@ Source observations, checked 2026-11-07; linked English originals accessible:
 
 - [Andrew Trenk, Google Testing Blog](https://testing.googleblog.com/2013/08/testing-on-toilet-test-behavior-not.html), 2013-08-05, calculator example and concluding paragraphs: recommends public behavior, allowing meaningful internal checks and setup changes.
 - [Martin Fowler, Refactoring](https://refactoring.com/), undated introduction: defines restructuring through behavior-preserving steps. Original author's guidance, not an empirical guarantee.
+- Local controlled demonstration, 2026-12-01, one engine automation suite (project details stay in the originating project): a layout derived its piece length from a mesh whose size differed from the old constant by about 0.001 percent. With the behavior assertions alone, restoring the constant left every case green. A case that swapped in a mesh with a clearly different length failed against the reverted graph and passed against the changed one; the other cases passed in both. One environment and one mechanism; no broader coverage was measured.
 - [Fowler, Test Pyramid](https://martinfowler.com/bliki/TestPyramid.html), 2012-05-01, main text and footnote 2: motivates focused tests through cost and brittleness, with exceptions for inexpensive reliable broad tests. No local suite was evaluated.
 
 ===== knowledge/code/K-CODE-CONCURRENCY-LIFETIMES.md =====

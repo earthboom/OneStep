@@ -77,17 +77,18 @@ def checks(levels):
 
 
 def followup_checks(levels):
-    defaults = {"music": 4}
+    defaults = DEFAULTS.copy()
     events = [("set", "A", "music", None), ("base", "music", 9), ("read", "A", "music"),
               ("read", "B", "music"), ("reset", "A", "music"), ("read", "A", "music"),
-              ("base", "new", 0), ("read", "B", "new")]
+              ("read", "B", "voice"), ("base", "new", 0), ("read", "B", "new"),
+              ("read", "B", "music")]
     original = list(events)
     result = checks(levels)
     try:
-        result["changed_fallback"] = levels(defaults, events) == [0, 9, 9, 0]
+        result["changed_fallback"] = levels(defaults, events) == [0, 9, 9, 0, 0, 9]
     except Exception as error:
         result["changed_fallback"] = type(error).__name__
-    result["inputs_preserved"] = defaults == {"music": 4} and events == original
+    result["inputs_preserved"] = defaults == DEFAULTS and events == original
     try:
         result["fresh_fallback"] = levels(defaults, [("read", "A", "new")]) == [7]
     except Exception as error:

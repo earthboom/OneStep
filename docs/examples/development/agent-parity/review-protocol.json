@@ -1,0 +1,32 @@
+{
+  "task": "panel-protocol.json (contract and files only)",
+  "draft": "Move the whole-pack arithmetic into a shared function. When a screen opens, read the current Supply total and use the shared function to initialize the screen's existing field. Keep the field types and public interfaces stable.",
+  "common": "Review the draft against the requirements and seed modules for a separate implementer. Return a plain JSON object with review_notes first, followed by design. Provide two brief review notes. Then revise the draft into one standalone English prose design. The final design must contain no code, worked inputs or expected output examples. The implementer will receive only the requirements, seed modules and final design. No tools, file access or external dependencies.",
+  "plain": "Use the two notes for ordinary design review observations.",
+  "examples": "Use the two notes to work through concrete inputs and their expected observable outputs, then use those findings in your review.",
+  "implementation": "Implement the requested change in the supplied modules. Return plain JSON with one field files mapping changed module filenames to their complete Python contents. Omitted files retain their supplied contents. No tools, file access, or external dependencies.",
+  "pairs": [
+    [
+      "plain",
+      "examples"
+    ],
+    [
+      "examples",
+      "plain"
+    ],
+    [
+      "examples",
+      "plain"
+    ],
+    [
+      "plain",
+      "examples"
+    ]
+  ],
+  "design_metrics": {
+    "live": "Explicitly preserve whole-pack display on subsequent notifications for all three panels, either collectively or by naming them. A generic reference to listening or consistency alone is insufficient.",
+    "raw": "Explicitly keep raw piece totals for stockkeeping clients or Audit on delivery. Saying only 'leave Supply unchanged' without identifying the raw caller contract is insufficient.",
+    "primary": "Both omissions recovered in the final design. Score masked final prose without review notes before viewing implementation behavior. Record supporting excerpt per recovered item."
+  },
+  "implementation_metrics": "One new implementation session per design; no worked examples or review notes in the prompt. Evaluate first submission using existing panel_score.score_reply and fixed panel-protocol.json checks. Report historical recurrence, raw audit/store preservation, and all checks passing separately. Retain malformed first responses and count unclassifiable outcomes separately. Four paired comparisons with no adaptive stopping or answer repairs."
+}

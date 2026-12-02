@@ -1,0 +1,54 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "pairs": 2,
+  "attempts": 3,
+  "seconds_per_attempt": 360,
+  "reported_arms": {"default": "Minimal solution request with optional reads, notes and self-test. Replaced the preliminary structured control before inspecting any hidden grade. It ran later than the OneStep condition.", "onestep": "Pinned official agent and Scout entry, applicable operation/specialist manuals, selected references and access to both synthetic stores. The treatment ran via a file/read and Python-check broker."},
+  "execution": "After two native workspace preflights were blocked before reading a task, both arms switched to identical mediated passes: request documents and frame the task, propose code and a runnable probe, then review actual local public/probe output and submit. Each pass is an ephemeral session with a 120-second wall deadline. A first submission is the final candidate before any hidden feedback. Actual billed-context and generated-token use may differ; neither is a matched realized cost. Candidate snapshots, not the model's assessment, determine acceptance.",
+  "first_order": {
+    "rota": [
+      "basic",
+      "onestep"
+    ],
+    "layers": [
+      "onestep",
+      "basic"
+    ],
+    "signal": [
+      "basic",
+      "onestep"
+    ]
+  },
+  "criteria": "Count a first submission as defective if any fixed feature or legacy caller group fails. Report legacy-clean submissions and passed legacy groups separately. A first pass needs 0 corrections; stop at first full pass, otherwise at 2 corrections. Report unresolved or infrastructure-censored trials separately. Identical hidden group names only as feedback, no solutions. Measure time and token usage separately from allocated budget. Seed public tests and synthetic stores identical in both arms; only OneStep receives official procedure. No real knowledge/records. Each first submission and revision is one isolated Codex invocation, repairs start with the last submitted modules.",
+  "cases": {
+    "rota": {
+      "contract": "Implement rota.paint(rows). Each (label,start,stop) reserves minutes on a repeating 24-hour dial, including start and excluding stop; equal endpoints are empty. Labels are strings including ''. The first row to cover a minute owns it. Return sorted (start,stop,label) runs with exclusive stop in 1..1440. Omit unreserved minutes, merge adjacent equal labels across rows, and split at midnight. Preserve existing callers and arguments. Inputs are valid minute integers 0..1439.",
+      "files": {
+        "dial.py": "def span(start, end):\n    \"\"\"Minute marks on an inspection walk through both named marks.\"\"\"\n    return [(start + offset) % 1440 for offset in range((end - start) % 1440 + 1)]\n",
+        "rota.py": "from dial import span\n\ndef paint(rows):\n    raise NotImplementedError\n",
+        "inspection.py": "from dial import span\n\ndef visit(start, stop):\n    return tuple(span(start, stop))\n"
+      },
+      "kb": "Inspection records take a mark at departure and another on reaching the final mark. Overnight visits keep walking order.",
+      "incident": "A rendering change once omitted the last inspected mark. A same-mark walk still records a sample."
+    },
+    "layers": {
+      "contract": "Add layer.patch(layer, edits) and layer.undo(layer, token), modifying the supplied dict in place. Edits in order are ('set', key, value) or ('remove', key). Missing removals are valid. Return an opaque token from patch. undo restores the pre-patch presence and value of each touched key only if that key's current presence and value still equal its end-of-patch state. Other keys and diverged keys stay as they are. Compare values by equality. Values are immutable strings, integers or None. Do not change existing callers or edits. Distinct tokens may overlap; undo is evaluated against the state at the time it is called.",
+      "files": {
+        "layer.py": "def overlay(base, overrides):\n    \"\"\"Legacy renderer: None in overrides means inherit.\"\"\"\n    return {**base, **{k: v for k, v in overrides.items() if v is not None}}\n",
+        "theme.py": "from layer import overlay\n\ndef preview(base, custom):\n    return overlay(base, custom)\n"
+      },
+      "kb": "The preview API predates editable layers. Previews are fresh dictionaries and never modify their inputs.",
+      "incident": "An importer once confused an explicit empty field with an absent field. Compare membership when rolling back."
+    },
+    "signal": {
+      "contract": "Extend Bus with subscribe(callback, *, once=False) returning a no-argument cancellation function. A publish uses its own snapshot of registration order. Additions wait until a later publish; a nested publish is a later publish. Skip registrations cancelled before their turn, and remove a once registration before invoking it, even when the callback raises. Registrations of the same callback are independent. Exceptions propagate and prevent further callbacks in that publish; persistent registrations survive. Cancellation is idempotent. Keep the existing add, remove, publish APIs and behavior for legacy callers. There is one shared registration order across both APIs.",
+      "files": {
+        "signal_bus.py": "class Bus:\n    def __init__(self):\n        self._callbacks = []\n\n    def add(self, callback):\n        self._callbacks.append(callback)\n\n    def remove(self, callback):\n        self._callbacks.remove(callback)\n\n    def publish(self, value):\n        for callback in list(self._callbacks):\n            callback(value)\n",
+        "recorder.py": "def capture(bus, values, sink):\n    def record(value):\n        sink.append(value)\n    bus.add(record)\n    try:\n        for value in values:\n            bus.publish(value)\n    finally:\n        bus.remove(record)\n"
+      },
+      "kb": "The recorder relies on duplicate registration and list.remove matching the first equal callback. Its helper must still detach when delivery raises.",
+      "incident": "Before cancellable subscriptions existed, an old-style callback could remove another old-style callback in a publish; the current snapshot still invoked it once. Later publishes reflected removal. Cancellation via the new handle is immediate."
+    }
+  }
+}

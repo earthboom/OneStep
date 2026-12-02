@@ -21,6 +21,8 @@ When deciding how game data evolves, what a world loads or retains, how a render
 
 For a shared rule, public contract, or dependency that could silently break a supported path, point implementation to the caller’s expected result and the existing public-path test that asserts it. If that assertion would catch the plausible fault and allow equivalent implementations, the handoff is complete. Only when either verdict is unclear, name the unresolved behavior and the smallest comparison that would settle it. A clear local edit proceeds directly.
 
+When changing a public method or shared conversion could alter an existing caller's result, name one affected caller in the handoff. Use its call site or contract to show what it passes (including units when relevant) and the result it must still observe. For example, a delivery of 25 pieces displays 2 complete packs, while a direct call to `Ticket.write(25)` already supplies a display count and must still show `"25"`.
+
 ## Resolve the design
 
 When the scope or implementation sequence is unsettled, use [scope, design depth and delivery units](references/scope-and-delivery.md). Return the observable outcome, the decision that warrants design and its cost if wrong, and why one coherent change or checked stages fit this particular request. Reuse Scout's brief and update its provisional scale after examining the contracts.

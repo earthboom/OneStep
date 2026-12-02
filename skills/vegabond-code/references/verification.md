@@ -8,6 +8,8 @@ Before implementation, map the acceptance conditions and preserved contracts to 
 
 Use the project's existing verification commands and harness first. Confirm that the command actually discovers the intended tests and reaches the changed behavior; an exit-zero run with no relevant assertions is not proof. Retain the command, target/configuration, code revision or relevant diff, and observed results in existing task evidence. When a missing repeatable path would otherwise leave required behavior unchecked, add the smallest reusable check within scope and demonstrate it end to end.
 
+If a later plan change introduces a tool action with a failure condition the initial lookup did not cover, search the project's problem records for that action and condition before its first use. Reuse a relevant earlier lookup and refresh any observation that could have changed. For a command-line Unreal Editor build on a shared engine, check for editors using that engine executable across checkouts before starting the build. Keep the process query and its result with the build evidence. A denied query leaves the pre-build check unverified.
+
 ### Gameplay regression checks
 
 Before editing shared gameplay code, changing a shared rule, or adding a stage, reuse or record the [gameplay regression scope](../../vegabond-code-design/references/gameplay-framework.md#set-gameplay-regression-scope) in the existing brief. For each selected path, establish the starting state, input, expected player-visible result and relevant authoritative state, and required engine, build, or network role. Base expectations on the existing contract or an accepted baseline. Mark intended changes to that behavior explicitly.
@@ -58,3 +60,5 @@ At phase boundaries and before a handoff or context reset, update the existing b
 ## Retain useful safeguards
 
 For repeated consequential mistakes, use the existing knowledge/record flow to identify the pattern, then prefer a scoped structural fix, type constraint, lint/CI check, or behavior test over another prose warning. Reuse the project's enforcement path and demonstrate detection of the actual mistake or a controlled equivalent. Report what is automatically enforced versus merely documented, and any remaining limits. Do not claim a rule is enforced just because it appears in this skill, or impose new infrastructure on every small task.
+
+When auditing a recurring omission, count the tasks where the trigger applied. Of those, count tasks with a recorded check and result at the required time. Identify blocked checks and incomplete traces separately. Track confirmed defects discovered after a passing check alongside this rate. This lets the reviewer distinguish a missed check from a check that ran and missed the defect.

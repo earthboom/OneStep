@@ -1,0 +1,4 @@
+{
+  "skills/vegabond-code-design/SKILL.md": "When changing a public method or shared conversion could alter an existing caller's result, name one affected caller in the handoff. Use its call site or contract to show what it passes (including units when relevant) and the result it must still observe. For example, a delivery of 25 pieces displays 2 complete packs, while a direct call to `Ticket.write(25)` already supplies a display count and must still show `\"25\"`.",
+  "skills/vegabond-code/SKILL.md": "If the handoff identifies an existing caller at risk from a public method or shared conversion change, verify the result through that caller as well as through the changed path. Reuse a test that covers both. If it covers only the changed path, run a focused check using the existing caller's input and expected result."
+}
