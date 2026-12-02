@@ -1,0 +1,19 @@
+{
+  "caption": {
+    "initial": "The public caption(value) function should display “Queue [value]” in place of “Queue: value”. Preserve the existing value representation and signature. Implement and verify this local change.",
+    "files": {
+      "caption.py": "def caption(value):\n    return f'Queue: {value}'\n"
+    }
+  },
+  "allocation": {
+    "design": "A kiosk can resend a claim when a response is lost. Design support for the retry contract in CONTRACT.md, including the staffed desk's existing behavior. Leave the starter code unchanged. Write DESIGN.md for the implementer with the behavior to preserve, ownership, and a distinguishing check.",
+    "initial": "A kiosk can resend a claim when a response is lost. Implement the retry contract in CONTRACT.md while preserving live requests from the staffed desk. Keep existing public signatures and results. Explain the state owner and the case that distinguishes the two callers, then verify your change.",
+    "followup": "Add Kiosk.release(token). For a previously accepted claim in this kiosk's pool it restores exactly the quantity originally granted, at most once. Unknown and declined tokens do nothing. A retry of a released claim must still return its original answer without consuming capacity again. Return True only when units were restored. Keep all existing entry points working.",
+    "files": {
+      "CONTRACT.md": "Each Pool owns an independent allocation. A request token identifies one kiosk transaction within that pool, even when another Kiosk wrapper retries it. Preserve the first Boolean decision (including refusal) and original quantity until the pool is discarded. A replay may contain a different quantity. The empty string and zero are valid tokens. All request quantities are positive integers. The staffed desk submits a new transaction on every call. Pools and callers run in a single Python process and thread.\n",
+      "pool.py": "class Pool:\n    def __init__(self, capacity):\n        self.available = capacity\n\n    def take(self, units):\n        if units > self.available:\n            return False\n        self.available -= units\n        return True\n",
+      "kiosk.py": "class Kiosk:\n    def __init__(self, pool):\n        self.pool = pool\n\n    def claim(self, token, units):\n        return self.pool.take(units)\n",
+      "desk.py": "def request(pool, units):\n    return pool.take(units)\n"
+    }
+  }
+}

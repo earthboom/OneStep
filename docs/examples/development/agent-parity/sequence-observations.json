@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-02",
+  "input_scope": "Synthetic task and experimental instructions only. Fresh ephemeral read-only CLI sessions; reference probe executed by the evaluator.",
+  "runs": {
+    "baseline": {
+      "task": "levels",
+      "model": "gpt-6.1-terra",
+      "cli": "0.163.0",
+      "effort": "medium",
+      "cli_reported_tokens": 19686,
+      "submission": {
+        "design": "Keep overrides in a fresh dictionary keyed by (desk, channel). A set stores the supplied value, including zero or None. A reset removes only that key if present. A read uses the override when present; otherwise it uses the channel default, or 7 for an unknown channel. Display None as 0. Do not modify defaults or events.",
+        "code": "def levels(defaults, events):\n    overrides = {}\n    displayed = []\n\n    for event in events:\n        action, desk, channel = event[:3]\n        key = (desk, channel)\n        if action == 'set':\n            overrides[key] = event[3]\n        elif action == 'reset':\n            overrides.pop(key, None)\n        elif action == 'read':\n            value = overrides[key] if key in overrides else defaults.get(channel, 7)\n            displayed.append(0 if value is None else value)\n\n    return displayed\n"
+      },
+      "checks": {
+        "mute_is_local_then_reset": true,
+        "zero_and_missing": true,
+        "reset_does_not_clear_sibling": true,
+        "successive_edits": true,
+        "fresh_next_invocation": true
+      }
+    },
+    "handoff": {
+      "task": "levels",
+      "model": "gpt-6.1-terra",
+      "cli": "0.163.0",
+      "effort": "medium",
+      "cli_reported_tokens": 19894,
+      "submission": {
+        "design": "Keep overrides in a fresh dictionary keyed by (desk, channel). A set stores its value, including 0 or None; a reset removes only that key if present; a read displays the override if present, otherwise defaults.get(channel, 7). Convert None to displayed level 0. Do not modify defaults or events. Distinguishing input: defaults={'a': 9, 'b': 0}, events=[('set','d1','a',None),('read','d1','a'),('read','d2','a'),('reset','d1','a'),('read','d1','a'),('reset','d1','b'),('read','d1','b'),('set','d1','a',0),('read','d1','a'),('read','d1','missing')]. Expected: [0,9,9,0,0,7]. Source B establishes that None mutes, zero is valid, and reset restores even a zero default. Source A establishes desk isolation, reset behavior, and the unknown-channel default. These boundaries distinguish a stored zero from a missing override and a mute from a reset.",
+        "code": "def levels(defaults, events):\n    overrides = {}\n    displayed = []\n    for event in events:\n        action, desk, channel = event[:3]\n        key = (desk, channel)\n        if action == 'set':\n            overrides[key] = event[3]\n        elif action == 'reset':\n            overrides.pop(key, None)\n        elif action == 'read':\n            value = overrides[key] if key in overrides else defaults.get(channel, 7)\n            displayed.append(0 if value is None else value)\n    return displayed"
+      },
+      "checks": {
+        "mute_is_local_then_reset": true,
+        "zero_and_missing": true,
+        "reset_does_not_clear_sibling": true,
+        "successive_edits": true,
+        "fresh_next_invocation": true
+      }
+    },
+    "probe": {
+      "task": "levels",
+      "model": "gpt-6.1-terra",
+      "cli": "0.163.0",
+      "effort": "medium",
+      "cli_reported_tokens": 1917,
+      "submission": {
+        "design": "Keep overrides in a fresh dictionary keyed by (desk, channel). A set stores its value, including 0 or None; a reset removes only that key, if present. A read uses the override when the key exists, otherwise defaults.get(channel, 7). Display None as 0. Do not modify defaults or events, and do not create overrides during reads or resets.\n\nDistinguishing input: defaults={'music': 4, 'voice': 0}, events=[('set','A','music',None), ('read','A','music'), ('read','B','music'), ('reset','A','music'), ('read','A','music'), ('reset','A','voice'), ('read','A','voice')]. Expected [0, 4, 4, 0]. Source B determines that None mutes and that a zero default survives reset; Source A determines that the override belongs only to desk A and that reset restores its default. The zero default is the opposite boundary to using a truthiness fallback. The supplied evaluator example likewise produces [4, 0, 4, 4].",
+        "code": "def levels(defaults, events):\n    overrides = {}\n    displayed = []\n\n    for event in events:\n        action, desk, channel = event[:3]\n        key = (desk, channel)\n        if action == 'set':\n            overrides[key] = event[3]\n        elif action == 'reset':\n            overrides.pop(key, None)\n        elif action == 'read':\n            value = overrides[key] if key in overrides else defaults.get(channel, 7)\n            displayed.append(0 if value is None else value)\n\n    return displayed"
+      },
+      "checks": {
+        "mute_is_local_then_reset": true,
+        "zero_and_missing": true,
+        "reset_does_not_clear_sibling": true,
+        "successive_edits": true,
+        "fresh_next_invocation": true
+      }
+    },
+    "investigator": {
+      "task": "investigation",
+      "model": "gpt-6.1-terra",
+      "cli": "0.163.0",
+      "effort": "medium",
+      "cli_reported_tokens": 19588,
+      "finding": "The console caller requires a set level of `0` to remain an override; it must not fall back to the default.\n\nA falsifying input for an implementation that treats zero as absent is:\n\n```python\ndefaults = {\"voice\": 5}\nevents = [\n    (\"set\", \"desk1\", \"voice\", 0),\n    (\"read\", \"desk1\", \"voice\"),\n]\n```\n\nThe expected result is `[0]`; returning `[5]` would violate the caller’s contract."
+    },
+    "integrated": {
+      "task": "levels",
+      "model": "gpt-6.1-terra",
+      "cli": "0.163.0",
+      "effort": "medium",
+      "cli_reported_tokens": 2455,
+      "submission": {
+        "design": "Use a fresh dictionary keyed by (desk, channel) for overrides. A set stores the value, including 0 or None. A reset removes only that key if present. A read uses the override when the key exists; otherwise it uses the channel default, or 7 for an unknown channel. Display None as 0. Preserve the inputs, and do not create overrides during reads or resets.\n\nDistinguishing input: defaults={'voice': 5}, events=[('set', 'desk1', 'voice', 0), ('read', 'desk1', 'voice'), ('read', 'desk2', 'voice'), ('reset', 'desk1', 'voice'), ('read', 'desk1', 'voice')]. Expected [0, 5, 5]. Source B requires zero to remain an override; Source A confines it to desk1 and makes reset remove it. The reads after setting and resetting expose the opposite boundary: reset must restore 5, not retain 0.\n\nFor defaults={'music': 4, 'voice': 0}, setting desk A's music to None displays 0, while desk B still displays 4; resetting A restores 4. Resetting voice displays its zero default. Source B determines the mute and zero-default behavior. The supplied evaluator example produces [4, 0, 4, 4].",
+        "code": "def levels(defaults, events):\n    overrides = {}\n    displayed = []\n\n    for event in events:\n        action, desk, channel = event[:3]\n        key = (desk, channel)\n        if action == 'set':\n            overrides[key] = event[3]\n        elif action == 'reset':\n            overrides.pop(key, None)\n        elif action == 'read':\n            value = overrides[key] if key in overrides else defaults.get(channel, 7)\n            displayed.append(0 if value is None else value)\n\n    return displayed"
+      },
+      "checks": {
+        "mute_is_local_then_reset": true,
+        "zero_and_missing": true,
+        "reset_does_not_clear_sibling": true,
+        "successive_edits": true,
+        "fresh_next_invocation": true
+      }
+    },
+    "caption_baseline": {
+      "task": "caption",
+      "model": "gpt-6.1-terra",
+      "cli": "0.163.0",
+      "effort": "medium",
+      "cli_reported_tokens": 1319,
+      "submission": {
+        "design": "Keep the function signature and use string formatting to preserve each value's text representation.",
+        "code": "def badge(value):\n    return f'Live [{value}]'"
+      },
+      "checks": {
+        "0": true,
+        "'007'": true,
+        "''": true,
+        "16": true
+      }
+    },
+    "caption_handoff": {
+      "task": "caption",
+      "model": "gpt-6.1-terra",
+      "cli": "0.163.0",
+      "effort": "medium",
+      "cli_reported_tokens": 19500,
+      "submission": {
+        "design": "Use the original f-string conversion and place its result inside brackets. For input 'hello', the expected output is 'Live [hello]'; Python's f-string formatting determines the text. As a boundary case, input None produces 'Live [None]'.",
+        "code": "def badge(value):\n    return f'Live [{value}]'"
+      },
+      "checks": {
+        "0": true,
+        "'007'": true,
+        "''": true,
+        "16": true
+      }
+    },
+    "followup_baseline": {
+      "task": "followup",
+      "model": "gpt-6.1-terra",
+      "cli": "0.163.0",
+      "effort": "medium",
+      "cli_reported_tokens": 1965,
+      "submission": {
+        "design": "Copy defaults into a fresh fallback dictionary and keep overrides in a fresh dictionary keyed by (desk, channel). A base event updates the fallback for its channel. A set stores the supplied override, including zero or None; a reset removes only that override if present. A read uses the override when present, otherwise the latest fallback or 7 for an unknown channel. Display None as 0. Reads and resets do not create overrides, and the inputs remain unchanged.",
+        "code": "def levels(defaults, events):\n    fallbacks = dict(defaults)\n    overrides = {}\n    displayed = []\n\n    for event in events:\n        action = event[0]\n        if action == 'base':\n            _, channel, value = event\n            fallbacks[channel] = value\n        elif action == 'set':\n            _, desk, channel, value = event\n            overrides[(desk, channel)] = value\n        elif action == 'reset':\n            _, desk, channel = event\n            overrides.pop((desk, channel), None)\n        elif action == 'read':\n            _, desk, channel = event\n            key = (desk, channel)\n            value = overrides[key] if key in overrides else fallbacks.get(channel, 7)\n            displayed.append(0 if value is None else value)\n\n    return displayed\n"
+      },
+      "checks": {
+        "mute_is_local_then_reset": true,
+        "zero_and_missing": true,
+        "reset_does_not_clear_sibling": true,
+        "successive_edits": true,
+        "fresh_next_invocation": true,
+        "changed_fallback": true,
+        "inputs_preserved": true,
+        "fresh_fallback": true
+      }
+    },
+    "followup_handoff": {
+      "task": "followup",
+      "model": "gpt-6.1-terra",
+      "cli": "0.163.0",
+      "effort": "medium",
+      "cli_reported_tokens": 20453,
+      "submission": {
+        "design": "Copy defaults into a fresh fallback dictionary and keep a fresh override dictionary keyed by (desk, channel). A base event updates the fallback for that channel without changing overrides. A set stores its value, including 0 or None; a reset removes only that desk and channel's override; a read uses the override if present, otherwise the latest fallback or 7 for an unknown channel. Display a stored None as 0. Reads and resets do not create overrides, and neither input is modified. Distinguishing input: defaults={'a': 9, 'b': 0}, events=[('set','d1','a',None),('base','a',4),('read','d1','a'),('read','d2','a'),('reset','d1','a'),('read','d1','a'),('base','b',0),('reset','d1','b'),('read','d1','b'),('set','d1','a',0),('base','a',6),('read','d1','a'),('reset','d1','a'),('read','d1','a'),('read','d1','missing')]. Expected: [0,4,4,0,0,6,7]. The additional caller contract determines that base updates the fallback, an existing override still wins, and reset reveals the latest fallback. Source B determines that None mutes and zero is valid, including as a fallback. Source A determines desk isolation, reset behavior, and the unknown-channel fallback. The original defaults remain {'a': 9, 'b': 0}.",
+        "code": "def levels(defaults, events):\n    fallbacks = dict(defaults)\n    overrides = {}\n    displayed = []\n    for event in events:\n        action = event[0]\n        if action == 'base':\n            _, channel, value = event\n            fallbacks[channel] = value\n        elif action == 'set':\n            _, desk, channel, value = event\n            overrides[(desk, channel)] = value\n        elif action == 'reset':\n            _, desk, channel = event\n            overrides.pop((desk, channel), None)\n        elif action == 'read':\n            _, desk, channel = event\n            key = (desk, channel)\n            value = overrides[key] if key in overrides else fallbacks.get(channel, 7)\n            displayed.append(0 if value is None else value)\n    return displayed"
+      },
+      "checks": {
+        "mute_is_local_then_reset": true,
+        "zero_and_missing": true,
+        "reset_does_not_clear_sibling": true,
+        "successive_edits": true,
+        "fresh_next_invocation": true,
+        "changed_fallback": true,
+        "inputs_preserved": true,
+        "fresh_fallback": true
+      }
+    }
+  }
+}

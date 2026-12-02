@@ -24,6 +24,8 @@ Before editing, select a representative path through the normal controls and rec
 - **Outcome alignment.** Exercise the applicable hit, guard, and miss cases. Check that contact cues play at the resolved result and at the relevant location or direction. Include rapid repeats or network correction when they can produce stale or duplicate feedback. For a presentation-only change, confirm that the relevant hit timing, damage, stagger, aim, or action windows are preserved.
 - **Responsiveness and readability.** Play the same sequence with representative input and output devices. When settings or device support affect the cues, compare the default with representative supported configurations where feedback is reduced, disabled, or unavailable. Confirm that follow-up input is handled at the intended time, including during and after hitstop where applicable. Check that the cues identify the outcome and leave the next threat or action readable under representative overlap. When timing is changed or at risk, compare the relevant input-to-response, outcome-to-cue, or recovery interval under comparable conditions. Record the observed play and settings, including limits of any automated cue or timing check.
 
+For a change whose result depends on earlier calls, replay the shortest relevant sequence from a known starting state. Check the externally visible invariant at the transition where it could break as well as the final result. Preserve the failing sequence; for generated tests also record the seed and revision. If the check itself is new or disputed, try a plausible faulty implementation and a behaviorally equivalent alternative.
+
 ## Verify
 
 Retain these four stages where applicable:

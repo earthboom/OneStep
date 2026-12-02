@@ -80,6 +80,8 @@ Also reopen the premise and the observation method if two corrections under the 
 
 In the existing brief, name the outcome to preserve, the assumption in doubt and an observation that would distinguish the current approach from a structurally different alternative. The specialist checks the smallest representative case within scope, including an exception that could reverse the choice. When the goal concerns a reader's or user's overall judgment, elicit that judgment in their own words before prompting them about individual details. Score the overall judgment separately from recall or understanding of a detail. Use the existing design or final review to decide whether to adopt, narrow or drop the alternative, or report which evidence is still missing. Stop exploring once further evidence would leave the decision unchanged. A single agent can compare alternatives; use independent reviewers only when authorized and their different observations could affect the decision.
 
+For a coding investigation, first ask whether one caller inspection or one execution of a reference behavior settles the decision. When independent evidence remains in different sources and could change a costly choice, an authorized investigator can examine the outstanding source without seeing the preferred solution. Verify the returned observation and record the decision it changed; stop if the direct observation already settles it.
+
 ## Connect steps to skills and checks
 
 For each planned step, identify the needed capability, an available skill or direct tool, and the expected result with its check. For single work, keep the mapping inline; for staged work, use a short list or this table:

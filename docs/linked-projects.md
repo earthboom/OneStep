@@ -52,3 +52,5 @@ For shared and personal links, if the project's `GEMINI.md` links directly to it
 **To update all connected projects**, run `git -C OneStep pull --ff-only` from the parent folder. Start a fresh task/session to read the new files. The linker uses the checkout as it exists on disk, including local edits. Other PCs receive commits published to their Git remote.
 
 **Web chats** need a source they can access. In ChatGPT with GitHub access, authorize this repository and instruct the project to read `agents/vegabond-agent.md` and `skills/vegabond-scout/SKILL.md` from it. Alternatively, upload `portable/OneStep-Web.txt` to a ChatGPT project or Gemini Gem and replace it when you update. [Web setup](../portable/README.md) · [ChatGPT GitHub access](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt)
+
+To check whether Claude Code and Codex produce changes that satisfy the same caller contracts, use the [development quality comparison](examples/development/agent-parity/README.md). It includes a local edit, an ownership decision and a follow-up on the submitted code.

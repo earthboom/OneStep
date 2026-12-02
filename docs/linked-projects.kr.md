@@ -54,3 +54,5 @@ OneStep 체크아웃에서 `python link_project.py --register`를 실행하면 G
 **Gemini CLI에서 기존 공유 연결 사용하기.** PC에 등록된 OneStep 체크아웃의 링커를 갱신한 뒤 새 Gemini 세션을 열면 된다. 시작 훅은 프로젝트의 `GEMINI.md`에 있는 OneStep 블록을 확인하고 `.onestep/checkout.local.json`이 가리키는 체크아웃에서 에이전트와 Scout 지침을 읽는다. 경로 파일이 없으면 프로젝트 옆의 `../OneStep`을 사용한다. Git이 없는 프로젝트에서도 팀의 Gemini 지침과 함께 로드되며, 프로젝트를 다시 연결할 필요가 없다. 하위 폴더에서 시작하면 상위 폴더를 탐색하되 가장 가까운 Git 루트에서 멈춘다. 같은 프로젝트 루트에 개인 연결 표식도 있으면 개인 연결을 우선한다.
 
 공유 연결과 개인 연결 모두 프로젝트의 `GEMINI.md`가 루트의 `AGENTS.md`를 `[팀 지침](AGENTS.md)` 또는 `[팀 지침](./AGENTS.md)`처럼 직접 링크하면 시작 훅이 첫 모델 요청에 `AGENTS.md` 본문 전체를 포함한다. 그 안에서 참조하는 다른 문서는 작업에 필요할 때 읽는다.
+
+Claude Code와 Codex가 같은 호출자의 요구를 충족하는 변경을 내는지 평가하려면 [개발 품질 비교 절차](examples/development/agent-parity/README.kr.md)를 참고한다. 국소 수정, 상태 소유권을 결정하는 과제, 첫 제출에 이어지는 후속 변경을 제공한다.
