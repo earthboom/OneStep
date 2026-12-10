@@ -62,6 +62,15 @@ def distribution_errors(source, zip_path, web):
 
 
 class DistributionTests(unittest.TestCase):
+    def test_agent_entry_matches_canonical_guidance_in_both_formats(self):
+        name = "agents/vegabond-agent.md"
+        expected = (HERE.parent / name).read_text(encoding="utf-8").rstrip("\n") + "\n"
+        with ZipFile(HERE / "OneStep-Project.zip") as archive:
+            packaged = archive.read("onestep-strategy/" + name).decode("utf-8").replace("\r\n", "\n")
+        self.assertTrue(packaged.startswith(expected), "ZIP has stale or missing shared agent guidance")
+        sections = dict(web_sections((HERE / "OneStep-Web.txt").read_text(encoding="utf-8")))
+        self.assertTrue(sections.get(name, "").startswith(expected), "Web has stale or missing shared agent guidance")
+
     def test_each_format_matches_canonical_skills(self):
         web = (HERE / "OneStep-Web.txt").read_text(encoding="utf-8")
         errors = distribution_errors(HERE.parent, HERE / "OneStep-Project.zip", web)

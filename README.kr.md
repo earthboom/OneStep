@@ -48,7 +48,7 @@ flowchart TD
 | --- | --- | --- |
 | 진입 | [vegabond-scout](skills/vegabond-scout/SKILL.kr.md) | 요청 파악, 작업 방식·규모 선택, 수행 능력·검사 연결, 조정. |
 | 작업 방식 | [create](skills/vegabond-create/SKILL.kr.md), [revise](skills/vegabond-revise/SKILL.kr.md), [research](skills/vegabond-research/SKILL.kr.md) | 새 결과 생성, 기존 결과 개선, 질문 조사. |
-| 전문 수행 | [code](skills/vegabond-code/SKILL.kr.md), [fiction](skills/vegabond-fiction/SKILL.kr.md), [document](skills/vegabond-document/SKILL.kr.md), [presentation](skills/vegabond-presentation/SKILL.kr.md), [image](skills/vegabond-image/SKILL.kr.md), [사운드](skills/vegabond-sound/SKILL.kr.md), [planning](skills/vegabond-planning/SKILL.kr.md) | 실제 작업에 필요한 실행·검수·검증·수정 방법 제공. |
+| 전문 수행 | [code](skills/vegabond-code/SKILL.kr.md), [fiction](skills/vegabond-fiction/SKILL.kr.md), [document](skills/vegabond-document/SKILL.kr.md), [법률](skills/vegabond-legal/SKILL.md), [presentation](skills/vegabond-presentation/SKILL.kr.md), [image](skills/vegabond-image/SKILL.kr.md), [사운드](skills/vegabond-sound/SKILL.kr.md), [planning](skills/vegabond-planning/SKILL.kr.md) | 실제 작업에 필요한 실행·검수·검증·수정 방법 제공. |
 | 필요할 때의 설계 | [code-design](skills/vegabond-code-design/SKILL.kr.md), [fiction-design](skills/vegabond-fiction-design/SKILL.kr.md) | 적용 범위가 명확한 결정, 출처 근거, 확인 가능한 조건으로 중요한 선택 해결. |
 | 지식 | [vegabond-knowledge](skills/vegabond-knowledge/SKILL.kr.md) | 지식과 문제 기록의 검색·취합·선별 저장·관리. |
 | 선택적 프롬프트 개선 | [vegabond-refine-prompt](skills/vegabond-refine-prompt/SKILL.kr.md) | 명시적 요청에만 실제 공백에 비례해 프롬프트 수정. |
@@ -160,6 +160,8 @@ python -m unittest discover -s skills/vegabond-knowledge/tests -v
 
 ## Windows Desktop에서 Codex CLI 실행
 
-Desktop에서 별도 npm Codex 프로세스를 실행할 때는 앱 전용 런타임 선택자가 전달되지 않도록 [프로젝트 실행 도우미](tools/codex_cli.kr.md)를 사용한다. 샌드박스·승인 설정을 보존하고 준비된 프로젝트 Python/PyYAML 환경을 선택한다.
+Desktop에서 독립 npm Codex 프로세스를 실행할 때는 [프로젝트 실행 도구](tools/codex_cli.kr.md)로 앱 전용 런타임 선택값의 상속을 피한다. 샌드박스와 승인 설정은 보존한다. [새 CLI 워크플로 증거](skills/vegabond-knowledge/tests/workflow/cli-results.kr.md)는 자동 진입, 지식 적용, 단계별 확인을 다룬다.
 
-설정된 OneStep 프로젝트에서 시작하는 일반 Codex Desktop 새 대화는 프로젝트의 `AGENTS.md` 진입 지침을 직접 사용한다. 별도 실행 도우미는 중첩 CLI 실행 경계를 처리한다.
+[Python/PyYAML 후속 검증](skills/vegabond-knowledge/tests/workflow/helper-results.kr.md)은 새 설계·구현·리뷰 세션에서 두 저장소의 실제 도우미 조회 성공, 상세 읽기와 적용을 확인한다. 실행 도구는 준비된 프로젝트 런타임이 있으면 자동으로 선택한다.
+
+설정된 OneStep 프로젝트에서 Codex Desktop의 새 대화를 시작할 때는 별도 CLI 실행 도구가 필요하지 않다. [앱 직접 검증](skills/vegabond-knowledge/tests/workflow/app-results.kr.md)에서 새 설계·구현·리뷰 대화의 자동 진입, 실제 도우미 조회 성공, 적용과 검증을 확인했다. 실행 도구는 별도의 중첩 독립 CLI 실행 문제를 다룬다.

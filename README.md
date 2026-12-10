@@ -49,7 +49,7 @@ Prompt refinement is optional: use [vegabond-refine-prompt](skills/vegabond-refi
 | --- | --- | --- |
 | Entry | [vegabond-scout](skills/vegabond-scout/SKILL.md) | Frame the request, choose operation and scale, map capabilities/checks, and coordinate. |
 | Operations | [create](skills/vegabond-create/SKILL.md), [revise](skills/vegabond-revise/SKILL.md), [research](skills/vegabond-research/SKILL.md) | Produce a new result, improve an existing result, or investigate a question. |
-| Specialists | [code](skills/vegabond-code/SKILL.md), [fiction](skills/vegabond-fiction/SKILL.md), [document](skills/vegabond-document/SKILL.md), [presentation](skills/vegabond-presentation/SKILL.md), [image](skills/vegabond-image/SKILL.md), [sound](skills/vegabond-sound/SKILL.md), [planning](skills/vegabond-planning/SKILL.md) | Supply execution, review, verification, and correction methods for the actual work. |
+| Specialists | [code](skills/vegabond-code/SKILL.md), [fiction](skills/vegabond-fiction/SKILL.md), [document](skills/vegabond-document/SKILL.md), [legal](skills/vegabond-legal/SKILL.md), [presentation](skills/vegabond-presentation/SKILL.md), [image](skills/vegabond-image/SKILL.md), [sound](skills/vegabond-sound/SKILL.md), [planning](skills/vegabond-planning/SKILL.md) | Supply execution, review, verification, and correction methods for the actual work. |
 | Design when needed | [code-design](skills/vegabond-code-design/SKILL.md), [fiction-design](skills/vegabond-fiction-design/SKILL.md) | Resolve consequential choices with scoped decisions, source evidence, and checkable conditions. |
 | Knowledge | [vegabond-knowledge](skills/vegabond-knowledge/SKILL.md) | Retrieve, synthesize, selectively store, and maintain knowledge and problem records. |
 | Optional prompt refinement | [vegabond-refine-prompt](skills/vegabond-refine-prompt/SKILL.md) | Refine a prompt only on explicit request, proportionately to the actual gap. |
@@ -159,6 +159,8 @@ Creation and revision use **design when needed -> design review -> production ->
 
 ## Codex CLI from Desktop on Windows
 
-For a standalone npm Codex process launched from Desktop, use the [project launcher](tools/codex_cli.md) to avoid inheriting the app-only runtime selector. It preserves sandbox and approval settings and selects an existing prepared project Python/PyYAML runtime.
+For a standalone npm Codex process launched from Desktop, use the [project launcher](tools/codex_cli.md) to avoid inheriting the app-only runtime selector. It preserves sandbox and approval settings. [Fresh CLI workflow evidence](skills/vegabond-knowledge/tests/workflow/cli-results.md) covers automatic entry, knowledge application and stage-specific checks.
 
-Ordinary new Codex Desktop chats in the configured OneStep project use the project's `AGENTS.md` entry instructions directly. The standalone launcher addresses the separate nested CLI boundary.
+The [Python/PyYAML follow-up](skills/vegabond-knowledge/tests/workflow/helper-results.md) verifies successful helper queries for both stores, detail reads and application in fresh design, implementation and review sessions. The launcher automatically selects an existing prepared project runtime.
+
+Ordinary new Codex Desktop chats in the configured OneStep project do not require the standalone CLI launcher. [Direct app verification](skills/vegabond-knowledge/tests/workflow/app-results.md) confirms automatic entry, successful helper retrieval and applied checks in fresh design, implementation and review chats. The launcher addresses the separate nested standalone-CLI boundary.

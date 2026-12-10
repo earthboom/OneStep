@@ -97,6 +97,7 @@ Use these local specialists when their methods are needed:
 | [vegabond-code](../vegabond-code/SKILL.md) | Software implementation, defects, system design, refactoring, and code investigation. |
 | [vegabond-fiction](../vegabond-fiction/SKILL.md) | Fiction development, drafting, critique, and continuity. |
 | [vegabond-document](../vegabond-document/SKILL.md) | Job application writing and review, including résumés, career and experience statements, application forms, self-introductions, cover letters, and motivation. |
+| [vegabond-legal](../vegabond-legal/SKILL.md) | Questions and document reviews involving Republic of Korea law, including civil, labor, tax, property, criminal, traffic, administrative, and mixed matters. |
 | [vegabond-presentation](../vegabond-presentation/SKILL.md) | Slide narrative, deck production, and content or visual revision. |
 | [vegabond-image](../vegabond-image/SKILL.md) | Raster image generation, editing, and visual fidelity checks. |
 | [vegabond-sound](../vegabond-sound/SKILL.md) | Audio asset production, editing, and review for effects, BGM, spoken voice, and songs. |
@@ -129,3 +130,7 @@ When the work exposes material feedback about OneStep itself, follow the [feedba
 Use [vegabond-review](../vegabond-review/SKILL.md) for explicit review requests and the default [review checkpoints](../vegabond-review/SKILL.md#review-checkpoints) in creation or revision. Include review of a new or changed design before dependent production, and verification/review of the actual artifact before handoff. It owns the common procedure and loads only relevant criteria for code, code-design, document, fiction, fiction-design, image, planning, refine-prompt, or sound. Select by the requested judgment, including multiple dimensions when needed.
 
 Keep research as the operation for feedback-only work; leave the reviewed sources unchanged. When fixes are also requested, use revise with the review findings and recheck affected results. During create or revise, keep the active operation and integrate existing domain checks into the shared review pass. Reuse valid design reviews, knowledge lookups and final evidence; a small local change needs only affected checks, and a design-only request needs one design review before handoff. Reviewing a prompt or plan does not execute it. Checkpoints do not add routine user approval, mandatory subagents, or recursive review of the review report.
+
+## Route learning requests
+
+Use [vegabond-learn](../vegabond-learn/SKILL.md) when the user wants to understand or practice a topic. Keep the operation tied to the requested outcome. Use research when explaining existing facts or sources and create when producing new learning materials. Requests to do work for the user or to investigate teaching methods keep their ordinary routing.
