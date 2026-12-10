@@ -1,0 +1,4535 @@
+{
+  "reference": "2026-11-23-cold-index-measurements.json",
+  "runs": [
+    {
+      "round": 1,
+      "first_seconds": 0.5369196999818087,
+      "p50": 0.5302766499808058,
+      "p95": 1.5257862000144087,
+      "maximum": 2.0531273999949917,
+      "within_two_seconds": 49,
+      "rows": [
+        {
+          "name": "reverse A",
+          "query": "후진할 때 카메라가 캐릭터보다 앞으로 튀어나와요",
+          "seconds": 0.5369196999818087,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5722,
+          "helper_ms": 358.17,
+          "index_ms": 261.823,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse B",
+          "query": "뒤로 달리면 시점이 주인공을 앞질러요",
+          "seconds": 0.3126306000049226,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5706,
+          "helper_ms": 311.442,
+          "index_ms": 216.006,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse C",
+          "query": "뒷걸음치자 화면이 몸체 앞쪽으로 넘어간다",
+          "seconds": 0.3124375999905169,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5724,
+          "helper_ms": 311.229,
+          "index_ms": 209.268,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop A",
+          "query": "음악 정지를 두 번 누르면 다시 재생되는 시점이 밀려요",
+          "seconds": 0.3736975999781862,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-SCALE-00004"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4695,
+          "helper_ms": 372.597,
+          "index_ms": 230.297,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop B",
+          "query": "배경음 멈춤을 연달아 눌렀더니 다음 재생이 늦어진다",
+          "seconds": 0.4253193000331521,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-SCALE-00004"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4697,
+          "helper_ms": 424.397,
+          "index_ms": 273.09,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop C",
+          "query": "곡을 끄고 또 껐더니 재생을 다시 눌러도 한 박자 늦게 시작해",
+          "seconds": 0.3210401000105776,
+          "ids": [
+            "K-GAME-TECH-MUSIC",
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-RHYTHM"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5457,
+          "helper_ms": 319.033,
+          "index_ms": 232.899,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary A",
+          "query": "다른 파일이 내부 구현을 몰라도 쓰게 하려면",
+          "seconds": 0.303647099994123,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-PRINCIPLE-REUSE",
+            "K-FIC-REF-BREAKTHROUGH-CASES"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 6369,
+          "helper_ms": 302.51,
+          "index_ms": 262.325,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary B",
+          "query": "호출자가 저장 방식을 몰라도 되게 모듈 경계를 잡고 싶어",
+          "seconds": 0.3290428000036627,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-GAME-TECH-SAVE",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5850,
+          "helper_ms": 327.814,
+          "index_ms": 304.571,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary C",
+          "query": "자료 구조를 바꿔도 쓰는 쪽 코드를 안 고치게 설계하려면",
+          "seconds": 0.5571891000145115,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-CONCURRENCY-LIFETIMES",
+            "K-FIC-CRAFT-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9929,
+          "helper_ms": 555.785,
+          "index_ms": 510.663,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "technical identifier",
+          "query": "RenderDocPlugin을",
+          "seconds": 0.7304686999996193,
+          "ids": [
+            "K-CODE-UE-RENDERDOC-ATTACH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2119,
+          "helper_ms": 729.506,
+          "index_ms": 706.991,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "incident identifier",
+          "query": "R-CODE-UE-MUSIC-STOP은",
+          "seconds": 0.8682978000142612,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2194,
+          "helper_ms": 867.429,
+          "index_ms": 854.248,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "camera adjacent",
+          "query": "camera clipping against walls",
+          "seconds": 0.7845731999841519,
+          "ids": [
+            "K-SCALE-00000",
+            "K-SCALE-00024",
+            "K-SCALE-00048"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3192,
+          "helper_ms": 783.201,
+          "index_ms": 606.567,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "music adjacent",
+          "query": "music loudness calibration",
+          "seconds": 1.4209699000348337,
+          "ids": [
+            "K-SCALE-00004",
+            "K-SCALE-00028",
+            "K-SCALE-00052"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3155,
+          "helper_ms": 1415.981,
+          "index_ms": 968.983,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "absent identifier",
+          "query": "QuantumCobaltProbeUnindexed에서",
+          "seconds": 0.45364059996791184,
+          "ids": [],
+          "passed": true,
+          "same_order": true,
+          "bytes": 846,
+          "helper_ms": 452.809,
+          "index_ms": 445.689,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse transfer",
+          "query": "캐릭터가 뒤로 물러날 때 카메라가 몸을 추월합니다",
+          "seconds": 0.6773581999586895,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5712,
+          "helper_ms": 675.028,
+          "index_ms": 437.625,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop transfer",
+          "query": "오디오 중단을 거듭 요청하면 재시작 타이밍이 밀립니다",
+          "seconds": 0.7118229999905452,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-GAME-RHYTHM"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5448,
+          "helper_ms": 709.788,
+          "index_ms": 470.46,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary transfer",
+          "query": "내부 표현을 변경해도 사용하는 쪽은 수정 없이 동작하게 하고 싶습니다",
+          "seconds": 0.46459869999671355,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-FIC-CRAFT-REVISION",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 7353,
+          "helper_ms": 463.532,
+          "index_ms": 442.852,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse contrast",
+          "query": "후진 카메라가 벽에 가려져요",
+          "seconds": 0.5722884999704547,
+          "ids": [
+            "K-GAME-TECH-CAMERA",
+            "K-GAME-TECH-LEVEL",
+            "K-SCALE-00000",
+            "K-SCALE-00024",
+            "K-SCALE-00048"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5818,
+          "helper_ms": 570.922,
+          "index_ms": 487.448,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop contrast",
+          "query": "음악 재생을 두 번 누르면 곡이 처음으로 돌아가요",
+          "seconds": 0.6090331000159495,
+          "ids": [
+            "K-GAME-TECH-MUSIC",
+            "R-CODE-UE-MUSIC-STOP",
+            "K-SCALE-00004",
+            "K-SCALE-00028",
+            "K-SCALE-00052"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5816,
+          "helper_ms": 605.832,
+          "index_ms": 517.628,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary contrast",
+          "query": "호출자가 저장 방식을 명시적으로 골라야 해요",
+          "seconds": 0.7683367999852635,
+          "ids": [
+            "K-GAME-TECH-SAVE",
+            "K-CODE-PERFORMANCE-MEASUREMENT",
+            "R-CODE-UE-EVIDENCE-PROXY",
+            "K-GAME-TECH-GUIDE",
+            "K-CODE-GIT-ISOLATED-MERGE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 15452,
+          "helper_ms": 764.856,
+          "index_ms": 625.02,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "alpha-dark-color",
+          "query": "투명 이펙트 가장자리가 검정으로 보여요",
+          "seconds": 0.6061305000330321,
+          "ids": [
+            "K-GAME-TECH-BILLBOARD",
+            "K-GAME-TECH-BLEND",
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-PIXEL",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12878,
+          "helper_ms": 603.241,
+          "index_ms": 539.089,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "1: negative-object-pool",
+          "query": "객체 풀 메모리 할당 관리",
+          "seconds": 0.49733629997354,
+          "ids": [
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-MEMORY",
+            "K-GAME-TECH-DESTRUCTION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 10679,
+          "helper_ms": 496.139,
+          "index_ms": 456.079,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "complete-frame-and-missing-gpu",
+          "query": "crowd whole frame budget GPU missing",
+          "seconds": 0.5741409999900497,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9202,
+          "helper_ms": 572.677,
+          "index_ms": 484.257,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "sustained-individual-wait",
+          "query": "지속 유입 개별 무한 대기",
+          "seconds": 0.3605805999832228,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-AUTHORITY"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4649,
+          "helper_ms": 359.673,
+          "index_ms": 350.681,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "opposing-narrow-traffic",
+          "query": "양방향 교행 좁은 통로 교착",
+          "seconds": 0.3827789000351913,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-DUNGEON"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4216,
+          "helper_ms": 381.833,
+          "index_ms": 373.2,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Knox by Korean author name",
+          "query": "녹스",
+          "seconds": 0.34459559997776523,
+          "ids": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3878,
+          "helper_ms": 343.737,
+          "index_ms": 335.815,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "sound-music",
+          "query": "닫힌 문 너머 소리와 전투 음악 전환을 구분해서 고치고 싶어요",
+          "seconds": 0.3891460000304505,
+          "ids": [
+            "K-GAME-TECH-SOUND",
+            "K-GAME-TECH-MUSIC",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-ACTION-COMBAT",
+            "K-GAME-STRATEGY-TURN-4X"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12562,
+          "helper_ms": 387.588,
+          "index_ms": 337.424,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "0: Information hiding phrase",
+          "query": "정보 은닉",
+          "seconds": 0.3695305000292137,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4029,
+          "helper_ms": 368.69,
+          "index_ms": 360.746,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-item-icon-loading",
+          "query": "업데이트한 아이템 아이콘을 불러오는 UI 이미지 경로만 바꿔줘",
+          "seconds": 0.5088177000288852,
+          "ids": [
+            "K-GAME-RPG-PROGRESSION",
+            "K-GAME-TECH-PIXEL",
+            "K-GAME-RACING"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5168,
+          "helper_ms": 507.795,
+          "index_ms": 489.081,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "closed-door-crowd-symptom",
+          "query": "문이 닫힐 때 군중이 겹치지 않게",
+          "seconds": 0.4672320000245236,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-RESEARCH-USE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 11516,
+          "helper_ms": 465.919,
+          "index_ms": 391.925,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "overload-vs-starvation",
+          "query": "lifelong queue overload throughput starvation",
+          "seconds": 0.5023929000017233,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 8892,
+          "helper_ms": 500.211,
+          "index_ms": 405.752,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "collision-safe-but-stalled",
+          "query": "crowd collision free deadlock corridor direction leases",
+          "seconds": 0.523633599979803,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-PATH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9056,
+          "helper_ms": 520.901,
+          "index_ms": 428.086,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Exact engine-specific identifier",
+          "query": "RenderDocPlugin",
+          "seconds": 0.3876797999837436,
+          "ids": [
+            "K-CODE-UE-RENDERDOC-ATTACH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2119,
+          "helper_ms": 386.725,
+          "index_ms": 377.567,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "interior-fake",
+          "query": "들어갈 수 없는 장식 창문 안쪽에 방 깊이만 보여주고 싶어요",
+          "seconds": 0.3541430999757722,
+          "ids": [
+            "K-GAME-TECH-INTERIOR",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-ECONOMY",
+            "K-GAME-IDLE-INCREMENTAL",
+            "K-GAME-TECH-CROWD"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12675,
+          "helper_ms": 352.738,
+          "index_ms": 323.193,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "No arbitrary physics transfer",
+          "query": "언리얼 NavMesh 물리 밀기 지속 유입 적용 조건",
+          "seconds": 0.33113499998580664,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4220,
+          "helper_ms": 330.216,
+          "index_ms": 318.391,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "save-uncoached-wording",
+          "query": "패치하고 아이템을 로드했더니 장비가 엉뚱해요",
+          "seconds": 0.4509140000445768,
+          "ids": [
+            "K-GAME-TECH-SAVE",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-EXPLORATION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9912,
+          "helper_ms": 449.68,
+          "index_ms": 376.435,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "in-flight-topology-transaction",
+          "query": "dynamic topology changed while agent traversing door",
+          "seconds": 0.5181381999864243,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-METROIDVANIA",
+            "K-GAME-TECH-DDA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5298,
+          "helper_ms": 516.354,
+          "index_ms": 461.48,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "unlaned-time-reservations",
+          "query": "차선 없는 지형 시간 확장 예약",
+          "seconds": 1.5257862000144087,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9010,
+          "helper_ms": 1524.718,
+          "index_ms": 1281.624,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "radius-route-compatibility",
+          "query": "서로 다른 반경 개체 통로 clearance 경로장",
+          "seconds": 1.1536135000060312,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-DUNGEON"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4221,
+          "helper_ms": 1152.612,
+          "index_ms": 1103.874,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Dependency lifecycle",
+          "query": "dependency selection upgrades",
+          "seconds": 2.0531273999949917,
+          "ids": [
+            "K-CODE-DEPENDENCY-SELECTION",
+            "K-CODE-DEPENDENCY-DIRECTION",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5300,
+          "helper_ms": 2045.719,
+          "index_ms": 1413.383,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-sleep",
+          "query": "수면 시간을 기록하는 메뉴의 문자열만 고쳐줘",
+          "seconds": 1.5162203999934718,
+          "ids": [
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 6701,
+          "helper_ms": 1508.316,
+          "index_ms": 1430.58,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Priority encoding domain limits",
+          "query": "weighted negative float priority packed graph horizon",
+          "seconds": 1.8854895000113174,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-RETRO"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9560,
+          "helper_ms": 1884.198,
+          "index_ms": 1587.331,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "forest-uncoached-wording",
+          "query": "수목 밀집 지역에서 식생을 그릴 때 GPU 시간이 늘어나요",
+          "seconds": 1.264903300034348,
+          "ids": [
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-HAIR",
+            "K-GAME-TECH-PIXEL"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5370,
+          "helper_ms": 1263.778,
+          "index_ms": 1190.854,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Korean reader-clue composition variant",
+          "query": "추리 장면에서 독자에게 실마리를 먼저 제시하고 싶어",
+          "seconds": 0.9300333000137471,
+          "ids": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP",
+            "K-FIC-PLAUSIBILITY-REVIEW"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 10131,
+          "helper_ms": 928.956,
+          "index_ms": 885.247,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-settings-window",
+          "query": "설정 창에 깊이 값을 표시하는 UI의 오탈자",
+          "seconds": 0.9455260999966413,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-RACING",
+            "K-GAME-SIM-MANAGEMENT",
+            "K-GAME-TECH-BLEND",
+            "K-GAME-TECH-DESTRUCTION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9084,
+          "helper_ms": 941.377,
+          "index_ms": 839.62,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Stationary skin has ghost motion",
+          "query": "PoseableMesh previous bone buffer final pose publication",
+          "seconds": 0.97792129998561,
+          "ids": [
+            "K-GAME-TECH-IK",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-SPEED"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9487,
+          "helper_ms": 973.633,
+          "index_ms": 845.281,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "muzzle-natural-miss",
+          "query": "벽 뒤에 가려진 총구로 적을 맞혀요",
+          "seconds": 0.7567780999816023,
+          "ids": [
+            "K-GAME-TECH-HITSCAN",
+            "K-GAME-SHOOTER",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 8805,
+          "helper_ms": 753.783,
+          "index_ms": 697.486,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Historical problem ID in a Korean question",
+          "query": "R-CODE-UE-SPEED-REVERSE는",
+          "seconds": 0.7704233000404201,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2235,
+          "helper_ms": 769.22,
+          "index_ms": 758.239,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "camera-timing",
+          "query": "카메라가 프레임마다 다르게 따라오고 보간 전환 시간이 어긋나요",
+          "seconds": 0.5369223000016063,
+          "ids": [
+            "K-GAME-TECH-EASING",
+            "K-GAME-TECH-CAMERA",
+            "K-GAME-TECH-HAIR",
+            "K-GAME-TECH-LOCKON",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12181,
+          "helper_ms": 533.919,
+          "index_ms": 470.247,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "2: negative-transparent-verification",
+          "query": "투명 패널 테두리 위치를 검증해줘",
+          "seconds": 0.39192190003814176,
+          "ids": [],
+          "passed": true,
+          "same_order": true,
+          "bytes": 923,
+          "helper_ms": 390.978,
+          "index_ms": 383.975,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "first_seconds": 0.5881933000055142,
+      "p50": 0.42894844998954795,
+      "p95": 0.9956072000204585,
+      "maximum": 1.2074941000319086,
+      "within_two_seconds": 50,
+      "rows": [
+        {
+          "name": "reverse A",
+          "query": "후진할 때 카메라가 캐릭터보다 앞으로 튀어나와요",
+          "seconds": 0.5881933000055142,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5723,
+          "helper_ms": 386.062,
+          "index_ms": 275.811,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse B",
+          "query": "뒤로 달리면 시점이 주인공을 앞질러요",
+          "seconds": 0.29228300001705065,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5706,
+          "helper_ms": 291.039,
+          "index_ms": 211.665,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse C",
+          "query": "뒷걸음치자 화면이 몸체 앞쪽으로 넘어간다",
+          "seconds": 0.32823919999646023,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5724,
+          "helper_ms": 327.186,
+          "index_ms": 235.176,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop A",
+          "query": "음악 정지를 두 번 누르면 다시 재생되는 시점이 밀려요",
+          "seconds": 0.3343427000218071,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-SCALE-00004"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4694,
+          "helper_ms": 333.247,
+          "index_ms": 205.75,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop B",
+          "query": "배경음 멈춤을 연달아 눌렀더니 다음 재생이 늦어진다",
+          "seconds": 0.3087499999674037,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-SCALE-00004"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4696,
+          "helper_ms": 307.59,
+          "index_ms": 218.42,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop C",
+          "query": "곡을 끄고 또 껐더니 재생을 다시 눌러도 한 박자 늦게 시작해",
+          "seconds": 0.3728720999788493,
+          "ids": [
+            "K-GAME-TECH-MUSIC",
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-RHYTHM"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5457,
+          "helper_ms": 371.662,
+          "index_ms": 257.597,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary A",
+          "query": "다른 파일이 내부 구현을 몰라도 쓰게 하려면",
+          "seconds": 0.29457269998965785,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-PRINCIPLE-REUSE",
+            "K-FIC-REF-BREAKTHROUGH-CASES"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 6370,
+          "helper_ms": 293.593,
+          "index_ms": 259.319,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary B",
+          "query": "호출자가 저장 방식을 몰라도 되게 모듈 경계를 잡고 싶어",
+          "seconds": 0.33964279998326674,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-GAME-TECH-SAVE",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5850,
+          "helper_ms": 338.811,
+          "index_ms": 316.061,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary C",
+          "query": "자료 구조를 바꿔도 쓰는 쪽 코드를 안 고치게 설계하려면",
+          "seconds": 0.42921979998936877,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-CONCURRENCY-LIFETIMES",
+            "K-FIC-CRAFT-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9929,
+          "helper_ms": 428.055,
+          "index_ms": 404.331,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "technical identifier",
+          "query": "RenderDocPlugin을",
+          "seconds": 0.4329332999768667,
+          "ids": [
+            "K-CODE-UE-RENDERDOC-ATTACH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2119,
+          "helper_ms": 431.938,
+          "index_ms": 423.866,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "incident identifier",
+          "query": "R-CODE-UE-MUSIC-STOP은",
+          "seconds": 0.4333525000256486,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2193,
+          "helper_ms": 432.466,
+          "index_ms": 424.17,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "camera adjacent",
+          "query": "camera clipping against walls",
+          "seconds": 0.5595919999759644,
+          "ids": [
+            "K-SCALE-00000",
+            "K-SCALE-00024",
+            "K-SCALE-00048"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3192,
+          "helper_ms": 557.922,
+          "index_ms": 437.698,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "music adjacent",
+          "query": "music loudness calibration",
+          "seconds": 0.928157199989073,
+          "ids": [
+            "K-SCALE-00004",
+            "K-SCALE-00028",
+            "K-SCALE-00052"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3154,
+          "helper_ms": 926.677,
+          "index_ms": 434.574,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "absent identifier",
+          "query": "QuantumCobaltProbeUnindexed에서",
+          "seconds": 0.6006431999849156,
+          "ids": [],
+          "passed": true,
+          "same_order": true,
+          "bytes": 846,
+          "helper_ms": 599.728,
+          "index_ms": 587.734,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse transfer",
+          "query": "캐릭터가 뒤로 물러날 때 카메라가 몸을 추월합니다",
+          "seconds": 1.2074941000319086,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5712,
+          "helper_ms": 1202.11,
+          "index_ms": 825.238,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop transfer",
+          "query": "오디오 중단을 거듭 요청하면 재시작 타이밍이 밀립니다",
+          "seconds": 1.1661041000043042,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-GAME-RHYTHM"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5449,
+          "helper_ms": 1164.41,
+          "index_ms": 788.646,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary transfer",
+          "query": "내부 표현을 변경해도 사용하는 쪽은 수정 없이 동작하게 하고 싶습니다",
+          "seconds": 0.9301475000102073,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-FIC-CRAFT-REVISION",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 7353,
+          "helper_ms": 929.123,
+          "index_ms": 898.046,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse contrast",
+          "query": "후진 카메라가 벽에 가려져요",
+          "seconds": 0.657247000024654,
+          "ids": [
+            "K-GAME-TECH-CAMERA",
+            "K-GAME-TECH-LEVEL",
+            "K-SCALE-00000",
+            "K-SCALE-00024",
+            "K-SCALE-00048"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5818,
+          "helper_ms": 653.644,
+          "index_ms": 564.835,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop contrast",
+          "query": "음악 재생을 두 번 누르면 곡이 처음으로 돌아가요",
+          "seconds": 0.706730600039009,
+          "ids": [
+            "K-GAME-TECH-MUSIC",
+            "R-CODE-UE-MUSIC-STOP",
+            "K-SCALE-00004",
+            "K-SCALE-00028",
+            "K-SCALE-00052"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5816,
+          "helper_ms": 702.488,
+          "index_ms": 590.494,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary contrast",
+          "query": "호출자가 저장 방식을 명시적으로 골라야 해요",
+          "seconds": 0.9956072000204585,
+          "ids": [
+            "K-GAME-TECH-SAVE",
+            "K-CODE-PERFORMANCE-MEASUREMENT",
+            "R-CODE-UE-EVIDENCE-PROXY",
+            "K-GAME-TECH-GUIDE",
+            "K-CODE-GIT-ISOLATED-MERGE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 15453,
+          "helper_ms": 994.375,
+          "index_ms": 819.583,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "alpha-dark-color",
+          "query": "투명 이펙트 가장자리가 검정으로 보여요",
+          "seconds": 0.5798611000063829,
+          "ids": [
+            "K-GAME-TECH-BILLBOARD",
+            "K-GAME-TECH-BLEND",
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-PIXEL",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12878,
+          "helper_ms": 577.689,
+          "index_ms": 510.151,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "1: negative-object-pool",
+          "query": "객체 풀 메모리 할당 관리",
+          "seconds": 0.4619222999899648,
+          "ids": [
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-MEMORY",
+            "K-GAME-TECH-DESTRUCTION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 10679,
+          "helper_ms": 460.665,
+          "index_ms": 425.986,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "complete-frame-and-missing-gpu",
+          "query": "crowd whole frame budget GPU missing",
+          "seconds": 0.4596639999654144,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9202,
+          "helper_ms": 457.858,
+          "index_ms": 366.421,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "sustained-individual-wait",
+          "query": "지속 유입 개별 무한 대기",
+          "seconds": 0.4188912999816239,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-AUTHORITY"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4648,
+          "helper_ms": 417.845,
+          "index_ms": 406.71,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "opposing-narrow-traffic",
+          "query": "양방향 교행 좁은 통로 교착",
+          "seconds": 0.5779149999725632,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-DUNGEON"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4218,
+          "helper_ms": 576.566,
+          "index_ms": 557.351,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Knox by Korean author name",
+          "query": "녹스",
+          "seconds": 0.5405521999928169,
+          "ids": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3878,
+          "helper_ms": 539.166,
+          "index_ms": 524.469,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "sound-music",
+          "query": "닫힌 문 너머 소리와 전투 음악 전환을 구분해서 고치고 싶어요",
+          "seconds": 0.4226718000136316,
+          "ids": [
+            "K-GAME-TECH-SOUND",
+            "K-GAME-TECH-MUSIC",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-ACTION-COMBAT",
+            "K-GAME-STRATEGY-TURN-4X"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12562,
+          "helper_ms": 420.971,
+          "index_ms": 364.592,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "0: Information hiding phrase",
+          "query": "정보 은닉",
+          "seconds": 0.41459699999541044,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4030,
+          "helper_ms": 411.949,
+          "index_ms": 404.542,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-item-icon-loading",
+          "query": "업데이트한 아이템 아이콘을 불러오는 UI 이미지 경로만 바꿔줘",
+          "seconds": 0.3280283000203781,
+          "ids": [
+            "K-GAME-RPG-PROGRESSION",
+            "K-GAME-TECH-PIXEL",
+            "K-GAME-RACING"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5168,
+          "helper_ms": 326.742,
+          "index_ms": 311.153,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "closed-door-crowd-symptom",
+          "query": "문이 닫힐 때 군중이 겹치지 않게",
+          "seconds": 0.42867709998972714,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-RESEARCH-USE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 11516,
+          "helper_ms": 426.991,
+          "index_ms": 360.938,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "overload-vs-starvation",
+          "query": "lifelong queue overload throughput starvation",
+          "seconds": 0.3946336000226438,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 8892,
+          "helper_ms": 392.926,
+          "index_ms": 323.116,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "collision-safe-but-stalled",
+          "query": "crowd collision free deadlock corridor direction leases",
+          "seconds": 0.40779959998326376,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-PATH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9056,
+          "helper_ms": 406.332,
+          "index_ms": 339.266,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Exact engine-specific identifier",
+          "query": "RenderDocPlugin",
+          "seconds": 0.3646417999989353,
+          "ids": [
+            "K-CODE-UE-RENDERDOC-ATTACH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2119,
+          "helper_ms": 363.724,
+          "index_ms": 355.905,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "interior-fake",
+          "query": "들어갈 수 없는 장식 창문 안쪽에 방 깊이만 보여주고 싶어요",
+          "seconds": 0.4930210000020452,
+          "ids": [
+            "K-GAME-TECH-INTERIOR",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-ECONOMY",
+            "K-GAME-IDLE-INCREMENTAL",
+            "K-GAME-TECH-CROWD"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12675,
+          "helper_ms": 491.443,
+          "index_ms": 459.448,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "No arbitrary physics transfer",
+          "query": "언리얼 NavMesh 물리 밀기 지속 유입 적용 조건",
+          "seconds": 0.41954750003060326,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4220,
+          "helper_ms": 418.406,
+          "index_ms": 402.341,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "save-uncoached-wording",
+          "query": "패치하고 아이템을 로드했더니 장비가 엉뚱해요",
+          "seconds": 0.559945700049866,
+          "ids": [
+            "K-GAME-TECH-SAVE",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-EXPLORATION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9913,
+          "helper_ms": 558.769,
+          "index_ms": 510.928,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "in-flight-topology-transaction",
+          "query": "dynamic topology changed while agent traversing door",
+          "seconds": 0.49356609996175393,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-METROIDVANIA",
+            "K-GAME-TECH-DDA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5299,
+          "helper_ms": 492.012,
+          "index_ms": 438.068,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "unlaned-time-reservations",
+          "query": "차선 없는 지형 시간 확장 예약",
+          "seconds": 0.40654820000054315,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9008,
+          "helper_ms": 405.301,
+          "index_ms": 377.703,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "radius-route-compatibility",
+          "query": "서로 다른 반경 개체 통로 clearance 경로장",
+          "seconds": 0.38223200000356883,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-DUNGEON"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4219,
+          "helper_ms": 381.274,
+          "index_ms": 367.619,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Dependency lifecycle",
+          "query": "dependency selection upgrades",
+          "seconds": 0.5740157999680378,
+          "ids": [
+            "K-CODE-DEPENDENCY-SELECTION",
+            "K-CODE-DEPENDENCY-DIRECTION",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5298,
+          "helper_ms": 572.483,
+          "index_ms": 392.184,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-sleep",
+          "query": "수면 시간을 기록하는 메뉴의 문자열만 고쳐줘",
+          "seconds": 0.39770700002554804,
+          "ids": [
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 6700,
+          "helper_ms": 396.384,
+          "index_ms": 366.526,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Priority encoding domain limits",
+          "query": "weighted negative float priority packed graph horizon",
+          "seconds": 0.4525355999940075,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-RETRO"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9558,
+          "helper_ms": 451.066,
+          "index_ms": 396.685,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "forest-uncoached-wording",
+          "query": "수목 밀집 지역에서 식생을 그릴 때 GPU 시간이 늘어나요",
+          "seconds": 0.4142648999695666,
+          "ids": [
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-HAIR",
+            "K-GAME-TECH-PIXEL"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5367,
+          "helper_ms": 413.24,
+          "index_ms": 387.186,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Korean reader-clue composition variant",
+          "query": "추리 장면에서 독자에게 실마리를 먼저 제시하고 싶어",
+          "seconds": 0.432425000006333,
+          "ids": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP",
+            "K-FIC-PLAUSIBILITY-REVIEW"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 10131,
+          "helper_ms": 431.093,
+          "index_ms": 400.682,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-settings-window",
+          "query": "설정 창에 깊이 값을 표시하는 UI의 오탈자",
+          "seconds": 0.3645953999948688,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-RACING",
+            "K-GAME-SIM-MANAGEMENT",
+            "K-GAME-TECH-BLEND",
+            "K-GAME-TECH-DESTRUCTION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9085,
+          "helper_ms": 363.247,
+          "index_ms": 339.518,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Stationary skin has ghost motion",
+          "query": "PoseableMesh previous bone buffer final pose publication",
+          "seconds": 0.4198690000339411,
+          "ids": [
+            "K-GAME-TECH-IK",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-SPEED"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9487,
+          "helper_ms": 418.586,
+          "index_ms": 358.352,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "muzzle-natural-miss",
+          "query": "벽 뒤에 가려진 총구로 적을 맞혀요",
+          "seconds": 0.3906674000318162,
+          "ids": [
+            "K-GAME-TECH-HITSCAN",
+            "K-GAME-SHOOTER",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 8805,
+          "helper_ms": 389.651,
+          "index_ms": 362.161,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Historical problem ID in a Korean question",
+          "query": "R-CODE-UE-SPEED-REVERSE는",
+          "seconds": 0.3726297999965027,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2236,
+          "helper_ms": 371.578,
+          "index_ms": 361.625,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "camera-timing",
+          "query": "카메라가 프레임마다 다르게 따라오고 보간 전환 시간이 어긋나요",
+          "seconds": 0.43952359998365864,
+          "ids": [
+            "K-GAME-TECH-EASING",
+            "K-GAME-TECH-CAMERA",
+            "K-GAME-TECH-HAIR",
+            "K-GAME-TECH-LOCKON",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12181,
+          "helper_ms": 437.526,
+          "index_ms": 379.753,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "2: negative-transparent-verification",
+          "query": "투명 패널 테두리 위치를 검증해줘",
+          "seconds": 0.35516640002606437,
+          "ids": [],
+          "passed": true,
+          "same_order": true,
+          "bytes": 923,
+          "helper_ms": 354.225,
+          "index_ms": 347.214,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "first_seconds": 0.604111299966462,
+      "p50": 0.7028754999919329,
+      "p95": 2.479548400035128,
+      "maximum": 3.9420727000106126,
+      "within_two_seconds": 44,
+      "rows": [
+        {
+          "name": "reverse A",
+          "query": "후진할 때 카메라가 캐릭터보다 앞으로 튀어나와요",
+          "seconds": 0.604111299966462,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5722,
+          "helper_ms": 383.38,
+          "index_ms": 264.177,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse B",
+          "query": "뒤로 달리면 시점이 주인공을 앞질러요",
+          "seconds": 0.33163540001260117,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5706,
+          "helper_ms": 330.043,
+          "index_ms": 235.406,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse C",
+          "query": "뒷걸음치자 화면이 몸체 앞쪽으로 넘어간다",
+          "seconds": 0.40140139998402447,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5724,
+          "helper_ms": 399.825,
+          "index_ms": 276.256,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop A",
+          "query": "음악 정지를 두 번 누르면 다시 재생되는 시점이 밀려요",
+          "seconds": 0.5277540999813937,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-SCALE-00004"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4695,
+          "helper_ms": 526.432,
+          "index_ms": 395.963,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop B",
+          "query": "배경음 멈춤을 연달아 눌렀더니 다음 재생이 늦어진다",
+          "seconds": 0.44097160000819713,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-SCALE-00004"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4697,
+          "helper_ms": 439.46,
+          "index_ms": 311.766,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop C",
+          "query": "곡을 끄고 또 껐더니 재생을 다시 눌러도 한 박자 늦게 시작해",
+          "seconds": 0.4626973000122234,
+          "ids": [
+            "K-GAME-TECH-MUSIC",
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-RHYTHM"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5457,
+          "helper_ms": 461.456,
+          "index_ms": 332.311,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary A",
+          "query": "다른 파일이 내부 구현을 몰라도 쓰게 하려면",
+          "seconds": 0.3868011999875307,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-PRINCIPLE-REUSE",
+            "K-FIC-REF-BREAKTHROUGH-CASES"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 6369,
+          "helper_ms": 385.531,
+          "index_ms": 332.12,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary B",
+          "query": "호출자가 저장 방식을 몰라도 되게 모듈 경계를 잡고 싶어",
+          "seconds": 0.43225680000614375,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-GAME-TECH-SAVE",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5850,
+          "helper_ms": 430.842,
+          "index_ms": 397.922,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary C",
+          "query": "자료 구조를 바꿔도 쓰는 쪽 코드를 안 고치게 설계하려면",
+          "seconds": 0.3964574999990873,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-CONCURRENCY-LIFETIMES",
+            "K-FIC-CRAFT-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9929,
+          "helper_ms": 395.079,
+          "index_ms": 373.173,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "technical identifier",
+          "query": "RenderDocPlugin을",
+          "seconds": 0.6109528000233695,
+          "ids": [
+            "K-CODE-UE-RENDERDOC-ATTACH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2119,
+          "helper_ms": 609.576,
+          "index_ms": 593.706,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "incident identifier",
+          "query": "R-CODE-UE-MUSIC-STOP은",
+          "seconds": 1.1018959999782965,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2196,
+          "helper_ms": 1100.799,
+          "index_ms": 1087.009,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "camera adjacent",
+          "query": "camera clipping against walls",
+          "seconds": 0.966831199999433,
+          "ids": [
+            "K-SCALE-00000",
+            "K-SCALE-00024",
+            "K-SCALE-00048"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3191,
+          "helper_ms": 964.73,
+          "index_ms": 721.645,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "music adjacent",
+          "query": "music loudness calibration",
+          "seconds": 2.410279300005641,
+          "ids": [
+            "K-SCALE-00004",
+            "K-SCALE-00028",
+            "K-SCALE-00052"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3156,
+          "helper_ms": 2408.784,
+          "index_ms": 1382.027,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "absent identifier",
+          "query": "QuantumCobaltProbeUnindexed에서",
+          "seconds": 1.6018154000048526,
+          "ids": [],
+          "passed": true,
+          "same_order": true,
+          "bytes": 848,
+          "helper_ms": 1593.359,
+          "index_ms": 1561.654,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse transfer",
+          "query": "캐릭터가 뒤로 물러날 때 카메라가 몸을 추월합니다",
+          "seconds": 1.625739400042221,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5714,
+          "helper_ms": 1623.762,
+          "index_ms": 1213.047,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop transfer",
+          "query": "오디오 중단을 거듭 요청하면 재시작 타이밍이 밀립니다",
+          "seconds": 1.4126318999915384,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-GAME-RHYTHM"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5450,
+          "helper_ms": 1402.982,
+          "index_ms": 857.423,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary transfer",
+          "query": "내부 표현을 변경해도 사용하는 쪽은 수정 없이 동작하게 하고 싶습니다",
+          "seconds": 1.2113791999872774,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-FIC-CRAFT-REVISION",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 7354,
+          "helper_ms": 1210.02,
+          "index_ms": 1146.418,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse contrast",
+          "query": "후진 카메라가 벽에 가려져요",
+          "seconds": 1.396132200025022,
+          "ids": [
+            "K-GAME-TECH-CAMERA",
+            "K-GAME-TECH-LEVEL",
+            "K-SCALE-00000",
+            "K-SCALE-00024",
+            "K-SCALE-00048"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5820,
+          "helper_ms": 1394.467,
+          "index_ms": 1293.663,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop contrast",
+          "query": "음악 재생을 두 번 누르면 곡이 처음으로 돌아가요",
+          "seconds": 3.5416308999992907,
+          "ids": [
+            "K-GAME-TECH-MUSIC",
+            "R-CODE-UE-MUSIC-STOP",
+            "K-SCALE-00004",
+            "K-SCALE-00028",
+            "K-SCALE-00052"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5818,
+          "helper_ms": 3516.731,
+          "index_ms": 3133.445,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary contrast",
+          "query": "호출자가 저장 방식을 명시적으로 골라야 해요",
+          "seconds": 2.4675571999978274,
+          "ids": [
+            "K-GAME-TECH-SAVE",
+            "K-CODE-PERFORMANCE-MEASUREMENT",
+            "R-CODE-UE-EVIDENCE-PROXY",
+            "K-GAME-TECH-GUIDE",
+            "K-CODE-GIT-ISOLATED-MERGE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 15455,
+          "helper_ms": 2462.915,
+          "index_ms": 1948.597,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "alpha-dark-color",
+          "query": "투명 이펙트 가장자리가 검정으로 보여요",
+          "seconds": 1.7272272999980487,
+          "ids": [
+            "K-GAME-TECH-BILLBOARD",
+            "K-GAME-TECH-BLEND",
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-PIXEL",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12880,
+          "helper_ms": 1709.364,
+          "index_ms": 1433.677,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "1: negative-object-pool",
+          "query": "객체 풀 메모리 할당 관리",
+          "seconds": 1.9643832999863662,
+          "ids": [
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-MEMORY",
+            "K-GAME-TECH-DESTRUCTION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 10680,
+          "helper_ms": 1961.948,
+          "index_ms": 1605.07,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "complete-frame-and-missing-gpu",
+          "query": "crowd whole frame budget GPU missing",
+          "seconds": 2.000631000031717,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9204,
+          "helper_ms": 1998.524,
+          "index_ms": 1787.569,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "sustained-individual-wait",
+          "query": "지속 유입 개별 무한 대기",
+          "seconds": 0.8495342000387609,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-AUTHORITY"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4648,
+          "helper_ms": 846.797,
+          "index_ms": 817.51,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "opposing-narrow-traffic",
+          "query": "양방향 교행 좁은 통로 교착",
+          "seconds": 3.9420727000106126,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-DUNGEON"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4220,
+          "helper_ms": 3935.598,
+          "index_ms": 3888.593,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Knox by Korean author name",
+          "query": "녹스",
+          "seconds": 2.479548400035128,
+          "ids": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3879,
+          "helper_ms": 2464.64,
+          "index_ms": 2435.976,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "sound-music",
+          "query": "닫힌 문 너머 소리와 전투 음악 전환을 구분해서 고치고 싶어요",
+          "seconds": 1.8583285000058822,
+          "ids": [
+            "K-GAME-TECH-SOUND",
+            "K-GAME-TECH-MUSIC",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-ACTION-COMBAT",
+            "K-GAME-STRATEGY-TURN-4X"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12564,
+          "helper_ms": 1851.402,
+          "index_ms": 1700.956,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "0: Information hiding phrase",
+          "query": "정보 은닉",
+          "seconds": 1.0648394000018016,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4032,
+          "helper_ms": 1061.909,
+          "index_ms": 1017.103,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-item-icon-loading",
+          "query": "업데이트한 아이템 아이콘을 불러오는 UI 이미지 경로만 바꿔줘",
+          "seconds": 1.1275958999758586,
+          "ids": [
+            "K-GAME-RPG-PROGRESSION",
+            "K-GAME-TECH-PIXEL",
+            "K-GAME-RACING"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5170,
+          "helper_ms": 1125.713,
+          "index_ms": 1090.624,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "closed-door-crowd-symptom",
+          "query": "문이 닫힐 때 군중이 겹치지 않게",
+          "seconds": 0.7735705000231974,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-RESEARCH-USE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 11516,
+          "helper_ms": 770.711,
+          "index_ms": 630.344,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "overload-vs-starvation",
+          "query": "lifelong queue overload throughput starvation",
+          "seconds": 0.694543200021144,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 8892,
+          "helper_ms": 692.915,
+          "index_ms": 544.481,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "collision-safe-but-stalled",
+          "query": "crowd collision free deadlock corridor direction leases",
+          "seconds": 0.6187592000351287,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-PATH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9056,
+          "helper_ms": 609.766,
+          "index_ms": 511.522,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Exact engine-specific identifier",
+          "query": "RenderDocPlugin",
+          "seconds": 0.6365973000065424,
+          "ids": [
+            "K-CODE-UE-RENDERDOC-ATTACH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2119,
+          "helper_ms": 635.654,
+          "index_ms": 620.691,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "interior-fake",
+          "query": "들어갈 수 없는 장식 창문 안쪽에 방 깊이만 보여주고 싶어요",
+          "seconds": 0.6611369999591261,
+          "ids": [
+            "K-GAME-TECH-INTERIOR",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-ECONOMY",
+            "K-GAME-IDLE-INCREMENTAL",
+            "K-GAME-TECH-CROWD"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12675,
+          "helper_ms": 657.397,
+          "index_ms": 601.333,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "No arbitrary physics transfer",
+          "query": "언리얼 NavMesh 물리 밀기 지속 유입 적용 조건",
+          "seconds": 0.624441799998749,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4220,
+          "helper_ms": 620.872,
+          "index_ms": 582.669,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "save-uncoached-wording",
+          "query": "패치하고 아이템을 로드했더니 장비가 엉뚱해요",
+          "seconds": 0.7112077999627218,
+          "ids": [
+            "K-GAME-TECH-SAVE",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-EXPLORATION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9912,
+          "helper_ms": 709.886,
+          "index_ms": 641.82,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "in-flight-topology-transaction",
+          "query": "dynamic topology changed while agent traversing door",
+          "seconds": 1.0439250000054017,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-METROIDVANIA",
+            "K-GAME-TECH-DDA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5300,
+          "helper_ms": 1041.328,
+          "index_ms": 944.926,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "unlaned-time-reservations",
+          "query": "차선 없는 지형 시간 확장 예약",
+          "seconds": 0.916973500046879,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9008,
+          "helper_ms": 915.092,
+          "index_ms": 843.479,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "radius-route-compatibility",
+          "query": "서로 다른 반경 개체 통로 clearance 경로장",
+          "seconds": 0.9161235999781638,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-DUNGEON"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4219,
+          "helper_ms": 908.411,
+          "index_ms": 870.836,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Dependency lifecycle",
+          "query": "dependency selection upgrades",
+          "seconds": 1.2856055000447668,
+          "ids": [
+            "K-CODE-DEPENDENCY-SELECTION",
+            "K-CODE-DEPENDENCY-DIRECTION",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5299,
+          "helper_ms": 1284.134,
+          "index_ms": 946.412,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-sleep",
+          "query": "수면 시간을 기록하는 메뉴의 문자열만 고쳐줘",
+          "seconds": 0.6100768000469543,
+          "ids": [
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 6700,
+          "helper_ms": 607.373,
+          "index_ms": 550.309,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Priority encoding domain limits",
+          "query": "weighted negative float priority packed graph horizon",
+          "seconds": 0.6600234999787062,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-RETRO"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9558,
+          "helper_ms": 658.692,
+          "index_ms": 542.844,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "forest-uncoached-wording",
+          "query": "수목 밀집 지역에서 식생을 그릴 때 GPU 시간이 늘어나요",
+          "seconds": 0.609750300005544,
+          "ids": [
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-HAIR",
+            "K-GAME-TECH-PIXEL"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5368,
+          "helper_ms": 608.364,
+          "index_ms": 562.661,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Korean reader-clue composition variant",
+          "query": "추리 장면에서 독자에게 실마리를 먼저 제시하고 싶어",
+          "seconds": 0.5788496000459418,
+          "ids": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP",
+            "K-FIC-PLAUSIBILITY-REVIEW"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 10131,
+          "helper_ms": 577.508,
+          "index_ms": 550.212,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-settings-window",
+          "query": "설정 창에 깊이 값을 표시하는 UI의 오탈자",
+          "seconds": 0.4529937999905087,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-RACING",
+            "K-GAME-SIM-MANAGEMENT",
+            "K-GAME-TECH-BLEND",
+            "K-GAME-TECH-DESTRUCTION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9084,
+          "helper_ms": 451.427,
+          "index_ms": 415.74,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Stationary skin has ghost motion",
+          "query": "PoseableMesh previous bone buffer final pose publication",
+          "seconds": 0.4819469000212848,
+          "ids": [
+            "K-GAME-TECH-IK",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-SPEED"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9486,
+          "helper_ms": 480.54,
+          "index_ms": 418.501,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "muzzle-natural-miss",
+          "query": "벽 뒤에 가려진 총구로 적을 맞혀요",
+          "seconds": 0.3832354000187479,
+          "ids": [
+            "K-GAME-TECH-HITSCAN",
+            "K-GAME-SHOOTER",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 8805,
+          "helper_ms": 382.027,
+          "index_ms": 357.607,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Historical problem ID in a Korean question",
+          "query": "R-CODE-UE-SPEED-REVERSE는",
+          "seconds": 0.6679097999585792,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2236,
+          "helper_ms": 666.738,
+          "index_ms": 653.626,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "camera-timing",
+          "query": "카메라가 프레임마다 다르게 따라오고 보간 전환 시간이 어긋나요",
+          "seconds": 0.5414836999843828,
+          "ids": [
+            "K-GAME-TECH-EASING",
+            "K-GAME-TECH-CAMERA",
+            "K-GAME-TECH-HAIR",
+            "K-GAME-TECH-LOCKON",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12180,
+          "helper_ms": 539.33,
+          "index_ms": 471.161,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "2: negative-transparent-verification",
+          "query": "투명 패널 테두리 위치를 검증해줘",
+          "seconds": 0.3996225000009872,
+          "ids": [],
+          "passed": true,
+          "same_order": true,
+          "bytes": 923,
+          "helper_ms": 397.925,
+          "index_ms": 389.269,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "first_seconds": 0.5872872999752872,
+      "p50": 0.4645186999987345,
+      "p95": 0.9623045000480488,
+      "maximum": 1.2647331000189297,
+      "within_two_seconds": 50,
+      "rows": [
+        {
+          "name": "reverse A",
+          "query": "후진할 때 카메라가 캐릭터보다 앞으로 튀어나와요",
+          "seconds": 0.5872872999752872,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5723,
+          "helper_ms": 383.949,
+          "index_ms": 278.222,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse B",
+          "query": "뒤로 달리면 시점이 주인공을 앞질러요",
+          "seconds": 0.3065632999641821,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5706,
+          "helper_ms": 305.399,
+          "index_ms": 210.011,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse C",
+          "query": "뒷걸음치자 화면이 몸체 앞쪽으로 넘어간다",
+          "seconds": 0.3162807999760844,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5724,
+          "helper_ms": 315.068,
+          "index_ms": 229.073,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop A",
+          "query": "음악 정지를 두 번 누르면 다시 재생되는 시점이 밀려요",
+          "seconds": 0.305561899964232,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-SCALE-00004"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4695,
+          "helper_ms": 304.487,
+          "index_ms": 219.871,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop B",
+          "query": "배경음 멈춤을 연달아 눌렀더니 다음 재생이 늦어진다",
+          "seconds": 0.3062451999867335,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-SCALE-00004"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4698,
+          "helper_ms": 305.041,
+          "index_ms": 221.764,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop C",
+          "query": "곡을 끄고 또 껐더니 재생을 다시 눌러도 한 박자 늦게 시작해",
+          "seconds": 0.3235554000129923,
+          "ids": [
+            "K-GAME-TECH-MUSIC",
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-RHYTHM"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5457,
+          "helper_ms": 322.254,
+          "index_ms": 229.404,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary A",
+          "query": "다른 파일이 내부 구현을 몰라도 쓰게 하려면",
+          "seconds": 0.33667039999272674,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-PRINCIPLE-REUSE",
+            "K-FIC-REF-BREAKTHROUGH-CASES"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 6370,
+          "helper_ms": 335.577,
+          "index_ms": 294.881,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary B",
+          "query": "호출자가 저장 방식을 몰라도 되게 모듈 경계를 잡고 싶어",
+          "seconds": 0.41550679999636486,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-GAME-TECH-SAVE",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5849,
+          "helper_ms": 414.32,
+          "index_ms": 379.424,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary C",
+          "query": "자료 구조를 바꿔도 쓰는 쪽 코드를 안 고치게 설계하려면",
+          "seconds": 0.38018869998632,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-CONCURRENCY-LIFETIMES",
+            "K-FIC-CRAFT-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9929,
+          "helper_ms": 378.867,
+          "index_ms": 358.247,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "technical identifier",
+          "query": "RenderDocPlugin을",
+          "seconds": 0.38082500000018626,
+          "ids": [
+            "K-CODE-UE-RENDERDOC-ATTACH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2119,
+          "helper_ms": 379.895,
+          "index_ms": 372.137,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "incident identifier",
+          "query": "R-CODE-UE-MUSIC-STOP은",
+          "seconds": 0.4278863999643363,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2194,
+          "helper_ms": 426.974,
+          "index_ms": 419.736,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "camera adjacent",
+          "query": "camera clipping against walls",
+          "seconds": 0.48054489999776706,
+          "ids": [
+            "K-SCALE-00000",
+            "K-SCALE-00024",
+            "K-SCALE-00048"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3192,
+          "helper_ms": 478.991,
+          "index_ms": 373.538,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "music adjacent",
+          "query": "music loudness calibration",
+          "seconds": 0.7663829999510199,
+          "ids": [
+            "K-SCALE-00004",
+            "K-SCALE-00028",
+            "K-SCALE-00052"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3154,
+          "helper_ms": 764.684,
+          "index_ms": 394.612,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "absent identifier",
+          "query": "QuantumCobaltProbeUnindexed에서",
+          "seconds": 0.4194182999781333,
+          "ids": [],
+          "passed": true,
+          "same_order": true,
+          "bytes": 845,
+          "helper_ms": 418.262,
+          "index_ms": 410.15,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse transfer",
+          "query": "캐릭터가 뒤로 물러날 때 카메라가 몸을 추월합니다",
+          "seconds": 0.7121420000330545,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5712,
+          "helper_ms": 710.524,
+          "index_ms": 421.038,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop transfer",
+          "query": "오디오 중단을 거듭 요청하면 재시작 타이밍이 밀립니다",
+          "seconds": 0.6349849000107497,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-GAME-RHYTHM"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5449,
+          "helper_ms": 633.544,
+          "index_ms": 421.897,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary transfer",
+          "query": "내부 표현을 변경해도 사용하는 쪽은 수정 없이 동작하게 하고 싶습니다",
+          "seconds": 0.45976399997016415,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-FIC-CRAFT-REVISION",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 7353,
+          "helper_ms": 458.592,
+          "index_ms": 439.402,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse contrast",
+          "query": "후진 카메라가 벽에 가려져요",
+          "seconds": 0.787551999965217,
+          "ids": [
+            "K-GAME-TECH-CAMERA",
+            "K-GAME-TECH-LEVEL",
+            "K-SCALE-00000",
+            "K-SCALE-00024",
+            "K-SCALE-00048"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5818,
+          "helper_ms": 781.861,
+          "index_ms": 624.027,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop contrast",
+          "query": "음악 재생을 두 번 누르면 곡이 처음으로 돌아가요",
+          "seconds": 1.0259811999858357,
+          "ids": [
+            "K-GAME-TECH-MUSIC",
+            "R-CODE-UE-MUSIC-STOP",
+            "K-SCALE-00004",
+            "K-SCALE-00028",
+            "K-SCALE-00052"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5817,
+          "helper_ms": 1024.527,
+          "index_ms": 899.677,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary contrast",
+          "query": "호출자가 저장 방식을 명시적으로 골라야 해요",
+          "seconds": 1.2647331000189297,
+          "ids": [
+            "K-GAME-TECH-SAVE",
+            "K-CODE-PERFORMANCE-MEASUREMENT",
+            "R-CODE-UE-EVIDENCE-PROXY",
+            "K-GAME-TECH-GUIDE",
+            "K-CODE-GIT-ISOLATED-MERGE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 15455,
+          "helper_ms": 1258.806,
+          "index_ms": 1037.317,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "alpha-dark-color",
+          "query": "투명 이펙트 가장자리가 검정으로 보여요",
+          "seconds": 0.9623045000480488,
+          "ids": [
+            "K-GAME-TECH-BILLBOARD",
+            "K-GAME-TECH-BLEND",
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-PIXEL",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12878,
+          "helper_ms": 960.185,
+          "index_ms": 862.447,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "1: negative-object-pool",
+          "query": "객체 풀 메모리 할당 관리",
+          "seconds": 0.5755891000153497,
+          "ids": [
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-MEMORY",
+            "K-GAME-TECH-DESTRUCTION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 10679,
+          "helper_ms": 574.341,
+          "index_ms": 504.677,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "complete-frame-and-missing-gpu",
+          "query": "crowd whole frame budget GPU missing",
+          "seconds": 0.7375737000256777,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9202,
+          "helper_ms": 730.164,
+          "index_ms": 517.044,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "sustained-individual-wait",
+          "query": "지속 유입 개별 무한 대기",
+          "seconds": 0.728393400029745,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-AUTHORITY"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4649,
+          "helper_ms": 727.199,
+          "index_ms": 707.427,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "opposing-narrow-traffic",
+          "query": "양방향 교행 좁은 통로 교착",
+          "seconds": 0.6072689000284299,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-DUNGEON"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4218,
+          "helper_ms": 605.141,
+          "index_ms": 592.653,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Knox by Korean author name",
+          "query": "녹스",
+          "seconds": 0.4661413000430912,
+          "ids": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3876,
+          "helper_ms": 463.9,
+          "index_ms": 453.399,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "sound-music",
+          "query": "닫힌 문 너머 소리와 전투 음악 전환을 구분해서 고치고 싶어요",
+          "seconds": 0.4326450999942608,
+          "ids": [
+            "K-GAME-TECH-SOUND",
+            "K-GAME-TECH-MUSIC",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-ACTION-COMBAT",
+            "K-GAME-STRATEGY-TURN-4X"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12562,
+          "helper_ms": 430.381,
+          "index_ms": 370.685,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "0: Information hiding phrase",
+          "query": "정보 은닉",
+          "seconds": 0.400405399966985,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4030,
+          "helper_ms": 399.381,
+          "index_ms": 389.409,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-item-icon-loading",
+          "query": "업데이트한 아이템 아이콘을 불러오는 UI 이미지 경로만 바꿔줘",
+          "seconds": 0.48065459995996207,
+          "ids": [
+            "K-GAME-RPG-PROGRESSION",
+            "K-GAME-TECH-PIXEL",
+            "K-GAME-RACING"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5168,
+          "helper_ms": 479.688,
+          "index_ms": 460.619,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "closed-door-crowd-symptom",
+          "query": "문이 닫힐 때 군중이 겹치지 않게",
+          "seconds": 0.4325781000079587,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-RESEARCH-USE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 11516,
+          "helper_ms": 431.332,
+          "index_ms": 366.987,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "overload-vs-starvation",
+          "query": "lifelong queue overload throughput starvation",
+          "seconds": 0.4404482000390999,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 8892,
+          "helper_ms": 438.702,
+          "index_ms": 361.328,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "collision-safe-but-stalled",
+          "query": "crowd collision free deadlock corridor direction leases",
+          "seconds": 0.5413107000058517,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-PATH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9056,
+          "helper_ms": 539.718,
+          "index_ms": 459.241,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Exact engine-specific identifier",
+          "query": "RenderDocPlugin",
+          "seconds": 0.37847850000252947,
+          "ids": [
+            "K-CODE-UE-RENDERDOC-ATTACH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2118,
+          "helper_ms": 377.582,
+          "index_ms": 370.72,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "interior-fake",
+          "query": "들어갈 수 없는 장식 창문 안쪽에 방 깊이만 보여주고 싶어요",
+          "seconds": 0.37011119996896014,
+          "ids": [
+            "K-GAME-TECH-INTERIOR",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-ECONOMY",
+            "K-GAME-IDLE-INCREMENTAL",
+            "K-GAME-TECH-CROWD"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12675,
+          "helper_ms": 368.859,
+          "index_ms": 337.662,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "No arbitrary physics transfer",
+          "query": "언리얼 NavMesh 물리 밀기 지속 유입 적용 조건",
+          "seconds": 0.3734501999570057,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4220,
+          "helper_ms": 372.415,
+          "index_ms": 358.094,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "save-uncoached-wording",
+          "query": "패치하고 아이템을 로드했더니 장비가 엉뚱해요",
+          "seconds": 0.4415985000086948,
+          "ids": [
+            "K-GAME-TECH-SAVE",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-EXPLORATION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9912,
+          "helper_ms": 440.221,
+          "index_ms": 396.69,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "in-flight-topology-transaction",
+          "query": "dynamic topology changed while agent traversing door",
+          "seconds": 0.5117818999569863,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-METROIDVANIA",
+            "K-GAME-TECH-DDA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5299,
+          "helper_ms": 510.359,
+          "index_ms": 462.481,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "unlaned-time-reservations",
+          "query": "차선 없는 지형 시간 확장 예약",
+          "seconds": 0.4569328999496065,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9008,
+          "helper_ms": 455.643,
+          "index_ms": 419.915,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "radius-route-compatibility",
+          "query": "서로 다른 반경 개체 통로 clearance 경로장",
+          "seconds": 0.3805226000258699,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-DUNGEON"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4219,
+          "helper_ms": 379.276,
+          "index_ms": 362.546,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Dependency lifecycle",
+          "query": "dependency selection upgrades",
+          "seconds": 0.6300122000393458,
+          "ids": [
+            "K-CODE-DEPENDENCY-SELECTION",
+            "K-CODE-DEPENDENCY-DIRECTION",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5298,
+          "helper_ms": 628.047,
+          "index_ms": 367.206,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-sleep",
+          "query": "수면 시간을 기록하는 메뉴의 문자열만 고쳐줘",
+          "seconds": 0.4996879000100307,
+          "ids": [
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 6700,
+          "helper_ms": 498.518,
+          "index_ms": 459.165,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Priority encoding domain limits",
+          "query": "weighted negative float priority packed graph horizon",
+          "seconds": 0.6643542000092566,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-RETRO"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9558,
+          "helper_ms": 659.247,
+          "index_ms": 560.493,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "forest-uncoached-wording",
+          "query": "수목 밀집 지역에서 식생을 그릴 때 GPU 시간이 늘어나요",
+          "seconds": 0.5838355000014417,
+          "ids": [
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-HAIR",
+            "K-GAME-TECH-PIXEL"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5368,
+          "helper_ms": 582.771,
+          "index_ms": 543.439,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Korean reader-clue composition variant",
+          "query": "추리 장면에서 독자에게 실마리를 먼저 제시하고 싶어",
+          "seconds": 0.47564139997120947,
+          "ids": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP",
+            "K-FIC-PLAUSIBILITY-REVIEW"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 10131,
+          "helper_ms": 472.436,
+          "index_ms": 443.553,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-settings-window",
+          "query": "설정 창에 깊이 값을 표시하는 UI의 오탈자",
+          "seconds": 0.4664047999540344,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-RACING",
+            "K-GAME-SIM-MANAGEMENT",
+            "K-GAME-TECH-BLEND",
+            "K-GAME-TECH-DESTRUCTION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9085,
+          "helper_ms": 465.213,
+          "index_ms": 434.913,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Stationary skin has ghost motion",
+          "query": "PoseableMesh previous bone buffer final pose publication",
+          "seconds": 0.5037467000074685,
+          "ids": [
+            "K-GAME-TECH-IK",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-SPEED"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9487,
+          "helper_ms": 502.397,
+          "index_ms": 434.287,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "muzzle-natural-miss",
+          "query": "벽 뒤에 가려진 총구로 적을 맞혀요",
+          "seconds": 0.46289609995437786,
+          "ids": [
+            "K-GAME-TECH-HITSCAN",
+            "K-GAME-SHOOTER",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 8805,
+          "helper_ms": 461.705,
+          "index_ms": 431.083,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Historical problem ID in a Korean question",
+          "query": "R-CODE-UE-SPEED-REVERSE는",
+          "seconds": 0.36931479995837435,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2236,
+          "helper_ms": 368.189,
+          "index_ms": 355.248,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "camera-timing",
+          "query": "카메라가 프레임마다 다르게 따라오고 보간 전환 시간이 어긋나요",
+          "seconds": 0.5654045999981463,
+          "ids": [
+            "K-GAME-TECH-EASING",
+            "K-GAME-TECH-CAMERA",
+            "K-GAME-TECH-HAIR",
+            "K-GAME-TECH-LOCKON",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12181,
+          "helper_ms": 563.651,
+          "index_ms": 495.043,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "2: negative-transparent-verification",
+          "query": "투명 패널 테두리 위치를 검증해줘",
+          "seconds": 0.44299040001351386,
+          "ids": [],
+          "passed": true,
+          "same_order": true,
+          "bytes": 923,
+          "helper_ms": 441.979,
+          "index_ms": 434.679,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "first_seconds": 0.7387027999502607,
+      "p50": 0.39473800000268966,
+      "p95": 0.7387027999502607,
+      "maximum": 0.7953454999951646,
+      "within_two_seconds": 50,
+      "rows": [
+        {
+          "name": "reverse A",
+          "query": "후진할 때 카메라가 캐릭터보다 앞으로 튀어나와요",
+          "seconds": 0.7387027999502607,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5723,
+          "helper_ms": 515.406,
+          "index_ms": 365.116,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse B",
+          "query": "뒤로 달리면 시점이 주인공을 앞질러요",
+          "seconds": 0.4186047000112012,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5705,
+          "helper_ms": 416.93,
+          "index_ms": 292.914,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse C",
+          "query": "뒷걸음치자 화면이 몸체 앞쪽으로 넘어간다",
+          "seconds": 0.37438319995999336,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5723,
+          "helper_ms": 372.933,
+          "index_ms": 265.91,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop A",
+          "query": "음악 정지를 두 번 누르면 다시 재생되는 시점이 밀려요",
+          "seconds": 0.4803451999905519,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-SCALE-00004"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4695,
+          "helper_ms": 477.959,
+          "index_ms": 342.031,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop B",
+          "query": "배경음 멈춤을 연달아 눌렀더니 다음 재생이 늦어진다",
+          "seconds": 0.4326052999822423,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-SCALE-00004"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4698,
+          "helper_ms": 430.851,
+          "index_ms": 311.798,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop C",
+          "query": "곡을 끄고 또 껐더니 재생을 다시 눌러도 한 박자 늦게 시작해",
+          "seconds": 0.3968287999741733,
+          "ids": [
+            "K-GAME-TECH-MUSIC",
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-RHYTHM"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5457,
+          "helper_ms": 395.324,
+          "index_ms": 284.903,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary A",
+          "query": "다른 파일이 내부 구현을 몰라도 쓰게 하려면",
+          "seconds": 0.33439969999017194,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-PRINCIPLE-REUSE",
+            "K-FIC-REF-BREAKTHROUGH-CASES"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 6370,
+          "helper_ms": 333.464,
+          "index_ms": 284.674,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary B",
+          "query": "호출자가 저장 방식을 몰라도 되게 모듈 경계를 잡고 싶어",
+          "seconds": 0.39158940000925213,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-GAME-TECH-SAVE",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5850,
+          "helper_ms": 390.264,
+          "index_ms": 358.648,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary C",
+          "query": "자료 구조를 바꿔도 쓰는 쪽 코드를 안 고치게 설계하려면",
+          "seconds": 0.4011943000368774,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-CONCURRENCY-LIFETIMES",
+            "K-FIC-CRAFT-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9929,
+          "helper_ms": 399.931,
+          "index_ms": 378.745,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "technical identifier",
+          "query": "RenderDocPlugin을",
+          "seconds": 0.3492423999705352,
+          "ids": [
+            "K-CODE-UE-RENDERDOC-ATTACH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2118,
+          "helper_ms": 348.391,
+          "index_ms": 341.23,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "incident identifier",
+          "query": "R-CODE-UE-MUSIC-STOP은",
+          "seconds": 0.36966450000181794,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2194,
+          "helper_ms": 368.835,
+          "index_ms": 361.216,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "camera adjacent",
+          "query": "camera clipping against walls",
+          "seconds": 0.5179873000015505,
+          "ids": [
+            "K-SCALE-00000",
+            "K-SCALE-00024",
+            "K-SCALE-00048"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3192,
+          "helper_ms": 516.526,
+          "index_ms": 428.595,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "music adjacent",
+          "query": "music loudness calibration",
+          "seconds": 0.7024723999784328,
+          "ids": [
+            "K-SCALE-00004",
+            "K-SCALE-00028",
+            "K-SCALE-00052"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3154,
+          "helper_ms": 700.718,
+          "index_ms": 354.711,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "absent identifier",
+          "query": "QuantumCobaltProbeUnindexed에서",
+          "seconds": 0.36016370001016185,
+          "ids": [],
+          "passed": true,
+          "same_order": true,
+          "bytes": 846,
+          "helper_ms": 359.311,
+          "index_ms": 353.081,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse transfer",
+          "query": "캐릭터가 뒤로 물러날 때 카메라가 몸을 추월합니다",
+          "seconds": 0.5235234000138007,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE",
+            "K-GAME-TECH-SPEED",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5712,
+          "helper_ms": 521.666,
+          "index_ms": 352.036,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop transfer",
+          "query": "오디오 중단을 거듭 요청하면 재시작 타이밍이 밀립니다",
+          "seconds": 0.6802690000040457,
+          "ids": [
+            "R-CODE-UE-MUSIC-STOP",
+            "K-GAME-TECH-MUSIC",
+            "K-GAME-RHYTHM"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5448,
+          "helper_ms": 678.719,
+          "index_ms": 428.66,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary transfer",
+          "query": "내부 표현을 변경해도 사용하는 쪽은 수정 없이 동작하게 하고 싶습니다",
+          "seconds": 0.4087467999779619,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-FIC-CRAFT-REVISION",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 7352,
+          "helper_ms": 407.615,
+          "index_ms": 384.94,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "reverse contrast",
+          "query": "후진 카메라가 벽에 가려져요",
+          "seconds": 0.5503491000272334,
+          "ids": [
+            "K-GAME-TECH-CAMERA",
+            "K-GAME-TECH-LEVEL",
+            "K-SCALE-00000",
+            "K-SCALE-00024",
+            "K-SCALE-00048"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5818,
+          "helper_ms": 546.276,
+          "index_ms": 463.296,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "stop contrast",
+          "query": "음악 재생을 두 번 누르면 곡이 처음으로 돌아가요",
+          "seconds": 0.7953454999951646,
+          "ids": [
+            "K-GAME-TECH-MUSIC",
+            "R-CODE-UE-MUSIC-STOP",
+            "K-SCALE-00004",
+            "K-SCALE-00028",
+            "K-SCALE-00052"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5816,
+          "helper_ms": 789.694,
+          "index_ms": 685.505,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "boundary contrast",
+          "query": "호출자가 저장 방식을 명시적으로 골라야 해요",
+          "seconds": 0.7887900000205263,
+          "ids": [
+            "K-GAME-TECH-SAVE",
+            "K-CODE-PERFORMANCE-MEASUREMENT",
+            "R-CODE-UE-EVIDENCE-PROXY",
+            "K-GAME-TECH-GUIDE",
+            "K-CODE-GIT-ISOLATED-MERGE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 15453,
+          "helper_ms": 787.359,
+          "index_ms": 621.583,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "alpha-dark-color",
+          "query": "투명 이펙트 가장자리가 검정으로 보여요",
+          "seconds": 0.7166477999999188,
+          "ids": [
+            "K-GAME-TECH-BILLBOARD",
+            "K-GAME-TECH-BLEND",
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-PIXEL",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12876,
+          "helper_ms": 712.842,
+          "index_ms": 626.0,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "1: negative-object-pool",
+          "query": "객체 풀 메모리 할당 관리",
+          "seconds": 0.6099606000352651,
+          "ids": [
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-MEMORY",
+            "K-GAME-TECH-DESTRUCTION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 10679,
+          "helper_ms": 608.819,
+          "index_ms": 557.461,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "complete-frame-and-missing-gpu",
+          "query": "crowd whole frame budget GPU missing",
+          "seconds": 0.47820960002718493,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9202,
+          "helper_ms": 476.682,
+          "index_ms": 394.057,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "sustained-individual-wait",
+          "query": "지속 유입 개별 무한 대기",
+          "seconds": 0.34601280000060797,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-AUTHORITY"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4648,
+          "helper_ms": 345.071,
+          "index_ms": 336.01,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "opposing-narrow-traffic",
+          "query": "양방향 교행 좁은 통로 교착",
+          "seconds": 0.37404950003838167,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-DUNGEON"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4218,
+          "helper_ms": 373.028,
+          "index_ms": 363.295,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Knox by Korean author name",
+          "query": "녹스",
+          "seconds": 0.34350420004921034,
+          "ids": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 3878,
+          "helper_ms": 342.603,
+          "index_ms": 334.448,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "sound-music",
+          "query": "닫힌 문 너머 소리와 전투 음악 전환을 구분해서 고치고 싶어요",
+          "seconds": 0.392647200031206,
+          "ids": [
+            "K-GAME-TECH-SOUND",
+            "K-GAME-TECH-MUSIC",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-ACTION-COMBAT",
+            "K-GAME-STRATEGY-TURN-4X"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12562,
+          "helper_ms": 390.672,
+          "index_ms": 337.527,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "0: Information hiding phrase",
+          "query": "정보 은닉",
+          "seconds": 0.3388342999969609,
+          "ids": [
+            "K-CODE-INFORMATION-HIDING",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4030,
+          "helper_ms": 337.789,
+          "index_ms": 330.105,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-item-icon-loading",
+          "query": "업데이트한 아이템 아이콘을 불러오는 UI 이미지 경로만 바꿔줘",
+          "seconds": 0.37093200004892424,
+          "ids": [
+            "K-GAME-RPG-PROGRESSION",
+            "K-GAME-TECH-PIXEL",
+            "K-GAME-RACING"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5168,
+          "helper_ms": 369.709,
+          "index_ms": 352.135,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "closed-door-crowd-symptom",
+          "query": "문이 닫힐 때 군중이 겹치지 않게",
+          "seconds": 0.39800789998844266,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-RESEARCH-USE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 11516,
+          "helper_ms": 396.732,
+          "index_ms": 339.192,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "overload-vs-starvation",
+          "query": "lifelong queue overload throughput starvation",
+          "seconds": 0.38343829999212176,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 8892,
+          "helper_ms": 381.668,
+          "index_ms": 314.475,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "collision-safe-but-stalled",
+          "query": "crowd collision free deadlock corridor direction leases",
+          "seconds": 0.3714356000418775,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-PATH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9056,
+          "helper_ms": 369.836,
+          "index_ms": 303.804,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Exact engine-specific identifier",
+          "query": "RenderDocPlugin",
+          "seconds": 0.33890520001295954,
+          "ids": [
+            "K-CODE-UE-RENDERDOC-ATTACH"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2118,
+          "helper_ms": 337.98,
+          "index_ms": 329.951,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "interior-fake",
+          "query": "들어갈 수 없는 장식 창문 안쪽에 방 깊이만 보여주고 싶어요",
+          "seconds": 0.34259999997448176,
+          "ids": [
+            "K-GAME-TECH-INTERIOR",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-ECONOMY",
+            "K-GAME-IDLE-INCREMENTAL",
+            "K-GAME-TECH-CROWD"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12674,
+          "helper_ms": 341.54,
+          "index_ms": 314.579,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "No arbitrary physics transfer",
+          "query": "언리얼 NavMesh 물리 밀기 지속 유입 적용 조건",
+          "seconds": 0.41020889999344945,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-CAMERA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4219,
+          "helper_ms": 409.08,
+          "index_ms": 394.785,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "save-uncoached-wording",
+          "query": "패치하고 아이템을 로드했더니 장비가 엉뚱해요",
+          "seconds": 0.6359009000007063,
+          "ids": [
+            "K-GAME-TECH-SAVE",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-EXPLORATION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9913,
+          "helper_ms": 634.286,
+          "index_ms": 589.106,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "in-flight-topology-transaction",
+          "query": "dynamic topology changed while agent traversing door",
+          "seconds": 0.36965159996179864,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-METROIDVANIA",
+            "K-GAME-TECH-DDA"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5299,
+          "helper_ms": 368.101,
+          "index_ms": 327.469,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "unlaned-time-reservations",
+          "query": "차선 없는 지형 시간 확장 예약",
+          "seconds": 0.3760825999779627,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9008,
+          "helper_ms": 374.674,
+          "index_ms": 343.433,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "radius-route-compatibility",
+          "query": "서로 다른 반경 개체 통로 clearance 경로장",
+          "seconds": 0.3859226999920793,
+          "ids": [
+            "K-GAME-TECH-CROWD",
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-DUNGEON"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 4219,
+          "helper_ms": 384.333,
+          "index_ms": 368.158,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Dependency lifecycle",
+          "query": "dependency selection upgrades",
+          "seconds": 0.5397178999846801,
+          "ids": [
+            "K-CODE-DEPENDENCY-SELECTION",
+            "K-CODE-DEPENDENCY-DIRECTION",
+            "K-CODE-PRINCIPLE-REUSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5297,
+          "helper_ms": 537.94,
+          "index_ms": 380.323,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-sleep",
+          "query": "수면 시간을 기록하는 메뉴의 문자열만 고쳐줘",
+          "seconds": 0.39213310001650825,
+          "ids": [
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 6700,
+          "helper_ms": 390.559,
+          "index_ms": 359.077,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Priority encoding domain limits",
+          "query": "weighted negative float priority packed graph horizon",
+          "seconds": 0.42187469999771565,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-RETRO"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9558,
+          "helper_ms": 420.405,
+          "index_ms": 368.098,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "forest-uncoached-wording",
+          "query": "수목 밀집 지역에서 식생을 그릴 때 GPU 시간이 늘어나요",
+          "seconds": 0.3652617000043392,
+          "ids": [
+            "K-GAME-TECH-FOLIAGE",
+            "K-GAME-TECH-HAIR",
+            "K-GAME-TECH-PIXEL"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 5368,
+          "helper_ms": 363.944,
+          "index_ms": 341.092,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Korean reader-clue composition variant",
+          "query": "추리 장면에서 독자에게 실마리를 먼저 제시하고 싶어",
+          "seconds": 0.35663059999933466,
+          "ids": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP",
+            "K-FIC-PLAUSIBILITY-REVIEW"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 10131,
+          "helper_ms": 355.275,
+          "index_ms": 336.433,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "negative-settings-window",
+          "query": "설정 창에 깊이 값을 표시하는 UI의 오탈자",
+          "seconds": 0.3486232000286691,
+          "ids": [
+            "K-GAME-TECH-PATH",
+            "K-GAME-RACING",
+            "K-GAME-SIM-MANAGEMENT",
+            "K-GAME-TECH-BLEND",
+            "K-GAME-TECH-DESTRUCTION"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9085,
+          "helper_ms": 347.558,
+          "index_ms": 326.031,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Stationary skin has ghost motion",
+          "query": "PoseableMesh previous bone buffer final pose publication",
+          "seconds": 0.4146874000434764,
+          "ids": [
+            "K-GAME-TECH-IK",
+            "K-GAME-TECH-GUIDE",
+            "K-GAME-TECH-SPEED"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 9487,
+          "helper_ms": 413.353,
+          "index_ms": 354.166,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "muzzle-natural-miss",
+          "query": "벽 뒤에 가려진 총구로 적을 맞혀요",
+          "seconds": 0.37510559998918325,
+          "ids": [
+            "K-GAME-TECH-HITSCAN",
+            "K-GAME-SHOOTER",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 8805,
+          "helper_ms": 374.111,
+          "index_ms": 347.927,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "Historical problem ID in a Korean question",
+          "query": "R-CODE-UE-SPEED-REVERSE는",
+          "seconds": 0.43520780000835657,
+          "ids": [
+            "R-CODE-UE-SPEED-REVERSE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 2236,
+          "helper_ms": 434.317,
+          "index_ms": 425.042,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "camera-timing",
+          "query": "카메라가 프레임마다 다르게 따라오고 보간 전환 시간이 어긋나요",
+          "seconds": 0.4335511000244878,
+          "ids": [
+            "K-GAME-TECH-EASING",
+            "K-GAME-TECH-CAMERA",
+            "K-GAME-TECH-HAIR",
+            "K-GAME-TECH-LOCKON",
+            "K-GAME-TECH-GUIDE"
+          ],
+          "passed": true,
+          "same_order": true,
+          "bytes": 12181,
+          "helper_ms": 431.045,
+          "index_ms": 362.741,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        },
+        {
+          "name": "2: negative-transparent-verification",
+          "query": "투명 패널 테두리 위치를 검증해줘",
+          "seconds": 0.35891210002591833,
+          "ids": [],
+          "passed": true,
+          "same_order": true,
+          "bytes": 923,
+          "helper_ms": 358.008,
+          "index_ms": 350.079,
+          "entries": 30000,
+          "read_files": 0,
+          "backend": "sqlite"
+        }
+      ]
+    }
+  ]
+}

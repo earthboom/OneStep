@@ -1,0 +1,3999 @@
+{
+  "date": "2026-11-30",
+  "corpus_entries": 232,
+  "canonical_files": 248,
+  "corpus_snapshot_sha256": "f374d1699abfc9deb854c52d48524574bd5b501ebbee92f5b47ddea3c15a36e2",
+  "frozen_corpus_restored": true,
+  "live_files_changed_since_snapshot": [],
+  "environment": {
+    "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "script_hashes": {
+    "catalog.py": "334feb7d77923930b58ac23e7eb669a1640241b0b6ceddb7b04a1540c0f7fa97",
+    "read_sections.py": "7b80d09a0da3ac6503f561f5a2cbe147d163a74dda4802cacd8ba6fa98475ae6",
+    "relations.py": "3f38d338a5ef1fed1119d9e04d43159b8e3020be7e2392033682d11305ae3dbb",
+    "search.py": "df0b5b631cea683003606bc5c692e085a2522d229f5c816a71bbdd3639f68bc6",
+    "search_index.py": "ab8dffb464a6a81536884a277961cf3fc73da95e1a09ea6e67f25a9d579344b4",
+    "search_terms.json": "274ee767504f65ca50c8354a1c77fa76d30e578bb54ede1660545d00b9cc24ee",
+    "sources.py": "ed80dbfa113fe2bede0c23013f63b55121a0bdb7552f9f33aa006a639dd53504"
+  },
+  "cold": {
+    "wall_ms": 800.5863000289537,
+    "exit_code": 0,
+    "reply_bytes": 7246
+  },
+  "cold_index": {
+    "entries": 232,
+    "read_files": 232,
+    "cached_files": 0,
+    "elapsed_ms": 616.678,
+    "warning": null
+  },
+  "timings": {
+    "warm_cli": {
+      "n": 50,
+      "median_ms": 227.91784998844378,
+      "p95_ms": 746.1769999936223,
+      "min_ms": 183.9208999881521,
+      "max_ms": 1233.685199986212,
+      "canonical_reads": 0,
+      "helper_median_ms": 44.045500000000004
+    },
+    "no_cache": {
+      "n": 3,
+      "median_ms": 783.7280000094324,
+      "p95_ms": null,
+      "min_ms": 725.7254000287503,
+      "max_ms": 817.5482000224292,
+      "canonical_reads": 696,
+      "helper_median_ms": 630.707
+    },
+    "sessions": [
+      {
+        "n": 50,
+        "median_ms": 39.56825003842823,
+        "p95_ms": 59.10730001050979,
+        "min_ms": 25.103799998760223,
+        "max_ms": 207.1513999835588,
+        "canonical_reads": 0,
+        "helper_median_ms": 38.4415
+      },
+      {
+        "n": 50,
+        "median_ms": 39.32275000261143,
+        "p95_ms": 64.91120002465323,
+        "min_ms": 23.95180001622066,
+        "max_ms": 230.35739996703342,
+        "canonical_reads": 0,
+        "helper_median_ms": 38.158
+      },
+      {
+        "n": 50,
+        "median_ms": 45.093499997165054,
+        "p95_ms": 82.93069998035207,
+        "min_ms": 29.090900032315403,
+        "max_ms": 220.97299998858944,
+        "canonical_reads": 0,
+        "helper_median_ms": 43.9885
+      }
+    ]
+  },
+  "quality": {
+    "raw": {
+      "questions": 11,
+      "required_hit_at_3": 4,
+      "first_rank": 4,
+      "ranks": [
+        null,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null
+      ]
+    },
+    "scoped": {
+      "questions": 11,
+      "required_hit_at_3": 6,
+      "first_rank": 6,
+      "ranks": [
+        1,
+        null,
+        1,
+        1,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        1
+      ]
+    },
+    "focused": {
+      "questions": 11,
+      "required_hit_at_3": 11,
+      "first_rank": 11,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "raw_primary_relevance": {
+      "returned": 32,
+      "direct": 4,
+      "supporting": 4,
+      "unrelated": 24,
+      "relevant_fraction": 0.25
+    }
+  },
+  "regressions": {
+    "retrieval_cases.json": {
+      "passed": 58,
+      "total": 58,
+      "required_recall": 1.0,
+      "mean_reciprocal_rank": 0.9909,
+      "forbidden_hits": 0
+    },
+    "plausibility_retrieval_cases.json": {
+      "passed": 6,
+      "total": 6,
+      "required_recall": 1.0,
+      "mean_reciprocal_rank": 0.8056,
+      "forbidden_hits": 0
+    }
+  },
+  "probes": [
+    {
+      "case": {
+        "name": "isolated Python output",
+        "query": "파이썬에서 한글 출력이 깨져서 환경변수를 바꿨는데 격리 실행에서는 여전히 오류가 나요",
+        "domain": "code",
+        "store": "records",
+        "required": [
+          "R-CODE-PY-ISOLATED-STDOUT-ENCODING"
+        ],
+        "focused": "python -I PYTHONIOENCODING UnicodeEncodeError"
+      },
+      "raw": {
+        "wall_ms": 213.30579998902977,
+        "exit_code": 0,
+        "reply_bytes": 11085,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.077,
+            "warning": null
+          },
+          "elapsed_ms": 48.537,
+          "total_matches": 49,
+          "expanded_terms": [
+            [
+              "한국어",
+              "한글",
+              "korean"
+            ],
+            [
+              "파이썬에서"
+            ],
+            [
+              "출력이"
+            ],
+            [
+              "깨져서"
+            ],
+            [
+              "환경변수를"
+            ],
+            [
+              "바꿨는데"
+            ],
+            [
+              "격리"
+            ],
+            [
+              "실행에서는"
+            ],
+            [
+              "여전히"
+            ],
+            [
+              "오류가"
+            ],
+            [
+              "나요"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-CODE-RETRIEVAL-SCALE",
+              "title": "Verify Korean retrieval quality and caller latency when scaling a Markdown index",
+              "summary": "Compare ranked IDs on fixed questions and distractors, check external edits, and time the caller through decoding. A per-round percentile and an every-response limit can reach different verdicts.",
+              "scope": "OneStep Markdown search, SQLite index and sequential client sessions with a prebuilt index",
+              "path": "knowledge/code/K-CODE-RETRIEVAL-SCALE.md",
+              "score": 12.727,
+              "matched_terms": [
+                "korean"
+              ],
+              "query_coverage": "1/11",
+              "snippet": {
+                "line": 12,
+                "text": "# Verify Korean retrieval quality and caller latency when scaling a Markdown index"
+              }
+            },
+            {
+              "id": "K-FIC-KO-AFFECT",
+              "title": "Evaluate Korean emotional wording through sense, context and reader appraisal",
+              "summary": "Separate a Korean word's valence, arousal and concreteness from the emotion a scene earns. Use bodily idioms, lexical senses and prior reader experience as contextual resources; do not infer literary impact from isolated-word ratings or a national stereotype.",
+              "scope": "Korean-language fiction; scene and character voice govern; linguistic research applications, not fixed emotion rules or validated reader-effect interventions",
+              "path": "knowledge/fiction/K-FIC-KO-AFFECT.md",
+              "score": 12.727,
+              "matched_terms": [
+                "korean"
+              ],
+              "query_coverage": "1/11",
+              "snippet": {
+                "line": 14,
+                "text": "# Evaluate Korean emotional wording through sense, context and reader appraisal"
+              }
+            },
+            {
+              "id": "K-FIC-KO-EXPRESSION-GUIDE",
+              "title": "Choose Korean expression resources by scene, voice and emotional purpose",
+              "summary": "Route fourteen Korean-focused papers and three public language resources to figuration, sound symbolism, endings, rhythm and contextual affect. Distinguish linguistic patterns, literary interpretations and documented reader response.",
+              "scope": "Korean-language prose and dialogue; selected publications 2007-2026 and public resources checked 2026-11-17; not a systematic review, national-emotion theory or validated affect generator",
+              "path": "knowledge/fiction/K-FIC-KO-EXPRESSION-GUIDE.md",
+              "score": 12.727,
+              "matched_terms": [
+                "korean",
+                "한국어",
+                "한글"
+              ],
+              "query_coverage": "1/11",
+              "snippet": {
+                "line": 44,
+                "text": "# Choose Korean expression resources by scene, voice and emotional purpose"
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 182.65280005289242,
+        "exit_code": 0,
+        "reply_bytes": 3554,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 19.172,
+            "warning": null
+          },
+          "elapsed_ms": 25.864,
+          "total_matches": 1,
+          "expanded_terms": [
+            [
+              "한국어",
+              "한글",
+              "korean"
+            ],
+            [
+              "파이썬에서"
+            ],
+            [
+              "출력이"
+            ],
+            [
+              "깨져서"
+            ],
+            [
+              "환경변수를"
+            ],
+            [
+              "바꿨는데"
+            ],
+            [
+              "격리"
+            ],
+            [
+              "실행에서는"
+            ],
+            [
+              "여전히"
+            ],
+            [
+              "오류가"
+            ],
+            [
+              "나요"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "R-CODE-PY-ISOLATED-STDOUT-ENCODING",
+              "title": "PYTHONIOENCODING had no effect on a Python script run in isolated mode",
+              "summary": "Under python -I the interpreter ignores PYTHON* environment variables, so stdout stayed on the Windows console code page and text outside that code page raised UnicodeEncodeError. Select UTF-8 with the -X utf8 command-line option or write the output to a UTF-8 file.",
+              "scope": "CPython on Windows with a non-UTF-8 console code page; scripts started with -I or -E",
+              "path": "records/code/R-CODE-PY-ISOLATED-STDOUT-ENCODING.md",
+              "score": 3.727,
+              "matched_terms": [
+                "korean"
+              ],
+              "query_coverage": "1/11",
+              "snippet": {
+                "line": 22,
+                "text": "A script that summarizes JSON containing Korean text and an em dash was started as `python -I` so that it would not import code from the data's directory. Setting `PYTHONIOENCODING=utf-8` in front of the command was expected to make `print` emit UTF-8. Observed: captured output was unreadable and t…"
+              }
+            }
+          ]
+        }
+      },
+      "focused": {
+        "wall_ms": 206.23900002101436,
+        "exit_code": 0,
+        "reply_bytes": 5679,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.284,
+            "warning": null
+          },
+          "elapsed_ms": 45.554,
+          "total_matches": 2,
+          "expanded_terms": [
+            [
+              "python"
+            ],
+            [
+              "i"
+            ],
+            [
+              "pythonioencoding"
+            ],
+            [
+              "unicodeencodeerror"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "R-CODE-PY-ISOLATED-STDOUT-ENCODING",
+              "title": "PYTHONIOENCODING had no effect on a Python script run in isolated mode",
+              "summary": "Under python -I the interpreter ignores PYTHON* environment variables, so stdout stayed on the Windows console code page and text outside that code page raised UnicodeEncodeError. Select UTF-8 with the -X utf8 command-line option or write the output to a UTF-8 file.",
+              "scope": "CPython on Windows with a non-UTF-8 console code page; scripts started with -I or -E",
+              "path": "records/code/R-CODE-PY-ISOLATED-STDOUT-ENCODING.md",
+              "score": 68.0,
+              "matched_terms": [
+                "i",
+                "python",
+                "pythonioencoding",
+                "unicodeencodeerror"
+              ],
+              "query_coverage": "4/4",
+              "snippet": {
+                "line": 22,
+                "text": "… JSON containing Korean text and an em dash was started as `python -I` so that it would not import code from the data's directory. Setting `PYTHONIOENCODING=utf-8` in front of the command was expected to make `print` emit UTF-8. Observed: captured output was unreadable and the script stopped with …"
+              }
+            },
+            {
+              "id": "R-CODE-UE-EVIDENCE-PROXY",
+              "title": "Self-consistent evidence can hide an incorrect native result",
+              "summary": "A transition validator accepted compressed wall time and equal incorrect event values. Follow-up checks independently bind RNG execution, PCM output, transforms and save files to their expected conditions.",
+              "scope": "Native Unreal Engine 5.8.3 Win64 validation of transitions and scoped follow-up experiments",
+              "path": "records/code/R-CODE-UE-EVIDENCE-PROXY.md",
+              "score": 8.5,
+              "matched_terms": [
+                "python"
+              ],
+              "query_coverage": "1/4",
+              "snippet": {
+                "line": 122,
+                "text": "…ecks include worst-crest and nonunit direction. Independent Python native-section replay and deliberate sine-only-normal/geometry mutations detect wrong output. These scoped prevention checks are demonstrated for the bounded water component;not a global numeric-precision guarantee."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "repeated stop",
+        "query": "배경음악을 끄는 중에 정지를 다시 눌러도 다음 재생 시간이 늦어지면 안 돼",
+        "domain": "code",
+        "store": "records",
+        "required": [
+          "R-CODE-UE-MUSIC-STOP"
+        ],
+        "focused": "repeated stop fade restart"
+      },
+      "raw": {
+        "wall_ms": 199.76560003124177,
+        "exit_code": 0,
+        "reply_bytes": 10454,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 19.188,
+            "warning": null
+          },
+          "elapsed_ms": 39.723,
+          "total_matches": 11,
+          "expanded_terms": [
+            [
+              "배경음악을"
+            ],
+            [
+              "끄는"
+            ],
+            [
+              "중에"
+            ],
+            [
+              "정지를"
+            ],
+            [
+              "다시"
+            ],
+            [
+              "눌러도"
+            ],
+            [
+              "다음"
+            ],
+            [
+              "재생"
+            ],
+            [
+              "시간이"
+            ],
+            [
+              "늦어지면"
+            ],
+            [
+              "안"
+            ],
+            [
+              "돼"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-CODE-CONCURRENCY-LIFETIMES",
+              "title": "Review asynchronous lifetime, synchronization, and shutdown as separate contracts",
+              "summary": "Keeping an object alive does not synchronize its mutable state or prove that background work finishes. Review ownership across suspension, publication ordering, cancellation, completion, and cleanup independently using the actual language and runtime contracts.",
+              "scope": "Concurrent and asynchronous API review informed by C++ shared_ptr, Rust Send/Sync and destructors, and the Go memory model",
+              "path": "knowledge/code/K-CODE-CONCURRENCY-LIFETIMES.md",
+              "score": 11.5,
+              "matched_terms": [
+                "안"
+              ],
+              "query_coverage": "1/12",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Keeping an object alive does not synchronize its mutable state or prove that background work finishes. Review ownership across suspension, publication ordering, cancellation, completion, and cleanup independently using the actual language and runtime contracts."
+              }
+            },
+            {
+              "id": "K-GAME-TECH-VOLUME",
+              "title": "Separate volumetric appearance from simulated smoke gameplay",
+              "summary": "Use world-space extinction for environmental volumes and independent density queries for gameplay visibility. UE5.8.3 V10 covers door-gated density transfer, dissipation, exact grid boundaries and HUD-independent visibility. V27 covers a native cloud layer and view sample cost.",
+              "scope": "Game development; engine-independent mechanisms with version-dependent engine examples",
+              "path": "knowledge/game/K-GAME-TECH-VOLUME.md",
+              "score": 11.5,
+              "matched_terms": [
+                "안"
+              ],
+              "query_coverage": "1/12",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Use world-space extinction for environmental volumes and independent density queries for gameplay visibility. UE5.8.3 V10 covers door-gated density transfer, dissipation, exact grid boundaries and HUD-independent visibility. V27 covers a native cloud layer and view sample c"
+              }
+            },
+            {
+              "id": "R-CODE-UE-FOG-PROBES",
+              "title": "Near fog calibration targets hid the intended far samples",
+              "summary": "Slanted depth-pair placement let nearer cubes cover far probe centers. Check actual first-hit geometry and OFF rendered target pixels before interpreting depth contrast; native settings alone did not prove the measured appearance.",
+              "scope": "UE5.8.3 single volumetric-fog fixture;opaque calibration cubes and fixed/moving camera",
+              "path": "records/code/R-CODE-UE-FOG-PROBES.md",
+              "score": 11.5,
+              "matched_terms": [
+                "안"
+              ],
+              "query_coverage": "1/12",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Slanted depth-pair placement let nearer cubes cover far probe centers. Check actual first-hit geometry and OFF rendered target pixels before interpreting depth contrast; native settings alone did not prove the measured appearance."
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 176.15690000820905,
+        "exit_code": 0,
+        "reply_bytes": 4864,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 18.249,
+            "warning": null
+          },
+          "elapsed_ms": 25.32,
+          "total_matches": 1,
+          "expanded_terms": [
+            [
+              "배경음악을"
+            ],
+            [
+              "끄는"
+            ],
+            [
+              "중에"
+            ],
+            [
+              "정지를"
+            ],
+            [
+              "다시"
+            ],
+            [
+              "눌러도"
+            ],
+            [
+              "다음"
+            ],
+            [
+              "재생"
+            ],
+            [
+              "시간이"
+            ],
+            [
+              "늦어지면"
+            ],
+            [
+              "안"
+            ],
+            [
+              "돼"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "R-CODE-UE-FOG-PROBES",
+              "title": "Near fog calibration targets hid the intended far samples",
+              "summary": "Slanted depth-pair placement let nearer cubes cover far probe centers. Check actual first-hit geometry and OFF rendered target pixels before interpreting depth contrast; native settings alone did not prove the measured appearance.",
+              "scope": "UE5.8.3 single volumetric-fog fixture;opaque calibration cubes and fixed/moving camera",
+              "path": "records/code/R-CODE-UE-FOG-PROBES.md",
+              "score": 11.5,
+              "matched_terms": [
+                "안"
+              ],
+              "query_coverage": "1/12",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Slanted depth-pair placement let nearer cubes cover far probe centers. Check actual first-hit geometry and OFF rendered target pixels before interpreting depth contrast; native settings alone did not prove the measured appearance."
+              }
+            }
+          ]
+        }
+      },
+      "focused": {
+        "wall_ms": 195.00669999979436,
+        "exit_code": 0,
+        "reply_bytes": 7804,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 17.987,
+            "warning": null
+          },
+          "elapsed_ms": 40.867,
+          "total_matches": 3,
+          "expanded_terms": [
+            [
+              "duplicate stop",
+              "repeated stop",
+              "중복 중단"
+            ],
+            [
+              "fade"
+            ],
+            [
+              "restart"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "R-CODE-UE-MUSIC-STOP",
+              "title": "Duplicate stop prolonged an audio fade and delayed restart",
+              "summary": "A duplicate stop reinitialized a ten-millisecond fade,so restart waited for an unnecessarily later endpoint. Keep already-stopped handling idempotent while still allowing cancellation of a pending restart.",
+              "scope": "OneStep UE5.8.3 bounded sample-owned adaptive music prototype;fixed calibration fixtures",
+              "path": "records/code/R-CODE-UE-MUSIC-STOP.md",
+              "score": 70.0,
+              "matched_terms": [
+                "duplicate stop",
+                "fade",
+                "repeated stop",
+                "restart",
+                "중복 중단"
+              ],
+              "query_coverage": "3/3",
+              "snippet": {
+                "line": 32,
+                "text": "# Duplicate stop prolonged an audio fade and delayed restart"
+              }
+            },
+            {
+              "id": "R-CODE-UE-EVIDENCE-PROXY",
+              "title": "Self-consistent evidence can hide an incorrect native result",
+              "summary": "A transition validator accepted compressed wall time and equal incorrect event values. Follow-up checks independently bind RNG execution, PCM output, transforms and save files to their expected conditions.",
+              "scope": "Native Unreal Engine 5.8.3 Win64 validation of transitions and scoped follow-up experiments",
+              "path": "records/code/R-CODE-UE-EVIDENCE-PROXY.md",
+              "score": 16.5,
+              "matched_terms": [
+                "restart"
+              ],
+              "query_coverage": "1/3",
+              "snippet": {
+                "line": 126,
+                "text": "…avatar fields,and all-or-nothing missing-ID refusal. Actual restart requires distinct producer/consumer PIDs,matching produced file hashes and preserved parent files;reverse spawn order checks binding independence. Seven evidence tests deliberately substitute world/file/status/generation/false-suc…"
+              }
+            },
+            {
+              "id": "R-CODE-SUNO-MCP-AUTH",
+              "title": "Verify Suno MCP authentication after server registration",
+              "summary": "Initial Suno account linking rejected AI-app access. After user-reported beta approval, a dedicated restricted client completed OAuth, authenticated tools listing and credential reuse; actual song generation remains untested.",
+              "scope": "Suno MCP beta setup in Codex CLI on Windows; observed integration only",
+              "path": "records/code/R-CODE-SUNO-MCP-AUTH.md",
+              "score": 8.5,
+              "matched_terms": [
+                "restart"
+              ],
+              "query_coverage": "1/3",
+              "snippet": {
+                "line": 54,
+                "text": "…ting the requested demo. If tools need a new chat or server restart, verify that requirement rather than assuming registration reloads the current chat."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "reverse camera",
+        "query": "캐릭터가 뒤로 이동할 때 카메라가 앞쪽으로 확 튀는 현상",
+        "domain": "code",
+        "store": "records",
+        "required": [
+          "R-CODE-UE-SPEED-REVERSE"
+        ],
+        "focused": "camera reverse speed offset"
+      },
+      "raw": {
+        "wall_ms": 212.84329995978624,
+        "exit_code": 0,
+        "reply_bytes": 7312,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.847,
+            "warning": null
+          },
+          "elapsed_ms": 49.353,
+          "total_matches": 68,
+          "expanded_terms": [
+            [
+              "fixed forward rig",
+              "fixed-forward camera",
+              "opposite-velocity offset"
+            ],
+            [
+              "카메라",
+              "camera"
+            ],
+            [
+              "캐릭터가"
+            ],
+            [
+              "뒤로"
+            ],
+            [
+              "이동할"
+            ],
+            [
+              "앞쪽으로"
+            ],
+            [
+              "확"
+            ],
+            [
+              "튀는"
+            ],
+            [
+              "현상"
+            ]
+          ],
+          "inferred_concepts": [
+            {
+              "id": "reverse-view-crossing",
+              "matched_fragments": [
+                [
+                  "뒤로"
+                ],
+                [
+                  "카메라"
+                ],
+                [
+                  "앞쪽"
+                ]
+              ],
+              "expanded_terms": [
+                "fixed forward rig",
+                "camera"
+              ]
+            }
+          ],
+          "results": [
+            {
+              "id": "R-CODE-UE-SPEED-REVERSE",
+              "title": "Reverse speed offset crossed the owner in a fixed-forward camera rig",
+              "summary": "Offset opposite velocity plus camera lag can put a fixed-forward camera ahead of its owner when reversing. Scale by speed magnitude but anchor offset direction to the intended rig;verify actual framing across reversal.",
+              "scope": "OneStep UE5.8.3 speed-effects prototype;straight lane and fixed+X camera rig",
+              "path": "records/code/R-CODE-UE-SPEED-REVERSE.md",
+              "score": 39.0,
+              "matched_terms": [
+                "camera",
+                "fixed forward rig",
+                "fixed-forward camera",
+                "opposite-velocity offset",
+                "카메라"
+              ],
+              "query_coverage": "2/9",
+              "snippet": {
+                "line": 40,
+                "text": "…opposite velocity changes side when velocity reverses,while camera lag can retain a position further along the lane. That direction rule conflicted with the fixed-forward rig. Keep the offset backward along the rig and scale its magnitude from actual post-sweep speed. Do not change movement,collis…"
+              }
+            },
+            {
+              "id": "K-GAME-TECH-SPEED",
+              "title": "Use speed effects without hiding actionable information",
+              "summary": "Scale FOV,backward rig offset/lag and native blur from actual post-collision speed;keep cosmetic state separate from movement/world judgments and reset history on cuts. UE5.8.3 bounded off/reduced/full native evidence exists;not actual30/60/144FPS or subjective comfort certification.",
+              "scope": "Game development; engine-independent mechanisms with version-dependent engine examples",
+              "path": "knowledge/game/K-GAME-TECH-SPEED.md",
+              "score": 36.0,
+              "matched_terms": [
+                "camera",
+                "fixed forward rig",
+                "카메라"
+              ],
+              "query_coverage": "2/9",
+              "snippet": {
+                "line": 22,
+                "text": "Coordinate FOV changes, camera offset/lag and velocity-based blur with acceleration events. Separate base framing from effects so changing visual intensity does not alter aiming or movement rules. Depth-based camera-motion blur reconstructs pixel motion from view transforms; moving objects need add…"
+              }
+            },
+            {
+              "id": "K-GAME-TECH-CAMERA",
+              "title": "Combine dead zones, prediction and time-consistent damping",
+              "summary": "Choose a framing target and use elapsed-time damping when a stationary target should converge at the same rate across display cadences.",
+              "scope": "Game development. For a gameplay camera following a subject, moving targets introduce sampling error.",
+              "path": "knowledge/game/K-GAME-TECH-CAMERA.md",
+              "score": 21.0,
+              "matched_terms": [
+                "camera",
+                "카메라"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 30,
+                "text": "…one lets the subject move inside a screen region before the camera follows. Look-ahead shifts the target toward expected motion. For a target held constant over an interval, update position by `(target - position) * (1 - exp(-lambda * dt))`, added to the current position. `lambda` is a positive de…"
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 223.38209999725223,
+        "exit_code": 0,
+        "reply_bytes": 9384,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 18.461,
+            "warning": null
+          },
+          "elapsed_ms": 43.195,
+          "total_matches": 3,
+          "expanded_terms": [
+            [
+              "fixed forward rig",
+              "fixed-forward camera",
+              "opposite-velocity offset"
+            ],
+            [
+              "카메라",
+              "camera"
+            ],
+            [
+              "캐릭터가"
+            ],
+            [
+              "뒤로"
+            ],
+            [
+              "이동할"
+            ],
+            [
+              "앞쪽으로"
+            ],
+            [
+              "확"
+            ],
+            [
+              "튀는"
+            ],
+            [
+              "현상"
+            ]
+          ],
+          "inferred_concepts": [
+            {
+              "id": "reverse-view-crossing",
+              "matched_fragments": [
+                [
+                  "뒤로"
+                ],
+                [
+                  "카메라"
+                ],
+                [
+                  "앞쪽"
+                ]
+              ],
+              "expanded_terms": [
+                "fixed forward rig",
+                "camera"
+              ]
+            }
+          ],
+          "results": [
+            {
+              "id": "R-CODE-UE-SPEED-REVERSE",
+              "title": "Reverse speed offset crossed the owner in a fixed-forward camera rig",
+              "summary": "Offset opposite velocity plus camera lag can put a fixed-forward camera ahead of its owner when reversing. Scale by speed magnitude but anchor offset direction to the intended rig;verify actual framing across reversal.",
+              "scope": "OneStep UE5.8.3 speed-effects prototype;straight lane and fixed+X camera rig",
+              "path": "records/code/R-CODE-UE-SPEED-REVERSE.md",
+              "score": 39.0,
+              "matched_terms": [
+                "camera",
+                "fixed forward rig",
+                "fixed-forward camera",
+                "opposite-velocity offset",
+                "카메라"
+              ],
+              "query_coverage": "2/9",
+              "snippet": {
+                "line": 40,
+                "text": "…opposite velocity changes side when velocity reverses,while camera lag can retain a position further along the lane. That direction rule conflicted with the fixed-forward rig. Keep the offset backward along the rig and scale its magnitude from actual post-sweep speed. Do not change movement,collis…"
+              }
+            },
+            {
+              "id": "R-CODE-UE-FOG-PROBES",
+              "title": "Near fog calibration targets hid the intended far samples",
+              "summary": "Slanted depth-pair placement let nearer cubes cover far probe centers. Check actual first-hit geometry and OFF rendered target pixels before interpreting depth contrast; native settings alone did not prove the measured appearance.",
+              "scope": "UE5.8.3 single volumetric-fog fixture;opaque calibration cubes and fixed/moving camera",
+              "path": "records/code/R-CODE-UE-FOG-PROBES.md",
+              "score": 6.0,
+              "matched_terms": [
+                "camera"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 37,
+                "text": "…rs at independently projected first-hit positions,including camera movement/cut;occluded/offscreen targets are skipped explicitly."
+              }
+            },
+            {
+              "id": "R-CODE-UE-EVIDENCE-PROXY",
+              "title": "Self-consistent evidence can hide an incorrect native result",
+              "summary": "A transition validator accepted compressed wall time and equal incorrect event values. Follow-up checks independently bind RNG execution, PCM output, transforms and save files to their expected conditions.",
+              "scope": "Native Unreal Engine 5.8.3 Win64 validation of transitions and scoped follow-up experiments",
+              "path": "records/code/R-CODE-UE-EVIDENCE-PROXY.md",
+              "score": 4.0,
+              "matched_terms": [
+                "camera"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 134,
+                "text": "…eak only,and verify spatial spread with matched native view/camera/flags,cut reset and off-as-on negative control. Final114movingframes/twocuts pass;zero-spread substitution fails. A green-target pixel mask excluded actualG240/B162 pixels;inspect actual RGB and fix segmentation while retaining geo…"
+              }
+            }
+          ]
+        }
+      },
+      "focused": {
+        "wall_ms": 216.68529999442399,
+        "exit_code": 0,
+        "reply_bytes": 8320,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.366,
+            "warning": null
+          },
+          "elapsed_ms": 43.521,
+          "total_matches": 3,
+          "expanded_terms": [
+            [
+              "카메라",
+              "camera"
+            ],
+            [
+              "reverse"
+            ],
+            [
+              "speed"
+            ],
+            [
+              "offset"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "R-CODE-UE-SPEED-REVERSE",
+              "title": "Reverse speed offset crossed the owner in a fixed-forward camera rig",
+              "summary": "Offset opposite velocity plus camera lag can put a fixed-forward camera ahead of its owner when reversing. Scale by speed magnitude but anchor offset direction to the intended rig;verify actual framing across reversal.",
+              "scope": "OneStep UE5.8.3 speed-effects prototype;straight lane and fixed+X camera rig",
+              "path": "records/code/R-CODE-UE-SPEED-REVERSE.md",
+              "score": 86.0,
+              "matched_terms": [
+                "camera",
+                "offset",
+                "reverse",
+                "speed",
+                "카메라"
+              ],
+              "query_coverage": "4/4",
+              "snippet": {
+                "line": 32,
+                "text": "# Reverse speed offset crossed the owner"
+              }
+            },
+            {
+              "id": "R-CODE-UE-EVIDENCE-PROXY",
+              "title": "Self-consistent evidence can hide an incorrect native result",
+              "summary": "A transition validator accepted compressed wall time and equal incorrect event values. Follow-up checks independently bind RNG execution, PCM output, transforms and save files to their expected conditions.",
+              "scope": "Native Unreal Engine 5.8.3 Win64 validation of transitions and scoped follow-up experiments",
+              "path": "records/code/R-CODE-UE-EVIDENCE-PROXY.md",
+              "score": 25.5,
+              "matched_terms": [
+                "camera",
+                "reverse",
+                "speed"
+              ],
+              "query_coverage": "3/4",
+              "snippet": {
+                "line": 70,
+                "text": "…d with each other even when the transition ran at the wrong speed or both sides of an event were changed to the same wrong value."
+              }
+            },
+            {
+              "id": "R-CODE-UE-FOG-PROBES",
+              "title": "Near fog calibration targets hid the intended far samples",
+              "summary": "Slanted depth-pair placement let nearer cubes cover far probe centers. Check actual first-hit geometry and OFF rendered target pixels before interpreting depth contrast; native settings alone did not prove the measured appearance.",
+              "scope": "UE5.8.3 single volumetric-fog fixture;opaque calibration cubes and fixed/moving camera",
+              "path": "records/code/R-CODE-UE-FOG-PROBES.md",
+              "score": 10.5,
+              "matched_terms": [
+                "camera"
+              ],
+              "query_coverage": "1/4",
+              "snippet": {
+                "line": 37,
+                "text": "…rs at independently projected first-hit positions,including camera movement/cut;occluded/offscreen targets are skipped explicitly."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "other checkout editor",
+        "query": "다른 체크아웃의 에디터를 켜 둔 채 현재 프로젝트를 빌드하면 Live Coding 때문에 막혀요",
+        "domain": "code",
+        "store": "records",
+        "required": [
+          "R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS"
+        ],
+        "focused": "UBT LiveCoding another checkout"
+      },
+      "raw": {
+        "wall_ms": 217.92419999837875,
+        "exit_code": 0,
+        "reply_bytes": 7386,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.99,
+            "warning": null
+          },
+          "elapsed_ms": 52.578,
+          "total_matches": 48,
+          "expanded_terms": [
+            [
+              "다른"
+            ],
+            [
+              "체크아웃의"
+            ],
+            [
+              "에디터를"
+            ],
+            [
+              "켜"
+            ],
+            [
+              "둔"
+            ],
+            [
+              "채"
+            ],
+            [
+              "현재"
+            ],
+            [
+              "프로젝트를"
+            ],
+            [
+              "빌드하면"
+            ],
+            [
+              "live"
+            ],
+            [
+              "coding"
+            ],
+            [
+              "때문에"
+            ],
+            [
+              "막혀요"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS",
+              "title": "An Unreal build was refused for Live Coding although no editor had the project being built open",
+              "summary": "UnrealBuildTool checks a named mutex that is derived from the editor executable path, not from the project, so an editor with Live Coding in another checkout that uses the same engine blocks builds of every project on that engine. Close that editor, or build only the project's own modules with -Module and -NoHotReloadFromIDE so the running editor's binaries are not touched.",
+              "scope": "UnrealBuildTool on Windows when several project checkouts share one engine installation or source build",
+              "path": "records/code/R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS.md",
+              "score": 24.615,
+              "matched_terms": [
+                "coding",
+                "live"
+              ],
+              "query_coverage": "2/13",
+              "snippet": {
+                "line": 22,
+                "text": "…al build. Observed: UBT refused with `Unable to build while Live Coding is active` and `Result: Failed (OtherCompilationError)`. An editor process from a second checkout of the same game, using the same engine build, was running."
+              }
+            },
+            {
+              "id": "K-CODE-PRINCIPLE-REUSE",
+              "title": "Apply coding principles through concrete contracts and change risks",
+              "summary": "Before applying a coding philosophy, retrieve the references matching the actual maintenance, interface, dependency, configuration, performance or lifetime question. Resolve tensions against project contracts and evidence rather than enforcing slogans or a universal style score.",
+              "scope": "OneStep code design, implementation review and refactoring; other projects use this store only when configured or authorized, and their own contracts and conventions prevail",
+              "path": "knowledge/code/K-CODE-PRINCIPLE-REUSE.md",
+              "score": 12.308,
+              "matched_terms": [
+                "coding"
+              ],
+              "query_coverage": "1/13",
+              "snippet": {
+                "line": 16,
+                "text": "# Apply coding principles through concrete contracts and change risks"
+              }
+            },
+            {
+              "id": "K-GAME-RHYTHM",
+              "title": "Separate rhythmic challenge from chart readability and device delay",
+              "summary": "Establish timing reliability and a readable chart language before judging execution difficulty. Test musical interpretation, visual reading, and calibration as separate causes of misses.",
+              "scope": "Rhythm-game charting and timing feedback; Rock Band calibration and osu! mapping examples",
+              "path": "knowledge/game/K-GAME-RHYTHM.md",
+              "score": 11.308,
+              "matched_terms": [
+                "채"
+              ],
+              "query_coverage": "1/13",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Establish timing reliability and a readable chart language before judging execution difficulty. Test musical interpretation, visual reading, and calibration as separate causes of misses."
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 191.66710000718012,
+        "exit_code": 0,
+        "reply_bytes": 7833,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.17,
+            "warning": null
+          },
+          "elapsed_ms": 27.434,
+          "total_matches": 5,
+          "expanded_terms": [
+            [
+              "다른"
+            ],
+            [
+              "체크아웃의"
+            ],
+            [
+              "에디터를"
+            ],
+            [
+              "켜"
+            ],
+            [
+              "둔"
+            ],
+            [
+              "채"
+            ],
+            [
+              "현재"
+            ],
+            [
+              "프로젝트를"
+            ],
+            [
+              "빌드하면"
+            ],
+            [
+              "live"
+            ],
+            [
+              "coding"
+            ],
+            [
+              "때문에"
+            ],
+            [
+              "막혀요"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS",
+              "title": "An Unreal build was refused for Live Coding although no editor had the project being built open",
+              "summary": "UnrealBuildTool checks a named mutex that is derived from the editor executable path, not from the project, so an editor with Live Coding in another checkout that uses the same engine blocks builds of every project on that engine. Close that editor, or build only the project's own modules with -Module and -NoHotReloadFromIDE so the running editor's binaries are not touched.",
+              "scope": "UnrealBuildTool on Windows when several project checkouts share one engine installation or source build",
+              "path": "records/code/R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS.md",
+              "score": 24.615,
+              "matched_terms": [
+                "coding",
+                "live"
+              ],
+              "query_coverage": "2/13",
+              "snippet": {
+                "line": 22,
+                "text": "…al build. Observed: UBT refused with `Unable to build while Live Coding is active` and `Result: Failed (OtherCompilationError)`. An editor process from a second checkout of the same game, using the same engine build, was running."
+              }
+            },
+            {
+              "id": "R-CODE-UE-LINK-LOCKED-BY-RUNNING-EDITOR",
+              "title": "An Unreal editor build compiled cleanly but failed to link because a headless editor instance of the same project still held the module DLL",
+              "summary": "A command-line editor build compiled every file but stopped at link with UBA error 9001 and LNK1104, because an editor process started in server mode by another workflow had the project's editor module DLL loaded. A report that the editor was closed did not mean the process had exited. List every process whose command line names the project file before building, and confirm each one has exited.",
+              "scope": "Command-line UnrealBuildTool builds of an editor target on Windows while another editor process of the same project, in any mode, is running",
+              "path": "records/code/R-CODE-UE-LINK-LOCKED-BY-RUNNING-EDITOR.md",
+              "score": 6.615,
+              "matched_terms": [
+                "coding",
+                "live"
+              ],
+              "query_coverage": "2/13",
+              "snippet": {
+                "line": 29,
+                "text": "…s as an interactive editor. `-NoLiveCoding` only avoids the Live Coding mutex described in [R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS](R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS.md). It does not release the output files, so this failure appears at link time rather than as an up-front refusal."
+              }
+            },
+            {
+              "id": "R-CODE-GIT-INDEX-LOCK-RENAME",
+              "title": "Verify index and refs after an interrupted Windows checkout",
+              "summary": "An interrupted Git for Windows switch can leave updated files and a pending index while HEAD still names the old branch. Inspect the actual state before deciding how to recover.",
+              "scope": "Git for Windows, interrupted checkout in a clean linked worktree with Git LFS filters",
+              "path": "records/code/R-CODE-GIT-INDEX-LOCK-RENAME.md",
+              "score": 3.308,
+              "matched_terms": [
+                "live"
+              ],
+              "query_coverage": "1/13",
+              "snippet": {
+                "line": 23,
+                "text": "…o the checked-out branch. Identify the owning worktree, any live writer, local changes and intended commit before interpreting any lock as stale."
+              }
+            }
+          ]
+        }
+      },
+      "focused": {
+        "wall_ms": 183.78239998128265,
+        "exit_code": 0,
+        "reply_bytes": 8301,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 19.045,
+            "warning": null
+          },
+          "elapsed_ms": 26.248,
+          "total_matches": 8,
+          "expanded_terms": [
+            [
+              "ubt"
+            ],
+            [
+              "livecoding"
+            ],
+            [
+              "another"
+            ],
+            [
+              "checkout"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS",
+              "title": "An Unreal build was refused for Live Coding although no editor had the project being built open",
+              "summary": "UnrealBuildTool checks a named mutex that is derived from the editor executable path, not from the project, so an editor with Live Coding in another checkout that uses the same engine blocks builds of every project on that engine. Close that editor, or build only the project's own modules with -Module and -NoHotReloadFromIDE so the running editor's binaries are not touched.",
+              "scope": "UnrealBuildTool on Windows when several project checkouts share one engine installation or source build",
+              "path": "records/code/R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS.md",
+              "score": 84.0,
+              "matched_terms": [
+                "another",
+                "checkout",
+                "livecoding",
+                "ubt"
+              ],
+              "query_coverage": "4/4",
+              "snippet": {
+                "line": 22,
+                "text": "A code-only editor build was started in one checkout. No editor had that checkout open. Expected: a normal build. Observed: UBT refused with `Unable to build while Live Coding is active` and `Result: Failed (OtherCompilationError)`. An editor process from a second checkout of the same game, using t…"
+              }
+            },
+            {
+              "id": "R-CODE-UE-LINK-LOCKED-BY-RUNNING-EDITOR",
+              "title": "An Unreal editor build compiled cleanly but failed to link because a headless editor instance of the same project still held the module DLL",
+              "summary": "A command-line editor build compiled every file but stopped at link with UBA error 9001 and LNK1104, because an editor process started in server mode by another workflow had the project's editor module DLL loaded. A report that the editor was closed did not mean the process had exited. List every process whose command line names the project file before building, and confirm each one has exited.",
+              "scope": "Command-line UnrealBuildTool builds of an editor target on Windows while another editor process of the same project, in any mode, is running",
+              "path": "records/code/R-CODE-UE-LINK-LOCKED-BY-RUNNING-EDITOR.md",
+              "score": 41.5,
+              "matched_terms": [
+                "another",
+                "livecoding",
+                "ubt"
+              ],
+              "query_coverage": "3/4",
+              "snippet": {
+                "line": 29,
+                "text": "…` only avoids the Live Coding mutex described in [R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS](R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS.md). It does not release the output files, so this failure appears at link time rather than as an up-front refusal."
+              }
+            },
+            {
+              "id": "R-CODE-WAIT-LOOP-SELF-MATCH",
+              "title": "A wait-until-process-exits loop never ended because its command-line pattern matched the waiting shell itself",
+              "summary": "A polling loop that waits while any process command line matches a text pattern also matches its own shell and helper processes, whose command lines contain that pattern, so it never exits. Match on the process image name first and confirm once, before waiting, that the matched processes are the intended ones.",
+              "scope": "Shell polling loops on Windows that wait for other processes by searching process command lines (Get-CimInstance Win32_Process, wmic, ps/pgrep -f style matching)",
+              "path": "records/code/R-CODE-WAIT-LOOP-SELF-MATCH.md",
+              "score": 25.0,
+              "matched_terms": [
+                "another",
+                "checkout"
+              ],
+              "query_coverage": "2/4",
+              "snippet": {
+                "line": 22,
+                "text": "…starting a build, a background loop was meant to wait until another checkout's build tool and any editor process had exited. Each poll ran `Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'UnrealBuildTool' -or $_.Name -match '^UnrealEditor' }` and slept while anything matched.…"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "representation boundary",
+        "query": "저장 형식을 바꾸더라도 호출부를 손대지 않게 책임을 나누고 싶어",
+        "domain": "code",
+        "store": "knowledge",
+        "required": [
+          "K-CODE-INFORMATION-HIDING"
+        ],
+        "focused": "정보 은닉 interface representation"
+      },
+      "raw": {
+        "wall_ms": 228.84449997218326,
+        "exit_code": 0,
+        "reply_bytes": 10608,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 18.136,
+            "warning": null
+          },
+          "elapsed_ms": 64.869,
+          "total_matches": 38,
+          "expanded_terms": [
+            [
+              "저장",
+              "세이브",
+              "save",
+              "savegame"
+            ],
+            [
+              "형식을"
+            ],
+            [
+              "바꾸더라도"
+            ],
+            [
+              "호출부를"
+            ],
+            [
+              "손대지"
+            ],
+            [
+              "않게"
+            ],
+            [
+              "책임을"
+            ],
+            [
+              "나누고"
+            ],
+            [
+              "싶어"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-GAME-TECH-SAVE",
+              "title": "Design versioned durable saves and compact password states",
+              "summary": "Persist stable-ID progress with a versioned container or a compact progress code. Unreal checks cover staged A/B restart recovery and a 14-symbol V54 code that restores a fixed world state in a separate process.",
+              "scope": "Game development; engine-independent mechanisms with version-dependent engine examples",
+              "path": "knowledge/game/K-GAME-TECH-SAVE.md",
+              "score": 21.333,
+              "matched_terms": [
+                "save",
+                "savegame",
+                "세이브",
+                "저장"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 22,
+                "text": "…error detection. Proposed durability design: validate a new save before replacing the known-good slot and retain a recoverable generation."
+              }
+            },
+            {
+              "id": "K-CODE-PERFORMANCE-MEASUREMENT",
+              "title": "Measure representative workloads before trading clarity for optimization",
+              "summary": "Set relevant latency, throughput and memory budgets, characterize the workload and locate the limiting work before optimizing. Check that a benchmark measures the intended operation and preserve correctness and maintainability alongside measured gains.",
+              "scope": "Application and systems performance decisions including game frame-time and allocation costs; tools and measurement interpretation remain runtime-specific",
+              "path": "knowledge/code/K-CODE-PERFORMANCE-MEASUREMENT.md",
+              "score": 12.333,
+              "matched_terms": [
+                "save",
+                "저장"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 25,
+                "text": "…ain startup, warmup, steady state, observer overhead, final save and exit boundaries. Clip and union nested or concurrent timer spans before attributing elapsed time. A CPU wait in `Present` identifies a blocked thread. GPU work, display pacing and driver causes require separate evidence. Toggle a…"
+              }
+            },
+            {
+              "id": "K-GAME-CONTENT-FORMATS",
+              "title": "Select game data formats by writer, access path and compatibility",
+              "summary": "Give each fact an authoring source. Validate and import it into the shipping representation, keeping stable IDs and separate versions for schema, content and publication.",
+              "scope": "Authored content, game state, local saves and live catalogs in Unity, Unreal and engine-independent tools.",
+              "path": "knowledge/game/K-GAME-CONTENT-FORMATS.md",
+              "score": 12.333,
+              "matched_terms": [
+                "save",
+                "savegame",
+                "세이브"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 15,
+                "text": "…istributable artifacts, a runner mutates session state, the save system persists progress, and an authoritative service commits transactions. Select JSON for hierarchical interchange, sheets/CSV for comparing rows, TOML or similar text for simple settings, and engine assets for spatial editing and…"
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 206.23249997152016,
+        "exit_code": 0,
+        "reply_bytes": 10455,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 19.338,
+            "warning": null
+          },
+          "elapsed_ms": 48.056,
+          "total_matches": 9,
+          "expanded_terms": [
+            [
+              "저장",
+              "세이브",
+              "save",
+              "savegame"
+            ],
+            [
+              "형식을"
+            ],
+            [
+              "바꾸더라도"
+            ],
+            [
+              "호출부를"
+            ],
+            [
+              "손대지"
+            ],
+            [
+              "않게"
+            ],
+            [
+              "책임을"
+            ],
+            [
+              "나누고"
+            ],
+            [
+              "싶어"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-CODE-PERFORMANCE-MEASUREMENT",
+              "title": "Measure representative workloads before trading clarity for optimization",
+              "summary": "Set relevant latency, throughput and memory budgets, characterize the workload and locate the limiting work before optimizing. Check that a benchmark measures the intended operation and preserve correctness and maintainability alongside measured gains.",
+              "scope": "Application and systems performance decisions including game frame-time and allocation costs; tools and measurement interpretation remain runtime-specific",
+              "path": "knowledge/code/K-CODE-PERFORMANCE-MEASUREMENT.md",
+              "score": 12.333,
+              "matched_terms": [
+                "save",
+                "저장"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 25,
+                "text": "…ain startup, warmup, steady state, observer overhead, final save and exit boundaries. Clip and union nested or concurrent timer spans before attributing elapsed time. A CPU wait in `Present` identifies a blocked thread. GPU work, display pacing and driver causes require separate evidence. Toggle a…"
+              }
+            },
+            {
+              "id": "K-CODE-DESIGN-DELIVERY-SCOPE",
+              "title": "Choose design depth and delivery stages from the risk each check resolves",
+              "summary": "Describe the changed behavior and neighboring guarantee, then stage delivery where evidence can change the next decision or compatibility requires coexistence.",
+              "scope": "Software and game changes with unsettled invariants, compatibility windows or player and production assumptions",
+              "path": "knowledge/code/K-CODE-DESIGN-DELIVERY-SCOPE.md",
+              "score": 4.333,
+              "matched_terms": [
+                "save"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 24,
+                "text": "…ure after removal and verify one undoable transaction. In a save migration, exercise old → new → old → new so the older writer's effect is visible. For a label edit follow the edited resource. A plain empty-state string needs a text and display check. A menu mnemonic warrants checking the rendered…"
+              }
+            },
+            {
+              "id": "K-CODE-GIT-ISOLATED-MERGE",
+              "title": "Resolve a large branch merge in a sparse linked worktree without touching the main checkout",
+              "summary": "Dry-run the merge with git merge-tree to get the conflict list and stage blobs, then do the real merge in a linked worktree with a cone sparse checkout of only the conflicting directories and LFS smudge disabled; decide binary and generated conflicts from history and regeneration, and keep EOL-only regeneration drift out of the index.",
+              "scope": "Git repositories with large binary or LFS content where the main working copy must stay untouched (open editors, locked files, no checkout rule) while a merge with many conflicts is resolved",
+              "path": "knowledge/code/K-CODE-GIT-ISOLATED-MERGE.md",
+              "score": 4.333,
+              "matched_terms": [
+                "save"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 17,
+                "text": "…l output gives the base, ours and theirs blob ids per path. Save both; they are the ground truth for the rest of the work."
+              }
+            }
+          ]
+        }
+      },
+      "focused": {
+        "wall_ms": 185.48260000534356,
+        "exit_code": 0,
+        "reply_bytes": 8530,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 17.495,
+            "warning": null
+          },
+          "elapsed_ms": 25.345,
+          "total_matches": 14,
+          "expanded_terms": [
+            [
+              "정보 은닉",
+              "information hiding"
+            ],
+            [
+              "interface"
+            ],
+            [
+              "representation"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-CODE-INFORMATION-HIDING",
+              "title": "Place module boundaries around hidden design decisions",
+              "summary": "Group responsibilities around decisions that should change privately, and evaluate a boundary by what callers must know rather than by file or class size.",
+              "scope": "Software module design and refactoring; historical information-hiding arguments adapted to current language and performance constraints",
+              "path": "knowledge/code/K-CODE-INFORMATION-HIDING.md",
+              "score": 41.5,
+              "matched_terms": [
+                "information hiding",
+                "representation",
+                "정보 은닉"
+              ],
+              "query_coverage": "2/3",
+              "snippet": {
+                "line": 21,
+                "text": "…s: identify a decision whose change would otherwise spread: representation, persistence format, ordering policy, resource ownership, or a protocol rule. Put its interpretation and mutation behind one coherent contract. State what callers may rely on and what remains private. A module can span seve…"
+              }
+            },
+            {
+              "id": "K-CODE-PRINCIPLE-REUSE",
+              "title": "Apply coding principles through concrete contracts and change risks",
+              "summary": "Before applying a coding philosophy, retrieve the references matching the actual maintenance, interface, dependency, configuration, performance or lifetime question. Resolve tensions against project contracts and evidence rather than enforcing slogans or a universal style score.",
+              "scope": "OneStep code design, implementation review and refactoring; other projects use this store only when configured or authorized, and their own contracts and conventions prevail",
+              "path": "knowledge/code/K-CODE-PRINCIPLE-REUSE.md",
+              "score": 30.5,
+              "matched_terms": [
+                "information hiding",
+                "interface"
+              ],
+              "query_coverage": "2/3",
+              "snippet": {
+                "line": 23,
+                "text": "- For structure, distinguish [information hiding](K-CODE-INFORMATION-HIDING.md), [dependency direction](K-CODE-DEPENDENCY-DIRECTION.md), [external dependency choice](K-CODE-DEPENDENCY-SELECTION.md), and [abstraction cost](K-CODE-ABSTRACTION-COST.md)."
+              }
+            },
+            {
+              "id": "K-CODE-API-CONTRACTS",
+              "title": "Make interface obligations and guarantees explicit before replacing a dependency",
+              "summary": "Compare an interface's accepted inputs, observable results, failures and resource lifetime before changing its implementation or provider. A matching method signature alone does not establish substitutability.",
+              "scope": "Internal and external software interfaces; concrete guarantees depend on language, library and deployed version",
+              "path": "knowledge/code/K-CODE-API-CONTRACTS.md",
+              "score": 17.5,
+              "matched_terms": [
+                "interface"
+              ],
+              "query_coverage": "1/3",
+              "snippet": {
+                "line": 15,
+                "text": "# Make interface obligations and guarantees explicit before replacing a dependency"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "late callback",
+        "query": "작업을 취소한 뒤 늦게 도착한 콜백이 이미 해제된 객체를 만지지 않게 하려면",
+        "domain": "code",
+        "store": "knowledge",
+        "required": [
+          "K-CODE-CONCURRENCY-LIFETIMES"
+        ],
+        "focused": "비동기 취소 callback shutdown"
+      },
+      "raw": {
+        "wall_ms": 207.0887999725528,
+        "exit_code": 0,
+        "reply_bytes": 9982,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 18.823,
+            "warning": null
+          },
+          "elapsed_ms": 45.992,
+          "total_matches": 19,
+          "expanded_terms": [
+            [
+              "취소",
+              "cancellation",
+              "cancel"
+            ],
+            [
+              "작업을"
+            ],
+            [
+              "뒤"
+            ],
+            [
+              "늦게"
+            ],
+            [
+              "도착한"
+            ],
+            [
+              "콜백이"
+            ],
+            [
+              "이미"
+            ],
+            [
+              "해제된"
+            ],
+            [
+              "객체를"
+            ],
+            [
+              "만지지"
+            ],
+            [
+              "않게"
+            ],
+            [
+              "하려면"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-CODE-CONCURRENCY-LIFETIMES",
+              "title": "Review asynchronous lifetime, synchronization, and shutdown as separate contracts",
+              "summary": "Keeping an object alive does not synchronize its mutable state or prove that background work finishes. Review ownership across suspension, publication ordering, cancellation, completion, and cleanup independently using the actual language and runtime contracts.",
+              "scope": "Concurrent and asynchronous API review informed by C++ shared_ptr, Rust Send/Sync and destructors, and the Go memory model",
+              "path": "knowledge/code/K-CODE-CONCURRENCY-LIFETIMES.md",
+              "score": 11.5,
+              "matched_terms": [
+                "cancellation",
+                "취소"
+              ],
+              "query_coverage": "1/12",
+              "snippet": {
+                "line": 31,
+                "text": "…e contracts, not interchangeable guarantees. Framework task cancellation may request cooperation, discard a result, drop a future, or interrupt work; inspect the actual API. Holding an object alive does not establish thread affinity, engine validity, or permission to call every method. Unsafe code…"
+              }
+            },
+            {
+              "id": "K-GAME-TECH-PIXEL",
+              "title": "Design pixel clusters and palette storage deliberately",
+              "summary": "Match pixel scale and filtering to the intended look. Unreal 5.8.3 V35/V58 checks nearest/bilinear, alpha edges and color-table swaps, with measured PNG, decoded BGRA8 and packaged texture bytes.",
+              "scope": "Game development; engine-independent mechanisms with version-dependent engine examples",
+              "path": "knowledge/game/K-GAME-TECH-PIXEL.md",
+              "score": 11.5,
+              "matched_terms": [
+                "이미"
+              ],
+              "query_coverage": "1/12",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Match pixel scale and filtering to the intended look. Unreal 5.8.3 V35/V58 checks nearest/bilinear, alpha edges and color-table swaps, with measured PNG, decoded BGRA8 and packaged texture bytes."
+              }
+            },
+            {
+              "id": "K-IMAGE-BRIEF-ACCEPTANCE",
+              "title": "How can a generated image or local edit be checked against the brief?",
+              "summary": "Translate mandatory counts, attributes, positions, wording and edit boundaries into observable checks. Inspect the delivered file and choose the smallest repair that addresses a failed condition.",
+              "scope": "Raster generation, image editing and matched workflow comparisons",
+              "path": "knowledge/image/K-IMAGE-BRIEF-ACCEPTANCE.md",
+              "score": 11.5,
+              "matched_terms": [
+                "이미"
+              ],
+              "query_coverage": "1/12",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Translate mandatory counts, attributes, positions, wording and edit boundaries into observable checks. Inspect the delivered file and choose the smallest repair that addresses a failed condition."
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 200.95639995997772,
+        "exit_code": 0,
+        "reply_bytes": 10017,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 25.611,
+            "warning": null
+          },
+          "elapsed_ms": 37.378,
+          "total_matches": 7,
+          "expanded_terms": [
+            [
+              "취소",
+              "cancellation",
+              "cancel"
+            ],
+            [
+              "작업을"
+            ],
+            [
+              "뒤"
+            ],
+            [
+              "늦게"
+            ],
+            [
+              "도착한"
+            ],
+            [
+              "콜백이"
+            ],
+            [
+              "이미"
+            ],
+            [
+              "해제된"
+            ],
+            [
+              "객체를"
+            ],
+            [
+              "만지지"
+            ],
+            [
+              "않게"
+            ],
+            [
+              "하려면"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-CODE-CONCURRENCY-LIFETIMES",
+              "title": "Review asynchronous lifetime, synchronization, and shutdown as separate contracts",
+              "summary": "Keeping an object alive does not synchronize its mutable state or prove that background work finishes. Review ownership across suspension, publication ordering, cancellation, completion, and cleanup independently using the actual language and runtime contracts.",
+              "scope": "Concurrent and asynchronous API review informed by C++ shared_ptr, Rust Send/Sync and destructors, and the Go memory model",
+              "path": "knowledge/code/K-CODE-CONCURRENCY-LIFETIMES.md",
+              "score": 11.5,
+              "matched_terms": [
+                "cancellation",
+                "취소"
+              ],
+              "query_coverage": "1/12",
+              "snippet": {
+                "line": 31,
+                "text": "…e contracts, not interchangeable guarantees. Framework task cancellation may request cooperation, discard a result, drop a future, or interrupt work; inspect the actual API. Holding an object alive does not establish thread affinity, engine validity, or permission to call every method. Unsafe code…"
+              }
+            },
+            {
+              "id": "K-CODE-CPP-GAMEPLAY-FRAMEWORK",
+              "title": "Choose C++ gameplay composition by ownership and change impact",
+              "summary": "Trace a gameplay request through its state owner, build dependencies, registrations and lifetimes. Validate the boundary by adding a second ability and removing an optional feature.",
+              "scope": "Standalone C++ and Unreal gameplay. Engine contracts depend on installed version, authority and runtime configuration.",
+              "path": "knowledge/code/K-CODE-CPP-GAMEPLAY-FRAMEWORK.md",
+              "score": 3.5,
+              "matched_terms": [
+                "cancellation"
+              ],
+              "query_coverage": "1/12",
+              "snippet": {
+                "line": 17,
+                "text": "…are meaningful guarantees about initialization, failure and cancellation. Trace the methods and overrides needed to understand one request. Keep compile/link dependencies, asset references and runtime activation distinct. An ordinary Unreal module may suffice for a build boundary. Game Features in…"
+              }
+            },
+            {
+              "id": "K-CODE-UE-GAS-CUE-EXECUTE-VS-ADD",
+              "title": "Choose ExecuteGameplayCue for a one-shot event and AddGameplayCue for a persistent state in Unreal GAS",
+              "summary": "ExecuteGameplayCue sends one Executed event through an unreliable multicast and stores nothing, so late or out-of-relevancy clients never see it; AddGameplayCue stores the cue in a replicated container that also grants the cue tag, so it survives relevancy changes but must be removed, and one RemoveGameplayCue removes every entry with that tag.",
+              "scope": "Unreal Engine 5 GameplayAbilities plugin, UAbilitySystemComponent cue API called from abilities or actors on a networked game",
+              "path": "knowledge/code/K-CODE-UE-GAS-CUE-EXECUTE-VS-ADD.md",
+              "score": 3.5,
+              "matched_terms": [
+                "cancel"
+              ],
+              "query_coverage": "1/12",
+              "snippet": {
+                "line": 36,
+                "text": "…ind the `RemoveGameplayCue` on every end path (ability end, cancel, owner death, actor destruction)."
+              }
+            }
+          ]
+        }
+      },
+      "focused": {
+        "wall_ms": 230.9188999934122,
+        "exit_code": 0,
+        "reply_bytes": 14354,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 22.158,
+            "warning": null
+          },
+          "elapsed_ms": 55.32,
+          "total_matches": 12,
+          "expanded_terms": [
+            [
+              "취소",
+              "cancellation",
+              "cancel"
+            ],
+            [
+              "종료",
+              "shutdown",
+              "teardown"
+            ],
+            [
+              "비동기"
+            ],
+            [
+              "callback"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-CODE-CONCURRENCY-LIFETIMES",
+              "title": "Review asynchronous lifetime, synchronization, and shutdown as separate contracts",
+              "summary": "Keeping an object alive does not synchronize its mutable state or prove that background work finishes. Review ownership across suspension, publication ordering, cancellation, completion, and cleanup independently using the actual language and runtime contracts.",
+              "scope": "Concurrent and asynchronous API review informed by C++ shared_ptr, Rust Send/Sync and destructors, and the Go memory model",
+              "path": "knowledge/code/K-CODE-CONCURRENCY-LIFETIMES.md",
+              "score": 59.0,
+              "matched_terms": [
+                "callback",
+                "cancellation",
+                "shutdown",
+                "teardown",
+                "비동기",
+                "취소"
+              ],
+              "query_coverage": "4/4",
+              "snippet": {
+                "line": 17,
+                "text": "# Review asynchronous lifetime, synchronization, and shutdown as separate contracts"
+              }
+            },
+            {
+              "id": "K-CODE-PERFORMANCE-MEASUREMENT",
+              "title": "Measure representative workloads before trading clarity for optimization",
+              "summary": "Set relevant latency, throughput and memory budgets, characterize the workload and locate the limiting work before optimizing. Check that a benchmark measures the intended operation and preserve correctness and maintainability alongside measured gains.",
+              "scope": "Application and systems performance decisions including game frame-time and allocation costs; tools and measurement interpretation remain runtime-specific",
+              "path": "knowledge/code/K-CODE-PERFORMANCE-MEASUREMENT.md",
+              "score": 33.5,
+              "matched_terms": [
+                "callback",
+                "shutdown",
+                "비동기"
+              ],
+              "query_coverage": "3/4",
+              "snippet": {
+                "line": 25,
+                "text": "…Render Hardware Interface (RHI) and available GPU tracks. A callback measures only its own start-to-end interval. Start-to-start cadence also includes time between callbacks. Align work with the named frame and the following cadence interval, retain startup, warmup, steady state, observer overhead…"
+              }
+            },
+            {
+              "id": "K-CODE-UE-LOADMAP-TEARDOWN-ORDER",
+              "title": "What still exists when actor EndPlay runs during an Unreal map load, and why UUserWidget::GetOwningPlayer is null there",
+              "summary": "UEngine::LoadMap marks the old world as tearing down, then destroys each local PlayerController and its pawn and clears LocalPlayer->PlayerController, and only then calls UWorld::EndPlay; code reached from actor EndPlay (including delegates it broadcasts to widgets) sees GetOwningPlayer() return nullptr while widgets and UUserWidget::GetWorld() remain valid.",
+              "scope": "Unreal Engine 5 client map load through UEngine::LoadMap (non-seamless travel and the travel into a new map); UMG widgets that react to manager events broadcast from actor EndPlay; seamless travel and PIE shutdown not checked",
+              "path": "knowledge/code/K-CODE-UE-LOADMAP-TEARDOWN-ORDER.md",
+              "score": 25.5,
+              "matched_terms": [
+                "shutdown",
+                "teardown"
+              ],
+              "query_coverage": "1/4",
+              "snippet": {
+                "line": 24,
+                "text": "…dget's `GetOwningPlayer()` is `nullptr` for the rest of the teardown. The widget objects themselves are still alive and `UUserWidget::GetWorld()` still returns the old world. Any actor `EndPlay` that clears a list (players, party members, inventory) and broadcasts per-item removal events therefore…"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "profile before optimizing",
+        "query": "느려 보이는 함수를 고치기 전에 어디서 시간을 쓰는지 측정하고 싶어",
+        "domain": "code",
+        "store": "knowledge",
+        "required": [
+          "K-CODE-PERFORMANCE-MEASUREMENT"
+        ],
+        "focused": "프로파일링 병목 측정 성능"
+      },
+      "raw": {
+        "wall_ms": 220.3140000347048,
+        "exit_code": 0,
+        "reply_bytes": 7269,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 21.55,
+            "warning": null
+          },
+          "elapsed_ms": 42.836,
+          "total_matches": 4,
+          "expanded_terms": [
+            [
+              "느려"
+            ],
+            [
+              "보이는"
+            ],
+            [
+              "함수를"
+            ],
+            [
+              "고치기"
+            ],
+            [
+              "전에"
+            ],
+            [
+              "어디서"
+            ],
+            [
+              "시간을"
+            ],
+            [
+              "쓰는지"
+            ],
+            [
+              "측정하고"
+            ],
+            [
+              "싶어"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-CODE-ACTIVE-DESIGN-REVIEW",
+              "title": "Cross-check a software design by asking a consumer to use it",
+              "summary": "Derive an expected outcome from the request independently, then have a consumer trace calls through the proposed design. Replay the first divergence after revision.",
+              "scope": "Software design review and handoff when a plausible interpretation or missing contract changes acceptance",
+              "path": "knowledge/code/K-CODE-ACTIVE-DESIGN-REVIEW.md",
+              "score": 12.0,
+              "matched_terms": [
+                "전에"
+              ],
+              "query_coverage": "1/10",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Derive an expected outcome from the request independently, then have a consumer trace calls through the proposed design. Replay the first divergence after revision."
+              }
+            },
+            {
+              "id": "K-FIC-REF-DIALOGUE-BLOOD-ALLIANCE",
+              "title": "Reveal an uneasy alliance through blood, a storm, and a dangerous toast",
+              "summary": "An author-selected line frames two vampires' alliance through a handful of blood and a dangerous toast on a stormy night. Retrieve for dialogue that conveys a political relationship, perceived instability, and the speaker's attitude through imagery grounded in the fictional world.",
+              "scope": "Author-selected fiction dialogue inspiration; uneasy alliances, ironic appraisal, and world-grounded metaphor; not independently verified original scene context",
+              "path": "knowledge/fiction/K-FIC-REF-DIALOGUE-BLOOD-ALLIANCE.md",
+              "score": 4.0,
+              "matched_terms": [
+                "보이는"
+              ],
+              "query_coverage": "1/10",
+              "snippet": {
+                "line": 23,
+                "text": "> 한줌 피를 놓고 두 흡혈귀가 손을 잡았나? 폭풍우의 밤. 건배를 하기엔 잔이 위험해 보이는군."
+              }
+            },
+            {
+              "id": "K-FIC-REF-DIALOGUE-WAVES-SURVIVAL",
+              "title": "Express a character's refusal of complacency through repeated overwhelming trials",
+              "summary": "An author-selected quotation cycles through entering an overwhelming wave, surviving by any means, and entering another before habit sets in. Retrieve for character-defining dialogue about self-imposed trials, survival, and resistance to complacency; adapt its motive and action cycle to the new character.",
+              "scope": "Author-selected fiction and comics dialogue inspiration; character ethos and recurring choices; not independently verified story canon or a universal prescription",
+              "path": "knowledge/fiction/K-FIC-REF-DIALOGUE-WAVES-SURVIVAL.md",
+              "score": 4.0,
+              "matched_terms": [
+                "전에"
+              ],
+              "query_coverage": "1/10",
+              "snippet": {
+                "line": 23,
+                "text": "> 감당할 수 없을 만큼 큰 파도에 자신을 던진다. 그리고, 어떤 수를 써서라도 살아남는다. 타성에 젖기 전에 또 다시 자신을 던진다."
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 209.8021000274457,
+        "exit_code": 0,
+        "reply_bytes": 2817,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 21.532,
+            "warning": null
+          },
+          "elapsed_ms": 29.895,
+          "total_matches": 1,
+          "expanded_terms": [
+            [
+              "느려"
+            ],
+            [
+              "보이는"
+            ],
+            [
+              "함수를"
+            ],
+            [
+              "고치기"
+            ],
+            [
+              "전에"
+            ],
+            [
+              "어디서"
+            ],
+            [
+              "시간을"
+            ],
+            [
+              "쓰는지"
+            ],
+            [
+              "측정하고"
+            ],
+            [
+              "싶어"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-CODE-ACTIVE-DESIGN-REVIEW",
+              "title": "Cross-check a software design by asking a consumer to use it",
+              "summary": "Derive an expected outcome from the request independently, then have a consumer trace calls through the proposed design. Replay the first divergence after revision.",
+              "scope": "Software design review and handoff when a plausible interpretation or missing contract changes acceptance",
+              "path": "knowledge/code/K-CODE-ACTIVE-DESIGN-REVIEW.md",
+              "score": 12.0,
+              "matched_terms": [
+                "전에"
+              ],
+              "query_coverage": "1/10",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Derive an expected outcome from the request independently, then have a consumer trace calls through the proposed design. Replay the first divergence after revision."
+              }
+            }
+          ]
+        }
+      },
+      "focused": {
+        "wall_ms": 223.94970001187176,
+        "exit_code": 0,
+        "reply_bytes": 9807,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.42,
+            "warning": null
+          },
+          "elapsed_ms": 50.495,
+          "total_matches": 3,
+          "expanded_terms": [
+            [
+              "프로파일링"
+            ],
+            [
+              "병목"
+            ],
+            [
+              "측정"
+            ],
+            [
+              "성능"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-CODE-PERFORMANCE-MEASUREMENT",
+              "title": "Measure representative workloads before trading clarity for optimization",
+              "summary": "Set relevant latency, throughput and memory budgets, characterize the workload and locate the limiting work before optimizing. Check that a benchmark measures the intended operation and preserve correctness and maintainability alongside measured gains.",
+              "scope": "Application and systems performance decisions including game frame-time and allocation costs; tools and measurement interpretation remain runtime-specific",
+              "path": "knowledge/code/K-CODE-PERFORMANCE-MEASUREMENT.md",
+              "score": 33.0,
+              "matched_terms": [
+                "성능",
+                "프로파일링"
+              ],
+              "query_coverage": "2/4",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Set relevant latency, throughput and memory budgets, characterize the workload and locate the limiting work before optimizing. Check that a benchmark measures the intended operation and preserve correctness and maintainability alongside measured gains."
+              }
+            },
+            {
+              "id": "K-CODE-DESIGN-VALIDATION-EVIDENCE",
+              "title": "Choose evidence for a risky design assumption before committing dependent work",
+              "summary": "Choose a scenario, caller measurement, state model, recovery exercise or playtest according to the claim that would change a design decision. Record the conditions and what remains untested.",
+              "scope": "Software and game architecture decisions under uncertain quality goals, capacity, state transitions or recovery assumptions",
+              "path": "knowledge/code/K-CODE-DESIGN-VALIDATION-EVIDENCE.md",
+              "score": 16.5,
+              "matched_terms": [
+                "성능"
+              ],
+              "query_coverage": "1/4",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Choose a scenario, caller measurement, state model, recovery exercise or playtest according to the claim that would change a design decision. Record the conditions and what remains untested."
+              }
+            },
+            {
+              "id": "K-CODE-RETRIEVAL-SCALE",
+              "title": "Verify Korean retrieval quality and caller latency when scaling a Markdown index",
+              "summary": "Compare ranked IDs on fixed questions and distractors, check external edits, and time the caller through decoding. A per-round percentile and an every-response limit can reach different verdicts.",
+              "scope": "OneStep Markdown search, SQLite index and sequential client sessions with a prebuilt index",
+              "path": "knowledge/code/K-CODE-RETRIEVAL-SCALE.md",
+              "score": 16.5,
+              "matched_terms": [
+                "성능"
+              ],
+              "query_coverage": "1/4",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Compare ranked IDs on fixed questions and distractors, check external edits, and time the caller through decoding. A per-round percentile and an every-response limit can reach different verdicts."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "politeness and intimacy",
+        "query": "존댓말을 유지하면서 두 인물의 거리감이 조금씩 가까워지는 대사를 쓰려면",
+        "domain": "fiction",
+        "store": "knowledge",
+        "required": [
+          "K-FIC-KO-VOICE"
+        ],
+        "focused": "종결어미 높임법 말투 거리감"
+      },
+      "raw": {
+        "wall_ms": 214.99859995674342,
+        "exit_code": 0,
+        "reply_bytes": 7971,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 19.22,
+            "warning": null
+          },
+          "elapsed_ms": 46.611,
+          "total_matches": 30,
+          "expanded_terms": [
+            [
+              "대사",
+              "dialogue"
+            ],
+            [
+              "높임말",
+              "높임법",
+              "존댓말",
+              "경어법",
+              "상대높임",
+              "honorific",
+              "honorifics",
+              "speech level"
+            ],
+            [
+              "유지하면서"
+            ],
+            [
+              "두"
+            ],
+            [
+              "인물의"
+            ],
+            [
+              "거리감이"
+            ],
+            [
+              "조금씩"
+            ],
+            [
+              "가까워지는"
+            ],
+            [
+              "쓰려면"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-FIC-REF-DIALOGUE-BLOOD-ALLIANCE",
+              "title": "Reveal an uneasy alliance through blood, a storm, and a dangerous toast",
+              "summary": "An author-selected line frames two vampires' alliance through a handful of blood and a dangerous toast on a stormy night. Retrieve for dialogue that conveys a political relationship, perceived instability, and the speaker's attitude through imagery grounded in the fictional world.",
+              "scope": "Author-selected fiction dialogue inspiration; uneasy alliances, ironic appraisal, and world-grounded metaphor; not independently verified original scene context",
+              "path": "knowledge/fiction/K-FIC-REF-DIALOGUE-BLOOD-ALLIANCE.md",
+              "score": 25.667,
+              "matched_terms": [
+                "dialogue",
+                "대사",
+                "두"
+              ],
+              "query_coverage": "2/9",
+              "snippet": {
+                "line": 23,
+                "text": "> 한줌 피를 놓고 두 흡혈귀가 손을 잡았나? 폭풍우의 밤. 건배를 하기엔 잔이 위험해 보이는군."
+              }
+            },
+            {
+              "id": "K-FIC-REF-DIALOGUE-DREAM-RETREAT",
+              "title": "Make an unchanging dream expose a person's retreat",
+              "summary": "An author-selected line shifts the act of fleeing from the dream to the person, making avoidance painful to confront while leaving the dream apparently within reach. Retrieve for dialogue about self-recognition, fear of failure, retreat, and a possible return; keep its absolute claim situated in the character and scene.",
+              "scope": "Author-selected fiction dialogue inspiration; painful self-recognition and personal agency; not a universal account of why people leave their dreams",
+              "path": "knowledge/fiction/K-FIC-REF-DIALOGUE-DREAM-RETREAT.md",
+              "score": 25.667,
+              "matched_terms": [
+                "dialogue",
+                "대사",
+                "두"
+              ],
+              "query_coverage": "2/9",
+              "snippet": {
+                "line": 39,
+                "text": "…omething true, wounds unfairly, or does both. Compose fresh dialogue in that character's language rather than merely replacing 꿈 with another aspiration."
+              }
+            },
+            {
+              "id": "K-FIC-REF-DIALOGUE-WINTER-GREEN",
+              "title": "Adapt the winter and greenness dialogue as a test of hidden conviction",
+              "summary": "An author-selected Korean quotation pairs harsher winter with enduring greenness and demands that buried moral conviction become visible. Retrieve it for dialogue inspiration, adapting the dramatic relationship and imagery to the scene rather than copying its wording.",
+              "scope": "Author-selected fiction dialogue inspiration; especially trials of conviction and intimate but coercive relationships; not story canon or a universal style rule",
+              "path": "knowledge/fiction/K-FIC-REF-DIALOGUE-WINTER-GREEN.md",
+              "score": 25.667,
+              "matched_terms": [
+                "dialogue",
+                "대사",
+                "두"
+              ],
+              "query_coverage": "2/9",
+              "snippet": {
+                "line": 16,
+                "text": "# Adapt the winter and greenness dialogue as a test of hidden conviction"
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 202.22229999490082,
+        "exit_code": 0,
+        "reply_bytes": 7972,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.669,
+            "warning": null
+          },
+          "elapsed_ms": 35.201,
+          "total_matches": 22,
+          "expanded_terms": [
+            [
+              "대사",
+              "dialogue"
+            ],
+            [
+              "높임말",
+              "높임법",
+              "존댓말",
+              "경어법",
+              "상대높임",
+              "honorific",
+              "honorifics",
+              "speech level"
+            ],
+            [
+              "유지하면서"
+            ],
+            [
+              "두"
+            ],
+            [
+              "인물의"
+            ],
+            [
+              "거리감이"
+            ],
+            [
+              "조금씩"
+            ],
+            [
+              "가까워지는"
+            ],
+            [
+              "쓰려면"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-FIC-REF-DIALOGUE-BLOOD-ALLIANCE",
+              "title": "Reveal an uneasy alliance through blood, a storm, and a dangerous toast",
+              "summary": "An author-selected line frames two vampires' alliance through a handful of blood and a dangerous toast on a stormy night. Retrieve for dialogue that conveys a political relationship, perceived instability, and the speaker's attitude through imagery grounded in the fictional world.",
+              "scope": "Author-selected fiction dialogue inspiration; uneasy alliances, ironic appraisal, and world-grounded metaphor; not independently verified original scene context",
+              "path": "knowledge/fiction/K-FIC-REF-DIALOGUE-BLOOD-ALLIANCE.md",
+              "score": 25.667,
+              "matched_terms": [
+                "dialogue",
+                "대사",
+                "두"
+              ],
+              "query_coverage": "2/9",
+              "snippet": {
+                "line": 23,
+                "text": "> 한줌 피를 놓고 두 흡혈귀가 손을 잡았나? 폭풍우의 밤. 건배를 하기엔 잔이 위험해 보이는군."
+              }
+            },
+            {
+              "id": "K-FIC-REF-DIALOGUE-DREAM-RETREAT",
+              "title": "Make an unchanging dream expose a person's retreat",
+              "summary": "An author-selected line shifts the act of fleeing from the dream to the person, making avoidance painful to confront while leaving the dream apparently within reach. Retrieve for dialogue about self-recognition, fear of failure, retreat, and a possible return; keep its absolute claim situated in the character and scene.",
+              "scope": "Author-selected fiction dialogue inspiration; painful self-recognition and personal agency; not a universal account of why people leave their dreams",
+              "path": "knowledge/fiction/K-FIC-REF-DIALOGUE-DREAM-RETREAT.md",
+              "score": 25.667,
+              "matched_terms": [
+                "dialogue",
+                "대사",
+                "두"
+              ],
+              "query_coverage": "2/9",
+              "snippet": {
+                "line": 39,
+                "text": "…omething true, wounds unfairly, or does both. Compose fresh dialogue in that character's language rather than merely replacing 꿈 with another aspiration."
+              }
+            },
+            {
+              "id": "K-FIC-REF-DIALOGUE-WINTER-GREEN",
+              "title": "Adapt the winter and greenness dialogue as a test of hidden conviction",
+              "summary": "An author-selected Korean quotation pairs harsher winter with enduring greenness and demands that buried moral conviction become visible. Retrieve it for dialogue inspiration, adapting the dramatic relationship and imagery to the scene rather than copying its wording.",
+              "scope": "Author-selected fiction dialogue inspiration; especially trials of conviction and intimate but coercive relationships; not story canon or a universal style rule",
+              "path": "knowledge/fiction/K-FIC-REF-DIALOGUE-WINTER-GREEN.md",
+              "score": 25.667,
+              "matched_terms": [
+                "dialogue",
+                "대사",
+                "두"
+              ],
+              "query_coverage": "2/9",
+              "snippet": {
+                "line": 16,
+                "text": "# Adapt the winter and greenness dialogue as a test of hidden conviction"
+              }
+            }
+          ]
+        }
+      },
+      "focused": {
+        "wall_ms": 228.67799998493865,
+        "exit_code": 0,
+        "reply_bytes": 12092,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 24.127,
+            "warning": null
+          },
+          "elapsed_ms": 47.556,
+          "total_matches": 10,
+          "expanded_terms": [
+            [
+              "높임말",
+              "높임법",
+              "존댓말",
+              "경어법",
+              "상대높임",
+              "honorific",
+              "honorifics",
+              "speech level"
+            ],
+            [
+              "말투",
+              "인물의 목소리",
+              "인물 목소리",
+              "character voice"
+            ],
+            [
+              "종결어미",
+              "문장 끝",
+              "sentence ending"
+            ],
+            [
+              "거리감"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-FIC-KO-VOICE",
+              "title": "Shape Korean character voice through knowledge, endings and relational stance",
+              "summary": "Inspect what a speaker knows, how they address another person and what their ending does in the exchange. Korean speech levels and stance markers can serve characterization and plot; no ending has a fixed emotional or politeness effect in every context.",
+              "scope": "Korean-language fiction; scene and character voice govern; linguistic research applications, not fixed emotion rules or validated reader-effect interventions",
+              "path": "knowledge/fiction/K-FIC-KO-VOICE.md",
+              "score": 67.0,
+              "matched_terms": [
+                "character voice",
+                "honorific",
+                "거리감",
+                "높임법",
+                "말투",
+                "상대높임",
+                "종결어미"
+              ],
+              "query_coverage": "4/4",
+              "snippet": {
+                "line": 14,
+                "text": "# Shape Korean character voice through knowledge, endings and relational stance"
+              }
+            },
+            {
+              "id": "K-FIC-KO-EXPRESSION-GUIDE",
+              "title": "Choose Korean expression resources by scene, voice and emotional purpose",
+              "summary": "Route fourteen Korean-focused papers and three public language resources to figuration, sound symbolism, endings, rhythm and contextual affect. Distinguish linguistic patterns, literary interpretations and documented reader response.",
+              "scope": "Korean-language prose and dialogue; selected publications 2007-2026 and public resources checked 2026-11-17; not a systematic review, national-emotion theory or validated affect generator",
+              "path": "knowledge/fiction/K-FIC-KO-EXPRESSION-GUIDE.md",
+              "score": 50.0,
+              "matched_terms": [
+                "honorific",
+                "honorifics",
+                "speech level",
+                "거리감",
+                "높임법",
+                "말투",
+                "종결어미"
+              ],
+              "query_coverage": "4/4",
+              "snippet": {
+                "line": 54,
+                "text": "…t through speech | [Endings and voice](K-FIC-KO-VOICE.md) | 종결어미 높임법 말투 거리감 |"
+              }
+            },
+            {
+              "id": "K-FIC-EVALUATION",
+              "title": "Evaluate a draft against its intended experience with passage evidence",
+              "summary": "Build a bounded profile of clarity, engagement, character, tension, style, world coherence and meaning using actual passages and alternative readings. Prioritize a few justified revisions, preserve effective choices, and distinguish AI review from real reader response without an invented universal quality score.",
+              "scope": "Fiction outline, scene, chapter or complete draft evaluation and revision; adapt depth to inspected material and author intent; not a psychometrically validated instrument or a sales predictor",
+              "path": "knowledge/fiction/K-FIC-EVALUATION.md",
+              "score": 17.0,
+              "matched_terms": [
+                "character voice",
+                "speech level"
+              ],
+              "query_coverage": "2/4",
+              "snippet": {
+                "line": 24,
+                "text": "…intended audience, genre/form, desired experience, narrator/character voice and preservation conditions. Use the author and manuscript first; a genre convention is context, not an order to insert conflict or twists. Mark missing chapters and unavailable canon. An outline can support design judgmen…"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "object payoff",
+        "query": "초반에 보여준 물건이 결말의 선택에 영향을 주도록 배치하려면",
+        "domain": "fiction",
+        "store": "knowledge",
+        "required": [
+          "K-FIC-CRAFT-BUILDUP"
+        ],
+        "focused": "빌드업 복선 회수 진전"
+      },
+      "raw": {
+        "wall_ms": 216.4420000044629,
+        "exit_code": 0,
+        "reply_bytes": 9359,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.52,
+            "warning": null
+          },
+          "elapsed_ms": 45.059,
+          "total_matches": 6,
+          "expanded_terms": [
+            [
+              "복선",
+              "떡밥",
+              "빌드업",
+              "foreshadowing",
+              "buildup"
+            ],
+            [
+              "초반에"
+            ],
+            [
+              "보여준"
+            ],
+            [
+              "물건이"
+            ],
+            [
+              "결말의"
+            ],
+            [
+              "선택에"
+            ],
+            [
+              "영향을"
+            ],
+            [
+              "주도록"
+            ],
+            [
+              "배치하려면"
+            ]
+          ],
+          "inferred_concepts": [
+            {
+              "id": "earlier-material-final-choice",
+              "matched_fragments": [
+                [
+                  "초반"
+                ],
+                [
+                  "결말"
+                ],
+                [
+                  "물건"
+                ],
+                [
+                  "선택"
+                ]
+              ],
+              "expanded_terms": [
+                "foreshadowing"
+              ]
+            }
+          ],
+          "results": [
+            {
+              "id": "K-FIC-CRAFT-BUILDUP",
+              "title": "Build anticipation through changing information, costs and earned payoff",
+              "summary": "Track the question or expectation a sequence establishes and the meaningful changes that advance or complicate it. Prepare a payoff through accessible prerequisites and consequences rather than repetition or a last-minute explanation.",
+              "scope": "General fiction craft research; adapt to the current genre, work, language and reader contract; not story canon or a guaranteed reader-effect recipe",
+              "path": "knowledge/fiction/K-FIC-CRAFT-BUILDUP.md",
+              "score": 21.333,
+              "matched_terms": [
+                "buildup",
+                "foreshadowing",
+                "떡밥",
+                "복선",
+                "빌드업"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 46,
+                "text": "…an authored exercise; three is a small review sample, not a foreshadowing quota."
+              }
+            },
+            {
+              "id": "K-FIC-REF-KNOX-FAIR-PLAY",
+              "title": "Use Knox's Decalogue to review mystery elements in any genre",
+              "summary": "Before drafting or revising a chapter involving clues, investigation, concealed identities, or a reveal, consult Knox's fair-play principles to check reader access and the solution's setup. Treat historical restrictions as conditional craft advice, reject rule 5, and adapt supernatural restrictions to established world rules.",
+              "scope": "Fiction in any genre with mystery elements; chapter-level planning, drafting, revision, and reveal review; not a mandatory genre formula or story canon",
+              "path": "knowledge/fiction/K-FIC-REF-KNOX-FAIR-PLAY.md",
+              "score": 12.333,
+              "matched_terms": [
+                "foreshadowing",
+                "복선"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 60,
+                "text": "Foreshadowing can span chapters. At an intermediate chapter, check the planned clue/reveal schedule; at the actual payoff, check the complete relevant sequence. Do not reveal the answer early merely to make a local checklist pass."
+              }
+            },
+            {
+              "id": "K-FIC-CRAFT-GUIDE",
+              "title": "Choose fiction craft references by the current narrative decision",
+              "summary": "A retrieval map for twelve fiction-craft topics, with twenty inspected hosted sources and explicit evidence limits. Select the relevant methods for the current manuscript instead of imposing a complete checklist on every scene.",
+              "scope": "General fiction craft reference routing and source ledger; not a new writing workflow, canon or a comprehensive survey",
+              "path": "knowledge/fiction/K-FIC-CRAFT-GUIDE.md",
+              "score": 4.333,
+              "matched_terms": [
+                "buildup",
+                "복선",
+                "빌드업"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 39,
+                "text": "…hanging information, costs and earned payoff | [K-FIC-CRAFT-BUILDUP](K-FIC-CRAFT-BUILDUP.md) | 빌드업 복선 회수 진전 |"
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 210.92280000448227,
+        "exit_code": 0,
+        "reply_bytes": 9359,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 21.959,
+            "warning": null
+          },
+          "elapsed_ms": 33.15,
+          "total_matches": 6,
+          "expanded_terms": [
+            [
+              "복선",
+              "떡밥",
+              "빌드업",
+              "foreshadowing",
+              "buildup"
+            ],
+            [
+              "초반에"
+            ],
+            [
+              "보여준"
+            ],
+            [
+              "물건이"
+            ],
+            [
+              "결말의"
+            ],
+            [
+              "선택에"
+            ],
+            [
+              "영향을"
+            ],
+            [
+              "주도록"
+            ],
+            [
+              "배치하려면"
+            ]
+          ],
+          "inferred_concepts": [
+            {
+              "id": "earlier-material-final-choice",
+              "matched_fragments": [
+                [
+                  "초반"
+                ],
+                [
+                  "결말"
+                ],
+                [
+                  "물건"
+                ],
+                [
+                  "선택"
+                ]
+              ],
+              "expanded_terms": [
+                "foreshadowing"
+              ]
+            }
+          ],
+          "results": [
+            {
+              "id": "K-FIC-CRAFT-BUILDUP",
+              "title": "Build anticipation through changing information, costs and earned payoff",
+              "summary": "Track the question or expectation a sequence establishes and the meaningful changes that advance or complicate it. Prepare a payoff through accessible prerequisites and consequences rather than repetition or a last-minute explanation.",
+              "scope": "General fiction craft research; adapt to the current genre, work, language and reader contract; not story canon or a guaranteed reader-effect recipe",
+              "path": "knowledge/fiction/K-FIC-CRAFT-BUILDUP.md",
+              "score": 21.333,
+              "matched_terms": [
+                "buildup",
+                "foreshadowing",
+                "떡밥",
+                "복선",
+                "빌드업"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 46,
+                "text": "…an authored exercise; three is a small review sample, not a foreshadowing quota."
+              }
+            },
+            {
+              "id": "K-FIC-REF-KNOX-FAIR-PLAY",
+              "title": "Use Knox's Decalogue to review mystery elements in any genre",
+              "summary": "Before drafting or revising a chapter involving clues, investigation, concealed identities, or a reveal, consult Knox's fair-play principles to check reader access and the solution's setup. Treat historical restrictions as conditional craft advice, reject rule 5, and adapt supernatural restrictions to established world rules.",
+              "scope": "Fiction in any genre with mystery elements; chapter-level planning, drafting, revision, and reveal review; not a mandatory genre formula or story canon",
+              "path": "knowledge/fiction/K-FIC-REF-KNOX-FAIR-PLAY.md",
+              "score": 12.333,
+              "matched_terms": [
+                "foreshadowing",
+                "복선"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 60,
+                "text": "Foreshadowing can span chapters. At an intermediate chapter, check the planned clue/reveal schedule; at the actual payoff, check the complete relevant sequence. Do not reveal the answer early merely to make a local checklist pass."
+              }
+            },
+            {
+              "id": "K-FIC-CRAFT-GUIDE",
+              "title": "Choose fiction craft references by the current narrative decision",
+              "summary": "A retrieval map for twelve fiction-craft topics, with twenty inspected hosted sources and explicit evidence limits. Select the relevant methods for the current manuscript instead of imposing a complete checklist on every scene.",
+              "scope": "General fiction craft reference routing and source ledger; not a new writing workflow, canon or a comprehensive survey",
+              "path": "knowledge/fiction/K-FIC-CRAFT-GUIDE.md",
+              "score": 4.333,
+              "matched_terms": [
+                "buildup",
+                "복선",
+                "빌드업"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 39,
+                "text": "…hanging information, costs and earned payoff | [K-FIC-CRAFT-BUILDUP](K-FIC-CRAFT-BUILDUP.md) | 빌드업 복선 회수 진전 |"
+              }
+            }
+          ]
+        }
+      },
+      "focused": {
+        "wall_ms": 207.11769995978102,
+        "exit_code": 0,
+        "reply_bytes": 8813,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.403,
+            "warning": null
+          },
+          "elapsed_ms": 31.744,
+          "total_matches": 6,
+          "expanded_terms": [
+            [
+              "복선",
+              "떡밥",
+              "빌드업",
+              "foreshadowing",
+              "buildup"
+            ],
+            [
+              "회수"
+            ],
+            [
+              "진전"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-FIC-CRAFT-BUILDUP",
+              "title": "Build anticipation through changing information, costs and earned payoff",
+              "summary": "Track the question or expectation a sequence establishes and the meaningful changes that advance or complicate it. Prepare a payoff through accessible prerequisites and consequences rather than repetition or a last-minute explanation.",
+              "scope": "General fiction craft research; adapt to the current genre, work, language and reader contract; not story canon or a guaranteed reader-effect recipe",
+              "path": "knowledge/fiction/K-FIC-CRAFT-BUILDUP.md",
+              "score": 66.0,
+              "matched_terms": [
+                "buildup",
+                "foreshadowing",
+                "떡밥",
+                "복선",
+                "빌드업",
+                "진전",
+                "회수"
+              ],
+              "query_coverage": "3/3",
+              "snippet": {
+                "line": 46,
+                "text": "…an authored exercise; three is a small review sample, not a foreshadowing quota."
+              }
+            },
+            {
+              "id": "K-FIC-CRAFT-GUIDE",
+              "title": "Choose fiction craft references by the current narrative decision",
+              "summary": "A retrieval map for twelve fiction-craft topics, with twenty inspected hosted sources and explicit evidence limits. Select the relevant methods for the current manuscript instead of imposing a complete checklist on every scene.",
+              "scope": "General fiction craft reference routing and source ledger; not a new writing workflow, canon or a comprehensive survey",
+              "path": "knowledge/fiction/K-FIC-CRAFT-GUIDE.md",
+              "score": 33.0,
+              "matched_terms": [
+                "buildup",
+                "복선",
+                "빌드업",
+                "진전",
+                "회수"
+              ],
+              "query_coverage": "3/3",
+              "snippet": {
+                "line": 39,
+                "text": "…hanging information, costs and earned payoff | [K-FIC-CRAFT-BUILDUP](K-FIC-CRAFT-BUILDUP.md) | 빌드업 복선 회수 진전 |"
+              }
+            },
+            {
+              "id": "K-FIC-REF-KNOX-FAIR-PLAY",
+              "title": "Use Knox's Decalogue to review mystery elements in any genre",
+              "summary": "Before drafting or revising a chapter involving clues, investigation, concealed identities, or a reveal, consult Knox's fair-play principles to check reader access and the solution's setup. Treat historical restrictions as conditional craft advice, reject rule 5, and adapt supernatural restrictions to established world rules.",
+              "scope": "Fiction in any genre with mystery elements; chapter-level planning, drafting, revision, and reveal review; not a mandatory genre formula or story canon",
+              "path": "knowledge/fiction/K-FIC-REF-KNOX-FAIR-PLAY.md",
+              "score": 19.0,
+              "matched_terms": [
+                "foreshadowing",
+                "복선"
+              ],
+              "query_coverage": "1/3",
+              "snippet": {
+                "line": 60,
+                "text": "Foreshadowing can span chapters. At an intermediate chapter, check the planned clue/reveal schedule; at the actual payoff, check the complete relevant sequence. Do not reveal the answer early merely to make a local checklist pass."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "participant outcomes",
+        "query": "프로그램 참여자 숫자 말고 참가자에게 어떤 변화가 생겼는지 평가하려면",
+        "domain": "planning",
+        "store": "knowledge",
+        "required": [
+          "K-PLAN-OUTCOME-INDICATOR"
+        ],
+        "focused": "기획안 목표 성과지표"
+      },
+      "raw": {
+        "wall_ms": 233.0701999599114,
+        "exit_code": 0,
+        "reply_bytes": 6394,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 22.26,
+            "warning": null
+          },
+          "elapsed_ms": 61.819,
+          "total_matches": 2,
+          "expanded_terms": [
+            [
+              "프로그램"
+            ],
+            [
+              "참여자"
+            ],
+            [
+              "숫자"
+            ],
+            [
+              "말고"
+            ],
+            [
+              "참가자에게"
+            ],
+            [
+              "어떤"
+            ],
+            [
+              "변화가"
+            ],
+            [
+              "생겼는지"
+            ],
+            [
+              "평가하려면"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-FIC-REF-DIALOGUE-WAVES-SURVIVAL",
+              "title": "Express a character's refusal of complacency through repeated overwhelming trials",
+              "summary": "An author-selected quotation cycles through entering an overwhelming wave, surviving by any means, and entering another before habit sets in. Retrieve for character-defining dialogue about self-imposed trials, survival, and resistance to complacency; adapt its motive and action cycle to the new character.",
+              "scope": "Author-selected fiction and comics dialogue inspiration; character ethos and recurring choices; not independently verified story canon or a universal prescription",
+              "path": "knowledge/fiction/K-FIC-REF-DIALOGUE-WAVES-SURVIVAL.md",
+              "score": 4.333,
+              "matched_terms": [
+                "어떤"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 23,
+                "text": "> 감당할 수 없을 만큼 큰 파도에 자신을 던진다. 그리고, 어떤 수를 써서라도 살아남는다. 타성에 젖기 전에 또 다시 자신을 던진다."
+              }
+            },
+            {
+              "id": "K-FIC-REF-ZHONGNAN-GEOGRAPHY",
+              "title": "Separate Zhongnan geography, religion, and fictional sects",
+              "summary": "Distinguish the real Zhongnan mountain region from Quanzhen religious history and fictional Jongnam institutions. A place name does not establish one universal founder or martial inventory.",
+              "scope": "Fiction research; wuxia where terminology or sects are involved; not story canon",
+              "path": "knowledge/fiction/K-FIC-REF-ZHONGNAN-GEOGRAPHY.md",
+              "score": 4.333,
+              "matched_terms": [
+                "어떤"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 46,
+                "text": "…·종남파는 어떻게 다른가; ## 5. 개파조사와 계보; ## 6. 무협 속 문파의 성격과 위상; ## 7. 어떤 무공들이 등장하는가; ## 8. 어떤 영향력을 가졌는가; ## 9. 본산·조직·생활을 집필할 때; ## 10. 자료 오염과 아직 확인하지 못한 것; ## 11. 출처 목록과 열람 수준; ## 관련 자료와 변경 이력."
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 197.21289997687563,
+        "exit_code": 0,
+        "reply_bytes": 1399,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 21.802,
+            "warning": null
+          },
+          "elapsed_ms": 26.234,
+          "total_matches": 0,
+          "expanded_terms": [
+            [
+              "프로그램"
+            ],
+            [
+              "참여자"
+            ],
+            [
+              "숫자"
+            ],
+            [
+              "말고"
+            ],
+            [
+              "참가자에게"
+            ],
+            [
+              "어떤"
+            ],
+            [
+              "변화가"
+            ],
+            [
+              "생겼는지"
+            ],
+            [
+              "평가하려면"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": []
+        }
+      },
+      "focused": {
+        "wall_ms": 199.62809997377917,
+        "exit_code": 0,
+        "reply_bytes": 2554,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.714,
+            "warning": null
+          },
+          "elapsed_ms": 26.489,
+          "total_matches": 1,
+          "expanded_terms": [
+            [
+              "기획안"
+            ],
+            [
+              "목표"
+            ],
+            [
+              "성과지표"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-PLAN-OUTCOME-INDICATOR",
+              "title": "Choose an outcome indicator for a proposal",
+              "summary": "Define the intended change for the beneficiary and how it will be observed. Compare the same measure at baseline and follow-up, with a target, period and data source.",
+              "scope": "Proposals seeking a measurable change in beneficiary behavior or performance",
+              "path": "knowledge/planning/K-PLAN-OUTCOME-INDICATOR.md",
+              "score": 57.0,
+              "matched_terms": [
+                "기획안",
+                "목표",
+                "성과지표"
+              ],
+              "query_coverage": "3/3",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Define the intended change for the beneficiary and how it will be observed. Compare the same measure at baseline and follow-up, with a target, period and data source."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "approval presentation",
+        "query": "임원들이 승인 여부를 결정하는 발표에서 한 장에 정보가 너무 많아",
+        "domain": "presentation",
+        "store": "knowledge",
+        "required": [
+          "K-PRES-DECISION-SLIDE"
+        ],
+        "focused": "발표 슬라이드 청중 정보 밀도"
+      },
+      "raw": {
+        "wall_ms": 208.30479997675866,
+        "exit_code": 0,
+        "reply_bytes": 10655,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 19.273,
+            "warning": null
+          },
+          "elapsed_ms": 43.864,
+          "total_matches": 16,
+          "expanded_terms": [
+            [
+              "임원들이"
+            ],
+            [
+              "승인"
+            ],
+            [
+              "여부를"
+            ],
+            [
+              "결정하는"
+            ],
+            [
+              "발표에서"
+            ],
+            [
+              "한"
+            ],
+            [
+              "장에"
+            ],
+            [
+              "정보가"
+            ],
+            [
+              "너무"
+            ],
+            [
+              "많아"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-FIC-KO-EXPRESSION-GUIDE",
+              "title": "Choose Korean expression resources by scene, voice and emotional purpose",
+              "summary": "Route fourteen Korean-focused papers and three public language resources to figuration, sound symbolism, endings, rhythm and contextual affect. Distinguish linguistic patterns, literary interpretations and documented reader response.",
+              "scope": "Korean-language prose and dialogue; selected publications 2007-2026 and public resources checked 2026-11-17; not a systematic review, national-emotion theory or validated affect generator",
+              "path": "knowledge/fiction/K-FIC-KO-EXPRESSION-GUIDE.md",
+              "score": 12.0,
+              "matched_terms": [
+                "한"
+              ],
+              "query_coverage": "1/10",
+              "snippet": {
+                "line": 52,
+                "text": "…y or sensory image | [Figuration](K-FIC-KO-FIGURATION.md) | 한국어 비유 은유 환유 공감각 |"
+              }
+            },
+            {
+              "id": "K-IMAGE-BRIEF-ACCEPTANCE",
+              "title": "How can a generated image or local edit be checked against the brief?",
+              "summary": "Translate mandatory counts, attributes, positions, wording and edit boundaries into observable checks. Inspect the delivered file and choose the smallest repair that addresses a failed condition.",
+              "scope": "Raster generation, image editing and matched workflow comparisons",
+              "path": "knowledge/image/K-IMAGE-BRIEF-ACCEPTANCE.md",
+              "score": 12.0,
+              "matched_terms": [
+                "한"
+              ],
+              "query_coverage": "1/10",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Translate mandatory counts, attributes, positions, wording and edit boundaries into observable checks. Inspect the delivered file and choose the smallest repair that addresses a failed condition."
+              }
+            },
+            {
+              "id": "K-IMAGE-BRIEF-FIDELITY",
+              "title": "Check generated and edited images against visible brief requirements",
+              "summary": "Set observable checks for composition, style, text and preservation before generating. Choose a repair based on the visible failure and evaluate first and final deliveries separately.",
+              "scope": "Raster image generation and editing with request-specific constraints, multiple references, exact copy or protected regions",
+              "path": "knowledge/image/K-IMAGE-BRIEF-FIDELITY.md",
+              "score": 12.0,
+              "matched_terms": [
+                "한"
+              ],
+              "query_coverage": "1/10",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Set observable checks for composition, style, text and preservation before generating. Choose a repair based on the visible failure and evaluate first and final deliveries separately."
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 178.31439996371046,
+        "exit_code": 0,
+        "reply_bytes": 2812,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 17.596,
+            "warning": null
+          },
+          "elapsed_ms": 22.746,
+          "total_matches": 1,
+          "expanded_terms": [
+            [
+              "임원들이"
+            ],
+            [
+              "승인"
+            ],
+            [
+              "여부를"
+            ],
+            [
+              "결정하는"
+            ],
+            [
+              "발표에서"
+            ],
+            [
+              "한"
+            ],
+            [
+              "장에"
+            ],
+            [
+              "정보가"
+            ],
+            [
+              "너무"
+            ],
+            [
+              "많아"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-PRES-DECISION-SLIDE",
+              "title": "Choose what to keep on a decision slide",
+              "summary": "Keep the claim, comparable evidence and decision-changing caveat visible to the audience. Move secondary detail to notes or backup material and check legibility at the intended display size.",
+              "scope": "Live decision presentations with supporting evidence and limited viewing time",
+              "path": "knowledge/presentation/K-PRES-DECISION-SLIDE.md",
+              "score": 12.0,
+              "matched_terms": [
+                "한"
+              ],
+              "query_coverage": "1/10",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Keep the claim, comparable evidence and decision-changing caveat visible to the audience. Move secondary detail to notes or backup material and check legibility at the intended display size."
+              }
+            }
+          ]
+        }
+      },
+      "focused": {
+        "wall_ms": 193.93750000745058,
+        "exit_code": 0,
+        "reply_bytes": 2651,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 21.58,
+            "warning": null
+          },
+          "elapsed_ms": 27.311,
+          "total_matches": 1,
+          "expanded_terms": [
+            [
+              "발표"
+            ],
+            [
+              "슬라이드"
+            ],
+            [
+              "청중"
+            ],
+            [
+              "밀도"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-PRES-DECISION-SLIDE",
+              "title": "Choose what to keep on a decision slide",
+              "summary": "Keep the claim, comparable evidence and decision-changing caveat visible to the audience. Move secondary detail to notes or backup material and check legibility at the intended display size.",
+              "scope": "Live decision presentations with supporting evidence and limited viewing time",
+              "path": "knowledge/presentation/K-PRES-DECISION-SLIDE.md",
+              "score": 66.0,
+              "matched_terms": [
+                "밀도",
+                "발표",
+                "슬라이드",
+                "청중"
+              ],
+              "query_coverage": "4/4",
+              "snippet": {
+                "line": 1,
+                "text": "Metadata match: keywords; Keep the claim, comparable evidence and decision-changing caveat visible to the audience. Move secondary detail to notes or backup material and check legibility at the intended display size."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "different audio symptom",
+        "query": "음악 재생 버튼을 두 번 눌렀더니 볼륨이 두 배로 커져",
+        "domain": "code",
+        "store": "records",
+        "required": [],
+        "forbidden": [
+          "R-CODE-UE-MUSIC-STOP"
+        ],
+        "focused": "music duplicate playback loudness"
+      },
+      "raw": {
+        "wall_ms": 242.45479999808595,
+        "exit_code": 0,
+        "reply_bytes": 7900,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.819,
+            "warning": null
+          },
+          "elapsed_ms": 49.545,
+          "total_matches": 14,
+          "expanded_terms": [
+            [
+              "음악",
+              "music"
+            ],
+            [
+              "재생"
+            ],
+            [
+              "버튼을"
+            ],
+            [
+              "두"
+            ],
+            [
+              "번"
+            ],
+            [
+              "눌렀더니"
+            ],
+            [
+              "볼륨이"
+            ],
+            [
+              "배로"
+            ],
+            [
+              "커져"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "K-GAME-TECH-MUSIC",
+              "title": "Schedule adaptive music at musical boundaries",
+              "summary": "Keep layers phase-aligned and schedule compatible section changes on beat/bar boundaries with explicit late-request,cancellation and idempotency rules. UE5.8.3 native sample-owned fixed-fixture output/cost evidence exists;not Quartz,musical quality or live-ingress certification.",
+              "scope": "Game development; engine-independent mechanisms with version-dependent engine examples",
+              "path": "knowledge/game/K-GAME-TECH-MUSIC.md",
+              "score": 21.333,
+              "matched_terms": [
+                "music",
+                "음악"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 18,
+                "text": "# Schedule adaptive music at musical boundaries"
+              }
+            },
+            {
+              "id": "R-CODE-UE-MUSIC-STOP",
+              "title": "Duplicate stop prolonged an audio fade and delayed restart",
+              "summary": "A duplicate stop reinitialized a ten-millisecond fade,so restart waited for an unnecessarily later endpoint. Keep already-stopped handling idempotent while still allowing cancellation of a pending restart.",
+              "scope": "OneStep UE5.8.3 bounded sample-owned adaptive music prototype;fixed calibration fixtures",
+              "path": "records/code/R-CODE-UE-MUSIC-STOP.md",
+              "score": 21.333,
+              "matched_terms": [
+                "music"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 44,
+                "text": "…ayer's behavior,not general audio concurrency or production music quality."
+              }
+            },
+            {
+              "id": "K-FIC-KO-SOUND",
+              "title": "Choose Korean ideophones by lexical sense, perception and scene register",
+              "summary": "Use Korean ideophones and sound alternation as contextual expressive resources, not a universal phoneme-to-emotion table. Compare dictionary sense, denoted event, rhythm and register while retaining mixed evidence from rating and lexical-processing studies.",
+              "scope": "Korean-language fiction; scene and character voice govern; linguistic research applications, not fixed emotion rules or validated reader-effect interventions",
+              "path": "knowledge/fiction/K-FIC-KO-SOUND.md",
+              "score": 12.333,
+              "matched_terms": [
+                "번"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 20,
+                "text": "…ls to invent an attested word. A familiar pair such as 반짝반짝/번쩍번쩍 need not differ only in an abstract emotional sign."
+              }
+            }
+          ]
+        }
+      },
+      "scoped": {
+        "wall_ms": 222.39329997682944,
+        "exit_code": 0,
+        "reply_bytes": 9203,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 20.704,
+            "warning": null
+          },
+          "elapsed_ms": 49.28,
+          "total_matches": 4,
+          "expanded_terms": [
+            [
+              "음악",
+              "music"
+            ],
+            [
+              "재생"
+            ],
+            [
+              "버튼을"
+            ],
+            [
+              "두"
+            ],
+            [
+              "번"
+            ],
+            [
+              "눌렀더니"
+            ],
+            [
+              "볼륨이"
+            ],
+            [
+              "배로"
+            ],
+            [
+              "커져"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "R-CODE-UE-MUSIC-STOP",
+              "title": "Duplicate stop prolonged an audio fade and delayed restart",
+              "summary": "A duplicate stop reinitialized a ten-millisecond fade,so restart waited for an unnecessarily later endpoint. Keep already-stopped handling idempotent while still allowing cancellation of a pending restart.",
+              "scope": "OneStep UE5.8.3 bounded sample-owned adaptive music prototype;fixed calibration fixtures",
+              "path": "records/code/R-CODE-UE-MUSIC-STOP.md",
+              "score": 21.333,
+              "matched_terms": [
+                "music"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 44,
+                "text": "…ayer's behavior,not general audio concurrency or production music quality."
+              }
+            },
+            {
+              "id": "R-CODE-SUNO-CONTEXT-BOUNDARY",
+              "title": "Exclude chat and memory from a Suno integration",
+              "summary": "The user rejected plugin context sharing. A standalone client with a checked fetch gate connected Suno while accepting only reviewed lyrics and style for future generation, without a chat or memory input.",
+              "scope": "OneStep standalone Suno client; its unchanged source and explicitly reviewed input only",
+              "path": "records/code/R-CODE-SUNO-CONTEXT-BOUNDARY.md",
+              "score": 12.333,
+              "matched_terms": [
+                "music"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 38,
+                "text": "…re necessary exceptions to the creative-content limit. Real music generation and result polling were not performed as part of this check. Recheck the tests and live schema after changing SDK/source."
+              }
+            },
+            {
+              "id": "R-CODE-SUNO-MCP-AUTH",
+              "title": "Verify Suno MCP authentication after server registration",
+              "summary": "Initial Suno account linking rejected AI-app access. After user-reported beta approval, a dedicated restricted client completed OAuth, authenticated tools listing and credential reuse; actual song generation remains untested.",
+              "scope": "Suno MCP beta setup in Codex CLI on Windows; observed integration only",
+              "path": "records/code/R-CODE-SUNO-MCP-AUTH.md",
+              "score": 12.333,
+              "matched_terms": [
+                "music"
+              ],
+              "query_coverage": "1/9",
+              "snippet": {
+                "line": 46,
+                "text": "…ed permission bundle includes account/profile/credit reads, music-library reads/searches and edits, credit spending, downloads and persistent access. The original incident remained open until the authenticated recheck below. Do not save account identifiers, OAuth state, challenges, callback URLs, …"
+              }
+            }
+          ]
+        }
+      },
+      "focused": {
+        "wall_ms": 216.25729999504983,
+        "exit_code": 0,
+        "reply_bytes": 9095,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 18.512,
+            "warning": null
+          },
+          "elapsed_ms": 44.528,
+          "total_matches": 4,
+          "expanded_terms": [
+            [
+              "음악",
+              "music"
+            ],
+            [
+              "duplicate"
+            ],
+            [
+              "playback"
+            ],
+            [
+              "loudness"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": [
+            {
+              "id": "R-CODE-UE-MUSIC-STOP",
+              "title": "Duplicate stop prolonged an audio fade and delayed restart",
+              "summary": "A duplicate stop reinitialized a ten-millisecond fade,so restart waited for an unnecessarily later endpoint. Keep already-stopped handling idempotent while still allowing cancellation of a pending restart.",
+              "scope": "OneStep UE5.8.3 bounded sample-owned adaptive music prototype;fixed calibration fixtures",
+              "path": "records/code/R-CODE-UE-MUSIC-STOP.md",
+              "score": 43.0,
+              "matched_terms": [
+                "duplicate",
+                "music"
+              ],
+              "query_coverage": "2/4",
+              "snippet": {
+                "line": 32,
+                "text": "# Duplicate stop prolonged an audio fade and delayed restart"
+              }
+            },
+            {
+              "id": "R-CODE-SUNO-MCP-AUTH",
+              "title": "Verify Suno MCP authentication after server registration",
+              "summary": "Initial Suno account linking rejected AI-app access. After user-reported beta approval, a dedicated restricted client completed OAuth, authenticated tools listing and credential reuse; actual song generation remains untested.",
+              "scope": "Suno MCP beta setup in Codex CLI on Windows; observed integration only",
+              "path": "records/code/R-CODE-SUNO-MCP-AUTH.md",
+              "score": 25.0,
+              "matched_terms": [
+                "duplicate",
+                "music"
+              ],
+              "query_coverage": "2/4",
+              "snippet": {
+                "line": 34,
+                "text": "…s typeform`. The assistant did not submit a new response or duplicate the application. This establishes only the observed completion screen: the submission's account, answers, time, receipt and approval status were not available on that screen. Do not attribute the prior submission to the assistan…"
+              }
+            },
+            {
+              "id": "R-CODE-SUNO-CONTEXT-BOUNDARY",
+              "title": "Exclude chat and memory from a Suno integration",
+              "summary": "The user rejected plugin context sharing. A standalone client with a checked fetch gate connected Suno while accepting only reviewed lyrics and style for future generation, without a chat or memory input.",
+              "scope": "OneStep standalone Suno client; its unchanged source and explicitly reviewed input only",
+              "path": "records/code/R-CODE-SUNO-CONTEXT-BOUNDARY.md",
+              "score": 16.5,
+              "matched_terms": [
+                "music"
+              ],
+              "query_coverage": "1/4",
+              "snippet": {
+                "line": 38,
+                "text": "…re necessary exceptions to the creative-content limit. Real music generation and result polling were not performed as part of this check. Recheck the tests and live schema after changing SDK/source."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "longer technical identifier control",
+        "query": "UAsset.GetNameReferenceExtra에서",
+        "domain": "code",
+        "store": "records",
+        "required": [],
+        "expect_empty": true,
+        "focused": "UAsset.GetNameReferenceExtra"
+      },
+      "raw": {
+        "wall_ms": 188.95689997589216,
+        "exit_code": 0,
+        "reply_bytes": 1047,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 19.565,
+            "warning": null
+          },
+          "elapsed_ms": 32.833,
+          "total_matches": 0,
+          "expanded_terms": [
+            [
+              "uasset.getnamereferenceextra"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": []
+        }
+      },
+      "scoped": {
+        "wall_ms": 180.5925000226125,
+        "exit_code": 0,
+        "reply_bytes": 1047,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 18.869,
+            "warning": null
+          },
+          "elapsed_ms": 23.227,
+          "total_matches": 0,
+          "expanded_terms": [
+            [
+              "uasset.getnamereferenceextra"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": []
+        }
+      },
+      "focused": {
+        "wall_ms": 183.01010003779083,
+        "exit_code": 0,
+        "reply_bytes": 1047,
+        "data": {
+          "ok": true,
+          "retrieval_ok": true,
+          "index": {
+            "entries": 232,
+            "read_files": 0,
+            "cached_files": 232,
+            "elapsed_ms": 18.899,
+            "warning": null
+          },
+          "elapsed_ms": 24.451,
+          "total_matches": 0,
+          "expanded_terms": [
+            [
+              "uasset.getnamereferenceextra"
+            ]
+          ],
+          "inferred_concepts": [],
+          "results": []
+        }
+      }
+    }
+  ],
+  "freshness": {
+    "freshness_changed": {
+      "wall_ms": 311.02199997985736,
+      "exit_code": 0,
+      "reply_bytes": 2816,
+      "data": {
+        "ok": true,
+        "command": "search",
+        "index": {
+          "entries": 232,
+          "read_files": 1,
+          "cached_files": 231,
+          "elapsed_ms": 70.204,
+          "warning": null
+        },
+        "elapsed_ms": 92.753,
+        "results": [
+          {
+            "id": "R-CODE-PY-ISOLATED-STDOUT-ENCODING",
+            "title": "PYTHONIOENCODING had no effect on a Python script run in isolated mode",
+            "summary": "Under python -I the interpreter ignores PYTHON* environment variables, so stdout stayed on the Windows console code page and text outside that code page raised UnicodeEncodeError. Select UTF-8 with the -X utf8 command-line option or write the output to a UTF-8 file.",
+            "scope": "CPython on Windows with a non-UTF-8 console code page; scripts started with -I or -E",
+            "status": "resolved",
+            "checked_at": "2026-11-24",
+            "kind": "error",
+            "path": "records/code/R-CODE-PY-ISOLATED-STDOUT-ENCODING.md",
+            "store": "records",
+            "domain": "code",
+            "sha256": "bcd9a1211cec4ceec175ff66815b5b52e83fe2b14fcb3bb7a391043389029ca2",
+            "caveats": [],
+            "context": {
+              "platform": "Windows 11, console code page 949",
+              "python": "3.12.3"
+            },
+            "cause_status": "confirmed",
+            "prevention_status": "verified",
+            "prevention": "With -I or -E, select the output encoding on the command line (-X utf8) or write the result to a file opened with an explicit UTF-8 encoding; do not rely on PYTHON* environment variables",
+            "score": 31.0,
+            "matched_fields": [
+              "body"
+            ],
+            "matched_terms": [
+              "retrievalauditfreshness20261130"
+            ],
+            "query_coverage": "1/1",
+            "snippet": {
+              "line": 41,
+              "text": "retrievalauditfreshness20261130"
+            },
+            "evidence_notice": "checked_at is a recorded evidence date; sha256 identifies the entry, not live original-source verification. Other Evidence still needs review.",
+            "source_checks": []
+          }
+        ],
+        "total_matches": 1,
+        "offset": 0,
+        "diversity": {
+          "enabled": true,
+          "groups": 1,
+          "variant_matches": 0,
+          "policy": "Exact-body groups take turns; every candidate remains pageable. Scores and coverage retain their lexical meaning."
+        },
+        "truncated": false,
+        "expanded_terms": [
+          [
+            "retrievalauditfreshness20261130"
+          ]
+        ],
+        "inferred_concepts": [],
+        "gap": null,
+        "relations": {
+          "related": [],
+          "edges": [],
+          "total_related": 0,
+          "offset": 0,
+          "truncated": false
+        },
+        "source_verification": {
+          "requested": false,
+          "source_ids": [],
+          "completed": 0,
+          "checked": 0,
+          "ok": null,
+          "statuses": {},
+          "scope": "Returned linked registry IDs only; no automatic web verification or historical-date updates."
+        },
+        "retrieval_ok": true
+      }
+    },
+    "freshness_restored": {
+      "wall_ms": 289.23449997091666,
+      "exit_code": 0,
+      "reply_bytes": 1050,
+      "data": {
+        "ok": true,
+        "command": "search",
+        "index": {
+          "entries": 232,
+          "read_files": 1,
+          "cached_files": 231,
+          "elapsed_ms": 77.707,
+          "warning": null
+        },
+        "elapsed_ms": 93.549,
+        "results": [],
+        "total_matches": 0,
+        "offset": 0,
+        "diversity": {
+          "enabled": true,
+          "groups": 0,
+          "variant_matches": 0,
+          "policy": "Exact-body groups take turns; every candidate remains pageable. Scores and coverage retain their lexical meaning."
+        },
+        "truncated": false,
+        "expanded_terms": [
+          [
+            "retrievalauditfreshness20261130"
+          ]
+        ],
+        "inferred_concepts": [],
+        "gap": "No lexical match under these filters; try alternate terms or a broader scope. Absence is not proved.",
+        "relations": null,
+        "source_verification": {
+          "requested": false,
+          "source_ids": [],
+          "completed": 0,
+          "checked": 0,
+          "ok": null,
+          "statuses": {},
+          "scope": "Returned linked registry IDs only; no automatic web verification or historical-date updates."
+        },
+        "retrieval_ok": true
+      }
+    }
+  },
+  "miss_diagnosis": [
+    {
+      "name": "isolated Python output",
+      "required": [
+        "R-CODE-PY-ISOLATED-STDOUT-ENCODING"
+      ],
+      "target_rank": 49,
+      "total_matches": 49
+    },
+    {
+      "name": "repeated stop",
+      "required": [
+        "R-CODE-UE-MUSIC-STOP"
+      ],
+      "target_rank": null,
+      "total_matches": 11
+    },
+    {
+      "name": "representation boundary",
+      "required": [
+        "K-CODE-INFORMATION-HIDING"
+      ],
+      "target_rank": null,
+      "total_matches": 38
+    },
+    {
+      "name": "profile before optimizing",
+      "required": [
+        "K-CODE-PERFORMANCE-MEASUREMENT"
+      ],
+      "target_rank": null,
+      "total_matches": 4
+    },
+    {
+      "name": "politeness and intimacy",
+      "required": [
+        "K-FIC-KO-VOICE"
+      ],
+      "target_rank": 10,
+      "total_matches": 30
+    },
+    {
+      "name": "participant outcomes",
+      "required": [
+        "K-PLAN-OUTCOME-INDICATOR"
+      ],
+      "target_rank": null,
+      "total_matches": 2
+    },
+    {
+      "name": "approval presentation",
+      "required": [
+        "K-PRES-DECISION-SLIDE"
+      ],
+      "target_rank": 4,
+      "total_matches": 16
+    }
+  ],
+  "raw_measurement_sha256": "cff7e69556a939f28b7588f7db1d6a93fac5cfca913046ba0146c8b2e4c9c7c5"
+}

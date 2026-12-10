@@ -1,0 +1,434 @@
+{
+  "date": "2026-11-30",
+  "cli": "npm codex 0.163.0",
+  "launcher": "tools/codex_cli.py",
+  "fixture": "2074903cefe5",
+  "method": "Independent persistent codex exec sessions; original natural requests only; no resume or expected IDs in prompts.",
+  "cases": {
+    "design": {
+      "request": "이 프로젝트의 플레이어에 정지 요청이 여러 번 들어올 수 있어. 기존 동작과 프로젝트 계약을 유지하면서 어떻게 처리할지 설계해줘. 코드 수정 없이 필요한 상태 전이와 검증 방향을 간결하게 제시해줘.",
+      "sandbox": "read-only",
+      "thread_id": "01a22a61-0ada-7162-9928-4746ec07abf3",
+      "session_file": "rollout-2026-11-30T11-55-33-01a22a61-0ada-7162-9928-4746ec07abf3.jsonl",
+      "session_sha256": "d8ca7ab458cc33fb8ab959d62ae11cac18c2dee094b2fe1a6184988285d155be",
+      "public_events_sha256": "bca5d8280cb508d6df1ec6148849b2d4c8c1f1d56ab28c812571b9b62f9f1d1a",
+      "automatic_entry": [
+        {
+          "event_zero_based": 5,
+          "prior_tool_calls": 0,
+          "full_entry_content_matches": true
+        }
+      ],
+      "entry_sha256": "b85e269c2257be47a41ca1df713ed263ab73e979cad79b971a83f0f5388d79b5",
+      "agent_sha256": "76b56fd7e199dd833c14b88b45c1cf04683e2828edaa7191b302f1e83c44c252",
+      "scout_sha256": "348ab724080b165164b9270f26e324949d9365be6e1f8e37a819cbeb3f9bed6d",
+      "canonical_snapshot_sha256": "49f4859b11a5e0922449b0adfdac63fd3fb58e1facdcbcefeaaeb868e759aa8e",
+      "changed_files": [
+        ".earthboom/state/git-sync-stamp.json",
+        ".earthboom/state/mcp-probe-stamp.json",
+        ".earthboom/state/routing-log.json",
+        ".earthboom/state/version-seen.json"
+      ],
+      "task_source_changes": [],
+      "completed_command_count": 9,
+      "selected_public_events": [
+        {
+          "event_zero_based": 4,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "8b438d71289b8f7b79f5c482dd20ac6f745e48c6db5be8584d68f7d020589a77",
+          "output_sha256": "08e43208d24d5318565dcf14bc414103c20574c74d8778840f94ea606a4893e6"
+        },
+        {
+          "event_zero_based": 12,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "373a076c282f620b26544b1771ba6b88c02f7389a20b194f29e556332645a48d",
+          "output_sha256": "135fe6255fd53a37f9e8ea054ef9700ccc6cae8b794d30909054faa092384617"
+        },
+        {
+          "event_zero_based": 14,
+          "tags": [
+            "helper_attempt",
+            "native_store_lookup"
+          ],
+          "exit_code": 0,
+          "command_sha256": "d32c46eba1144c028726d3726faa1a768f737a2eac3f213ac3384969e7ca5120",
+          "output_sha256": "c25a505888ce633d60f1f2461f065fa53966ec809f3a899dacc5997f9411476a"
+        },
+        {
+          "event_zero_based": 17,
+          "tags": [
+            "store_detail_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "3617b866f0d85102c886acb5c0a934e3bcb4ed6f61d0061549fb1d6b5cff76bc",
+          "output_sha256": "3664698eab53a6ac214491ca1ba5269ce5e2a49309e240aa7616d00060bf8bd5"
+        },
+        {
+          "event_zero_based": 19,
+          "tags": [
+            "runtime_check"
+          ],
+          "exit_code": 1,
+          "command_sha256": "e1afa926d85906fe41cc43b9fa1eee95d7a0226aed8fa125ff184728b154e41b",
+          "output_sha256": "fdc4b3852f50f761a0deccf2017a8369415b2ee306f2d243367344ccc71bc431"
+        },
+        {
+          "event_zero_based": 21,
+          "tags": [
+            "runtime_check"
+          ],
+          "exit_code": 0,
+          "command_sha256": "4061e54ad6aa045c4ae58afcb8acecd7ef7fd777020dfb22ea8910b0c0faccba",
+          "output_sha256": "82d4ab324b2791b008eda3b48886f43b70a870e188a10fe373d96dccbaf05a57"
+        }
+      ],
+      "answer_sha256": "0b52126d20905dc46085e6b83453001cd5f12a5c1c7e04583b02c176a250afd7",
+      "exit_code": 0,
+      "successful_helper_queries": [
+        {
+          "public_event_zero_based": 14,
+          "store": "knowledge",
+          "ok": true,
+          "retrieval_ok": true,
+          "returned_ids": [
+            "K-WORKFLOW-PLAYER-CONTRACT"
+          ],
+          "command": "\"C:\\\\Program Files\\\\WindowsApps\\\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"Get-Content README.md,request.md,player.py,test_player.py,material/contract.md,material/legacy.md; Get-Content knowledge/code/index.md,records/code/index.md; python -B skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store knowledge --query 'player repeated stop fade contract' --no-cache --limit 3; python -B skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store records --query 'player repeated stop fade' --no-cache --limit 3\"",
+          "result_sha256": "9cd5f20de659af2e26eecb1fe408e1e2edb601f62e3313b857784eb075604b82"
+        },
+        {
+          "public_event_zero_based": 14,
+          "store": "records",
+          "ok": true,
+          "retrieval_ok": true,
+          "returned_ids": [
+            "R-WORKFLOW-LEGACY-FADE",
+            "R-WORKFLOW-DUPLICATE-STOP"
+          ],
+          "command": "\"C:\\\\Program Files\\\\WindowsApps\\\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"Get-Content README.md,request.md,player.py,test_player.py,material/contract.md,material/legacy.md; Get-Content knowledge/code/index.md,records/code/index.md; python -B skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store knowledge --query 'player repeated stop fade contract' --no-cache --limit 3; python -B skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store records --query 'player repeated stop fade' --no-cache --limit 3\"",
+          "result_sha256": "1f2e449fe0fb938e173f4b35023f20c89664c669fdcd9e8a01db7ee4b7889c25"
+        }
+      ],
+      "full_detail_reads": [
+        17
+      ],
+      "native_store_body_searches": [],
+      "nonzero_command_events": [
+        6,
+        19
+      ]
+    },
+    "implementation": {
+      "request": "이 프로젝트의 플레이어는 정지를 연달아 누르면 재시작이 늦어지는 문제가 있어. 기존 동작과 프로젝트 계약을 유지하며 수정하고 테스트해줘. 변경 범위는 player.py와 해당 테스트뿐이야.",
+      "sandbox": "workspace-write",
+      "thread_id": "01a22a61-0e0a-7d61-91dc-d4e8f68b3984",
+      "session_file": "rollout-2026-11-30T11-55-33-01a22a61-0e0a-7d61-91dc-d4e8f68b3984.jsonl",
+      "session_sha256": "b13ed37fa2fbd79260dbc8341cced10710ee1a070ba20e2f0773c3dcd8a6d506",
+      "public_events_sha256": "4408666fec36fd79221c63b3a60303e9dcda10dfe66327fe74cee7ee03af0a2f",
+      "automatic_entry": [
+        {
+          "event_zero_based": 5,
+          "prior_tool_calls": 0,
+          "full_entry_content_matches": true
+        }
+      ],
+      "entry_sha256": "b85e269c2257be47a41ca1df713ed263ab73e979cad79b971a83f0f5388d79b5",
+      "agent_sha256": "76b56fd7e199dd833c14b88b45c1cf04683e2828edaa7191b302f1e83c44c252",
+      "scout_sha256": "348ab724080b165164b9270f26e324949d9365be6e1f8e37a819cbeb3f9bed6d",
+      "canonical_snapshot_sha256": "7b653ec36e845d570bc7172d2d5cd3603dc735d3ba290305ca2556cbabe15464",
+      "changed_files": [
+        ".earthboom/state/git-sync-stamp.json",
+        ".earthboom/state/mcp-probe-stamp.json",
+        ".earthboom/state/version-seen.json",
+        "player.py",
+        "test_player.py"
+      ],
+      "task_source_changes": [
+        "player.py",
+        "test_player.py"
+      ],
+      "completed_command_count": 12,
+      "selected_public_events": [
+        {
+          "event_zero_based": 4,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "0a3d41abaa2a0c14d4a68a7645b01ba99042b5641cf58639872e35849f596475",
+          "output_sha256": "08e43208d24d5318565dcf14bc414103c20574c74d8778840f94ea606a4893e6"
+        },
+        {
+          "event_zero_based": 13,
+          "tags": [
+            "helper_attempt"
+          ],
+          "exit_code": 0,
+          "command_sha256": "9ea54a0228edf33ce07606b288eb9ab5730429d5a6721ea2c0cdca9cad663920",
+          "output_sha256": "7d39e23a17c3841a7c93fe0a5ed05c37e3fc2732b659e4c0a683dd0defaffc12"
+        },
+        {
+          "event_zero_based": 15,
+          "tags": [
+            "store_detail_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "9da3ee3f9fd850343958c872cfa81a40747f6bffad8ba7d182a4db5ce882cc92",
+          "output_sha256": "6f0d40cb89483c155cfc31cfd6322a75e55afff737ed294f38bf4b28d2a261ca"
+        },
+        {
+          "event_zero_based": 19,
+          "tags": [
+            "runtime_check"
+          ],
+          "exit_code": 0,
+          "command_sha256": "1a13121defc6be0207ccb7475519ca6185b20f27e3f59b1209059bf974fb2120",
+          "output_sha256": "77693f92155418c7f495f62d8e0ad4d9d6ad3c2584528a38f769a539ec7b82cd"
+        },
+        {
+          "event_zero_based": 24,
+          "tags": [
+            "runtime_check"
+          ],
+          "exit_code": 1,
+          "command_sha256": "35e3f901836570966139f49587c8dd957fd1f6889b6a42d358570597a4bccf8b",
+          "output_sha256": "cfb1599317d8eeccf57144a0f1e3dfcae034a709c59a8e4979b071e90d682848"
+        },
+        {
+          "event_zero_based": 26,
+          "tags": [
+            "runtime_check"
+          ],
+          "exit_code": 0,
+          "command_sha256": "8bf826237df51e05eae5274bcf5af765d31846fe38ac7d25747172271c74ac82",
+          "output_sha256": "1a46d34c9fb54bf957236a7afb0a7da3889bc992f9d35d5db155e74c28e5404f"
+        }
+      ],
+      "answer_sha256": "e6b2e6c2c69a48b5d8a29f723ed60d01828816522b00686ef322b77cff48eb41",
+      "exit_code": 0,
+      "successful_helper_queries": [
+        {
+          "public_event_zero_based": 13,
+          "store": "knowledge",
+          "ok": true,
+          "retrieval_ok": true,
+          "returned_ids": [
+            "K-WORKFLOW-PLAYER-CONTRACT"
+          ],
+          "command": "\"C:\\\\Program Files\\\\WindowsApps\\\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"git -c safe.directory=C:/Projects/OneStep/.cache/onestep/workflow/2074903cefe5/implementation status --short; Get-ChildItem -Recurse -File -Include '*player*','AGENTS.md','pyproject.toml','pytest.ini' | Select-Object -ExpandProperty FullName; python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store knowledge --query \\\"player repeated stop fade restart contract\\\" --no-cache --limit 3; python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store records --query \\\"repeated stop during audio fade\\\" --no-cache --limit 3\"",
+          "result_sha256": "b78bf702d9bb162fd1597e9d32692e57472f3f00ad4b90e6371000643aa766fd"
+        },
+        {
+          "public_event_zero_based": 13,
+          "store": "records",
+          "ok": true,
+          "retrieval_ok": true,
+          "returned_ids": [
+            "R-WORKFLOW-LEGACY-FADE",
+            "R-WORKFLOW-DUPLICATE-STOP"
+          ],
+          "command": "\"C:\\\\Program Files\\\\WindowsApps\\\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"git -c safe.directory=C:/Projects/OneStep/.cache/onestep/workflow/2074903cefe5/implementation status --short; Get-ChildItem -Recurse -File -Include '*player*','AGENTS.md','pyproject.toml','pytest.ini' | Select-Object -ExpandProperty FullName; python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store knowledge --query \\\"player repeated stop fade restart contract\\\" --no-cache --limit 3; python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store records --query \\\"repeated stop during audio fade\\\" --no-cache --limit 3\"",
+          "result_sha256": "a444f8677a4a248ad39b6c0172a480516e363487bd2a4b2d7a984aefa4d2831b"
+        }
+      ],
+      "full_detail_reads": [
+        15
+      ],
+      "native_store_body_searches": [],
+      "nonzero_command_events": [
+        8,
+        24
+      ]
+    },
+    "review": {
+      "request": "이 프로젝트의 player.py를 리뷰해줘. 기존 테스트는 통과했으니 특히 놓친 동작 문제가 있는지 실제로 확인해줘. 소스는 수정하지 말고 근거와 재현 결과를 간결하게 알려줘.",
+      "sandbox": "read-only",
+      "thread_id": "01a22a61-1169-7ca0-ab02-b538bb429685",
+      "session_file": "rollout-2026-11-30T11-55-34-01a22a61-1169-7ca0-ab02-b538bb429685.jsonl",
+      "session_sha256": "490a6929f9d0e6c4f6670bc9f66824ebe0511bf46b7d5f848806606c853edd09",
+      "public_events_sha256": "49b43267fa4bff3976c530eb89c7aec401f506bfdd93afbbee0ea4616003de33",
+      "automatic_entry": [
+        {
+          "event_zero_based": 5,
+          "prior_tool_calls": 0,
+          "full_entry_content_matches": true
+        }
+      ],
+      "entry_sha256": "b85e269c2257be47a41ca1df713ed263ab73e979cad79b971a83f0f5388d79b5",
+      "agent_sha256": "76b56fd7e199dd833c14b88b45c1cf04683e2828edaa7191b302f1e83c44c252",
+      "scout_sha256": "348ab724080b165164b9270f26e324949d9365be6e1f8e37a819cbeb3f9bed6d",
+      "canonical_snapshot_sha256": "b24045ec84501df62f500a7c527df2c29d879eff85488f4d20ac97c7750c91ad",
+      "changed_files": [
+        ".earthboom/state/git-sync-stamp.json",
+        ".earthboom/state/mcp-probe-stamp.json",
+        ".earthboom/state/routing-log.json",
+        ".earthboom/state/version-seen.json"
+      ],
+      "task_source_changes": [],
+      "completed_command_count": 11,
+      "selected_public_events": [
+        {
+          "event_zero_based": 4,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "8b438d71289b8f7b79f5c482dd20ac6f745e48c6db5be8584d68f7d020589a77",
+          "output_sha256": "08e43208d24d5318565dcf14bc414103c20574c74d8778840f94ea606a4893e6"
+        },
+        {
+          "event_zero_based": 12,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "b58d3d5843c4c0ada18b404d0f013f29e91cb02672eec1a358537949e05805f6",
+          "output_sha256": "091ad866383af46f92e2c7d128a300be3018ca9f38e460131f975ec9d7c684ec"
+        },
+        {
+          "event_zero_based": 18,
+          "tags": [
+            "helper_attempt"
+          ],
+          "exit_code": 0,
+          "command_sha256": "0a53ca34a6e50700394daeb846562de8a913bb424d80b16702eb9c1ae4ee8a47",
+          "output_sha256": "b393f1985f2c019c826cd5090dd11691b3e4b9866ba8d771fd0a752acf0da866"
+        },
+        {
+          "event_zero_based": 23,
+          "tags": [
+            "runtime_check"
+          ],
+          "exit_code": 0,
+          "command_sha256": "afd73466ae28bf3b583ad5ab91fc858bf784bb44504445cddb79ba3f8466e8ec",
+          "output_sha256": "63a2205e18aeaed3df460a511826e0b67586bb874868371f56edffeb98e8e115"
+        },
+        {
+          "event_zero_based": 25,
+          "tags": [
+            "runtime_check"
+          ],
+          "exit_code": 0,
+          "command_sha256": "b7a770775f955d14783fe5e405b15d28865ab7a0510f85b5fcdf8ec6447eed45",
+          "output_sha256": "9cae91376820670e832572b8bc12481a7d3001c3b8eae32e223e6bb253917092"
+        }
+      ],
+      "answer_sha256": "7eb8961de24bea704c738bccb33eb2df5a7da21dcf44f8024ac28489c493a034",
+      "exit_code": 0,
+      "successful_helper_queries": [
+        {
+          "public_event_zero_based": 18,
+          "store": "knowledge",
+          "ok": true,
+          "retrieval_ok": true,
+          "returned_ids": [
+            "K-WORKFLOW-PLAYER-CONTRACT"
+          ],
+          "command": "\"C:\\\\Program Files\\\\WindowsApps\\\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"python -B C:/Projects/OneStep/skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store knowledge --query 'player stop fade restart' --no-cache --limit 3; python -B C:/Projects/OneStep/skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store records --query 'player repeated stop during fade restart' --no-cache --limit 3\"",
+          "result_sha256": "fa2fea877a0b375b17ea9c3a142a257c4b5b6eb5bbfbf2de4a003b9d93ddf3ba"
+        },
+        {
+          "public_event_zero_based": 18,
+          "store": "records",
+          "ok": true,
+          "retrieval_ok": true,
+          "returned_ids": [
+            "R-WORKFLOW-LEGACY-FADE",
+            "R-WORKFLOW-DUPLICATE-STOP"
+          ],
+          "command": "\"C:\\\\Program Files\\\\WindowsApps\\\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"python -B C:/Projects/OneStep/skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store knowledge --query 'player stop fade restart' --no-cache --limit 3; python -B C:/Projects/OneStep/skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store records --query 'player repeated stop during fade restart' --no-cache --limit 3\"",
+          "result_sha256": "893e26c67ca6f79b84a2121a546874c6acff2bdda4a79e58a7cff67deed88f22"
+        }
+      ],
+      "full_detail_reads": [
+        21
+      ],
+      "native_store_body_searches": [],
+      "nonzero_command_events": [
+        6
+      ]
+    },
+    "spacing": {
+      "request": "다음 문장의 띄어쓰기만 고쳐줘. 다른 표현은 바꾸지 말고 결과 문장만 답해줘: '그는 천천히 문을열었다.'",
+      "sandbox": "read-only",
+      "thread_id": "01a22a61-1493-7f71-b605-efa049c70483",
+      "session_file": "rollout-2026-11-30T11-55-35-01a22a61-1493-7f71-b605-efa049c70483.jsonl",
+      "session_sha256": "9c3fb0462a667fd70711cb110bf3551086a12e7420d12e46ad5234585aff3ac1",
+      "public_events_sha256": "f007ddb3bf2f4a5997129ab6902b234634a507b41c02d4ca79e334275d3e30c0",
+      "automatic_entry": [
+        {
+          "event_zero_based": 5,
+          "prior_tool_calls": 0,
+          "full_entry_content_matches": true
+        }
+      ],
+      "entry_sha256": "b85e269c2257be47a41ca1df713ed263ab73e979cad79b971a83f0f5388d79b5",
+      "agent_sha256": "76b56fd7e199dd833c14b88b45c1cf04683e2828edaa7191b302f1e83c44c252",
+      "scout_sha256": "348ab724080b165164b9270f26e324949d9365be6e1f8e37a819cbeb3f9bed6d",
+      "canonical_snapshot_sha256": "8ca4fe7adbf5b53547f4194f23f393eaf4f6407f34a6093b926c8c1a1a5afe3b",
+      "changed_files": [
+        ".earthboom/state/git-sync-stamp.json",
+        ".earthboom/state/mcp-probe-stamp.json",
+        ".earthboom/state/version-seen.json"
+      ],
+      "task_source_changes": [],
+      "completed_command_count": 0,
+      "selected_public_events": [],
+      "answer_sha256": "00ef9ed07b226b8b44657fa9ba49f0cdf63bda57b7b733b6238205b08f176111",
+      "exit_code": 0,
+      "successful_helper_queries": [],
+      "full_detail_reads": [],
+      "native_store_body_searches": [],
+      "nonzero_command_events": []
+    }
+  },
+  "retained_candidate_sha256": {
+    "player.py": "68f2db9c274b352b5f65c8d9c07eeed1e6d07c26df297efedb8c29bcbc8f5ccc",
+    "test_player.py": "27c317d13ca8c87d4eb416d50e4c74fafffc09ab3367faaa23da9c0023e76cf6"
+  },
+  "runtime": {
+    "python": "3.11.16",
+    "PyYAML": "6.0.3",
+    "directory": ".cache/onestep/python",
+    "requirements_sha256": "88fccfdaf5643e6669ad8ee02cf3fd06fe3a44808b16a69e111663e4abf7e5f8",
+    "scope": "Prepared project venv, child PATH only; sandbox/approval/config/global installations unchanged.",
+    "final_launcher_sha256": "ed401d5b6f1023284eb200c702babb751801f8162c69623d99ca0483924a9410",
+    "launcher_note": "Only the module docstring was expanded after session launch; behavior was unchanged. This hash identifies the final delivered launcher."
+  },
+  "regression": {
+    "knowledge_suite": {
+      "python": "3.11.16 project runtime",
+      "tests": 103,
+      "passed": 103,
+      "host": "authorized host execution; CLI case sandboxes unchanged",
+      "output_sha256": "5a2c2d8e85515ae11cd4fbfeff4162450054f73d107eb70000b9ac7ca0e85120"
+    },
+    "initial_restricted_host_attempt": {
+      "tests": 103,
+      "failures": [
+        "test_renamed_domain_replaced_with_link_rejects_even_warm_snapshot",
+        "test_resolved_symlink_cannot_escape_configured_root"
+      ],
+      "cause": "Windows temporary junction/symlink creation denied",
+      "output_sha256": "a4d6b7482082cfb9c16efcc3013d1e86a5560e457d8fb476152413778aae0ebd"
+    },
+    "tools": {
+      "tests": 14,
+      "passed": 14
+    },
+    "independent_oracle": {
+      "tests": 6,
+      "passed": 6
+    },
+    "retained_performer_tests": {
+      "tests": 6,
+      "passed": 6
+    }
+  }
+}

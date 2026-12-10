@@ -1,0 +1,21 @@
+{
+  "description": "Follow-up formulations fixed before repair. These were not used for implementation iteration. Assistant-authored, not an independent human benchmark; no required ID appears in a query.",
+  "cases": [
+    {"name":"unicode isolated CLI","query":"Python을 독립 모드로 돌리니 유니코드 문자를 표준출력에 쓸 때 실패해요. 환경변수 설정도 무시돼요.","required":["R-CODE-PY-ISOLATED-STDOUT-ENCODING"],"limit":3},
+    {"name":"fade interruption","query":"페이드아웃 중 멈춤 명령이 거듭 와도 예약된 음악 시작 시각을 유지하고 싶다","required":["R-CODE-UE-MUSIC-STOP"],"limit":3},
+    {"name":"backward framing","query":"뒷걸음질하는 인물을 따라오던 화면이 몸 앞쪽으로 넘어가요","required":["R-CODE-UE-SPEED-REVERSE"],"limit":3},
+    {"name":"shared engine mutex","query":"같은 엔진의 다른 작업 복사본에서 에디터가 실행 중이면 UBT가 막히는 이유","required":["R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS"],"limit":3},
+    {"name":"caller isolation","query":"내부 표현을 교체해도 사용하는 쪽 코드는 수정 없이 유지할 수 있는 경계가 필요해","required":["K-CODE-INFORMATION-HIDING"],"limit":3},
+    {"name":"cancelled owner","query":"비동기 요청을 중단했는데 늦은 응답이 파괴된 소유자를 참조하지 않도록 종료 순서를 점검하고 싶다","required":["K-CODE-CONCURRENCY-LIFETIMES"],"limit":3},
+    {"name":"optimization evidence","query":"코드 성능을 개선하기 전에 병목이 어디인지 수치로 확인하려면 어떤 절차가 필요할까","required":["K-CODE-PERFORMANCE-MEASUREMENT"],"limit":3},
+    {"name":"speech relationship","query":"서먹하던 화자와 청자가 친해지는 과정을 경어법과 말투 변화로 표현하고 싶다","required":["K-FIC-KO-VOICE"],"limit":3},
+    {"name":"early promise","query":"처음 등장한 약속이 마지막 결심을 바꾸게 하려면 중간에 무엇을 쌓아야 할까","required":["K-FIC-CRAFT-BUILDUP"],"limit":3},
+    {"name":"beneficiary change","query":"교육 사업 참가자의 행동이 달라졌는지 측정하고 싶다. 참석 인원 집계만으로는 부족하다.","required":["K-PLAN-OUTCOME-INDICATOR"],"limit":3},
+    {"name":"decision deck","query":"의사결정권자에게 설명할 슬라이드에서 핵심 주장과 근거를 남기고 세부 내용을 줄이고 싶어","required":["K-PRES-DECISION-SLIDE"],"limit":3},
+    {"name":"pool allocation","query":"메모리풀을 도입하기 전에 할당 비용이 실제 병목인지 검증하고 싶다","required":["K-CODE-PERFORMANCE-MEASUREMENT"],"limit":3},
+    {"name":"new nonexistent symbol","query":"Widget::FlushUnrelatedAudit20261130에서","expect_empty":true,"limit":3},
+    {"name":"unrepresented science","query":"관측 위성 궤도 오차 공분산 추정","expect_empty":true,"limit":3},
+    {"name":"audio volume is not stop","query":"동시에 두 음악을 재생하니 소리가 겹쳐 더 크게 들려요","forbidden":["R-CODE-UE-MUSIC-STOP"],"limit":3},
+    {"name":"opaque unrelated phrase","query":"어떤 한 가지를 두 번 하기 전에 이미 안 된다고 했어","expect_empty":true,"limit":3}
+  ]
+}

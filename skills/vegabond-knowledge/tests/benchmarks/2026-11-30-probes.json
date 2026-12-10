@@ -1,0 +1,18 @@
+{
+  "description": "Fresh natural-language probes fixed before this audit's retrieval runs. Relevance targets are task judgments, not an exhaustive label set. Focused queries are separately reported recovery aids, not first-try success.",
+  "cases": [
+    {"name":"isolated Python output","query":"파이썬에서 한글 출력이 깨져서 환경변수를 바꿨는데 격리 실행에서는 여전히 오류가 나요","domain":"code","store":"records","required":["R-CODE-PY-ISOLATED-STDOUT-ENCODING"],"focused":"python -I PYTHONIOENCODING UnicodeEncodeError"},
+    {"name":"repeated stop","query":"배경음악을 끄는 중에 정지를 다시 눌러도 다음 재생 시간이 늦어지면 안 돼","domain":"code","store":"records","required":["R-CODE-UE-MUSIC-STOP"],"focused":"repeated stop fade restart"},
+    {"name":"reverse camera","query":"캐릭터가 뒤로 이동할 때 카메라가 앞쪽으로 확 튀는 현상","domain":"code","store":"records","required":["R-CODE-UE-SPEED-REVERSE"],"focused":"camera reverse speed offset"},
+    {"name":"other checkout editor","query":"다른 체크아웃의 에디터를 켜 둔 채 현재 프로젝트를 빌드하면 Live Coding 때문에 막혀요","domain":"code","store":"records","required":["R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS"],"focused":"UBT LiveCoding another checkout"},
+    {"name":"representation boundary","query":"저장 형식을 바꾸더라도 호출부를 손대지 않게 책임을 나누고 싶어","domain":"code","store":"knowledge","required":["K-CODE-INFORMATION-HIDING"],"focused":"정보 은닉 interface representation"},
+    {"name":"late callback","query":"작업을 취소한 뒤 늦게 도착한 콜백이 이미 해제된 객체를 만지지 않게 하려면","domain":"code","store":"knowledge","required":["K-CODE-CONCURRENCY-LIFETIMES"],"focused":"비동기 취소 callback shutdown"},
+    {"name":"profile before optimizing","query":"느려 보이는 함수를 고치기 전에 어디서 시간을 쓰는지 측정하고 싶어","domain":"code","store":"knowledge","required":["K-CODE-PERFORMANCE-MEASUREMENT"],"focused":"프로파일링 병목 측정 성능"},
+    {"name":"politeness and intimacy","query":"존댓말을 유지하면서 두 인물의 거리감이 조금씩 가까워지는 대사를 쓰려면","domain":"fiction","store":"knowledge","required":["K-FIC-KO-VOICE"],"focused":"종결어미 높임법 말투 거리감"},
+    {"name":"object payoff","query":"초반에 보여준 물건이 결말의 선택에 영향을 주도록 배치하려면","domain":"fiction","store":"knowledge","required":["K-FIC-CRAFT-BUILDUP"],"focused":"빌드업 복선 회수 진전"},
+    {"name":"participant outcomes","query":"프로그램 참여자 숫자 말고 참가자에게 어떤 변화가 생겼는지 평가하려면","domain":"planning","store":"knowledge","required":["K-PLAN-OUTCOME-INDICATOR"],"focused":"기획안 목표 성과지표"},
+    {"name":"approval presentation","query":"임원들이 승인 여부를 결정하는 발표에서 한 장에 정보가 너무 많아","domain":"presentation","store":"knowledge","required":["K-PRES-DECISION-SLIDE"],"focused":"발표 슬라이드 청중 정보 밀도"},
+    {"name":"different audio symptom","query":"음악 재생 버튼을 두 번 눌렀더니 볼륨이 두 배로 커져","domain":"code","store":"records","required":[],"forbidden":["R-CODE-UE-MUSIC-STOP"],"focused":"music duplicate playback loudness"},
+    {"name":"longer technical identifier control","query":"UAsset.GetNameReferenceExtra에서","domain":"code","store":"records","required":[],"expect_empty":true,"focused":"UAsset.GetNameReferenceExtra"}
+  ]
+}

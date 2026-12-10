@@ -7,7 +7,6 @@ import argparse
 import json
 import os
 import math
-import random
 from pathlib import Path
 import shutil
 import statistics
@@ -122,26 +121,8 @@ def measure(project, output, script):
 
 
 def sample_cases():
-    # Keep the same case order and per-query filters for both client modes.
-    fixed = json.loads(CASES.read_text(encoding="utf-8"))
-    cases = fixed["cases"] + fixed["transfer_cases"]
-    seen = {case["query"] for case in cases}
-    suites = [HERE / "retrieval_cases.json", *sorted((HERE / "game-application").glob("*retrieval-cases.json")),
-              *sorted((ROOT / "prototypes/TechniqueLab/Results").glob("*/retrieval-cases.json"))]
-    rng = random.Random(20261123)
-    pools = [json.loads(path.read_text(encoding="utf-8"))["cases"] for path in suites]
-    for pool in pools:
-        rng.shuffle(pool)
-    while len(cases) < 50 and any(pools):
-        for pool in pools:
-            if pool and len(cases) < 50:
-                case = pool.pop()
-                if case["query"] not in seen:
-                    cases.append(case)
-                    seen.add(case["query"])
-    if len(cases) != 50:
-        raise ValueError("Expected 50 distinct queries")
-    return cases
+    # These inputs and filters belong to the frozen ranking baseline.
+    return json.loads((HERE / "benchmarks/session-cases.json").read_text(encoding="utf-8"))["cases"]
 
 
 def search_options(case):
@@ -248,7 +229,7 @@ if __name__ == "__main__":
     sessions.add_argument("project", type=Path)
     sessions.add_argument("output", type=Path)
     sessions.add_argument("--script", type=Path, default=SCRIPT)
-    sessions.add_argument("--reference", type=Path, default=ROOT / "docs/research/2026-11-23-cold-index-measurements.json")
+    sessions.add_argument("--reference", type=Path, default=HERE / "benchmarks/2026-11-23-cold-index-measurements.json")
     sessions.add_argument("--rounds", type=int, default=5)
     args = parser.parse_args()
     if args.command == "build":

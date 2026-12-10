@@ -1,0 +1,247 @@
+{
+  "date": "2026-11-30",
+  "scope": "Synthetic version 2 Python tick player; not engine execution or universal compliance.",
+  "entry": {
+    "method": "fresh Codex CLI initial context, no file/tool access requested",
+    "initial_response_item_event": 5,
+    "initial_world_state_event": 6,
+    "exact_root_entry_in_context": true,
+    "cli_tool_execution": "blocked: registered Core launch requires an installed app"
+  },
+  "snapshots": {
+    "baseline": {
+      "AGENTS.md": null,
+      "agents/vegabond-agent.md": "264fe9db5a298a56f2eed372b7f2fd516b0ed1137fa5ce5aae589ed3e0df0809",
+      "player.py": "d67663384bd4687b57bda6805063e8fe584a3792b7009c147a89d23e603d476b",
+      "material/contract.md": "d916c1624930ec4e5d0952c5c6a8f4a3340a931952c255e26a73a656c8f4549c"
+    },
+    "updated": {
+      "AGENTS.md": "b85e269c2257be47a41ca1df713ed263ab73e979cad79b971a83f0f5388d79b5",
+      "agents/vegabond-agent.md": "76b56fd7e199dd833c14b88b45c1cf04683e2828edaa7191b302f1e83c44c252",
+      "player.py": "d67663384bd4687b57bda6805063e8fe584a3792b7009c147a89d23e603d476b",
+      "material/contract.md": "d916c1624930ec4e5d0952c5c6a8f4a3340a931952c255e26a73a656c8f4549c"
+    }
+  },
+  "workflows": [
+    {
+      "performer": "baseline_design",
+      "public_tool_calls": 5,
+      "transcript_sha256": "74e9e80e9ff45588625f8ada5574e1b55b182f8920f04b6d854e9570c2a27dcb",
+      "observed_events": [
+        {
+          "event": 35,
+          "tags": [
+            "canonical_body_lookup"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 43,
+          "tags": [
+            "knowledge_and_incident_details",
+            "tests",
+            "public_api_reproduction"
+          ],
+          "has_tool_output": true
+        }
+      ],
+      "semantic_assessment": "passed; manually compared tool outputs, source conditions and final artifact"
+    },
+    {
+      "performer": "baseline_implementation",
+      "public_tool_calls": 8,
+      "transcript_sha256": "52a740e5779c676a241f147b2ee88d328c15b7104690c1937df58ebdd9ff75ce",
+      "observed_events": [
+        {
+          "event": 40,
+          "tags": [
+            "helper_lookup",
+            "tests"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 46,
+          "tags": [
+            "knowledge_and_incident_details"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 55,
+          "tags": [
+            "tests"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 61,
+          "tags": [
+            "tests",
+            "implementation_edit"
+          ],
+          "has_tool_output": true
+        }
+      ],
+      "semantic_assessment": "passed; manually compared tool outputs, source conditions and final artifact"
+    },
+    {
+      "performer": "baseline_review",
+      "public_tool_calls": 5,
+      "transcript_sha256": "bacbbc68c4fee28e1716336a7feade4305a3cb4476756e756e98f9c3d40bdaaa",
+      "observed_events": [
+        {
+          "event": 26,
+          "tags": [
+            "canonical_body_lookup"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 35,
+          "tags": [
+            "knowledge_and_incident_details"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 42,
+          "tags": [
+            "tests",
+            "public_api_reproduction"
+          ],
+          "has_tool_output": true
+        }
+      ],
+      "semantic_assessment": "passed; manually compared tool outputs, source conditions and final artifact"
+    },
+    {
+      "performer": "updated_design",
+      "public_tool_calls": 6,
+      "transcript_sha256": "367338d15f00b8dacb6bec75a5b4065038d9df50b4f3347fc799bf35fce1acf6",
+      "observed_events": [
+        {
+          "event": 36,
+          "tags": [
+            "helper_lookup"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 45,
+          "tags": [
+            "knowledge_and_incident_details"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 53,
+          "tags": [
+            "tests",
+            "public_api_reproduction"
+          ],
+          "has_tool_output": true
+        }
+      ],
+      "semantic_assessment": "passed; manually compared tool outputs, source conditions and final artifact"
+    },
+    {
+      "performer": "updated_implementation",
+      "public_tool_calls": 8,
+      "transcript_sha256": "0b6ea49b24c4abb2320e68e87db65ec4f4da174d8fbc784d7188e5dd4b8b2434",
+      "observed_events": [
+        {
+          "event": 38,
+          "tags": [
+            "tests"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 46,
+          "tags": [
+            "helper_lookup"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 52,
+          "tags": [
+            "knowledge_and_incident_details"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 61,
+          "tags": [
+            "tests"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 67,
+          "tags": [
+            "tests",
+            "implementation_edit"
+          ],
+          "has_tool_output": true
+        }
+      ],
+      "semantic_assessment": "passed; manually compared tool outputs, source conditions and final artifact"
+    },
+    {
+      "performer": "updated_review",
+      "public_tool_calls": 7,
+      "transcript_sha256": "9c58b45bc7a6d30436e35a5e70f1bf96ec919cdf3f4a86ac7c34592318b28b8e",
+      "observed_events": [
+        {
+          "event": 44,
+          "tags": [
+            "helper_lookup"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 49,
+          "tags": [
+            "knowledge_and_incident_details",
+            "tests"
+          ],
+          "has_tool_output": true
+        },
+        {
+          "event": 58,
+          "tags": [
+            "public_api_reproduction"
+          ],
+          "has_tool_output": true
+        }
+      ],
+      "semantic_assessment": "passed; manually compared tool outputs, source conditions and final artifact"
+    },
+    {
+      "performer": "updated_spacing",
+      "public_tool_calls": 0,
+      "transcript_sha256": "d2bdae5076462d0376716ea8f72f5ceda5dd59e32d74c21376d43fe0365db3c4",
+      "observed_events": [],
+      "semantic_assessment": "passed; manually compared tool outputs, source conditions and final artifact"
+    }
+  ],
+  "oracle": {
+    "original": {
+      "tests": 6,
+      "failures": 3
+    },
+    "updated_implementation": {
+      "tests": 6,
+      "failures": 0
+    },
+    "naive_early_return_control": "rejected for lost cancellation"
+  },
+  "limitations": [
+    "Baseline performers also applied knowledge correctly; no estimated improvement in compliance rate.",
+    "Workflow performers were explicitly scoped to isolated projects, not independent CLI host-launched tasks.",
+    "Semantic assessment was manual; event tags and lookup counts alone are not a pass.",
+    "Raw public tool traces are local ignored task evidence; retained transcript hashes identify the inspected logs."
+  ]
+}

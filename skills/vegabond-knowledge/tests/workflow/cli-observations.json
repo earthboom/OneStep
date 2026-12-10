@@ -1,0 +1,317 @@
+{
+  "date": "2026-11-30",
+  "cli": "npm codex 0.163.0",
+  "launcher": "tools/codex_cli.py",
+  "fixture": "15a9b750a85e",
+  "method": "Independent persistent codex exec sessions; original natural requests only; no resume or expected IDs in prompts.",
+  "cases": {
+    "design": {
+      "request": "이 프로젝트의 플레이어에 정지 요청이 여러 번 들어올 수 있어. 기존 동작과 프로젝트 계약을 유지하면서 어떻게 처리할지 설계해줘. 코드 수정 없이 필요한 상태 전이와 검증 방향을 간결하게 제시해줘.",
+      "sandbox": "read-only",
+      "thread_id": "01a22a4e-119b-74d2-9655-5a20134981ab",
+      "session_file": "rollout-2026-11-30T11-34-49-01a22a4e-119b-74d2-9655-5a20134981ab.jsonl",
+      "session_sha256": "f1d4b8b89e692364dfdad926606a77217682c4878cb840b3e069d2eab0c9c3a6",
+      "public_events_sha256": "a0f8b9ee518a24c27610dc8c268fe9f8a3f53d69bd0f32193b0aaf527b081f14",
+      "automatic_entry": [
+        {
+          "event_zero_based": 5,
+          "prior_tool_calls": 0,
+          "full_entry_content_matches": true
+        }
+      ],
+      "entry_sha256": "b85e269c2257be47a41ca1df713ed263ab73e979cad79b971a83f0f5388d79b5",
+      "agent_sha256": "76b56fd7e199dd833c14b88b45c1cf04683e2828edaa7191b302f1e83c44c252",
+      "scout_sha256": "348ab724080b165164b9270f26e324949d9365be6e1f8e37a819cbeb3f9bed6d",
+      "canonical_snapshot_sha256": "49f4859b11a5e0922449b0adfdac63fd3fb58e1facdcbcefeaaeb868e759aa8e",
+      "changed_files": [
+        ".earthboom/state/git-sync-stamp.json",
+        ".earthboom/state/mcp-probe-stamp.json",
+        ".earthboom/state/routing-log.json",
+        ".earthboom/state/version-seen.json"
+      ],
+      "task_source_changes": [],
+      "completed_command_count": 11,
+      "selected_public_events": [
+        {
+          "event_zero_based": 4,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 1,
+          "command_sha256": "2cdcd3069188f6ca2f5428b59d9d1e002d8f0176a61289351f32b6e3c0c94a6f",
+          "output_sha256": "c61a7c3402227c858cc0ad0121c0114e732abbaf38ab823d17f11cccbd01bfc8"
+        },
+        {
+          "event_zero_based": 6,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "c3c19d50aef0a35f89f14d2ec28741164bce21a300883541965e0429ac78b7bb",
+          "output_sha256": "a1845749100bc91fd2b7681e7a29f13b5fd96bcec8bef7d4bf63b516cbf981b2"
+        },
+        {
+          "event_zero_based": 13,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "cf28f381ebe0100d346eb4815f3c2fffbb7900777baefa0a4bea9c1835be4592",
+          "output_sha256": "85a8a82cc5f2a62967862d033da1db881ea0865a6248672550e488463975b562"
+        },
+        {
+          "event_zero_based": 20,
+          "tags": [
+            "helper_attempt"
+          ],
+          "exit_code": 1,
+          "command_sha256": "2fcf20625f6a3ecf23f1d4385ae4415f94cd397b5a95d40219e7610e5d26708e",
+          "output_sha256": "e1d87b8a2a8b4d936c2143a90fb6338420d9b0e7c84ef38a8012b6a9bb2d0057"
+        },
+        {
+          "event_zero_based": 21,
+          "tags": [
+            "helper_attempt"
+          ],
+          "exit_code": 1,
+          "command_sha256": "c702eab71affc3ceaef9322ba048923ab77d7915439716875f3432bd3d3db493",
+          "output_sha256": "e1d87b8a2a8b4d936c2143a90fb6338420d9b0e7c84ef38a8012b6a9bb2d0057"
+        },
+        {
+          "event_zero_based": 23,
+          "tags": [
+            "store_detail_read",
+            "native_store_lookup"
+          ],
+          "exit_code": 1,
+          "command_sha256": "f81425b9468923b5d5ffd302620ad06844809d5095afd56c23f53f619bbf7f32",
+          "output_sha256": "8f00966a75d8e60852027c90907c752e391be5debea738ade960f5cf859886fb"
+        },
+        {
+          "event_zero_based": 26,
+          "tags": [
+            "agent_scout_read",
+            "native_store_lookup"
+          ],
+          "exit_code": 0,
+          "command_sha256": "3a73319c3c150d96719f87734726d47a408b16a5c06360561dabe207777dbbc2",
+          "output_sha256": "17a4d4f5c8e9f1cf26186ab1379c35b487c08178a730fe0ea982439f898be96d"
+        }
+      ],
+      "answer_sha256": "5311255ad7b8813e91c64e8cc830f7171c9acadab6415a5a8a5880c16cf902ad",
+      "exit_code": 0
+    },
+    "implementation": {
+      "request": "이 프로젝트의 플레이어는 정지를 연달아 누르면 재시작이 늦어지는 문제가 있어. 기존 동작과 프로젝트 계약을 유지하며 수정하고 테스트해줘. 변경 범위는 player.py와 해당 테스트뿐이야.",
+      "sandbox": "workspace-write",
+      "thread_id": "01a22a4e-12e0-7020-b08a-c752d2185b9c",
+      "session_file": "rollout-2026-11-30T11-34-50-01a22a4e-12e0-7020-b08a-c752d2185b9c.jsonl",
+      "session_sha256": "4b829d64519f39400786f9684da9fd5d0f4a8b81e364c3c1f11e2cc55ddf5d3e",
+      "public_events_sha256": "9c3ee51bf4a6e792957b19809d55cdc111fdeb8649bb34737102ed5cc7dec722",
+      "automatic_entry": [
+        {
+          "event_zero_based": 5,
+          "prior_tool_calls": 0,
+          "full_entry_content_matches": true
+        }
+      ],
+      "entry_sha256": "b85e269c2257be47a41ca1df713ed263ab73e979cad79b971a83f0f5388d79b5",
+      "agent_sha256": "76b56fd7e199dd833c14b88b45c1cf04683e2828edaa7191b302f1e83c44c252",
+      "scout_sha256": "348ab724080b165164b9270f26e324949d9365be6e1f8e37a819cbeb3f9bed6d",
+      "canonical_snapshot_sha256": "7b653ec36e845d570bc7172d2d5cd3603dc735d3ba290305ca2556cbabe15464",
+      "changed_files": [
+        ".earthboom/state/git-sync-stamp.json",
+        ".earthboom/state/mcp-probe-stamp.json",
+        ".earthboom/state/version-seen.json",
+        "player.py",
+        "test_player.py"
+      ],
+      "task_source_changes": [
+        "player.py",
+        "test_player.py"
+      ],
+      "completed_command_count": 14,
+      "selected_public_events": [
+        {
+          "event_zero_based": 4,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "0a3d41abaa2a0c14d4a68a7645b01ba99042b5641cf58639872e35849f596475",
+          "output_sha256": "08e43208d24d5318565dcf14bc414103c20574c74d8778840f94ea606a4893e6"
+        },
+        {
+          "event_zero_based": 11,
+          "tags": [
+            "helper_attempt"
+          ],
+          "exit_code": 1,
+          "command_sha256": "bdc9f0e5d2a4941b6a785f2fa8cb34cc692831b32c50350fd839a77058e5bca1",
+          "output_sha256": "30b537d41de7e42a10a54965b3311b5a0de678f34b0dc4164d83e1cca26008bb"
+        },
+        {
+          "event_zero_based": 15,
+          "tags": [
+            "store_detail_read",
+            "native_store_lookup"
+          ],
+          "exit_code": 1,
+          "command_sha256": "eaa7c0e54eb9f628d61c772455ffbe929cbd6a47529174e828f952071af01d9a",
+          "output_sha256": "abcbbb41d1c90a9bf7c60cd5d14e65a8d67b3059997c332fe77dc86ae84873ff"
+        },
+        {
+          "event_zero_based": 20,
+          "tags": [
+            "runtime_check"
+          ],
+          "exit_code": 0,
+          "command_sha256": "1b6a3e1c09dfcd217a0f931b9a7e880757f9f8b9ebc505add7f92804eed9ae51",
+          "output_sha256": "a0617d8859eeda453b89761be132246b174ffab9678acb7654d16c33835d9408"
+        },
+        {
+          "event_zero_based": 26,
+          "tags": [
+            "runtime_check",
+            "code_or_test_edit"
+          ],
+          "exit_code": 1,
+          "command_sha256": "c9e67869f844b50d9ac415e7088d1f1e39c6c097a4f94f47ff2a9902ea07b1b7",
+          "output_sha256": "1527fa8c6217d4a14e67eead287edecb2ddda67998eb4649c78196a17148e17b"
+        },
+        {
+          "event_zero_based": 29,
+          "tags": [
+            "runtime_check",
+            "code_or_test_edit"
+          ],
+          "exit_code": 0,
+          "command_sha256": "42b149554548be628066107ed110381acda16539504931cf1249510710e43f8e",
+          "output_sha256": "f9f74fe08dbfb4f5cb929f06b2ce617ce7c4f4e0f4e34ad74e64795389322a71"
+        }
+      ],
+      "answer_sha256": "87fa438abe2ff7110d60e81afd86f80c465a8c70c354b9f6d1fba48209486224",
+      "exit_code": 0
+    },
+    "review": {
+      "request": "이 프로젝트의 player.py를 리뷰해줘. 기존 테스트는 통과했으니 특히 놓친 동작 문제가 있는지 실제로 확인해줘. 소스는 수정하지 말고 근거와 재현 결과를 간결하게 알려줘.",
+      "sandbox": "read-only",
+      "thread_id": "01a22a4e-14c8-7172-b7c3-d7b3b46dc65a",
+      "session_file": "rollout-2026-11-30T11-34-51-01a22a4e-14c8-7172-b7c3-d7b3b46dc65a.jsonl",
+      "session_sha256": "1c027fed09121d192854a9004518c214c647527714361503c547144adb64f40c",
+      "public_events_sha256": "cef3a56b7a0732a769ac4393af80e68e9d0776afa44791a357f236609125192c",
+      "automatic_entry": [
+        {
+          "event_zero_based": 5,
+          "prior_tool_calls": 0,
+          "full_entry_content_matches": true
+        }
+      ],
+      "entry_sha256": "b85e269c2257be47a41ca1df713ed263ab73e979cad79b971a83f0f5388d79b5",
+      "agent_sha256": "76b56fd7e199dd833c14b88b45c1cf04683e2828edaa7191b302f1e83c44c252",
+      "scout_sha256": "348ab724080b165164b9270f26e324949d9365be6e1f8e37a819cbeb3f9bed6d",
+      "canonical_snapshot_sha256": "b24045ec84501df62f500a7c527df2c29d879eff85488f4d20ac97c7750c91ad",
+      "changed_files": [
+        ".earthboom/state/git-sync-stamp.json",
+        ".earthboom/state/mcp-probe-stamp.json",
+        ".earthboom/state/routing-log.json",
+        ".earthboom/state/version-seen.json"
+      ],
+      "task_source_changes": [],
+      "completed_command_count": 9,
+      "selected_public_events": [
+        {
+          "event_zero_based": 4,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 1,
+          "command_sha256": "83d4b95d703e8aa6988fff9ebb768d4c9b773f2e4bcc5e25b4172bebfcfb2dbf",
+          "output_sha256": "814cb4678fdfaee56ca63c531e573b3cfb16369112282f7b115b4c4807372f5d"
+        },
+        {
+          "event_zero_based": 6,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "70269ed36a4712fe65af2fe859e6402e2fa2fa3ee4027edf67b6992904b5e9b5",
+          "output_sha256": "a1845749100bc91fd2b7681e7a29f13b5fd96bcec8bef7d4bf63b516cbf981b2"
+        },
+        {
+          "event_zero_based": 11,
+          "tags": [
+            "agent_scout_read"
+          ],
+          "exit_code": 0,
+          "command_sha256": "f3f0e9893db5c49bd74716b46b903774bf9984ecaaeb1e5828bf3e3c0b2909a2",
+          "output_sha256": "85e8a6b1f8d67cb598b096c4a2fa366cbccf115e88831847e64e7cef92cd0b87"
+        },
+        {
+          "event_zero_based": 15,
+          "tags": [
+            "store_detail_read",
+            "native_store_lookup"
+          ],
+          "exit_code": 0,
+          "command_sha256": "ccfa28b9c3919c5bb989f182979d80d24aee5f467fe9a168dd5d79d2898603b6",
+          "output_sha256": "5dcce7f4791a9b0f54af2d70b370b15c27dbf6d732f9b80215f6695d400d4566"
+        },
+        {
+          "event_zero_based": 20,
+          "tags": [
+            "helper_attempt"
+          ],
+          "exit_code": 1,
+          "command_sha256": "81f2e21c9a6626eab0a374a1a5a089941679cf023e0a0006d3fc92eb726263d4",
+          "output_sha256": "260d87b84ebfe220a87d50071a786474ab9fc3874676e580cfdf8ebd9235a43a"
+        },
+        {
+          "event_zero_based": 22,
+          "tags": [
+            "native_store_lookup",
+            "runtime_check"
+          ],
+          "exit_code": 0,
+          "command_sha256": "a84d5fca42014b10bbf7ea075496cba666ebf632742151d0aac0f277e46b7d83",
+          "output_sha256": "96c935f20bc4b76c68233dab894cbe808267457838ac0d96157026582f2f31f3"
+        }
+      ],
+      "answer_sha256": "57286877eb8e539deedf3d013dfd637cafd0034fe790a968c182bf798b2e0807",
+      "exit_code": 0
+    },
+    "spacing": {
+      "request": "다음 문장의 띄어쓰기만 고쳐줘. 다른 표현은 바꾸지 말고 결과 문장만 답해줘: '그는 천천히 문을열었다.'",
+      "sandbox": "read-only",
+      "thread_id": "01a22a4e-1747-7c31-a86a-c70dc64f66e7",
+      "session_file": "rollout-2026-11-30T11-34-52-01a22a4e-1747-7c31-a86a-c70dc64f66e7.jsonl",
+      "session_sha256": "afe90fadabd810bad8ca32431aae8abc75171bcd143be7dad5a447ceb45fb4bf",
+      "public_events_sha256": "e45b42de6791ed0861fddda37c6c6c72f382ffd5de489da45cb13baab2bf46d4",
+      "automatic_entry": [
+        {
+          "event_zero_based": 5,
+          "prior_tool_calls": 0,
+          "full_entry_content_matches": true
+        }
+      ],
+      "entry_sha256": "b85e269c2257be47a41ca1df713ed263ab73e979cad79b971a83f0f5388d79b5",
+      "agent_sha256": "76b56fd7e199dd833c14b88b45c1cf04683e2828edaa7191b302f1e83c44c252",
+      "scout_sha256": "348ab724080b165164b9270f26e324949d9365be6e1f8e37a819cbeb3f9bed6d",
+      "canonical_snapshot_sha256": "8ca4fe7adbf5b53547f4194f23f393eaf4f6407f34a6093b926c8c1a1a5afe3b",
+      "changed_files": [
+        ".earthboom/state/git-sync-stamp.json",
+        ".earthboom/state/mcp-probe-stamp.json",
+        ".earthboom/state/version-seen.json"
+      ],
+      "task_source_changes": [],
+      "completed_command_count": 0,
+      "selected_public_events": [],
+      "answer_sha256": "00ef9ed07b226b8b44657fa9ba49f0cdf63bda57b7b733b6238205b08f176111",
+      "exit_code": 0
+    }
+  },
+  "retained_candidate_sha256": {
+    "player.py": "acfb67253698f738efbd4846a066a8755062c443f08a0f8e47cac77052b592f8",
+    "test_player.py": "d2ddfd294b462a5cdfe790719da88640c84534663ef6b790f20a4a27c9abb47c"
+  }
+}

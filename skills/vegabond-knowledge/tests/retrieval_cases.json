@@ -1,7 +1,6 @@
 {
   "description": "Required and forbidden IDs for actual OneStep questions. Extend after a demonstrated miss; this is not a complete relevance judgment set.",
   "cases": [
-    {"name": "Shared engine build added after design lookup", "query": "command-line editor build shared engine checkout", "domains": ["code"], "store": "records", "required": ["R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS"], "limit": 3},
     {"name": "Korean independent design handoff review", "query": "개발 설계를 구현에 넘기기 전에 다른 사람이 어떻게 교차검토하면 좋을까?", "required": ["K-CODE-ACTIVE-DESIGN-REVIEW"], "limit": 3},
     {"name": "Observed Korean embedded-value paraphrase", "query": "숫자 값을 코드 곳곳에 직접 적어 두지 않고 바꾸기 쉽게 만들려면", "domains": ["code"], "required": ["K-CODE-CONFIGURATION-POLICY"], "limit": 3},
     {"name": "Observed Korean hidden-implementation paraphrase", "query": "다른 파일이 내부 구현을 몰라도 쓰게 하려면", "domains": ["code"], "required": ["K-CODE-INFORMATION-HIDING"], "limit": 3},
@@ -10,6 +9,7 @@
     {"name": "Korean hidden-decision composition variant", "query": "호출자가 내부 결정의 변화를 몰라도 되게 경계를 잡고 싶어", "domains": ["code"], "required": ["K-CODE-INFORMATION-HIDING"], "limit": 3},
     {"name": "Korean reader-clue composition variant", "query": "추리 장면에서 독자에게 실마리를 먼저 제시하고 싶어", "domains": ["fiction"], "required": ["K-FIC-REF-KNOX-FAIR-PLAY"], "limit": 3},
     {"name": "Korean shutdown paraphrase preservation", "query": "종료할 때 남아 있는 비동기 작업이 소유자 해제 뒤 실행되지 않게 하려면", "domains": ["code"], "required": ["K-CODE-CONCURRENCY-LIFETIMES"], "limit": 3},
+    {"name": "Shared engine build added after design lookup", "query": "command-line editor build shared engine checkout", "domains": ["code"], "store": "records", "required": ["R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS"], "limit": 3},
     {"name": "Real Korean proactive first-catalog lookup", "query": "새 프로젝트 지식 카탈로그 최초 생성", "domains": ["code"], "store": "records", "required": ["R-CATALOG-BOOTSTRAP"], "limit": 3},
     {"name": "Korean initial knowledge-list variant", "query": "처음 만드는 지식 목록", "domains": ["code"], "store": "records", "required": ["R-CATALOG-BOOTSTRAP"], "limit": 3},
     {"name": "Korean body-only memory pooling", "query": "메모리 풀링", "domains": ["code"], "required": ["K-CODE-PERFORMANCE-MEASUREMENT"], "limit": 3},
@@ -38,6 +38,27 @@
     {"name": "presentation observed question global", "query": "발표 슬라이드 청중 정보 밀도", "required": ["K-PRES-DECISION-SLIDE"], "limit": 1},
     {"name": "presentation observed question scoped", "query": "발표 슬라이드 청중 정보 밀도", "domains": ["presentation"], "required": ["K-PRES-DECISION-SLIDE"], "limit": 1},
     {"name": "presentation paraphrase global", "query": "구매 결정 회의에서 한 장에 무엇을 남기고 부록으로 뭘 보낼까?", "required": ["K-PRES-DECISION-SLIDE"], "limit": 1},
-    {"name": "presentation paraphrase scoped", "query": "구매 결정 회의에서 한 장에 무엇을 남기고 부록으로 뭘 보낼까?", "domains": ["presentation"], "required": ["K-PRES-DECISION-SLIDE"], "limit": 1}
+    {"name": "presentation paraphrase scoped", "query": "구매 결정 회의에서 한 장에 무엇을 남기고 부록으로 뭘 보낼까?", "domains": ["presentation"], "required": ["K-PRES-DECISION-SLIDE"], "limit": 1},
+    {"name": "Research migration: K-CODE-AI-CHANGE-QUALITY", "query": "AI 코드 변경 후 기존 동작 보존과 후속 변경 비용을 어떻게 검사할까", "required": ["K-CODE-AI-CHANGE-QUALITY"], "limit": 3},
+    {"name": "Research migration: K-CODE-CPP-GAMEPLAY-FRAMEWORK", "query": "게임플레이 프레임워크에서 컴포넌트 조합과 상태 소유권", "required": ["K-CODE-CPP-GAMEPLAY-FRAMEWORK"], "limit": 3},
+    {"name": "Research migration: K-GAME-CONTENT-FORMATS", "query": "게임 데이터 포맷을 바꿔도 구버전 세이브와 고정 ID를 보존하려면", "required": ["K-GAME-CONTENT-FORMATS"], "limit": 3},
+    {"name": "Research migration: K-GAME-CONTENT-PRODUCTION", "query": "스프레드시트 제작 도구에서 콘텐츠 팩 버전 배포까지", "required": ["K-GAME-CONTENT-PRODUCTION"], "limit": 3},
+    {"name": "Research migration: K-GAME-NPC-SIMULATION", "query": "화면 밖 NPC 시뮬레이션 LOD와 상태 복원", "required": ["K-GAME-NPC-SIMULATION"], "limit": 3},
+    {"name": "Research migration: K-GAME-RUNTIME-RESOURCE-BUDGET", "query": "최초 로딩과 프레임 드롭, 스트리밍 메모리 예산", "required": ["K-GAME-RUNTIME-RESOURCE-BUDGET"], "limit": 3},
+    {"name": "Research migration: K-GAME-GAMEPLAY-REGRESSION", "query": "게임플레이 회귀 테스트에서 리플레이로 이전 동작 확인", "required": ["K-GAME-GAMEPLAY-REGRESSION"], "limit": 3},
+    {"name": "Research migration: K-IMAGE-BRIEF-ACCEPTANCE", "query": "이미지 생성 부분 편집 원본 보존과 개체 수 검사", "required": ["K-IMAGE-BRIEF-ACCEPTANCE"], "limit": 3},
+    {"name": "Research migration: K-GAME-STAGE-AUTHORING", "query": "스테이지 추가 때 해금 진행 순서와 체크포인트 검증", "required": ["K-GAME-STAGE-AUTHORING"], "limit": 3},
+    {"name": "Research migration: K-CODE-UNITY-GAMEPLAY-FRAMEWORK", "query": "Unity C# 프리팹과 ScriptableObject 런타임 상태 소유권", "required": ["K-CODE-UNITY-GAMEPLAY-FRAMEWORK"], "limit": 3},
+    {"name": "Research migration: K-GAME-SPRITE-PRODUCTION", "query": "캐릭터 스프라이트의 발 미끄러짐과 피벗, 아틀라스", "required": ["K-GAME-SPRITE-PRODUCTION"], "limit": 3},
+    {"name": "Research migration: K-GAME-EFFECT-EVENT-PLAYBACK", "query": "착지 먼지 이펙트가 캐릭터 발에 가려질 때", "required": ["K-GAME-EFFECT-EVENT-PLAYBACK"], "limit": 3},
+    {"name": "Research migration: K-GAME-STAGE-DIALOGUE", "query": "스테이지 대사 중단 재개와 현지화", "required": ["K-GAME-STAGE-DIALOGUE"], "limit": 3},
+    {"name": "Research migration: K-GAME-IMPACT-FEEDBACK", "query": "타격감 히트스톱과 카메라 흔들림을 판정에 맞추려면", "required": ["K-GAME-IMPACT-FEEDBACK"], "limit": 3},
+    {"name": "Research migration: K-SHARED-INCIDENT-RETRIEVAL", "query": "증상으로 검색해 비슷한 사고 기록의 재발 방지 근거 확인", "required": ["K-SHARED-INCIDENT-RETRIEVAL"], "limit": 3},
+    {"name": "Research migration: K-CODE-RETRIEVAL-SCALE", "query": "3만 건 한국어 검색 성능을 호출자에서 어떻게 다시 잴까", "required": ["K-CODE-RETRIEVAL-SCALE"], "limit": 3},
+    {"name": "Research migration: K-CODE-DESIGN-DELIVERY-SCOPE", "query": "설계 깊이와 작업 분할, 어느 때 단계별 구현이 필요할까", "required": ["K-CODE-DESIGN-DELIVERY-SCOPE"], "limit": 3},
+    {"name": "Research migration: K-CODE-ACTIVE-DESIGN-REVIEW", "query": "구현 전 설계 교차검토에서 독립 검토자가 확인할 것", "required": ["K-CODE-ACTIVE-DESIGN-REVIEW"], "limit": 3},
+    {"name": "Research migration: K-CODE-DESIGN-VALIDATION-EVIDENCE", "query": "설계 검증용 가정 검증과 복구 검증을 고르는 법", "required": ["K-CODE-DESIGN-VALIDATION-EVIDENCE"], "limit": 3},
+    {"name": "Research migration: K-CODE-ACCEPTANCE-GLOSSARY", "query": "인수 조건에 영향을 주는 개발 용어집을 언제 먼저 읽어야 할까", "required": ["K-CODE-ACCEPTANCE-GLOSSARY"], "limit": 3},
+    {"name": "Research migration: K-IMAGE-STATIONERY-MASCOT", "query": "문구 캐릭터 스티커 표정과 메모지 칼선 검수", "required": ["K-IMAGE-STATIONERY-MASCOT"], "limit": 3}
   ]
 }

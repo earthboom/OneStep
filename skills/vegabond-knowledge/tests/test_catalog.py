@@ -79,12 +79,15 @@ class CatalogTests(unittest.TestCase):
         self.put("knowledge/sources.local.json", "invalid local config must not be read by catalogs")
         code, result = self.run_cli("build")
         self.assertEqual(code, 0, result)
+        self.assertEqual(result["warnings"], 1)
+        self.assertEqual(result["info_counts"], {})
         self.assertTrue(any(d["code"] == "source_unverified" for d in result["diagnostics"]))
         self.assertEqual(self.run_cli("check", "--strict")[0], 0)
         registry.write_text(registry.read_text(encoding="utf-8").replace("project: external", "project: null").replace("path: proof.md", "path: null"), encoding="utf-8")
         code, result = self.run_cli("check", "--strict")
         self.assertEqual(code, 0, result)
-        self.assertTrue(any(d["code"] == "source_unbound" for d in result["diagnostics"]))
+        self.assertEqual(result["info_counts"], {"source_unbound": 1})
+        self.assertEqual((result["warnings"], result["diagnostics_total"], result["diagnostics"]), (0, 0, []))
 
     def test_historical_source_does_not_exempt_required_local_files(self):
         entry = self.detail()
@@ -92,20 +95,26 @@ class CatalogTests(unittest.TestCase):
         self.pair(registry)
         proof = self.put("prototypes/UnrealTechniqueLab/required-proof.json", '{"ok": true}\n')
         entry.write_text(entry.read_text(encoding="utf-8") +
-                         '\n[historical report](../sources.md#src-local-history)\n'
+                         '\n[historical report](../sources.md#src-local-history)\n' * 25 +
+                         '[outside](../../../external-proof.md)\n'
                          '[required proof](../../prototypes/UnrealTechniqueLab/required-proof.json)\n',
                          encoding="utf-8")
         self.assertEqual(self.run_cli("build")[0], 0)
         code, result = self.run_cli("check", "--strict")
         self.assertEqual(code, 0, result)
-        self.assertIn("source_unbound", [d["code"] for d in result["diagnostics"]])
+        self.assertEqual(result["info_counts"], {"source_unbound": 25})
+        self.assertEqual(result["warnings"], 1)
+        self.assertEqual([d["code"] for d in result["diagnostics"]], ["external_local_reference"])
         proof.unlink()
         code, result = self.run_cli("check", "--strict")
         self.assertEqual(code, 1, result)
+        self.assertEqual(result["diagnostics_total"], 2)
+        self.assertEqual([d["level"] for d in result["diagnostics"]], ["error", "warning"])
         self.assertTrue(any(d["code"] == "broken_reference" and
                             "required-proof.json" in d["message"] for d in result["diagnostics"]), result)
         code, result = self.run_cli("build")
         self.assertEqual(code, 1, result)
+        self.assertEqual(result["info_counts"], {"source_unbound": 25})
         self.assertEqual(result["catalogs_written"], [])
 
     def test_historical_source_requires_registered_id_and_heading(self):

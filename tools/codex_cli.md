@@ -14,6 +14,18 @@ stdio, exit code, sandbox and approval settings; `-C` selects the project.
 
 ## Diagnosed boundary
 
+On 2026-11-30, npm Codex 0.163.0 inherited
+`CODEX_WINDOWS_REGISTERED_CORE=1` from Desktop. Tool processes failed with
+`registered Core launch requires an installed app`. Substituting the packaged
+0.171.0-alpha.13.2 binary instead failed with
+`app runtime provisioning service is unavailable; refusing helper fallback`.
+
+The [official Windows sandbox source](https://github.com/openai/codex/blob/main/codex-rs/windows-sandbox-rs/src/app_package.rs)
+shows the flag selects a registered package runner requiring app identity; it
+does not authorize a process. A controlled probe kept the same npm binary and
+read-only sandbox, omitted only that selector from the child environment, and
+successfully executed a shell command.
+
 The helper locates the npm package beside the PATH shim, checks its identity,
 and starts its JavaScript entry with Node directly. On Windows it omits only
 `CODEX_WINDOWS_REGISTERED_CORE` from that child's environment. The parent,
@@ -22,9 +34,17 @@ there is no fallback to the app binary or unsandboxed mode.
 
 ## Python and PyYAML inside the sandbox
 
-Prepare a sandbox-readable Python environment at `.cache/onestep/python` using
-the pinned dependency in `tools/requirements-codex.txt`. This machine-local
-runtime is not distributed with the repository. From an authorized setup shell:
+On this host, the inherited PATH listed Python 3.12 under the user's Local
+Programs directory, but the read-only Codex sandbox could not resolve or run
+that executable, even by absolute path. A separately installed Python 3.11.16
+was executable there but had no PyYAML. Merely locating Python in the parent
+shell therefore did not establish helper readiness.
+
+A dedicated virtual environment is now prepared at `.cache/onestep/python`
+using that sandbox-readable interpreter and the pinned dependency in
+`tools/requirements-codex.txt`. This local directory is ignored by Git. To
+prepare another checkout, first verify an interpreter inside its actual Codex
+sandbox, then run these commands from the checkout in an authorized setup shell:
 
 ```powershell
 $pythonForSandbox = '<absolute path to the verified Python 3.9+ executable>'
@@ -51,3 +71,18 @@ The raw `codex` shim and Desktop installation are unchanged: use this helper for
 the affected nested invocation. This is a scoped workaround, not a repair of
 the app's provisioning service. A terminal without the inherited selector may
 not need it. Other executable/alias failures require separate handling.
+
+## Verification
+
+```powershell
+python -m unittest discover -s tools -v
+python tools/codex_cli.py --version
+```
+
+Tests cover resolution, missing dependencies, child-only environment changes
+and a real subprocess receiving literal arguments, Unicode stdin, cwd and
+policy, while preserving stdout/stderr and its nonzero exit code. See the
+[workflow protocol](../skills/vegabond-knowledge/tests/workflow/README.md) for
+fresh-session checks of actual OneStep entry and knowledge application. The
+[helper-runtime follow-up](../skills/vegabond-knowledge/tests/workflow/helper-results.md)
+records fresh sessions using the real helper rather than native-store fallback.

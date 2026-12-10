@@ -158,3 +158,11 @@ python -B -X utf8 skills/vegabond-knowledge/scripts/search.py session --project 
 구체적으로 인식된 동의어는 대사·음악·메모리 같은 넓은 단어보다 높은 가중치를 받는다. 추론한 개념이 있으면 개념의 기준 그룹 중 하나 이상이 후보와 일치해야 한다. 개념이 여러 개면 OR 조건을 사용한다. 구체적인 가중치를 받은 동의어가 없고 검색 그룹이 네 개 이상인 긴 질문에는 두 그룹 이상의 일치를 요구한다. 단, 실제로 일치한 명시적 기술 리터럴은 예외다. `expanded_terms`, `inferred_concepts`, `matched_terms`, `relevance_policy`에서 근거를 확인한다. 원문 스캔과 SQLite 페이지에 같은 규칙을 적용하며 페이지 이동은 이 조건을 충족하는 후보를 대상으로 한다.
 
 이는 외부 모델이나 완전한 한국어 형태소 분석을 사용하지 않는 제한된 어휘 검색이다. 기준 단어가 다른 주제에 우연히 등장할 수 있다. 특히 하위 결과를 적용하기 전에는 범위·원인·Evidence를 읽는다. 빈 결과는 검색 공백이지 자료가 없다는 증명이 아니다. 필수 ID 발견률과 반환 결과 전체의 정확도를 혼동하지 않는다.
+
+일반 질문에서 발생했던 실패를 정기 검증에 포함한다.
+
+```text
+python skills/vegabond-knowledge/scripts/search.py evaluate --project . --cases skills/vegabond-knowledge/tests/natural_language_cases.json
+```
+
+[수정 검증 보고서](../tests/benchmarks/2026-11-30-retrieval-repair.kr.md)에 기존·추가 질문, 잔여 잡음, 동일 자료에 대한 호출자 기준 속도를 기록한다. 고정된 검증 질문과 어휘 튜닝을 구분하고, 구현 수정에 사용한 추가 질문은 그 사실을 명시한다.

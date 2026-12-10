@@ -1,0 +1,500 @@
+{
+  "origin": "50 cases and filters from sample_cases() at 8b98bd2",
+  "cases": [
+    {
+      "name": "reverse A",
+      "query": "후진할 때 카메라가 캐릭터보다 앞으로 튀어나와요",
+      "required": [
+        "R-CODE-UE-SPEED-REVERSE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "reverse B",
+      "query": "뒤로 달리면 시점이 주인공을 앞질러요",
+      "required": [
+        "R-CODE-UE-SPEED-REVERSE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "reverse C",
+      "query": "뒷걸음치자 화면이 몸체 앞쪽으로 넘어간다",
+      "required": [
+        "R-CODE-UE-SPEED-REVERSE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "stop A",
+      "query": "음악 정지를 두 번 누르면 다시 재생되는 시점이 밀려요",
+      "required": [
+        "R-CODE-UE-MUSIC-STOP"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "stop B",
+      "query": "배경음 멈춤을 연달아 눌렀더니 다음 재생이 늦어진다",
+      "required": [
+        "R-CODE-UE-MUSIC-STOP"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "stop C",
+      "query": "곡을 끄고 또 껐더니 재생을 다시 눌러도 한 박자 늦게 시작해",
+      "required": [
+        "R-CODE-UE-MUSIC-STOP"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "boundary A",
+      "query": "다른 파일이 내부 구현을 몰라도 쓰게 하려면",
+      "required": [
+        "K-CODE-INFORMATION-HIDING"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "boundary B",
+      "query": "호출자가 저장 방식을 몰라도 되게 모듈 경계를 잡고 싶어",
+      "required": [
+        "K-CODE-INFORMATION-HIDING"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "boundary C",
+      "query": "자료 구조를 바꿔도 쓰는 쪽 코드를 안 고치게 설계하려면",
+      "required": [
+        "K-CODE-INFORMATION-HIDING"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "technical identifier",
+      "query": "RenderDocPlugin을",
+      "required": [
+        "K-CODE-UE-RENDERDOC-ATTACH"
+      ],
+      "limit": 1
+    },
+    {
+      "name": "incident identifier",
+      "query": "R-CODE-UE-MUSIC-STOP은",
+      "required": [
+        "R-CODE-UE-MUSIC-STOP"
+      ],
+      "limit": 1
+    },
+    {
+      "name": "camera adjacent",
+      "query": "camera clipping against walls",
+      "required": [
+        "K-SCALE-00000"
+      ],
+      "forbidden": [
+        "R-CODE-UE-SPEED-REVERSE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "music adjacent",
+      "query": "music loudness calibration",
+      "required": [
+        "K-SCALE-00004"
+      ],
+      "forbidden": [
+        "R-CODE-UE-MUSIC-STOP"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "absent identifier",
+      "query": "QuantumCobaltProbeUnindexed에서",
+      "expect_empty": true,
+      "limit": 3
+    },
+    {
+      "name": "reverse transfer",
+      "query": "캐릭터가 뒤로 물러날 때 카메라가 몸을 추월합니다",
+      "required": [
+        "R-CODE-UE-SPEED-REVERSE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "stop transfer",
+      "query": "오디오 중단을 거듭 요청하면 재시작 타이밍이 밀립니다",
+      "required": [
+        "R-CODE-UE-MUSIC-STOP"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "boundary transfer",
+      "query": "내부 표현을 변경해도 사용하는 쪽은 수정 없이 동작하게 하고 싶습니다",
+      "required": [
+        "K-CODE-INFORMATION-HIDING"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "reverse contrast",
+      "query": "후진 카메라가 벽에 가려져요",
+      "forbidden_concepts": [
+        "reverse-view-crossing"
+      ]
+    },
+    {
+      "name": "stop contrast",
+      "query": "음악 재생을 두 번 누르면 곡이 처음으로 돌아가요",
+      "forbidden_concepts": [
+        "repeated-audio-stop"
+      ]
+    },
+    {
+      "name": "boundary contrast",
+      "query": "호출자가 저장 방식을 명시적으로 골라야 해요",
+      "forbidden_concepts": [
+        "private-representation"
+      ]
+    },
+    {
+      "name": "alpha-dark-color",
+      "query": "투명 이펙트 가장자리가 검정으로 보여요",
+      "domains": [
+        "game"
+      ],
+      "limit": 5,
+      "required": [
+        "K-GAME-TECH-BLEND"
+      ]
+    },
+    {
+      "name": "1: negative-object-pool",
+      "query": "객체 풀 메모리 할당 관리",
+      "domains": [
+        "game"
+      ],
+      "required": [],
+      "forbidden": [
+        "K-GAME-TECH-FOLIAGE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "complete-frame-and-missing-gpu",
+      "query": "crowd whole frame budget GPU missing",
+      "domains": [
+        "game"
+      ],
+      "limit": 3,
+      "required": [
+        "K-GAME-TECH-CROWD"
+      ]
+    },
+    {
+      "name": "sustained-individual-wait",
+      "query": "지속 유입 개별 무한 대기",
+      "domains": [
+        "game"
+      ],
+      "limit": 3,
+      "required": [
+        "K-GAME-TECH-CROWD"
+      ]
+    },
+    {
+      "name": "opposing-narrow-traffic",
+      "query": "양방향 교행 좁은 통로 교착",
+      "domains": [
+        "game"
+      ],
+      "limit": 3,
+      "required": [
+        "K-GAME-TECH-CROWD"
+      ]
+    },
+    {
+      "name": "Knox by Korean author name",
+      "query": "녹스",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-REF-KNOX-FAIR-PLAY"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "sound-music",
+      "query": "닫힌 문 너머 소리와 전투 음악 전환을 구분해서 고치고 싶어요",
+      "domains": [
+        "game"
+      ],
+      "limit": 5,
+      "required": [
+        "K-GAME-TECH-SOUND",
+        "K-GAME-TECH-MUSIC"
+      ]
+    },
+    {
+      "name": "0: Information hiding phrase",
+      "query": "정보 은닉",
+      "domains": [
+        "code"
+      ],
+      "required": [
+        "K-CODE-INFORMATION-HIDING"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "negative-item-icon-loading",
+      "query": "업데이트한 아이템 아이콘을 불러오는 UI 이미지 경로만 바꿔줘",
+      "domains": [
+        "game"
+      ],
+      "required": [],
+      "forbidden": [
+        "K-GAME-TECH-SAVE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "closed-door-crowd-symptom",
+      "query": "문이 닫힐 때 군중이 겹치지 않게",
+      "domains": [
+        "game"
+      ],
+      "limit": 3,
+      "required": [
+        "K-GAME-TECH-CROWD"
+      ]
+    },
+    {
+      "name": "overload-vs-starvation",
+      "query": "lifelong queue overload throughput starvation",
+      "domains": [
+        "game"
+      ],
+      "limit": 3,
+      "required": [
+        "K-GAME-TECH-CROWD"
+      ]
+    },
+    {
+      "name": "collision-safe-but-stalled",
+      "query": "crowd collision free deadlock corridor direction leases",
+      "domains": [
+        "game"
+      ],
+      "limit": 3,
+      "required": [
+        "K-GAME-TECH-CROWD"
+      ]
+    },
+    {
+      "name": "Exact engine-specific identifier",
+      "query": "RenderDocPlugin",
+      "domains": [
+        "code"
+      ],
+      "required": [
+        "K-CODE-UE-RENDERDOC-ATTACH"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "interior-fake",
+      "query": "들어갈 수 없는 장식 창문 안쪽에 방 깊이만 보여주고 싶어요",
+      "domains": [
+        "game"
+      ],
+      "limit": 5,
+      "required": [
+        "K-GAME-TECH-INTERIOR"
+      ]
+    },
+    {
+      "name": "No arbitrary physics transfer",
+      "query": "언리얼 NavMesh 물리 밀기 지속 유입 적용 조건",
+      "domains": [
+        "game"
+      ],
+      "required": [
+        "K-GAME-TECH-CROWD"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "save-uncoached-wording",
+      "query": "패치하고 아이템을 로드했더니 장비가 엉뚱해요",
+      "domains": [
+        "game"
+      ],
+      "required": [
+        "K-GAME-TECH-SAVE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "in-flight-topology-transaction",
+      "query": "dynamic topology changed while agent traversing door",
+      "domains": [
+        "game"
+      ],
+      "limit": 3,
+      "required": [
+        "K-GAME-TECH-PATH"
+      ]
+    },
+    {
+      "name": "unlaned-time-reservations",
+      "query": "차선 없는 지형 시간 확장 예약",
+      "domains": [
+        "game"
+      ],
+      "limit": 3,
+      "required": [
+        "K-GAME-TECH-PATH"
+      ]
+    },
+    {
+      "name": "radius-route-compatibility",
+      "query": "서로 다른 반경 개체 통로 clearance 경로장",
+      "domains": [
+        "game"
+      ],
+      "limit": 3,
+      "required": [
+        "K-GAME-TECH-PATH"
+      ]
+    },
+    {
+      "name": "Dependency lifecycle",
+      "query": "dependency selection upgrades",
+      "domains": [
+        "code"
+      ],
+      "required": [
+        "K-CODE-DEPENDENCY-SELECTION"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "negative-sleep",
+      "query": "수면 시간을 기록하는 메뉴의 문자열만 고쳐줘",
+      "domains": [
+        "game"
+      ],
+      "limit": 5,
+      "required": [],
+      "forbidden": [
+        "K-GAME-TECH-WATER"
+      ]
+    },
+    {
+      "name": "Priority encoding domain limits",
+      "query": "weighted negative float priority packed graph horizon",
+      "domains": [
+        "game"
+      ],
+      "required": [
+        "K-GAME-TECH-PATH"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "forest-uncoached-wording",
+      "query": "수목 밀집 지역에서 식생을 그릴 때 GPU 시간이 늘어나요",
+      "domains": [
+        "game"
+      ],
+      "required": [
+        "K-GAME-TECH-FOLIAGE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Korean reader-clue composition variant",
+      "query": "추리 장면에서 독자에게 실마리를 먼저 제시하고 싶어",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-REF-KNOX-FAIR-PLAY"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "negative-settings-window",
+      "query": "설정 창에 깊이 값을 표시하는 UI의 오탈자",
+      "domains": [
+        "game"
+      ],
+      "limit": 5,
+      "required": [],
+      "forbidden": [
+        "K-GAME-TECH-INTERIOR"
+      ]
+    },
+    {
+      "name": "Stationary skin has ghost motion",
+      "query": "PoseableMesh previous bone buffer final pose publication",
+      "domains": [
+        "game"
+      ],
+      "required": [
+        "K-GAME-TECH-IK"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "muzzle-natural-miss",
+      "query": "벽 뒤에 가려진 총구로 적을 맞혀요",
+      "domains": [
+        "game"
+      ],
+      "required": [
+        "K-GAME-TECH-HITSCAN"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Historical problem ID in a Korean question",
+      "query": "R-CODE-UE-SPEED-REVERSE는",
+      "required": [
+        "R-CODE-UE-SPEED-REVERSE"
+      ],
+      "limit": 1
+    },
+    {
+      "name": "camera-timing",
+      "query": "카메라가 프레임마다 다르게 따라오고 보간 전환 시간이 어긋나요",
+      "domains": [
+        "game"
+      ],
+      "limit": 5,
+      "required": [
+        "K-GAME-TECH-CAMERA",
+        "K-GAME-TECH-EASING"
+      ]
+    },
+    {
+      "name": "2: negative-transparent-verification",
+      "query": "투명 패널 테두리 위치를 검증해줘",
+      "domains": [
+        "game"
+      ],
+      "limit": 5,
+      "required": [],
+      "forbidden": [
+        "K-GAME-TECH-BLEND"
+      ]
+    }
+  ]
+}

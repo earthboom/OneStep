@@ -1,0 +1,109 @@
+{
+  "description": "Unmodified ordinary questions from the observed audit; no caller domain, store or query reformulation.",
+  "cases": [
+    {
+      "name": "isolated Python output",
+      "query": "파이썬에서 한글 출력이 깨져서 환경변수를 바꿨는데 격리 실행에서는 여전히 오류가 나요",
+      "required": [
+        "R-CODE-PY-ISOLATED-STDOUT-ENCODING"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "repeated stop",
+      "query": "배경음악을 끄는 중에 정지를 다시 눌러도 다음 재생 시간이 늦어지면 안 돼",
+      "required": [
+        "R-CODE-UE-MUSIC-STOP"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "reverse camera",
+      "query": "캐릭터가 뒤로 이동할 때 카메라가 앞쪽으로 확 튀는 현상",
+      "required": [
+        "R-CODE-UE-SPEED-REVERSE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "other checkout editor",
+      "query": "다른 체크아웃의 에디터를 켜 둔 채 현재 프로젝트를 빌드하면 Live Coding 때문에 막혀요",
+      "required": [
+        "R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "representation boundary",
+      "query": "저장 형식을 바꾸더라도 호출부를 손대지 않게 책임을 나누고 싶어",
+      "required": [
+        "K-CODE-INFORMATION-HIDING"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "late callback",
+      "query": "작업을 취소한 뒤 늦게 도착한 콜백이 이미 해제된 객체를 만지지 않게 하려면",
+      "required": [
+        "K-CODE-CONCURRENCY-LIFETIMES"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "profile before optimizing",
+      "query": "느려 보이는 함수를 고치기 전에 어디서 시간을 쓰는지 측정하고 싶어",
+      "required": [
+        "K-CODE-PERFORMANCE-MEASUREMENT"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "politeness and intimacy",
+      "query": "존댓말을 유지하면서 두 인물의 거리감이 조금씩 가까워지는 대사를 쓰려면",
+      "required": [
+        "K-FIC-KO-VOICE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "object payoff",
+      "query": "초반에 보여준 물건이 결말의 선택에 영향을 주도록 배치하려면",
+      "required": [
+        "K-FIC-CRAFT-BUILDUP"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "participant outcomes",
+      "query": "프로그램 참여자 숫자 말고 참가자에게 어떤 변화가 생겼는지 평가하려면",
+      "required": [
+        "K-PLAN-OUTCOME-INDICATOR"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "approval presentation",
+      "query": "임원들이 승인 여부를 결정하는 발표에서 한 장에 정보가 너무 많아",
+      "required": [
+        "K-PRES-DECISION-SLIDE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "different audio symptom",
+      "query": "음악 재생 버튼을 두 번 눌렀더니 볼륨이 두 배로 커져",
+      "required": [],
+      "forbidden": [
+        "R-CODE-UE-MUSIC-STOP"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "longer technical identifier control",
+      "query": "UAsset.GetNameReferenceExtra에서",
+      "required": [],
+      "expect_empty": true,
+      "limit": 3
+    }
+  ]
+}

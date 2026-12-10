@@ -1,0 +1,21 @@
+{
+  "description":"Final follow-up probes written after the weak-match correction. Evaluate once without further tuning; assistant-authored, not external human validation.",
+  "cases":[
+    {"name":"isolated stdout env","query":"표준출력 인코딩을 UTF-8 환경변수로 바꿔도 python -I에서는 깨지는 이유","required":["R-CODE-PY-ISOLATED-STDOUT-ENCODING"],"limit":3},
+    {"name":"isolated Korean text","query":"한글을 출력하는 파이썬 스크립트가 격리 모드에서만 문자 오류가 납니다","required":["R-CODE-PY-ISOLATED-STDOUT-ENCODING"],"limit":3},
+    {"name":"audio stop again","query":"오디오 정지 중 두 번 멈추면 재시작이 밀리는 문제","required":["R-CODE-UE-MUSIC-STOP"],"limit":3},
+    {"name":"private data change","query":"자료구조를 교체해도 호출자가 내부 결정을 몰라도 되는 설계","required":["K-CODE-INFORMATION-HIDING"],"limit":3},
+    {"name":"cancel before destruction","query":"콜백을 취소해도 객체가 먼저 해제되어 수명 문제가 생겨","required":["K-CODE-CONCURRENCY-LIFETIMES"],"limit":3},
+    {"name":"performance evidence","query":"프로파일링으로 병목을 찾고 성능 개선 전후 시간을 비교하고 싶어","required":["K-CODE-PERFORMANCE-MEASUREMENT"],"limit":3},
+    {"name":"honorific relationship","query":"높임말이 담는 상대와의 관계와 인물의 목소리를 검토하고 싶어","required":["K-FIC-KO-VOICE"],"limit":3},
+    {"name":"benefit measurement","query":"지원 사업으로 수혜자에게 생긴 효과를 어떤 지표로 검증할까","required":["K-PLAN-OUTCOME-INDICATOR"],"limit":3},
+    {"name":"approval slide density","query":"구매 승인 발표의 정보 밀도를 낮추고 근거를 부록으로 나누려면","required":["K-PRES-DECISION-SLIDE"],"limit":3},
+    {"name":"early clue payoff","query":"앞부분의 단서를 후반의 선택에서 회수하는 빌드업을 설계해줘","required":["K-FIC-CRAFT-BUILDUP"],"limit":3},
+    {"name":"editor build conflict","query":"UnrealBuildTool에서 Live Coding이 켜진 다른 체크아웃 때문에 빌드가 중단돼요","required":["R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS"],"limit":3},
+    {"name":"parser symbol in sentence","query":"UAsset.GetNameReference에서 FName 인덱스가 범위를 벗어나요","required":["R-CODE-UE-PARSER-NAME-INDEX"],"limit":3},
+    {"name":"unknown compound identifier","query":"Parser::UnknownFinalProbe20261130에서","expect_empty":true,"limit":3},
+    {"name":"missing medical topic","query":"열대 기생충 감염의 혈청 항체 진단 민감도","expect_empty":true,"limit":3},
+    {"name":"missing orbital topic","query":"행성 공전 궤적의 섭동 계수를 추정하는 계산","expect_empty":true,"limit":3},
+    {"name":"different audio cause","query":"오디오 재생이 겹쳐서 볼륨이 커졌어","forbidden":["R-CODE-UE-MUSIC-STOP"],"limit":3}
+  ]
+}

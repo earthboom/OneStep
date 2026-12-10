@@ -166,3 +166,11 @@ Pass the user's question directly to `--query` or the interactive session. Do no
 Specific recognized aliases receive more ranking weight than broad words such as dialogue, music or memory. An inferred concept requires at least one of its anchor groups to match a candidate; multiple inferred concepts use an OR condition. A long query with at least four groups and no specifically weighted alias requires two matching groups, except when a matched explicit technical literal provides a specific lookup. `expanded_terms`, `inferred_concepts`, `matched_terms` and `relevance_policy` expose the evidence. These rules apply consistently to scans and SQLite pages. Filtering can reduce the candidate count; pagination covers qualifying candidates.
 
 This is bounded lexical retrieval, without an external model, exhaustive Korean morphology or automatic proof of relevance. An anchor can still occur incidentally in a different topic. Read scope, cause and Evidence before applying a result, especially lower-ranked hits. An empty response is a retrieval gap, not proof that a topic is absent. Do not confuse finding a required ID with precision of all returned hits.
+
+Keep the preserved natural-question failures in regular validation:
+
+```text
+python skills/vegabond-knowledge/scripts/search.py evaluate --project . --cases skills/vegabond-knowledge/tests/natural_language_cases.json
+```
+
+See the [controlled repair evaluation](../tests/benchmarks/2026-11-30-retrieval-repair.md) for existing and subsequent questions, residual noise and same-corpus caller latency. Its frozen test inputs must remain separate from vocabulary tuning, and subsequent measurements must identify any probes used to revise the implementation.

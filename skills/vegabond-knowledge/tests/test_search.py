@@ -136,6 +136,53 @@ class SearchTests(unittest.TestCase):
                 self.assertIn(required, [h["id"] for h in result["results"]])
                 self.assertTrue(result["inferred_concepts"])
 
+    def test_natural_question_ignores_incidental_korean_words(self):
+        self.detail("K-PROFILE", title="Measure runtime work", keywords=["profiling", "performance measurement"],
+                    body="Locate the bottleneck before optimization.")
+        self.detail("K-NOISE", title="Unrelated prose", keywords=["안전", "한글"],
+                    body="어떤 두 인물이 전에 보이는 것을 이야기한다.")
+        result = self.cli("search", "--query", "느린 코드를 고치기 전에 병목을 측정하고 싶어")
+        self.assertEqual([h["id"] for h in result["results"]], ["K-PROFILE"])
+
+    def test_specific_concept_wins_over_generic_dialogue_and_preserves_index_parity(self):
+        self.detail("K-VOICE", domain="fiction", title="Speech levels", keywords=["honorific"],
+                    body="Choose speech levels for the relationship.")
+        self.detail("K-QUOTE", domain="fiction", title="Dialogue", keywords=["dialogue"],
+                    body="두 인물의 대사. 한 사람이 이야기한다.")
+        db = self.root / ".cache/onestep/search-v2.sqlite3"
+        db.parent.mkdir(parents=True)
+        db.touch()
+        query = "존댓말을 쓰는 두 인물의 대사에서 높임법을 유지하고 싶어"
+        indexed = self.cli("search", "--query", query)
+        scanned = self.cli("search", "--query", query, "--no-cache")
+        self.assertEqual(indexed["results"], scanned["results"])
+        self.assertEqual(indexed["results"][0]["id"], "K-VOICE")
+
+    def test_long_unknown_question_requires_more_than_one_weak_match(self):
+        self.detail("K-NOISE", keywords=["uncertainty"], body="Review assumptions.")
+        self.detail("K-ORBIT", keywords=["orbit", "covariance"], body="An orbital covariance model.")
+        self.detail("K-SYMBOL", body="Widget::Flush and WidgetFlush close the active stream.")
+        result = self.cli("search", "--query", "satellite orbit covariance uncertainty forecast")
+        self.assertEqual([h["id"] for h in result["results"]], ["K-ORBIT"])
+        result = self.cli("search", "--query", "Widget::Flush satellite covariance forecast")
+        self.assertEqual([h["id"] for h in result["results"]], ["K-SYMBOL"])
+        result = self.cli("search", "--query", "WidgetFlush에서 satellite covariance forecast")
+        self.assertEqual([h["id"] for h in result["results"]], ["K-SYMBOL"])
+
+    def test_broad_index_pages_preserve_concept_and_weak_match_policy(self):
+        db = self.root / ".cache/onestep/search-v2.sqlite3"
+        db.parent.mkdir(parents=True)
+        db.touch()
+        for i in range(140):
+            self.detail(f"K-POLICY-{i:03d}", keywords=["cave", "memory"],
+                        body=f"Case {i} orbit " + ("dungeon covariance ownership" if i % 2 else "neutral"))
+        options = ["--query", "동굴 출구 연결 보장", "--query", "소유권 memory",
+                   "--query", "satellite orbit covariance uncertainty forecast", "--limit", "7", "--offset", "40"]
+        indexed = self.cli("search", *options)
+        scanned = self.cli("search", *options, "--no-cache")
+        self.assertEqual(indexed["queries"], scanned["queries"])
+        self.assertEqual([q["total_matches"] for q in indexed["queries"]], [70, 140, 70])
+
     def test_concept_hints_require_conditions_not_single_generic_words(self):
         self.detail("K-CONFIG", keywords=["hardcoding"])
         for query in ("코드에서 숫자 값을 합산하는 방법", "CSV 숫자 값을 직접 읽는 방법",
