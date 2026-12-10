@@ -23,6 +23,6 @@ Use a visual when seeing the relationship makes the idea easier to grasp. Choose
 - **Side-by-side states or a chart:** change, comparison, or a quantitative pattern.
 - **Image, annotated screenshot, or short animation:** shape, position, an actual interface, or movement that matters.
 
-Give each visual one job. Put short labels next to what they describe and call out the change the learner should notice. Preserve the direction of arrows, units, before/after states, and any condition that changes the result. Check the actual visual and its labels at the intended size. If the medium cannot render the visual, use a text diagram, a small table, or a short caption that conveys the same relationship.
+Give each visual one job. Let the visual carry the sequence or comparison. Keep the takeaway in the text and use any supporting prose to explain a condition or likely misunderstanding. Put short labels next to what they describe, including any condition that changes the result at the arrow, event, or state it affects. Verify arrow direction, units, and before/after states against the source. Check the actual visual and its labels at the intended size. If the medium cannot render the visual, use a text diagram, a small table, or a short caption that conveys the same relationship.
 
 Before sending, read the first sentence and scan the visual or example. Check that they express the same idea, the visible labels match the source, and the practice question checks that idea without revealing its answer.
