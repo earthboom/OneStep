@@ -34,6 +34,7 @@ Proposed review checks:
 
 - Trace one acquisition through success, early return, failure, and transfer; identify exactly one cleanup responsibility for each owning path.
 - Inspect returned views, callbacks, and stored references against their backing owner's lifetime. Explain each shared owner and inspect strong cycles.
+- When a teardown hook is the release point for a borrowed resource, list every callback that can trigger acquisition (data-change subscriptions, timers, retry bindings) and find where each is unregistered. A hook that releases but leaves such a callback registered has no releaser for what the callback acquires afterwards. Either unregister in the same hook, or make acquisition refuse once teardown has run and reacquire from the matching setup hook.
 - Confirm whether each Unreal target is a `UObject` before selecting its pointer family. Test cleanup behavior in the actual project before claiming prevention.
 
 ## Evidence
@@ -47,3 +48,5 @@ Source observations checked on 2026-11-07:
 - [Epic: smart pointers](https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-pointers-in-unreal-engine): introduction and Tips and Limitations; served as UE 5.8.
 
 Pages were readable. No project cleanup scenario or sanitizer run was executed; checks above remain proposed.
+
+Review observation on 2026-12-01, separate from the source check above: a design draft for an Unreal Engine UI widget released a lent render-capture actor in the widget's destruct hook. An independent review against the source found that the widget's data-change subscriptions were removed only when its bound identity changed, not in the destruct hook, and that its construct hook did not rerun the update. Reading the bind and unbind sites confirmed both facts, and the draft was corrected before any code was written. Nothing was executed, so whether such a callback actually arrives after destruct in that widget's lifecycle is untested; the teardown-hook check above rests on this one static case.

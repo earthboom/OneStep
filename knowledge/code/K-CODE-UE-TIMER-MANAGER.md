@@ -4,9 +4,9 @@ title: What Unreal FTimerManager does when a running handle is set again, how Se
 summary: SetTimer on a handle that still names a live timer clears that timer and creates a new one with a new handle value, and a rate of 0 or less only clears; SetTimerForNextTick takes no handle and runs at the next timer manager tick, which can be later in the same frame; no engine code clears an actor's timers on EndPlay or destruction, so cleanup depends on the delegate type.
 kind: reference
 scope: Unreal Engine 5 FTimerManager used through UWorld::GetTimerManager or AActor::GetWorldTimerManager on the game thread; native C++ timers and Blueprint timer-by-event or by-function nodes
-keywords: [FTimerManager, FTimerHandle, SetTimer, SetTimerForNextTick, ClearTimer, ClearAllTimersForObject, FTimerDelegate, CreateUObject, CreateWeakLambda, CreateLambda, TFunction, bRequiresDelegate, ETimerStatus, ActivePendingRemoval, TimerManager.GuaranteeEngineTickDelay, UGameInstance::GetTimerManager, AbilitySystem.ClearAbilityTimers, UUserWidget::CancelLatentActions, timer restart, debounce, dangling capture]
+keywords: [FTimerManager, deferred show, deferred reveal, reverse path cancel, per-frame reconcile, FTimerHandle, SetTimer, SetTimerForNextTick, ClearTimer, ClearAllTimersForObject, FTimerDelegate, CreateUObject, CreateWeakLambda, CreateLambda, TFunction, bRequiresDelegate, ETimerStatus, ActivePendingRemoval, TimerManager.GuaranteeEngineTickDelay, UGameInstance::GetTimerManager, AbilitySystem.ClearAbilityTimers, UUserWidget::CancelLatentActions, timer restart, debounce, dangling capture]
 status: active
-checked_at: "2026-11-20"
+checked_at: "2026-12-08"
 context:
   engine: Unreal Engine 5.8 (release/5.8.0p5 source)
 ---
@@ -45,6 +45,7 @@ Two engine owners do clear timers: `UGameplayAbility::EndAbility` calls `ClearAl
 - For each `SetTimer`, decide whether a second call must restart, must be ignored (guard with `IsTimerActive`), or must run in parallel (separate handles). A shared member handle passed for two different purposes makes the second call silently cancel the first.
 - For each rate that can come from data or a console variable, confirm the 0 or less case still calls or explicitly skips the callback.
 - For each `SetTimerForNextTick`, check whether the caller needs "after this frame's tick groups" (holds before the timer tick) or "after a frame boundary" (needs the CVar, a timer made after the timer tick, or another mechanism). Store and clear the returned handle if requests can repeat.
+- For each deferred timer that applies a state (show, enable, attach), find the operation that reverses it (hide, disable, reset) and confirm that operation clears the stored handle. Otherwise a reverse made before the timer fires is undone when it fires, and the object is left in the applied state with the reversed data (for example, visible with no content). A periodic reconcile that repeats the reverse every frame hides this race; removing such a reconcile exposes it, so test the same-frame apply-then-reverse sequence before removing one.
 - For each lambda or raw delegate, list the captured pointers and find the code that clears it on every end path; `ClearAllTimersForObject` and ability end will not.
 - For each looping timer with a discarded handle, confirm that running until the owner is destroyed is intended.
 
@@ -59,4 +60,6 @@ Read in the UE 5.8 release source on 2026-11-20:
 - `Engine/Source/Runtime/Engine/Private/Actor.cpp`: `AActor::EndPlay` has no timer cleanup. `Engine/Source/Runtime/Engine/Private/World.cpp`: `UWorld::GetTimerManager`.
 - `Engine/Plugins/Runtime/GameplayAbilities/Source/GameplayAbilities/Private/Abilities/GameplayAbility.cpp`: `FAbilitySystemTweaks::ClearAbilityTimers` and the `EndAbility` call; `Private/Abilities/Tasks/AbilityTask_WaitDelay.cpp`: zero-duration branch. `Engine/Source/Runtime/UMG/Private/UserWidget.cpp`: `CancelLatentActions`.
 
-Source reading only; no runtime test. Applied in a read-only review of one studio project, where it explained a shared-handle cancellation and a wait-delay wrapper without the zero branch; the project findings stay in that project.
+Source reading only for the behavior above. Applied in a read-only review of one studio project, where it explained a shared-handle cancellation and a wait-delay wrapper without the zero branch; the project findings stay in that project.
+
+Runtime check of the deferred-apply race, 2026-12-08, UE 5.8 editor, standalone PIE automation in one studio project (details stay there): an actor scheduled `SetTimerForNextTick` to show itself and discarded the handle; its reverse path hid it without clearing the timer. Applying and reversing before the timer tick of the same frame left the actor visible with cleared data at the end of that world tick (observed through `FWorldDelegates::OnWorldPostActorTick`). With a stored handle cleared on the reverse path the test passed; with only that clear removed it failed again. A per-frame reconcile in a UI tick had been hiding the actor again before render.

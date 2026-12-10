@@ -4,16 +4,16 @@ title: An Unreal build was refused for Live Coding although no editor had the pr
 summary: UnrealBuildTool checks a named mutex that is derived from the editor executable path, not from the project, so an editor with Live Coding in another checkout that uses the same engine blocks builds of every project on that engine. Close that editor, or build only the project's own modules with -Module and -NoHotReloadFromIDE so the running editor's binaries are not touched.
 kind: error
 scope: UnrealBuildTool on Windows when several project checkouts share one engine installation or source build
-keywords: [UnrealBuildTool, UBT, Live Coding, LiveCoding, "Unable to build while Live Coding is active", named mutex, "Global\\LiveCoding_", HotReload.cs, "-NoHotReloadFromIDE", bAllowHotReloadFromIDE, "-Module", shared engine, multiple checkouts, Build.bat, OtherCompilationError, Missing import]
+keywords: [UnrealBuildTool, UBT, GetLastError=127, procedure not found, stale module binaries, Live Coding, LiveCoding, "Unable to build while Live Coding is active", named mutex, "Global\\LiveCoding_", HotReload.cs, "-NoHotReloadFromIDE", bAllowHotReloadFromIDE, "-Module", shared engine, multiple checkouts, Build.bat, OtherCompilationError, Missing import]
 status: resolved
-checked_at: 2026-11-30
+checked_at: 2026-12-08
 context:
   engine: "Unreal Engine 5.8 source build"
   platform: Windows 11
 trigger: Building an editor target from the command line while an editor from another project checkout on the same engine is running with Live Coding enabled
 symptom: "UBT stops with \"Unable to build while Live Coding is active\" (Result: Failed (OtherCompilationError), exit code 6) although no editor has the target checkout open"
 cause_status: confirmed
-prevention: Before a command-line editor build, list running editor processes started from the same engine executable, not just the same project; close one only if it is yours, otherwise build only the project's own modules with -Module=<module> -NoHotReloadFromIDE and confirm every plugin module they import already has a binary
+prevention: Before a command-line editor build, list running editor processes started from the same engine executable, not just the same project; if one runs and is not yours, do not start a full build; build with -Module for every project and project-plugin module whose source changed since the newest full build, plus -NoHotReloadFromIDE
 prevention_status: verified
 ---
 
@@ -27,11 +27,15 @@ Recurrence on 2026-11-30: the same refusal (exit code 6) for a third task in a c
 
 Second recurrence on 2026-11-30, another task: the other checkout's editor had been seen earlier in the same task (during a branch-switch check), but the recorded pre-build check was not run before the build (not executed), and the build was refused with exit code 6. The module-restricted rebuild then succeeded, but the headless test run that followed could not load the game module: `Missing import: UnrealEditor-<plugin module>.dll`. The game module imports a plugin module that `-Module` did not build, and this checkout had no earlier binary of it.
 
+Recurrence on 2026-12-08, another task in the same checkout: the pre-build check was run as written (by image name) and showed the other checkout's editor and Live Coding console, but a full target build was started anyway and was refused with exit code 6 (executed, then not acted on). A module-restricted build of the game module alone then succeeded, but the headless editor could not load that module: `Failed to load ... (GetLastError=127)`, procedure not found, followed by `Missing import` for the game module in its dependent modules. The task branch had been created from a newer base, so other project modules and project-plugin modules had changed source but stale binaries from an earlier full build, and the rebuilt game module needed exports they did not yet have.
+
 ## Cause and resolution
 
 Confirmed in UBT source: the Live Coding check opens a mutex named `Global\LiveCoding_` followed by the editor executable path. The name contains no project path, so any Live Coding session of that engine executable matches. On 2026-11-24, closing the other checkout's editor released the mutex and the same build then succeeded.
 
 The check runs only when hot reload from the IDE is allowed (`bAllowHotReloadFromIDE`, disabled by the command-line flag `-NoHotReloadFromIDE`). On 2026-11-27 the other editor belonged to someone else's work and could not be closed. The build was rerun with `-Module=<the project's game module> -NoHotReloadFromIDE`. UBT then compiled and linked only that module into the building checkout's own `Binaries` folder, so no file loaded by the other editor was written.
+
+On 2026-12-08 the modules to rebuild were chosen by listing the source folders under the project's `Source` and `Plugins` that had commits after the timestamp of the oldest stale binary (`git log --since=<time> --name-only -- Plugins Source`), then mapping each folder to its module names. One build named all ten modules with repeated `-Module` and `-NoHotReloadFromIDE`; it linked those module DLLs only and the editor then loaded the game module and ran the tests.
 
 ## Recheck and prevention
 
@@ -53,6 +57,8 @@ Limits:
 - Filter the pre-build process listing by the engine executable path (or by image name alone), never by the project path: a project-path filter is exactly the check that misses this case.
 - `-Module` also skips plugin modules that the named module imports. In a checkout without an earlier full build, the editor then fails to load the named module (`Missing import`). Check that every imported plugin module has a binary, or add it with another `-Module`, before relying on the result; after the other editor closes, a full target build fills the gap.
 
+On 2026-12-08 the changed-module build succeeded (`Result: Succeeded`, links of project and project-plugin module DLLs only), and the later game-module-only rebuilds and headless automation runs that day loaded without import errors while the other checkout's editor kept running.
+
 ## Evidence
 
 - Engine source, Unreal Engine 5.8:
@@ -71,3 +77,8 @@ Limits:
   - The refused build: exit code 6, `Unable to build while Live Coding is active`, with the other checkout's editor and a `LiveCodingConsole` process running.
   - The module-restricted rebuild: `Result: Succeeded`. The headless test run afterwards logged `Missing import: UnrealEditor-<plugin module>.dll` for the game module.
   - After the other editor exited, a full target build with `-NoHotReloadFromIDE` succeeded and linked that plugin module.
+- Session observation, 2026-12-08:
+  - The process listing by image name: an editor of another checkout and a `LiveCodingConsole`, both on the shared engine.
+  - The full build anyway: exit code 6, `Unable to build while Live Coding is active`.
+  - Game module only: `Result: Succeeded`, then the headless editor logged `GetLastError=127` for the game module DLL and `Missing import` for it in dependent modules.
+  - Ten changed modules by name: `Result: Succeeded`; the following headless runs loaded and completed their tests.

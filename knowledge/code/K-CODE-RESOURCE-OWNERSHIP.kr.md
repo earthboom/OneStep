@@ -1,23 +1,51 @@
-# 모듈 경계에서 자원 소유권과 빌림 명확히 하기
+# 모듈 경계에서 자원의 소유와 빌림을 드러내기
 
-항목 `K-CODE-RESOURCE-OWNERSHIP` · 상태 활성 · 확인일 2026-11-07
+이 문서는 `K-CODE-RESOURCE-OWNERSHIP.md`의 한국어 번역이다. 사람이 읽기 위한 것이며 검색과 판단의 기준은 영어 원문이다.
 
-검색어 ownership, borrowing, RAII, unique_ptr, shared_ptr, weak_ptr, Rust, Drop, Unreal Engine, UObject, 소유권, 빌림, 자원 수명, 순환 참조, std::unique_ptr, std::shared_ptr, std::weak_ptr, std::weak_ptr::lock, TSharedPtr, TUniquePtr
+| 항목 | 값 |
+| --- | --- |
+| ID | K-CODE-RESOURCE-OWNERSHIP |
+| 종류 | reference |
+| 요약 | 자원마다 정리 책임자를 알아볼 수 있게 하고, 넘김과 빌림을 인터페이스에 드러내며, 공유 소유는 서로 독립된 수명이 필요할 때만 들인다. C++ RAII, Rust 소유권, Unreal UObject 관리는 저마다 다른 계약을 건다. |
+| 범위 | C++, Rust, Unreal Engine의 자원과 인터페이스 설계. 출처를 견준 비교이며 언어가 보장하는 일반 규칙이 아니다 |
+| 상태 | active |
+| 근거 확인일 | 2026-11-07 |
+| 근거 확인 방식 | 2026-11-07에 1차 문서를 확인했다. Unreal Engine 5.8 문서를 포함해 내용이 바뀔 수 있는 온라인 판이다 |
+| 적용 상태 | 참고용 정리. 아래 점검은 제안이며, 직접 구현하거나 실행해 확인한 것은 없다 |
 
 ## 지침
 
-메모리, 파일, 소켓, 잠금, 네이티브 핸들을 누가 해제하고 누가 언제까지 빌려 쓰는지 명시한다. C++의 RAII는 자원 획득과 해제를 객체 수명에 묶는다. 정상 범위 종료와 예외 되감기 시 이미 생성된 자동 객체가 정리된다. std::unique_ptr은 이동으로 단독 소유권을 넘긴다. std::shared_ptr은 소유권을 공유하고 강한 소유권 순환은 정리를 가로막는다. std::weak_ptr은 생존을 연장하지 않으며 lock()으로 가능한 동안 임시 소유권을 얻는다.
+인터페이스를 검토할 때는 먼저 자원마다 누가 해제하는지, 누가 잠깐 쓸 수 있는지, 어떤 사건이 그 허락을 끝내는지를 묻는다. 힙 메모리뿐 아니라 파일, 소켓, 락, 네이티브 핸들도 함께 본다. 호출자를 전부 따라가지 않아도 유지보수자가 이해할 수 있는 수명 계약을 고른다.
 
-Rust의 소유·이동·빌림은 타입에 드러난다. String은 소유자 범위 종료의 drop으로 할당을 해제하고 참조는 값을 빌린다. 안전 참조는 유효성과 가변 접근을 제한한다. 언리얼 TSharedPtr과 TUniquePtr은 각각 일반 C++ 객체의 공유·단독 소유권을 표현한다. UObject의 수명은 엔진의 객체 참조 체계를 사용한다.
+C++에서 Core Guidelines는 짝을 이루는 획득과 해제에 RAII 래퍼를 쓰고, 공유가 필요하지 않으면 단독 소유를 쓰라고 권한다. 올바르게 생성된 자동 변수 래퍼는 일반적인 스코프 종료와 예외 되감기에서 자원을 해제한다. 이것이 비동기 작업의 완료까지 보장하지는 않는다. `std::unique_ptr`는 이동으로 단독 소유를 넘긴다. `std::shared_ptr`는 소유를 공유하므로, 강한 소유자끼리 순환하면 회수되지 않을 수 있다. `std::weak_ptr`는 공유 객체를 살려 두지 않고 지켜보기만 하며, `lock()`은 객체가 아직 남아 있을 때 잠깐의 공유 소유를 얻는다.
+
+Rust는 소유의 이동과 빌림을 타입에 드러낸다. Book의 `String` 예시는 소유자의 스코프 경계에서 `drop`으로 할당을 해제한다. 참조는 소유하지 않고 빌린다. 안전한 참조 규칙은 유효성과 동시 가변 접근을 제한한다. 이런 장치는 좁은 범위의 추론을 돕지만, 모든 자원 규약을 자동으로 만들어 주지는 않는다.
+
+Unreal의 `TSharedPtr`, `TUniquePtr` 계열은 일반 C++ 객체를 관리한다. `TSharedPtr`는 소유를 공유하고 `TUniquePtr`는 소유자를 하나로 둔다. Epic은 이 라이브러리를 `UObject` 관리와 분명히 구분한다. `UObject`의 수명에는 일반 스마트 포인터에 삭제를 맡기지 말고 엔진의 객체 참조 방식을 고른다.
 
 ## 적용 범위와 예외
 
-레거시 원시 포인터, 아레나, 커스텀 할당자, 외부 ABI는 실제 계약을 확인한다. RAII는 강제 종료 후 정리, 작업 완료나 스레드 안전을 보장하지 않는다.
+소유가 중요한 API를 검토하거나 이 생태계들 사이를 오갈 때 이 비교를 쓴다. 빌린 뷰도 계약이 깨지면 무효가 될 수 있다. 오래된 코드의 원시 포인터는 권장 관례와 달리 소유를 뜻할 수 있으니 실제 계약을 확인한다. 커스텀 할당자, 아레나, 외부 인터페이스, 프레임워크가 관리하는 수명은 저마다의 해제 규칙이 필요하다. RAII는 갑작스러운 종료 뒤의 정리를 약속하지 않고, 스레드 안전을 증명하지도 않는다.
 
 ## 점검
 
-획득에서 성공·조기 반환·실패·이동까지 정리 책임을 추적한다. 뷰·콜백·보관 참조가 소유자보다 오래 남는지, 강한 순환이 있는지 검사한다. 대상이 UObject인지 확인하고 실제 프로젝트에서 정리를 시험한다.
+제안하는 검토 점검:
+
+- 획득 하나를 성공, 조기 반환, 실패, 넘김 경로로 따라가며, 소유하는 경로마다 정리 책임이 정확히 하나인지 확인한다.
+- 반환된 뷰, 콜백, 저장된 참조를 그것이 기대는 소유자의 수명과 견준다. 공유 소유자마다 이유를 설명하고 강한 순환을 살핀다.
+- 빌린 자원을 정리 훅에서 해제한다면, 획득을 일으킬 수 있는 콜백(데이터 변경 구독, 타이머, 재시도 바인딩)을 모두 적고 각각 어디서 등록이 풀리는지 찾는다. 해제는 하면서 그런 콜백을 남겨 두는 훅이라면, 그 뒤에 콜백이 다시 얻은 것을 해제할 주체가 없다. 같은 훅에서 등록을 풀거나, 정리가 끝난 뒤에는 획득을 거부하고 짝이 되는 준비 훅에서 다시 얻게 한다.
+- Unreal 대상이 `UObject`인지 확인한 뒤 포인터 계열을 고른다. 예방이 된다고 말하기 전에 실제 프로젝트에서 정리 동작을 시험한다.
 
 ## 근거
 
-2026-11-07 조사한 C++ 권고, Rust Book의 소유·빌림, UE 5.8 문서에 C++ 표준 초안의 소유 의미를 대조했다. 문서 기반의 제안이며 실제 정리 시나리오나 새니타이저를 실행하지 않았다. [C++ Core Guidelines R.1, R.21, R.24](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) · [C++ working draft, smart pointers](https://eel.is/c++draft/smartptr) · [Rust ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html) · [Rust borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html) · [Epic smart pointers](https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-pointers-in-unreal-engine?application_version=5.8)
+2026-11-07에 확인한 출처:
+
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines): R.1, R.21, R.24. 권고이며 컴파일러가 강제하는 소유권 체계가 아니다.
+- [C++ working draft, smart pointers](https://eel.is/c++draft/smartptr): 단독, 공유, 약한 소유의 의미.
+- [Rust Book: ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html): Ownership Rules와 Memory and Allocation. 온라인 최신판.
+- [Rust Book: references](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html): Mutable References와 Dangling References. 안전한 참조 예시.
+- [Epic: smart pointers](https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-pointers-in-unreal-engine): 소개와 Tips and Limitations. UE 5.8로 제공된 문서.
+
+문서는 모두 읽을 수 있었다. 프로젝트의 정리 시나리오나 새니타이저는 돌리지 않았으므로 위 점검은 제안으로 남는다.
+
+위 출처 확인과 별개인 2026-12-01의 검토 관찰: Unreal Engine UI 위젯의 설계 초안이 빌려 온 렌더 캡처 액터를 위젯의 소멸 훅에서 해제하도록 했다. 소스와 견준 독립 검토에서, 그 위젯의 데이터 변경 구독은 묶인 대상이 바뀔 때만 풀리고 소멸 훅에서는 풀리지 않으며, 생성 훅은 갱신을 다시 돌리지 않는다는 점이 나왔다. 구독을 걸고 푸는 위치를 읽어 두 사실을 확인했고, 코드를 쓰기 전에 초안을 고쳤다. 실행한 것은 없어서, 그 위젯의 생애에서 소멸 뒤에 그런 콜백이 실제로 오는지는 시험하지 않았다. 위의 정리 훅 점검은 이 정적 사례 하나에 기댄다.
