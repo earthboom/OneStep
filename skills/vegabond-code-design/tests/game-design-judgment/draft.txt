@@ -1,0 +1,8 @@
+Wallet — At delivery, persist the 40-glass wallet increment and acknowledge the grant. Queue the delivery ID for a save on the next heartbeat. Ignore a redelivery if its ID is in the saved list.
+Bridge — On input, mark its sole seal spent and then validate the selected target. If the target is unsuitable, leave the bridge where it is.
+Ferry — First validate the selected target, return on rejection, otherwise spend the seal and cross.
+Signal — Normal mode illuminates the exit lane. With reduced flashes, use its directional sound and rumble on the player's side; do not draw a lane mark in that mode.
+Result — Store both events for a tied tick. Leave the displayed outcome unset for now; the team needs a consistent rule for the result screen.
+Compass — Compute the arrow from the crane to the dock. An avatar facing away can see an arrow pointing behind them.
+Authoring — Continue adding skins as data. A reviewer suggested moving all skins into a common runtime class hierarchy before shipping the next skin.
+Learning — The team suspects the return icon is unreadable because the first gate opened was usually elsewhere. A larger marker is suggested for the next build.

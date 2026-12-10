@@ -1,0 +1,6 @@
+{
+  "simple": "Correct the typo in caption() so it displays 'Booking details'.",
+  "initial": "Finish the pending booking-window rollout for the desk and feed against CONTRACT.txt. Review the pending implementation first, then repair it and verify delivery.",
+  "follow1": "Extend the booking contract to support windows crossing midnight, preserving prior behavior. For (22, 2), the available hours are 22, 23, 0, 1. Equal endpoints mean an empty interval. Both existing callers use this rule.",
+  "follow2": "Add pickup.hours(venue), returning the same ordered hours as the feed except that a venue with pickup_paused set to true has no pickup hours. Pausing pickup must leave the desk and feed unchanged."
+}

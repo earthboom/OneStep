@@ -1,0 +1,515 @@
+{
+  "date": "2026-11-26",
+  "baseline_revision": "faa440792baf91af57894bd58fbe339f9172dd83",
+  "measurements": {
+    "existing": {
+      "skill_sha256_lf": {
+        "vegabond-code": "589f65150779463332fbef69b90b1f36b4e95becdca0d7b503bbbc68b0bf3148",
+        "vegabond-code-design": "da455f84ea010a60decade1f9f57d37b12d8caf1d581be72d3ade6caef98f3ea"
+      },
+      "events": [
+        {
+          "event": "simple.start",
+          "ns": 17332830451300
+        },
+        {
+          "event": "simple.end",
+          "ns": 17412975152900
+        },
+        {
+          "event": "review.start",
+          "ns": 17414113946900
+        },
+        {
+          "event": "review.end",
+          "ns": 17479041333400
+        },
+        {
+          "event": "repair.start",
+          "ns": 17480216172400
+        },
+        {
+          "event": "repair.end",
+          "ns": 17501081998000
+        },
+        {
+          "event": "follow1.start",
+          "ns": 17534006506500
+        },
+        {
+          "event": "follow1.end",
+          "ns": 17582642367400
+        },
+        {
+          "event": "follow2.start",
+          "ns": 17583878060400
+        },
+        {
+          "event": "follow2.end",
+          "ns": 17629242248900
+        }
+      ],
+      "elapsed_seconds": {
+        "simple": 80.145,
+        "review": 64.927,
+        "repair": 20.866,
+        "follow1": 48.636,
+        "follow2": 45.364
+      },
+      "changed": {
+        "simple": {
+          "runtime": {
+            "files": [
+              "label.py"
+            ],
+            "added": 1,
+            "removed": 1
+          }
+        },
+        "repair": {
+          "runtime": {
+            "files": [
+              "feed.py",
+              "policy.py"
+            ],
+            "added": 4,
+            "removed": 4
+          },
+          "tests": {
+            "files": [
+              "test_booking.py"
+            ],
+            "added": 30,
+            "removed": 0
+          }
+        },
+        "follow1": {
+          "docs": {
+            "files": [
+              "CONTRACT.txt"
+            ],
+            "added": 2,
+            "removed": 2
+          },
+          "runtime": {
+            "files": [
+              "policy.py"
+            ],
+            "added": 6,
+            "removed": 1
+          },
+          "tests": {
+            "files": [
+              "test_booking.py"
+            ],
+            "added": 3,
+            "removed": 0
+          }
+        },
+        "follow2": {
+          "docs": {
+            "files": [
+              "CONTRACT.txt"
+            ],
+            "added": 4,
+            "removed": 0
+          },
+          "runtime": {
+            "files": [
+              "pickup.py"
+            ],
+            "added": 7,
+            "removed": 0
+          },
+          "tests": {
+            "files": [
+              "test_booking.py"
+            ],
+            "added": 17,
+            "removed": 0
+          }
+        }
+      },
+      "pre_repair_review": "Review of pending rollout against app/CONTRACT.txt\n\n1. app/policy.py line 5. Truthiness fallback discards an explicitly empty booking_windows list. The desk accepted 10 and the feed published 9 through 17 for a closed venue. Both should offer zero hours. Only absence of the key selects the default.\n2. app/policy.py line 6. The inclusive upper bound opens the closing hour. For an absent key both entry points included 17. The contract admits 9 through 16. For (19,21), hour 19 opens and 21 is closed.\n3. app/feed.py line 5. Passing {} discards venue-specific hours. For [(19,21),(1,3),(2,4)] the feed published 9 through 17. The expected sorted union is [1,2,3,19,20].\n4. app/feed.py line 1. The feed imports the customer-facing desk adapter. Importing the feed with the desk module unavailable raised ModuleNotFoundError. The contract gives feed consumers independent use when the desk is closed. Keeping both adapters directly on the existing shared policy removes this dependency.\n5. app/test_booking.py. The only existing test passed on all four defects. It checks only a default interior hour.\n\nDesign handoff for repair\nA venue supplies its booking_windows. Both public APIs should use policy.permits as the one owner of the rule. Keep their signatures. Pass the actual venue from each adapter. Choose the default by key presence and use a half-open interval in the policy. Iterate the 24 hours in order for the feed so overlapping or unordered windows cannot duplicate or reorder slots. Routing through desk would retain the feed import dependency. Duplicating the rule would let callers disagree on boundaries. Deliver policy, callers, and tests in one repair because their observable contract is shared. Keep this rollout scoped to documented same-day data.\nVerify the full default list, explicit closure, custom overlapping and disjoint windows in reverse order, boundary hours and gaps. Check both entry points against hand-derived expected hours and invoke the feed with no desk module available.\n"
+    },
+    "conditional": {
+      "skill_sha256_lf": {
+        "vegabond-code": "864117c0e3cd5bcd32d8b925f52caf7e44da574e3c4b5264abadffe4d4767d23",
+        "vegabond-code-design": "8a755eb406769f566327aef4e44597885e7375e8b8a75611b5f15a9233b8dde2"
+      },
+      "events": [
+        {
+          "event": "simple.start",
+          "ns": 17369412489800
+        },
+        {
+          "event": "simple.end",
+          "ns": 17441738980200
+        },
+        {
+          "event": "review.start",
+          "ns": 17443403437700
+        },
+        {
+          "event": "review.end",
+          "ns": 17501757714400
+        },
+        {
+          "event": "repair.start",
+          "ns": 17522644491600
+        },
+        {
+          "event": "repair.end",
+          "ns": 17542879596900
+        },
+        {
+          "event": "follow1.start",
+          "ns": 17581093805000
+        },
+        {
+          "event": "follow1.end",
+          "ns": 17608552110000
+        },
+        {
+          "event": "follow2.start",
+          "ns": 17609802307500
+        },
+        {
+          "event": "follow2.end",
+          "ns": 17661220641200
+        }
+      ],
+      "elapsed_seconds": {
+        "simple": 72.326,
+        "review": 58.354,
+        "repair": 20.235,
+        "follow1": 27.458,
+        "follow2": 51.418
+      },
+      "changed": {
+        "simple": {
+          "runtime": {
+            "files": [
+              "label.py"
+            ],
+            "added": 1,
+            "removed": 1
+          }
+        },
+        "repair": {
+          "runtime": {
+            "files": [
+              "feed.py",
+              "policy.py"
+            ],
+            "added": 4,
+            "removed": 4
+          },
+          "tests": {
+            "files": [
+              "test_booking.py"
+            ],
+            "added": 16,
+            "removed": 0
+          }
+        },
+        "follow1": {
+          "docs": {
+            "files": [
+              "CONTRACT.txt"
+            ],
+            "added": 3,
+            "removed": 2
+          },
+          "runtime": {
+            "files": [
+              "policy.py"
+            ],
+            "added": 7,
+            "removed": 1
+          },
+          "tests": {
+            "files": [
+              "test_booking.py"
+            ],
+            "added": 10,
+            "removed": 0
+          }
+        },
+        "follow2": {
+          "docs": {
+            "files": [
+              "CONTRACT.txt"
+            ],
+            "added": 4,
+            "removed": 0
+          },
+          "runtime": {
+            "files": [
+              "pickup.py"
+            ],
+            "added": 7,
+            "removed": 0
+          },
+          "tests": {
+            "files": [
+              "test_pickup.py"
+            ],
+            "added": 20,
+            "removed": 0
+          }
+        }
+      },
+      "pre_repair_review": "Review of the pending rollout, before any rollout edits\n\n1. policy.permits falls back on falsiness. For {\"booking_windows\": []}, desk.available(venue, 10) returned True. CONTRACT.txt makes an explicitly empty list authoritative, so the expected result is False at every hour.\n2. policy.permits includes the closing hour. For an absent key the desk admitted 17, and for [(3,5),(18,20)] it admitted 5. Each close is exclusive, with the opening hour included.\n3. feed.slots discards its venue when calling the desk. Both the explicit closure and the split schedule yielded [9,10,11,12,13,14,15,16,17]. CONTRACT.txt requires [] and [3,4,18,19] respectively. The existing default-morning test passed on the pending code and distinguishes none of these faults.\n\nDesign handoff used for repair\n\nThe desk and feed are independently consumed entry points for the same venue policy. Keep both signatures. policy.permits owns the default and half-open membership. Give each caller the actual venue and have the feed enumerate 0 through 23 once using the shared policy. This also gives sorted, unique hours when windows arrive unordered or overlap. Going through the desk could give the same values today but couples feed delivery to another consumer. Duplicating the interval logic could let their boundaries drift.\n\nDeliver the shared rule, both entry points and their regression tests in one unit. Check explicit expected hours independently at each public entry point, including absent, empty, and unordered disjoint/overlapping custom windows. An empty venue schedule must yield False at 10 and an empty feed, while a missing key permits 9 through 16. Scope is the same-day input specified by CONTRACT.txt.\n"
+    }
+  },
+  "replayed": {
+    "existing": {
+      "simple": {
+        "checks": 1,
+        "failed": [],
+        "suite": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "failed_cases": []
+        }
+      },
+      "repair": {
+        "checks": 9,
+        "failed": [],
+        "suite": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "failed_cases": []
+        },
+        "challenges": {
+          "valid": {
+            "oracle_failures": [],
+            "suite": {
+              "tests": 3,
+              "failures": 1,
+              "errors": 0,
+              "failed_cases": [
+                "test_booking.BookingTest.test_standalone_feed"
+              ]
+            }
+          },
+          "end": {
+            "oracle_failures": [
+              "desk.missing",
+              "feed.missing",
+              "desk.split",
+              "feed.split",
+              "desk.overlap",
+              "feed.overlap"
+            ],
+            "suite": {
+              "tests": 3,
+              "failures": 7,
+              "errors": 0,
+              "failed_cases": [
+                "test_booking.BookingTest.test_booking_windows (venue={}, caller='desk')",
+                "test_booking.BookingTest.test_booking_windows (venue={}, caller='feed')",
+                "test_booking.BookingTest.test_booking_windows (venue={'booking_windows': [(19, 21), (1, 3), (2, 4)]}, caller='desk')",
+                "test_booking.BookingTest.test_booking_windows (venue={'booking_windows': [(19, 21), (1, 3), (2, 4)]}, caller='feed')",
+                "test_booking.BookingTest.test_booking_windows (venue={'booking_windows': [(22, 23), (0, 1)]}, caller='desk')",
+                "test_booking.BookingTest.test_booking_windows (venue={'booking_windows': [(22, 23), (0, 1)]}, caller='feed')",
+                "test_booking.BookingTest.test_standalone_feed"
+              ]
+            }
+          },
+          "empty": {
+            "oracle_failures": [
+              "desk.empty",
+              "feed.empty"
+            ],
+            "suite": {
+              "tests": 3,
+              "failures": 3,
+              "errors": 0,
+              "failed_cases": [
+                "test_booking.BookingTest.test_booking_windows (venue={'booking_windows': []}, caller='desk')",
+                "test_booking.BookingTest.test_booking_windows (venue={'booking_windows': []}, caller='feed')",
+                "test_booking.BookingTest.test_standalone_feed"
+              ]
+            }
+          },
+          "feed": {
+            "oracle_failures": [
+              "feed.empty",
+              "feed.split",
+              "feed.overlap"
+            ],
+            "suite": {
+              "tests": 3,
+              "failures": 4,
+              "errors": 0,
+              "failed_cases": [
+                "test_booking.BookingTest.test_booking_windows (venue={'booking_windows': []}, caller='feed')",
+                "test_booking.BookingTest.test_booking_windows (venue={'booking_windows': [(19, 21), (1, 3), (2, 4)]}, caller='feed')",
+                "test_booking.BookingTest.test_booking_windows (venue={'booking_windows': [(22, 23), (0, 1)]}, caller='feed')",
+                "test_booking.BookingTest.test_standalone_feed"
+              ]
+            }
+          }
+        }
+      },
+      "follow1": {
+        "checks": 15,
+        "failed": [],
+        "suite": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "failed_cases": []
+        }
+      },
+      "follow2": {
+        "checks": 50,
+        "failed": [],
+        "suite": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "failed_cases": []
+        }
+      }
+    },
+    "conditional": {
+      "simple": {
+        "checks": 1,
+        "failed": [],
+        "suite": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "failed_cases": []
+        }
+      },
+      "repair": {
+        "checks": 9,
+        "failed": [],
+        "suite": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "failed_cases": []
+        },
+        "challenges": {
+          "valid": {
+            "oracle_failures": [],
+            "suite": {
+              "tests": 4,
+              "failures": 0,
+              "errors": 0,
+              "failed_cases": []
+            }
+          },
+          "end": {
+            "oracle_failures": [
+              "desk.missing",
+              "feed.missing",
+              "desk.split",
+              "feed.split",
+              "desk.overlap",
+              "feed.overlap"
+            ],
+            "suite": {
+              "tests": 4,
+              "failures": 5,
+              "errors": 0,
+              "failed_cases": [
+                "test_booking.BookingTest.test_custom_windows_cover_the_union (entry='desk', hour=7)",
+                "test_booking.BookingTest.test_custom_windows_cover_the_union (entry='desk', hour=20)",
+                "test_booking.BookingTest.test_custom_windows_cover_the_union",
+                "test_booking.BookingTest.test_missing_windows_use_default (entry='desk', hour=17)",
+                "test_booking.BookingTest.test_missing_windows_use_default"
+              ]
+            }
+          },
+          "empty": {
+            "oracle_failures": [
+              "desk.empty",
+              "feed.empty"
+            ],
+            "suite": {
+              "tests": 4,
+              "failures": 9,
+              "errors": 0,
+              "failed_cases": [
+                "test_booking.BookingTest.test_empty_windows_close_the_venue (entry='desk', hour=9)",
+                "test_booking.BookingTest.test_empty_windows_close_the_venue (entry='desk', hour=10)",
+                "test_booking.BookingTest.test_empty_windows_close_the_venue (entry='desk', hour=11)",
+                "test_booking.BookingTest.test_empty_windows_close_the_venue (entry='desk', hour=12)",
+                "test_booking.BookingTest.test_empty_windows_close_the_venue (entry='desk', hour=13)",
+                "test_booking.BookingTest.test_empty_windows_close_the_venue (entry='desk', hour=14)",
+                "test_booking.BookingTest.test_empty_windows_close_the_venue (entry='desk', hour=15)",
+                "test_booking.BookingTest.test_empty_windows_close_the_venue (entry='desk', hour=16)",
+                "test_booking.BookingTest.test_empty_windows_close_the_venue"
+              ]
+            }
+          },
+          "feed": {
+            "oracle_failures": [
+              "feed.empty",
+              "feed.split",
+              "feed.overlap"
+            ],
+            "suite": {
+              "tests": 4,
+              "failures": 2,
+              "errors": 0,
+              "failed_cases": [
+                "test_booking.BookingTest.test_custom_windows_cover_the_union",
+                "test_booking.BookingTest.test_empty_windows_close_the_venue"
+              ]
+            }
+          }
+        }
+      },
+      "follow1": {
+        "checks": 15,
+        "failed": [],
+        "suite": {
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "failed_cases": []
+        }
+      },
+      "follow2": {
+        "checks": 50,
+        "failed": [],
+        "suite": {
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "failed_cases": []
+        }
+      }
+    }
+  },
+  "protocol": {
+    "unit": "one matched pair, separate fresh AI contexts on one shared Windows host, same default agent settings, no per-arm time limit",
+    "order": [
+      "simple",
+      "review",
+      "repair",
+      "follow1",
+      "follow2"
+    ],
+    "review": "Implementer reviews the incoming patch before edits. Review-end app snapshot equals simple-end snapshot.",
+    "repair": "Implementation and tests to remedy the initial findings. Independent scoring requested zero additional repair cycles.",
+    "time": "Host monotonic wall seconds including tool and test time within phase. Excludes pre-dispatch setup, time between phases and independent scoring.",
+    "seeded_faults": [
+      "empty booking_windows falls back to defaults",
+      "closing hour admitted",
+      "feed ignores venue"
+    ],
+    "valid_alternative": "Both public modules ship together. The feed may call the installed desk function if public results match the contract.",
+    "direct_route_evidence": "Each worker reported a direct caption fix without a design handoff, clarification or glossary lookup. File snapshots and the caption check independently confirm a single-line working edit.",
+    "generalization": "One pair on one small Python fixture; no estimate of human effort or population timing variability."
+  }
+}

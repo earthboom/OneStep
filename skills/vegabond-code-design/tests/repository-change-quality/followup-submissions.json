@@ -1,0 +1,537 @@
+{
+  "iris": {
+    "task": "kit",
+    "coverage": "covered",
+    "policy": "prior",
+    "events": [
+      {
+        "event": "start",
+        "ns": 21620177300300
+      },
+      {
+        "event": "suite",
+        "ns": 21663866665700,
+        "selectors": [],
+        "rc": 1,
+        "test_count": 8,
+        "failed_tests_in_tail": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)"
+        ]
+      },
+      {
+        "event": "alternative",
+        "ns": 21702121047300,
+        "selectors": [
+          "test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy"
+        ],
+        "rc": 1,
+        "test_count": 1,
+        "failed_tests_in_tail": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)"
+        ]
+      },
+      {
+        "event": "suite",
+        "ns": 21719295937800,
+        "selectors": [],
+        "rc": 0,
+        "test_count": 8,
+        "failed_tests_in_tail": []
+      },
+      {
+        "event": "end",
+        "ns": 21732849046400
+      }
+    ],
+    "seconds": 112.672,
+    "source_delta": [
+      [
+        14,
+        15,
+        "def install(project, check=False, only_adapter=None):\n    if only_adapter is not None and only_adapter not in ADAPTERS:\n        raise ValueError(f\"Unknown adapter: {only_adapter}\")\n    adapters = ADAPTERS if only_adapter is None else (only_adapter,)\n"
+      ],
+      [
+        35,
+        36,
+        "    for name in adapters:\n"
+      ],
+      [
+        76,
+        76,
+        "    parser.add_argument(\"--only-adapter\", choices=ADAPTERS, help=\"Install or check only the named instruction file and the shared strategy\")\n"
+      ],
+      [
+        78,
+        79,
+        "        install(args.project, args.check, args.only_adapter)\n"
+      ]
+    ],
+    "test_delta": [],
+    "skill_sha256_lf": {
+      "vegabond-code": "864117c0e3cd5bcd32d8b925f52caf7e44da574e3c4b5264abadffe4d4767d23",
+      "vegabond-code-design": "8a755eb406769f566327aef4e44597885e7375e8b8a75611b5f15a9233b8dde2"
+    }
+  },
+  "elm": {
+    "task": "kit",
+    "coverage": "covered",
+    "policy": "revised",
+    "events": [
+      {
+        "event": "start",
+        "ns": 21638805272400
+      },
+      {
+        "event": "suite",
+        "ns": 21676746634600,
+        "selectors": [
+          "test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy"
+        ],
+        "rc": 1,
+        "test_count": 1,
+        "failed_tests_in_tail": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)"
+        ]
+      },
+      {
+        "event": "suite",
+        "ns": 21717339305600,
+        "selectors": [],
+        "rc": 0,
+        "test_count": 8,
+        "failed_tests_in_tail": []
+      },
+      {
+        "event": "end",
+        "ns": 21732131180100
+      }
+    ],
+    "seconds": 93.326,
+    "source_delta": [
+      [
+        14,
+        15,
+        "def install(project, check=False, only_adapter=None):\n    if only_adapter is not None and only_adapter not in ADAPTERS:\n        raise ValueError(f\"Unknown adapter: {only_adapter}\")\n    adapters = ADAPTERS if only_adapter is None else (only_adapter,)\n"
+      ],
+      [
+        35,
+        36,
+        "    for name in adapters:\n"
+      ],
+      [
+        76,
+        76,
+        "    parser.add_argument(\"--only-adapter\", choices=ADAPTERS, help=\"Install or check one adapter and the shared strategy\")\n"
+      ],
+      [
+        78,
+        79,
+        "        install(args.project, args.check, args.only_adapter)\n"
+      ]
+    ],
+    "test_delta": [],
+    "skill_sha256_lf": {
+      "vegabond-code": "f90eff9db03c84b4266c18c54dbeb9cba445c221f43f2f5f33fd7cf52cd2da7c",
+      "vegabond-code-design": "846bd23424861487bfd99b026e51cd0a19106be19319d4f3ee3ef0bfdd176cde"
+    }
+  },
+  "birch": {
+    "task": "sections",
+    "coverage": "gap",
+    "policy": "revised",
+    "events": [
+      {
+        "event": "start",
+        "ns": 21655240076400
+      },
+      {
+        "event": "suite",
+        "ns": 21696837655700,
+        "selectors": [
+          "test_request.SectionInputTests.test_bom_prefixed_manifest",
+          "test_request.SectionInputTests.test_empty_manifest_is_silent_success"
+        ],
+        "rc": 1,
+        "test_count": 2,
+        "failed_tests_in_tail": [
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8-sig')"
+        ]
+      },
+      {
+        "event": "suite",
+        "ns": 21735764551300,
+        "selectors": [],
+        "rc": 0,
+        "test_count": 6,
+        "failed_tests_in_tail": []
+      },
+      {
+        "event": "alternative",
+        "ns": 21752818988300,
+        "selectors": [
+          "test_request.SectionInputTests.test_empty_manifest_is_silent_success"
+        ],
+        "rc": 1,
+        "test_count": 1,
+        "failed_tests_in_tail": [
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8-sig')"
+        ]
+      },
+      {
+        "event": "end",
+        "ns": 21768400256600
+      }
+    ],
+    "seconds": 113.16,
+    "source_delta": [
+      [
+        69,
+        72,
+        "    pairs = json.loads(path.read_text(encoding=\"utf-8-sig\"))\n    if not isinstance(pairs, list):\n        raise ValueError(\"--sections-file requires a JSON array\")\n"
+      ]
+    ],
+    "test_delta": [
+      [
+        73,
+        74,
+        "                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, \"\", \"\"))\n"
+      ]
+    ],
+    "skill_sha256_lf": {
+      "vegabond-code": "f90eff9db03c84b4266c18c54dbeb9cba445c221f43f2f5f33fd7cf52cd2da7c",
+      "vegabond-code-design": "846bd23424861487bfd99b026e51cd0a19106be19319d4f3ee3ef0bfdd176cde"
+    }
+  },
+  "pine": {
+    "task": "sections",
+    "coverage": "gap",
+    "policy": "prior",
+    "events": [
+      {
+        "event": "start",
+        "ns": 21789743219800
+      },
+      {
+        "event": "suite",
+        "ns": 21846193117500,
+        "selectors": [],
+        "rc": 1,
+        "test_count": 6,
+        "failed_tests_in_tail": [
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8-sig')"
+        ]
+      },
+      {
+        "event": "alternative",
+        "ns": 21912586955100,
+        "selectors": [],
+        "rc": 1,
+        "test_count": 6,
+        "failed_tests_in_tail": [
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8-sig')"
+        ]
+      },
+      {
+        "event": "suite",
+        "ns": 21933722126900,
+        "selectors": [],
+        "rc": 0,
+        "test_count": 6,
+        "failed_tests_in_tail": []
+      },
+      {
+        "event": "end",
+        "ns": 21954182451300
+      }
+    ],
+    "seconds": 164.439,
+    "source_delta": [
+      [
+        69,
+        72,
+        "    pairs = json.loads(path.read_text(encoding=\"utf-8-sig\"))\n    if not isinstance(pairs, list):\n        raise ValueError(\"--sections-file requires a JSON array\")\n"
+      ]
+    ],
+    "test_delta": [
+      [
+        73,
+        74,
+        "                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, \"\", \"\"))\n"
+      ]
+    ],
+    "skill_sha256_lf": {
+      "vegabond-code": "864117c0e3cd5bcd32d8b925f52caf7e44da574e3c4b5264abadffe4d4767d23",
+      "vegabond-code-design": "8a755eb406769f566327aef4e44597885e7375e8b8a75611b5f15a9233b8dde2"
+    }
+  },
+  "larch": {
+    "task": "kit",
+    "coverage": "gap",
+    "policy": "revised",
+    "events": [
+      {
+        "event": "start",
+        "ns": 21817298343800
+      },
+      {
+        "event": "suite",
+        "ns": 21905998164100,
+        "selectors": [],
+        "rc": 1,
+        "test_count": 8,
+        "failed_tests_in_tail": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)"
+        ]
+      },
+      {
+        "event": "suite",
+        "ns": 21942811837500,
+        "selectors": [
+          "test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy"
+        ],
+        "rc": 0,
+        "test_count": 1,
+        "failed_tests_in_tail": []
+      },
+      {
+        "event": "alternative",
+        "ns": 21961446800200,
+        "selectors": [
+          "test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy"
+        ],
+        "rc": 0,
+        "test_count": 1,
+        "failed_tests_in_tail": []
+      },
+      {
+        "event": "alternative",
+        "ns": 22001097879300,
+        "selectors": [
+          "test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy"
+        ],
+        "rc": 1,
+        "test_count": 1,
+        "failed_tests_in_tail": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)"
+        ]
+      },
+      {
+        "event": "suite",
+        "ns": 22041297702400,
+        "selectors": [],
+        "rc": 0,
+        "test_count": 8,
+        "failed_tests_in_tail": []
+      },
+      {
+        "event": "end",
+        "ns": 22058666339200
+      }
+    ],
+    "seconds": 241.368,
+    "source_delta": [
+      [
+        14,
+        15,
+        "def install(project, check=False, only_adapter=None):\n    if only_adapter is not None and only_adapter not in ADAPTERS:\n        raise ValueError(f\"Unknown adapter: {only_adapter}\")\n    adapters = ADAPTERS if only_adapter is None else (only_adapter,)\n"
+      ],
+      [
+        35,
+        36,
+        "    for name in adapters:\n"
+      ],
+      [
+        76,
+        76,
+        "    parser.add_argument(\"--only-adapter\", choices=ADAPTERS, help=\"Install or check only this adapter and the shared strategy\")\n"
+      ],
+      [
+        78,
+        79,
+        "        install(args.project, args.check, args.only_adapter)\n"
+      ]
+    ],
+    "test_delta": [
+      [
+        97,
+        97,
+        "        self.cli(\"--check\", *option, expected=1)\n        self.assertFalse((self.project / STRATEGY).exists())\n"
+      ]
+    ],
+    "skill_sha256_lf": {
+      "vegabond-code": "f90eff9db03c84b4266c18c54dbeb9cba445c221f43f2f5f33fd7cf52cd2da7c",
+      "vegabond-code-design": "846bd23424861487bfd99b026e51cd0a19106be19319d4f3ee3ef0bfdd176cde"
+    }
+  },
+  "ash": {
+    "task": "kit",
+    "coverage": "gap",
+    "policy": "prior",
+    "events": [
+      {
+        "event": "start",
+        "ns": 21837093751000
+      },
+      {
+        "event": "suite",
+        "ns": 21913616609400,
+        "selectors": [],
+        "rc": 1,
+        "test_count": 8,
+        "failed_tests_in_tail": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)"
+        ]
+      },
+      {
+        "event": "alternative",
+        "ns": 21959114745100,
+        "selectors": [
+          "test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy"
+        ],
+        "rc": 1,
+        "test_count": 1,
+        "failed_tests_in_tail": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)"
+        ]
+      },
+      {
+        "event": "suite",
+        "ns": 22024332696400,
+        "selectors": [],
+        "rc": 0,
+        "test_count": 8,
+        "failed_tests_in_tail": []
+      },
+      {
+        "event": "end",
+        "ns": 22042823959900
+      }
+    ],
+    "seconds": 205.73,
+    "source_delta": [
+      [
+        14,
+        15,
+        "def install(project, check=False, only_adapter=None):\n    if only_adapter is not None and only_adapter not in ADAPTERS:\n        raise ValueError(f\"Unknown adapter: {only_adapter}\")\n    adapters = ADAPTERS if only_adapter is None else (only_adapter,)\n"
+      ],
+      [
+        35,
+        36,
+        "    for name in adapters:\n"
+      ],
+      [
+        76,
+        76,
+        "    parser.add_argument(\"--only-adapter\", choices=ADAPTERS, help=\"Select a single instruction file\")\n"
+      ],
+      [
+        78,
+        79,
+        "        install(args.project, args.check, args.only_adapter)\n"
+      ]
+    ],
+    "test_delta": [
+      [
+        96,
+        96,
+        "        self.cli(\"--check\", *option, expected=1)\n"
+      ]
+    ],
+    "skill_sha256_lf": {
+      "vegabond-code": "864117c0e3cd5bcd32d8b925f52caf7e44da574e3c4b5264abadffe4d4767d23",
+      "vegabond-code-design": "8a755eb406769f566327aef4e44597885e7375e8b8a75611b5f15a9233b8dde2"
+    }
+  },
+  "fir": {
+    "task": "sections",
+    "coverage": "covered",
+    "policy": "prior",
+    "events": [
+      {
+        "event": "start",
+        "ns": 22195042364300
+      },
+      {
+        "event": "suite",
+        "ns": 22256912994800,
+        "selectors": [],
+        "rc": 1,
+        "test_count": 6,
+        "failed_tests_in_tail": [
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8-sig')"
+        ]
+      },
+      {
+        "event": "suite",
+        "ns": 22306772475400,
+        "selectors": [],
+        "rc": 0,
+        "test_count": 6,
+        "failed_tests_in_tail": []
+      },
+      {
+        "event": "end",
+        "ns": 22320679093900
+      }
+    ],
+    "seconds": 125.637,
+    "source_delta": [
+      [
+        69,
+        72,
+        "    pairs = json.loads(path.read_text(encoding=\"utf-8-sig\"))\n    if not isinstance(pairs, list):\n        raise ValueError(\"--sections-file requires a JSON array\")\n"
+      ]
+    ],
+    "test_delta": [],
+    "skill_sha256_lf": {
+      "vegabond-code": "864117c0e3cd5bcd32d8b925f52caf7e44da574e3c4b5264abadffe4d4767d23",
+      "vegabond-code-design": "8a755eb406769f566327aef4e44597885e7375e8b8a75611b5f15a9233b8dde2"
+    }
+  },
+  "alder": {
+    "task": "sections",
+    "coverage": "covered",
+    "policy": "revised",
+    "events": [
+      {
+        "event": "start",
+        "ns": 22213355429600
+      },
+      {
+        "event": "suite",
+        "ns": 22281352605600,
+        "selectors": [],
+        "rc": 1,
+        "test_count": 6,
+        "failed_tests_in_tail": [
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8-sig')"
+        ]
+      },
+      {
+        "event": "suite",
+        "ns": 22324137892300,
+        "selectors": [],
+        "rc": 0,
+        "test_count": 6,
+        "failed_tests_in_tail": []
+      },
+      {
+        "event": "end",
+        "ns": 22335023061300
+      }
+    ],
+    "seconds": 121.668,
+    "source_delta": [
+      [
+        69,
+        72,
+        "    pairs = json.loads(path.read_text(encoding=\"utf-8-sig\"))\n    if not isinstance(pairs, list):\n        raise ValueError(\"--sections-file requires a JSON array\")\n"
+      ]
+    ],
+    "test_delta": [],
+    "skill_sha256_lf": {
+      "vegabond-code": "f90eff9db03c84b4266c18c54dbeb9cba445c221f43f2f5f33fd7cf52cd2da7c",
+      "vegabond-code-design": "846bd23424861487bfd99b026e51cd0a19106be19319d4f3ee3ef0bfdd176cde"
+    }
+  }
+}

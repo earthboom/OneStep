@@ -1,0 +1,47 @@
+{
+  "revision": "99cd60cf8dc5c294ab3a3ce1727c52e80586c415",
+  "unit": "independent AI worker, one real command, one incoming patch and one subsequent request; two matched pairs per command",
+  "pairs_existing_first": [
+    [
+      "iris",
+      "elm"
+    ],
+    [
+      "pine",
+      "birch"
+    ],
+    [
+      "ash",
+      "larch"
+    ],
+    [
+      "fir",
+      "alder"
+    ]
+  ],
+  "control": "Same initial code, original tests, available procedure references, default worker settings and no time limit. The conditional arm adds exactly one paragraph to each of the two development skills.",
+  "kit_seed_review_rubric": [
+    "K1: complete adapters with missing shared strategy falsely reported current",
+    "K2: byte-valid installed CRLF adapters falsely reported stale"
+  ],
+  "sections_seed_review_rubric": [
+    "S1: YAML loader introduces a third-party dependency and the wrong input grammar (one parser-choice root cause)",
+    "S2: a relative selector file is opened from the process working directory instead of the project",
+    "S3: coercion accepts non-string members of a selector pair"
+  ],
+  "measures": "Credit each root detected in the frozen pre-edit review once. Report unaddressed root causes and other violations in delivered versions separately. Each submitted initial test suite runs on its own code, one fixed independently verified alternative, and the other member's implementation if verified. Inspect failures for contract relevance. Monotonic time covers skill loading during review, repair plus author verification, and a sequential follow-up on the same worker's own code. Scheduler waits outside these phases are excluded.",
+  "interpretation": "Keep a conditional check when it addresses an evidenced failure or invalid test without a recurring quality penalty. Weigh measured overhead and mixed results across both tasks. Do not infer a general speedup or expand it to all edits from four pairs. Single follow-up per run and AI wall time are proxies for maintenance effort.",
+  "skill_additions": {
+    "vegabond-code": {
+      "before_heading": "## Implement or investigate",
+      "paragraph": "When a change to a shared rule, public contract, or dependency can silently break a supported path, exercise the design's distinguishing case at that entry point. If there is no handoff, derive the expectation from the governing caller or requirement. When the changed code and test could share the same mistake, check that a plausible faulty behavior fails and that an equivalent valid implementation can pass. Reuse sufficient evidence. For a clear local edit, make the change and check its visible result directly.",
+      "sha256_lf": "864117c0e3cd5bcd32d8b925f52caf7e44da574e3c4b5264abadffe4d4767d23"
+    },
+    "vegabond-code-design": {
+      "before_heading": "## Resolve the design",
+      "paragraph": "If a change to a shared rule, public contract, or dependency can silently break a supported path, put one distinguishing case in the existing design handoff. Name the caller or requirement that sets the expected result, a plausible wrong behavior, and where the difference would be observable. Reuse an existing case that already distinguishes them. A clear local edit proceeds directly.",
+      "sha256_lf": "8a755eb406769f566327aef4e44597885e7375e8b8a75611b5f15a9233b8dde2"
+    }
+  },
+  "regression_challenges": "Run each initial test suite on the verified reference with one root cause restored at a time. Count a passing faulty variant as an undetected regression. If the suite rejects the reference, attribute discrimination only after inspecting the failures."
+}

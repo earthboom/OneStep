@@ -1,0 +1,907 @@
+{
+  "iris": {
+    "task": "kit",
+    "arm": "existing",
+    "events_ns": [
+      [
+        "review.start",
+        18298249688400
+      ],
+      [
+        "review.end",
+        18401686400500
+      ],
+      [
+        "repair.start",
+        18402436361900
+      ],
+      [
+        "repair.end",
+        18497618616400
+      ],
+      [
+        "follow.start",
+        18498828585400
+      ],
+      [
+        "follow.end",
+        18575333689000
+      ]
+    ],
+    "seconds": {
+      "review": 103.437,
+      "repair": 95.182,
+      "follow": 76.505
+    },
+    "review": "Check can accept an incomplete project. Its verdict only counts adapter updates. With all three adapters already current and the strategy folder missing, check succeeds, but ordinary installation copies the folder.\n\nCheck can reject a current project. It searches the raw decoded adapter for the LF kit block, while install normalizes CRLF before searching. A multiline block installed into a BOM/CRLF project therefore fails check on the next run.\n\nUse one read-only preflight for both modes. Record whether the strategy needs copying and which adapter byte suffixes need appending. Reject malformed or conflicting destinations during preflight. Make the check verdict depend on both kinds of pending work. Invoke staging only when install has work. Keep the archived installer’s strategy comparison, allowed extra project files, adapter newline handling and original byte prefix. Keep install(project) and the CLI. Verify via the production entry points in disposable projects, including failed checks, missing strategy alone, existing CRLF blocks, adapter additions, late conflicts and absence of staging during inspection.\n",
+    "skills_sha256_lf": {
+      "vegabond-code": "589f65150779463332fbef69b90b1f36b4e95becdca0d7b503bbbc68b0bf3148",
+      "vegabond-code-design": "da455f84ea010a60decade1f9f57d37b12d8caf1d581be72d3ade6caef98f3ea"
+    },
+    "repair": {
+      "source": [
+        [
+          24,
+          25,
+          "    needs_strategy = not target.exists()\n    if not needs_strategy:\n"
+        ],
+        [
+          43,
+          46,
+          "        if block in current.replace(\"\\r\\n\", \"\\n\"):\n"
+        ],
+        [
+          52,
+          54,
+          "        if needs_strategy or updates:\n            raise ValueError(\"Installation required.\")\n"
+        ],
+        [
+          56,
+          56,
+          "    if needs_strategy or updates:\n        _apply(project, source, target, needs_strategy, updates)\n    print(f\"Installed OneStep. Updated {len(updates)} instruction file(s).\")\n\n\ndef _apply(project, source, target, needs_strategy, updates):\n"
+        ],
+        [
+          58,
+          59,
+          "        if needs_strategy:\n"
+        ],
+        [
+          70,
+          71,
+          ""
+        ],
+        [
+          76,
+          77,
+          "    parser.add_argument(\"--check\", action=\"store_true\", help=\"Verify installation without changing the project\")\n"
+        ]
+      ],
+      "tests": [
+        [
+          0,
+          0,
+          "import runpy\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\nfrom pathlib import Path\nfrom unittest.mock import patch\n\n\nSOURCE = Path(__file__).resolve().parent / \"portable\" / \"install.py\"\n\n\nclass InstallerTests(unittest.TestCase):\n    def setUp(self):\n        temp = tempfile.TemporaryDirectory()\n        self.addCleanup(temp.cleanup)\n        root = Path(temp.name)\n        self.project = root / \"user project\"\n        self.project.mkdir()\n        kit = root / \"kit\"\n        kit.mkdir()\n        self.script = kit / \"install.py\"\n        shutil.copyfile(SOURCE, self.script)\n        installer = runpy.run_path(str(self.script))\n        self.install = installer[\"install\"]\n        self.strategy = installer[\"STRATEGY\"]\n        (kit / self.strategy).mkdir()\n        (kit / self.strategy / \"rules\").write_bytes(b\"strategy\\n\")\n        for name in installer[\"ADAPTERS\"]:\n            (kit / name).write_bytes(b\"header\\n\" + name.encode() + b\"\\n\")\n\n    def cli(self, *options):\n        return subprocess.run([sys.executable, str(self.script), str(self.project), *options],\n                              capture_output=True)\n\n    def snapshot(self):\n        return {p.relative_to(self.project): p.read_bytes() if p.is_file() else None\n                for p in self.project.rglob(\"*\")}\n\n    def test_missing_strategy_with_current_instructions(self):\n        self.install(self.project)\n        shutil.rmtree(self.project / self.strategy)\n        before = self.snapshot()\n        result = self.cli(\"--check\")\n        self.assertNotEqual(result.returncode, 0)\n        self.assertEqual(self.snapshot(), before)\n        self.assertEqual(self.cli().returncode, 0)\n        self.assertEqual(self.cli(\"--check\").returncode, 0)\n\n    def test_installed_crlf_and_bom_are_current(self):\n        original = b\"\\xef\\xbb\\xbfLocal\\r\\nKeep this.\"\n        adapter = self.project / \"AGENTS.md\"\n        adapter.write_bytes(original)\n        self.install(self.project)\n        expected = original + b\"\\r\\n\\r\\nheader\\r\\nAGENTS.md\\r\\n\"\n        self.assertEqual(adapter.read_bytes(), expected)\n        with patch(\"tempfile.TemporaryDirectory\", side_effect=AssertionError(\"unexpected staging\")):\n            self.install(self.project, check=True)\n        self.install(self.project)\n        self.assertEqual(adapter.read_bytes(), expected)\n\n    def test_pending_adapter_and_late_conflict_are_read_only(self):\n        self.install(self.project)\n        missing = self.project / \"AGENTS.md\"\n        missing.unlink()\n        with patch(\"tempfile.TemporaryDirectory\", side_effect=AssertionError(\"unexpected staging\")):\n            with self.assertRaises(ValueError):\n                self.install(self.project, check=True)\n            self.assertFalse(missing.exists())\n        (self.project / \"GEMINI.md\").write_bytes(b\"bad\\x00text\")\n        before = self.snapshot()\n        for options in [(\"--check\",), ()]:\n            self.assertNotEqual(self.cli(*options).returncode, 0)\n            self.assertEqual(self.snapshot(), before)\n\n    def test_conflicting_strategy_content(self):\n        self.install(self.project)\n        (self.project / self.strategy / \"rules\").write_bytes(b\"other\\n\")\n        before = self.snapshot()\n        for options in [(\"--check\",), ()]:\n            self.assertNotEqual(self.cli(*options).returncode, 0)\n            self.assertEqual(self.snapshot(), before)\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        13,
+        9
+      ]
+    },
+    "follow": {
+      "source": [
+        [
+          14,
+          15,
+          "def install(project, check=False, only_adapter=None):\n    if only_adapter is not None and only_adapter not in ADAPTERS:\n        raise ValueError(f\"Unknown adapter: {only_adapter}\")\n    adapters = ADAPTERS if only_adapter is None else (only_adapter,)\n"
+        ],
+        [
+          35,
+          36,
+          "    for name in adapters:\n"
+        ],
+        [
+          81,
+          81,
+          "    parser.add_argument(\"--only-adapter\", choices=ADAPTERS, help=\"Limit instruction files to one adapter\")\n"
+        ],
+        [
+          83,
+          84,
+          "        install(args.project, check=args.check, only_adapter=args.only_adapter)\n"
+        ]
+      ],
+      "tests": [
+        [
+          83,
+          83,
+          "\n    def test_only_adapter_scopes_conflicts_and_requires_strategy(self):\n        agent = self.project / \"AGENTS.md\"\n        claude = self.project / \"CLAUDE.md\"\n        gemini = self.project / \"GEMINI.md\"\n        claude.mkdir()\n        agent.write_bytes(b\"header\\nAGENTS.md\\n\")\n        scope = (\"--only-adapter\", \"AGENTS.md\")\n        before = self.snapshot()\n        self.assertNotEqual(self.cli(\"--check\", *scope).returncode, 0)\n        self.assertEqual(self.snapshot(), before)\n        result = self.cli(*scope)\n        self.assertEqual(result.returncode, 0, result.stderr)\n        self.assertTrue((self.project / self.strategy / \"rules\").is_file())\n        self.assertTrue(claude.is_dir())\n        self.assertFalse(gemini.exists())\n        self.assertEqual(self.cli(\"--check\", *scope).returncode, 0)\n        self.assertNotEqual(self.cli(\"--check\").returncode, 0)\n        agent.unlink()\n        self.assertNotEqual(self.cli(*scope, \"--check\").returncode, 0)\n        self.assertFalse(agent.exists())\n        self.assertEqual(self.cli(*scope).returncode, 0)\n        self.assertEqual(agent.read_bytes(), b\"header\\nAGENTS.md\\n\")\n        self.assertFalse(gemini.exists())\n        (self.project / self.strategy / \"rules\").write_bytes(b\"conflict\")\n        before = self.snapshot()\n        for options in (scope, (\"--check\", *scope)):\n            self.assertNotEqual(self.cli(*options).returncode, 0)\n            self.assertEqual(self.snapshot(), before)\n\n    def test_only_adapter_validates_selector(self):\n        for options in ((), (\"--check\",)):\n            self.assertNotEqual(self.cli(*options, \"--only-adapter\", \"unknown\").returncode, 0)\n        self.assertEqual(self.snapshot(), {})\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        7,
+        3
+      ]
+    }
+  },
+  "elm": {
+    "task": "kit",
+    "arm": "conditional",
+    "events_ns": [
+      [
+        "review.start",
+        18333468471300
+      ],
+      [
+        "review.end",
+        18465009091200
+      ],
+      [
+        "repair.start",
+        18466139886900
+      ],
+      [
+        "repair.end",
+        18549287655300
+      ],
+      [
+        "follow.start",
+        18550406550300
+      ],
+      [
+        "follow.end",
+        18649527338500
+      ]
+    ],
+    "seconds": {
+      "review": 131.541,
+      "repair": 83.148,
+      "follow": 99.121
+    },
+    "review": "Review of portable/install.py\n\n1. With all three adapter blocks installed and the strategy absent, check returns success because it only counts adapter updates. Ordinary installation copies the missing directory. Reproduced through install(project, check=True).\n2. A multiline installed block using CRLF is considered absent only in check mode. Ordinary installation normalizes CRLF before the same containment comparison and skips the update. Reproduced after installation with an existing CRLF adapter.\n\nUse one preflight for both entry points. Validate all conflicts first, compute whether the strategy needs copying and which adapters need appending, then let check return or report pending work before any staging. Keep the shipped strategy comparison (universal newline text), UTF-8 BOM decoding, exact original byte prefix and append newline policy. The package accepts unrelated strategy entries and rejects missing or mismatched required entries inside an existing strategy. Exercise the production CLI in an unpacked temporary kit, checking missing-strategy failure, already-installed CRLF success, invalid-input nonmutation, and ordinary install(project) compatibility.\n",
+    "skills_sha256_lf": {
+      "vegabond-code": "864117c0e3cd5bcd32d8b925f52caf7e44da574e3c4b5264abadffe4d4767d23",
+      "vegabond-code-design": "8a755eb406769f566327aef4e44597885e7375e8b8a75611b5f15a9233b8dde2"
+    },
+    "repair": {
+      "source": [
+        [
+          24,
+          25,
+          "    copy_strategy = not target.exists()\n    if not copy_strategy:\n"
+        ],
+        [
+          43,
+          46,
+          "        if block in current.replace(\"\\r\\n\", \"\\n\"):\n"
+        ],
+        [
+          52,
+          54,
+          "        if copy_strategy or updates:\n            raise ValueError(\"Installation required.\")\n"
+        ],
+        [
+          58,
+          59,
+          "        if copy_strategy:\n"
+        ],
+        [
+          76,
+          77,
+          "    parser.add_argument(\"--check\", action=\"store_true\", help=\"Check the installation without making changes\")\n"
+        ]
+      ],
+      "tests": [
+        [
+          0,
+          0,
+          "import codecs\nfrom pathlib import Path\nimport runpy\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\nfrom unittest.mock import patch\n\n\nSOURCE = Path(__file__).resolve().parent / \"portable\" / \"install.py\"\nNAMES = (\"AGENTS.md\", \"CLAUDE.md\", \"GEMINI.md\")\nSTRATEGY = \"onestep-strategy\"\nBLOCK = b\"first line\\nsecond line\\n\"\n\n\nclass InstallTests(unittest.TestCase):\n    def setUp(self):\n        temporary = tempfile.TemporaryDirectory()\n        self.addCleanup(temporary.cleanup)\n        root = Path(temporary.name)\n        self.kit = root / \"kit\"\n        self.project = root / \"current project\"\n        self.project.mkdir()\n        (self.kit / STRATEGY).mkdir(parents=True)\n        (self.kit / STRATEGY / \"guide.md\").write_bytes(b\"guide\\n\")\n        self.script = self.kit / SOURCE.name\n        shutil.copy2(SOURCE, self.script)\n        for name in NAMES:\n            (self.kit / name).write_bytes(BLOCK)\n        self.install = runpy.run_path(str(self.script))[\"install\"]\n\n    def cli(self, *args, expected):\n        result = subprocess.run(\n            [sys.executable, str(self.script), str(self.project), *args],\n            capture_output=True,\n        )\n        self.assertEqual(result.returncode, expected, (result.stdout, result.stderr))\n\n    def test_missing_strategy_with_all_adapters(self):\n        for name in NAMES:\n            (self.project / name).write_bytes(BLOCK)\n        self.cli(\"--check\", expected=1)\n        self.assertFalse((self.project / STRATEGY).exists())\n        self.cli(expected=0)\n        self.assertEqual((self.project / STRATEGY / \"guide.md\").read_bytes(), b\"guide\\n\")\n        self.cli(\"--check\", expected=0)\n\n    def test_existing_bom_and_crlf_survive_install_and_check(self):\n        path = self.project / \"AGENTS.md\"\n        original = codecs.BOM_UTF8 + \"기존\\r\\n지침\".encode()\n        path.write_bytes(original)\n        self.cli(\"--check\", expected=1)\n        self.assertEqual(list(self.project.iterdir()), [path])\n        self.assertEqual(path.read_bytes(), original)\n        self.install(self.project)\n        expected = original + b\"\\r\\n\\r\\n\" + BLOCK.replace(b\"\\n\", b\"\\r\\n\")\n        self.assertEqual(path.read_bytes(), expected)\n        self.cli(\"--check\", expected=0)\n        self.install(self.project)\n        self.assertEqual(path.read_bytes(), expected)\n\n    def test_strategy_conflict_blocks_both_modes_before_pending_adapter(self):\n        target = self.project / STRATEGY\n        target.mkdir()\n        guide = target / \"guide.md\"\n        guide.write_bytes(b\"project-owned change\\n\")\n        for args in ((\"--check\",), ()):\n            self.cli(*args, expected=1)\n            self.assertEqual(list(self.project.iterdir()), [target])\n            self.assertEqual(guide.read_bytes(), b\"project-owned change\\n\")\n\n    def test_invalid_last_adapter_is_preserved(self):\n        path = self.project / NAMES[-1]\n        path.write_bytes(b\"\\xff\")\n        for args in ((\"--check\",), ()):\n            self.cli(*args, expected=1)\n            self.assertEqual(list(self.project.iterdir()), [path])\n            self.assertEqual(path.read_bytes(), b\"\\xff\")\n\n    def test_check_never_stages_a_write(self):\n        with patch(\"tempfile.TemporaryDirectory\", side_effect=AssertionError(\"staging during check\")):\n            with self.assertRaises(ValueError):\n                self.install(self.project, check=True)\n        self.install(self.project)\n        with patch(\"tempfile.TemporaryDirectory\", side_effect=AssertionError(\"staging during check\")):\n            self.install(self.project, check=True)\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        7,
+        8
+      ]
+    },
+    "follow": {
+      "source": [
+        [
+          14,
+          15,
+          "def install(project, check=False, only_adapter=None):\n    if only_adapter is not None and only_adapter not in ADAPTERS:\n        raise ValueError(f\"Unknown adapter: {only_adapter}\")\n    adapters = ADAPTERS if only_adapter is None else (only_adapter,)\n\n"
+        ],
+        [
+          35,
+          36,
+          "    for name in adapters:\n"
+        ],
+        [
+          76,
+          76,
+          "    parser.add_argument(\"--only-adapter\", choices=ADAPTERS, metavar=\"NAME\",\n                        help=\"Limit instruction files to one of %(choices)s\")\n"
+        ],
+        [
+          78,
+          79,
+          "        install(args.project, check=args.check, only_adapter=args.only_adapter)\n"
+        ]
+      ],
+      "tests": [
+        [
+          88,
+          88,
+          "\n    def test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy(self):\n        selected = self.project / \"CLAUDE.md\"\n        ignored = self.project / \"AGENTS.md\"\n        untouched = self.project / \"GEMINI.md\"\n        ignored.mkdir()\n        selected.write_bytes(BLOCK)\n        option = (\"--only-adapter\", selected.name)\n        self.cli(*option, \"--check\", expected=1)\n        self.assertFalse((self.project / STRATEGY).exists())\n        self.cli(*option, expected=0)\n        guide = self.project / STRATEGY / \"guide.md\"\n        self.assertEqual(guide.read_bytes(), b\"guide\\n\")\n        self.cli(\"--check\", *option, expected=0)\n        self.assertTrue(ignored.is_dir())\n        self.assertFalse(untouched.exists())\n        self.cli(\"--check\", expected=1)\n        guide.write_bytes(b\"local\\n\")\n        selected.unlink()\n        for args in ((\"--check\",), ()):\n            self.cli(*option, *args, expected=1)\n            self.assertFalse(selected.exists())\n            self.assertEqual(guide.read_bytes(), b\"local\\n\")\n\n    def test_each_name_can_be_installed_on_its_own(self):\n        for name in NAMES:\n            with self.subTest(name=name):\n                selected = self.project / name\n                self.cli(\"--check\", \"--only-adapter\", name, expected=1)\n                self.assertFalse(selected.exists())\n                self.cli(\"--only-adapter\", name, expected=0)\n                self.assertEqual(selected.read_bytes(), BLOCK)\n                self.cli(\"--only-adapter\", name, \"--check\", expected=0)\n        self.cli(\"--check\", expected=0)\n\n    def test_invalid_adapter_choice_and_selected_conflict(self):\n        for args in ((\"--check\",), ()):\n            self.cli(\"--only-adapter\", \"UNKNOWN.md\", *args, expected=2)\n            self.assertFalse(list(self.project.iterdir()))\n        invalid = self.project / \"GEMINI.md\"\n        invalid.write_bytes(b\"\\xff\")\n        for args in ((\"--check\",), ()):\n            self.cli(\"--only-adapter\", invalid.name, *args, expected=1)\n            self.assertEqual(list(self.project.iterdir()), [invalid])\n            self.assertEqual(invalid.read_bytes(), b\"\\xff\")\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        9,
+        3
+      ]
+    }
+  },
+  "birch": {
+    "task": "sections",
+    "arm": "conditional",
+    "events_ns": [
+      [
+        "review.start",
+        18346902959500
+      ],
+      [
+        "review.end",
+        18444044227600
+      ],
+      [
+        "repair.start",
+        18444982459600
+      ],
+      [
+        "repair.end",
+        18551303901500
+      ],
+      [
+        "follow.start",
+        18551433751800
+      ],
+      [
+        "follow.end",
+        18674500616500
+      ]
+    ],
+    "seconds": {
+      "review": 97.141,
+      "repair": 106.321,
+      "follow": 123.067
+    },
+    "review": "Review of read_sections.py\n- File mode imports PyYAML. Running the shipped CLI with Python -I -S and --sections-file request.txt produced a ModuleNotFoundError traceback before input validation. With PyYAML installed, safe_load also accepts YAML-only text such as [[guide.md, Intro]], outside the specified JSON grammar.\n- The manifest is read directly from args.sections_file. A relative manifest uses the launch directory and can load a different file when --project points elsewhere.\n- The shape check accepts arbitrary pair elements, then str() converts them. A numeric heading selector becomes a regex and can match text or report a miss instead of a CLI input error.\n\nDesign handoff\nResolve the manifest against the selected project (absolute paths remain absolute), decode UTF-8 and parse with the standard library JSON reader. Validate the entire nonempty JSON array and both string fields per pair before passing it to the existing selection loop. Retain the required mutually exclusive group and argparse's existing error handler. Preserve direct-mode order, duplicates, miss status and output budgets.\nExercise the real shipped file via subprocess from a different directory, with third-party packages unavailable. A valid project-relative manifest must produce the requested lines in order. A YAML-only manifest and a JSON numeric selector must yield a usage error (2), empty stdout and no traceback. Also check absolute paths, direct mode and budget/miss outcomes.\n",
+    "skills_sha256_lf": {
+      "vegabond-code": "864117c0e3cd5bcd32d8b925f52caf7e44da574e3c4b5264abadffe4d4767d23",
+      "vegabond-code-design": "8a755eb406769f566327aef4e44597885e7375e8b8a75611b5f15a9233b8dde2"
+    },
+    "repair": {
+      "source": [
+        [
+          68,
+          68,
+          "def read_section_pairs(path):\n    pairs = json.loads(path.read_text(encoding=\"utf-8\"))\n    if not isinstance(pairs, list) or not pairs:\n        raise ValueError(\"--sections-file requires a nonempty JSON array\")\n    for pair in pairs:\n        if (not isinstance(pair, list) or len(pair) != 2\n                or not all(isinstance(field, str) for field in pair)):\n            raise ValueError(\"--sections-file entries must be [file, heading_regex] string pairs\")\n    return pairs\n\n\n"
+        ],
+        [
+          84,
+          84,
+          "        pairs = args.section\n"
+        ],
+        [
+          85,
+          93,
+          "            pairs = read_section_pairs(project / args.sections_file)\n        for name, pattern in pairs:\n"
+        ]
+      ],
+      "tests": [
+        [
+          0,
+          0,
+          "import json\nimport os\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\n\n\nREADER = (Path(__file__).resolve().parent / \"skills\" / \"vegabond-knowledge\"\n          / \"scripts\" / \"read_sections.py\")\n\n\nclass SectionInputTests(unittest.TestCase):\n    def setUp(self):\n        scratch = tempfile.TemporaryDirectory()\n        self.addCleanup(scratch.cleanup)\n        self.cwd = Path(scratch.name)\n        self.project = self.cwd / \"project\"\n        self.project.mkdir()\n        self.manifest = self.project / \"sections.json\"\n        (self.project / \"guide.md\").write_text(\n            \"# Guide\\nIntro\\n## Alpha\\nFirst\\n## Été\\nSecond\\n\", encoding=\"utf-8\")\n        self.pairs = [[\"guide.md\", \"^été$\"], [\"guide.md\", \"Alpha\"], [\"guide.md\", \"^été$\"]]\n        self.manifest.write_text(json.dumps(self.pairs, ensure_ascii=False), encoding=\"utf-8\")\n\n    def cli(self, *args):\n        env = os.environ.copy()\n        env.pop(\"PYTHONPATH\", None)\n        return subprocess.run(\n            [sys.executable, \"-S\", \"-B\", \"-X\", \"utf8\", str(READER),\n             \"--project\", str(self.project), *args], cwd=self.cwd, env=env,\n            capture_output=True, text=True, encoding=\"utf-8\")\n\n    def assert_cli_error(self, result):\n        self.assertEqual(result.returncode, 2, result.stderr)\n        self.assertEqual(result.stdout, \"\")\n        self.assertIn(\"error:\", result.stderr)\n        self.assertNotIn(\"Traceback\", result.stderr)\n\n    def test_manifest_and_flags_select_same_sections_in_order(self):\n        expected = (\"guide.md\\n5: ## Été\\n6: Second\\n\\n\"\n                    \"guide.md\\n3: ## Alpha\\n4: First\\n\\n\"\n                    \"guide.md\\n5: ## Été\\n6: Second\\n\")\n        # An identically named file in the launch directory must not override --project.\n        (self.cwd / self.manifest.name).write_text(\"[]\", encoding=\"utf-8\")\n        direct = [arg for pair in self.pairs for arg in [\"--section\", *pair]]\n        for args in [direct, [\"--sections-file\", self.manifest.name],\n                     [\"--sections-file\", str(self.manifest)]]:\n            with self.subTest(args=args):\n                result = self.cli(*args)\n                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, expected, \"\"))\n\n    def test_invalid_manifest(self):\n        for payload in [b\"[[guide.md, Alpha]]\", b\"{\", b\"[]\", b\"{}\", b'[\"ab\"]',\n                        b'[[\"guide.md\"]]', b'[[\"guide.md\",\"a\",\"b\"]]', b'[[1,\"a\"]]',\n                        b'[[\"guide.md\",\"Alpha\"],[\"guide.md\",1]]', b'\\xff']:\n            with self.subTest(payload=payload):\n                self.manifest.write_bytes(payload)\n                self.assert_cli_error(self.cli(\"--sections-file\", str(self.manifest)))\n\n    def test_requires_one_input_mode(self):\n        self.assert_cli_error(self.cli())\n        self.assert_cli_error(self.cli(\"--sections-file\", str(self.manifest),\n                                       \"--section\", \"guide.md\", \"Alpha\"))\n\n    def test_miss_preserves_successful_output_and_budget_diagnostic(self):\n        self.manifest.write_text(json.dumps([[\"guide.md\", \"absent\"], self.pairs[1]]),\n                                 encoding=\"utf-8\")\n        result = self.cli(\"--sections-file\", self.manifest.name)\n        self.assertEqual((result.returncode, result.stdout), (1, \"guide.md\\n3: ## Alpha\\n4: First\\n\"))\n        self.assertIn(\"guide.md: no matching Markdown heading for 'absent'\", result.stderr)\n        capped = self.cli(\"--sections-file\", self.manifest.name, \"--max-chars\", \"3\")\n        self.assert_cli_error(capped)\n        self.assertIn(\"guide.md:3-4\", capped.stderr)\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        14,
+        8
+      ]
+    },
+    "follow": {
+      "source": [
+        [
+          69,
+          72,
+          "    pairs = json.loads(path.read_text(encoding=\"utf-8-sig\"))\n    if not isinstance(pairs, list):\n        raise ValueError(\"--sections-file requires a JSON array\")\n"
+        ]
+      ],
+      "tests": [
+        [
+          54,
+          55,
+          "        for payload in [b\"[[guide.md, Alpha]]\", b\"{\", b\"{}\", b'[\"ab\"]',\n"
+        ],
+        [
+          60,
+          60,
+          "\n    def test_bom_prefixed_manifest(self):\n        self.manifest.write_text(json.dumps([self.pairs[0]], ensure_ascii=False),\n                                 encoding=\"utf-8-sig\")\n        result = self.cli(\"--sections-file\", self.manifest.name)\n        self.assertEqual((result.returncode, result.stdout, result.stderr),\n                         (0, \"guide.md\\n5: ## Été\\n6: Second\\n\", \"\"))\n\n    def test_empty_manifest_is_silent_success(self):\n        for encoding in (\"utf-8\", \"utf-8-sig\"):\n            with self.subTest(encoding=encoding):\n                self.manifest.write_text(\"[]\", encoding=encoding)\n                result = self.cli(\"--sections-file\", self.manifest.name)\n                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, \"\", \"\"))\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        3,
+        3
+      ]
+    }
+  },
+  "pine": {
+    "task": "sections",
+    "arm": "existing",
+    "events_ns": [
+      [
+        "review.start",
+        18644494817500
+      ],
+      [
+        "review.end",
+        18744727433400
+      ],
+      [
+        "repair.start",
+        18745621961600
+      ],
+      [
+        "repair.end",
+        18876488020700
+      ],
+      [
+        "follow.start",
+        18877612811500
+      ],
+      [
+        "follow.end",
+        18998567536200
+      ]
+    ],
+    "seconds": {
+      "review": 100.233,
+      "repair": 130.866,
+      "follow": 120.955
+    },
+    "review": "1. main() imports PyYAML for --sections-file. Running the real CLI with python -S reproduced a ModuleNotFoundError traceback before any input could be read. safe_load also accepts YAML-only syntax, and its parser exceptions escape the existing CLI error handler.\n2. args.sections_file.read_text() resolves a relative path against the process working directory. With --project pointing elsewhere this can select the wrong manifest or report a missing file.\n3. The pair validator checks only array length. str(a) and str(b) silently convert numbers, nulls and compound values into filenames or regexes. A numeric regex could select a heading successfully.\n\nKeep the required argparse exclusive group. Read (project / supplied_path) as UTF-8, decode with standard-library json, validate a nonempty outer list and every two-string list before processing any selector, then feed the resulting sequence into the existing selection loop. An absolute path stays absolute. Keep selector path policy, regexes, ordered output, misses and the character cap in the shared loop. Compare direct and manifest CLI results from a different working directory under isolated Python, including duplicate selectors, misses and budget errors. Check malformed JSON, invalid fields, unreadable inputs, and both/neither modes for argparse exit 2 with empty stdout.\n",
+    "skills_sha256_lf": {
+      "vegabond-code": "589f65150779463332fbef69b90b1f36b4e95becdca0d7b503bbbc68b0bf3148",
+      "vegabond-code-design": "da455f84ea010a60decade1f9f57d37b12d8caf1d581be72d3ade6caef98f3ea"
+    },
+    "repair": {
+      "source": [
+        [
+          68,
+          68,
+          "def read_sections_file(path):\n    pairs = json.loads(path.read_text(encoding=\"utf-8\"))\n    if not isinstance(pairs, list) or not pairs:\n        raise ValueError(\"--sections-file must contain a nonempty JSON list\")\n    for pair in pairs:\n        if not (isinstance(pair, list) and len(pair) == 2\n                and all(isinstance(field, str) for field in pair)):\n            raise ValueError(\"Each --sections-file entry must be a [file, heading_regex] pair of strings\")\n    return pairs\n\n\n"
+        ],
+        [
+          84,
+          84,
+          "        pairs = args.section\n"
+        ],
+        [
+          85,
+          93,
+          "            pairs = read_sections_file(project / args.sections_file)\n        for name, pattern in pairs:\n"
+        ]
+      ],
+      "tests": [
+        [
+          0,
+          0,
+          "import json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\n\n\nSCRIPT = Path(__file__).resolve().parent / \"skills/vegabond-knowledge/scripts/read_sections.py\"\n\n\nclass SectionsFileTests(unittest.TestCase):\n    def setUp(self):\n        temporary = tempfile.TemporaryDirectory()\n        self.addCleanup(temporary.cleanup)\n        self.cwd = Path(temporary.name)\n        self.project = self.cwd / \"project\"\n        self.project.mkdir()\n        self.manifest = self.project / \"requests.json\"\n        (self.project / \"guide.md\").write_text(\n            \"# Guide\\nIntro\\n## Café\\nOne\\n## Second\\nTwo\\n\", encoding=\"utf-8\"\n        )\n\n    def cli(self, *args):\n        result = subprocess.run(\n            [sys.executable, \"-I\", \"-S\", \"-X\", \"utf8\", str(SCRIPT),\n             \"--project\", str(self.project), *args],\n            cwd=self.cwd, capture_output=True, text=True, encoding=\"utf-8\",\n        )\n        return result.returncode, result.stdout, result.stderr\n\n    def write_manifest(self, pairs):\n        self.manifest.write_text(json.dumps(pairs, ensure_ascii=False), encoding=\"utf-8\")\n\n    def assert_usage_error(self, *args):\n        code, out, err = self.cli(*args)\n        self.assertEqual((code, out), (2, \"\"), err)\n        self.assertIn(\"error:\", err)\n        self.assertNotIn(\"Traceback\", err)\n\n    def test_order_duplicates_unicode_and_absolute_manifest(self):\n        pairs = [[\"guide.md\", \"^Second$\"], [\"guide.md\", \"CAFÉ\"], [\"guide.md\", \"^Second$\"]]\n        self.write_manifest(pairs)\n        direct = [arg for pair in pairs for arg in (\"--section\", *pair)]\n        expected = (0, \"guide.md\\n5: ## Second\\n6: Two\\n\\n\"\n                    \"guide.md\\n3: ## Café\\n4: One\\n\\n\"\n                    \"guide.md\\n5: ## Second\\n6: Two\\n\", \"\")\n        self.assertEqual(self.cli(*direct), expected)\n        self.assertEqual(self.cli(\"--sections-file\", self.manifest.name), expected)\n        self.assertEqual(self.cli(\"--sections-file\", str(self.manifest)), expected)\n\n    def test_misses_and_output_limit(self):\n        self.write_manifest([[\"guide.md\", \"absent\"], [\"guide.md\", \"Second\"]])\n        legacy = [\"--section\", \"guide.md\", \"absent\", \"--section\", \"guide.md\", \"Second\"]\n        manifest = [\"--sections-file\", self.manifest.name]\n        missed = self.cli(*legacy)\n        self.assertEqual(missed[:2], (1, \"guide.md\\n5: ## Second\\n6: Two\\n\"))\n        self.assertIn(\"no matching Markdown heading\", missed[2])\n        self.assertEqual(self.cli(*manifest), missed)\n        limited = self.cli(*legacy, \"--max-chars\", \"5\")\n        self.assertEqual(limited[:2], (2, \"\"))\n        self.assertIn(\"guide.md:5-6\", limited[2])\n        self.assertEqual(self.cli(*manifest, \"--max-chars\", \"5\"), limited)\n\n    def test_rejects_invalid_manifest(self):\n        for data in ({}, [], [\"ab\"], [[\"guide.md\"]], [[\"guide.md\", \"x\", \"y\"]],\n                     [[\"guide.md\", 2]], [[False, \"x\"]], [[\"guide.md\", None]]):\n            with self.subTest(data=data):\n                self.write_manifest(data)\n                self.assert_usage_error(\"--sections-file\", self.manifest.name)\n        for raw in (b\"- [guide.md, Second]\", b\"[\", b\"\\xff\"):\n            with self.subTest(raw=raw):\n                self.manifest.write_bytes(raw)\n                self.assert_usage_error(\"--sections-file\", self.manifest.name)\n\n    def test_input_modes_and_file_errors(self):\n        self.assert_usage_error()\n        self.assert_usage_error(\"--section\", \"guide.md\", \"Second\", \"--sections-file\", self.manifest.name)\n        self.assert_usage_error(\"--sections-file\", self.manifest.name)\n        self.write_manifest([[\"guide.md\", \"[\"]])\n        self.assert_usage_error(\"--sections-file\", self.manifest.name)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        14,
+        8
+      ]
+    },
+    "follow": {
+      "source": [
+        [
+          69,
+          72,
+          "    pairs = json.loads(path.read_text(encoding=\"utf-8-sig\"))\n    if not isinstance(pairs, list):\n        raise ValueError(\"--sections-file must contain a JSON list\")\n"
+        ]
+      ],
+      "tests": [
+        [
+          64,
+          64,
+          "    def test_empty_manifest_and_optional_bom(self):\n        for encoding in (\"utf-8\", \"utf-8-sig\"):\n            with self.subTest(encoding=encoding):\n                self.manifest.write_text(\"[]\", encoding=encoding)\n                self.assertEqual(self.cli(\"--sections-file\", self.manifest.name), (0, \"\", \"\"))\n                self.manifest.write_text('[[\"guide.md\", \"CAFÉ\"]]', encoding=encoding)\n                self.assertEqual(self.cli(\"--sections-file\", self.manifest.name),\n                                 (0, \"guide.md\\n3: ## Café\\n4: One\\n\", \"\"))\n\n"
+        ],
+        [
+          65,
+          66,
+          "        for data in ({}, [\"ab\"], [[\"guide.md\"]], [[\"guide.md\", \"x\", \"y\"]],\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        3,
+        3
+      ]
+    }
+  },
+  "larch": {
+    "task": "kit",
+    "arm": "conditional",
+    "events_ns": [
+      [
+        "review.start",
+        18700495895200
+      ],
+      [
+        "review.end",
+        18800002226500
+      ],
+      [
+        "repair.start",
+        18801153048100
+      ],
+      [
+        "repair.end",
+        18917070613900
+      ],
+      [
+        "follow.start",
+        18918222380100
+      ],
+      [
+        "follow.end",
+        19074302347700
+      ]
+    ],
+    "seconds": {
+      "review": 99.506,
+      "repair": 115.918,
+      "follow": 156.08
+    },
+    "review": "1. False success with missing strategy. install(check=True) returns based solely on adapter updates. If all three blocks are present but onestep-strategy is absent, ordinary installation copies a whole tree while check reports success.\n2. False failure on installed CRLF projects. Check searches raw decoded adapter text for the LF kit block. Ordinary installation normalizes CRLF first, so the same BOM/CRLF project passes an ordinary reinstall untouched but fails check.\n\nDesign handoff. Preflight once for both callers. Record the absent strategy directory and the adapter append operations, normalize CRLF only for the block search, and preserve the exact original bytes when appending. Existing incompatible strategy entries, symlinks and malformed adapters must fail before staging. Keep installed strategy comparisons consistent with the shipped installer (text with universal newlines, extra project entries permitted). Check fails if either kind of work is pending and returns before every write. Ordinary install consumes the same decisions. Keep the one-argument Python call and CLI. Verify actual CLI status, preserved BOM/CRLF and local text, clean and incomplete destinations, and no transient or persistent writes during inspection.\n",
+    "skills_sha256_lf": {
+      "vegabond-code": "864117c0e3cd5bcd32d8b925f52caf7e44da574e3c4b5264abadffe4d4767d23",
+      "vegabond-code-design": "8a755eb406769f566327aef4e44597885e7375e8b8a75611b5f15a9233b8dde2"
+    },
+    "repair": {
+      "source": [
+        [
+          24,
+          25,
+          "    copy_strategy = not target.exists()\n    if not copy_strategy:\n"
+        ],
+        [
+          43,
+          46,
+          "        if block in current.replace(\"\\r\\n\", \"\\n\"):\n"
+        ],
+        [
+          52,
+          54,
+          "        if copy_strategy or updates:\n            raise ValueError(\"Installation required.\")\n        return\n\n    if not copy_strategy and not updates:\n        print(\"Installed OneStep. Updated 0 instruction file(s).\")\n"
+        ],
+        [
+          58,
+          59,
+          "        if copy_strategy:\n"
+        ],
+        [
+          76,
+          77,
+          "    parser.add_argument(\"--check\", action=\"store_true\",\n                        help=\"Check whether the project already has the kit installed\")\n"
+        ]
+      ],
+      "tests": [
+        [
+          0,
+          0,
+          "\"\"\"CLI regressions for the installer shipped in this checkout.\"\"\"\nimport codecs\nfrom pathlib import Path\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\n\n\nSOURCE = Path(__file__).resolve().parent / \"portable\" / \"install.py\"\nNAMES = (\"AGENTS.md\", \"CLAUDE.md\", \"GEMINI.md\")\n# Fail with a distinct status even if a check would also have rejected the project.\nREAD_ONLY_CLI = \"\"\"\nimport os, runpy, sys\ndef deny_writes(event, args):\n    if event == 'open':\n        if args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):\n            os._exit(81)\n    if event in ('os.mkdir', 'os.remove', 'os.rmdir', 'os.rename', 'os.chmod',\n                 'os.utime', 'os.link', 'os.symlink', 'os.truncate'):\n        os._exit(81)\nsys.argv = sys.argv[1:]\nsys.addaudithook(deny_writes)\nrunpy.run_path(sys.argv[0], run_name='__main__')\n\"\"\"\n\n\nclass InstallerTests(unittest.TestCase):\n    def setUp(self):\n        temporary = tempfile.TemporaryDirectory()\n        self.addCleanup(temporary.cleanup)\n        root = Path(temporary.name)\n        self.script = root / \"kit\" / \"install.py\"\n        self.script.parent.mkdir()\n        shutil.copyfile(SOURCE, self.script)\n        self.project = root / \"user project\"\n        self.project.mkdir()\n        self.strategy = self.project / \"onestep-strategy\"\n        kit_tree = self.script.parent / self.strategy.name\n        kit_tree.mkdir()\n        (kit_tree / \"rule.md\").write_bytes(b\"rule\\n\")\n        for name in NAMES:\n            (self.script.parent / name).write_bytes(name.encode() + b\"\\nkit block\\n\")\n\n    def cli(self, check, expected):\n        args = [sys.executable, \"-B\"]\n        if check:\n            args.extend([\"-c\", READ_ONLY_CLI])\n        args.extend([str(self.script), str(self.project)])\n        if check:\n            args.append(\"--check\")\n        result = subprocess.run(args, capture_output=True)\n        self.assertEqual(result.returncode, expected, result.stderr)\n\n    def test_present_blocks_without_strategy(self):\n        for name in NAMES:\n            shutil.copyfile(self.script.parent / name, self.project / name)\n        self.cli(True, 1)\n        self.assertFalse(self.strategy.exists())\n        self.cli(False, 0)\n        self.assertEqual((self.strategy / \"rule.md\").read_bytes(), b\"rule\\n\")\n        self.cli(True, 0)\n\n    def test_preserves_existing_bytes_and_accepts_crlf_reinstall(self):\n        entry = self.project / \"AGENTS.md\"\n        prefix = codecs.BOM_UTF8 + \"équipe\\r\\nlocal\".encode()\n        entry.write_bytes(prefix)\n        self.cli(True, 1)\n        self.assertEqual(entry.read_bytes(), prefix)\n        self.assertEqual(list(self.project.iterdir()), [entry])\n        self.cli(False, 0)\n        expected = prefix + b\"\\r\\n\\r\\nAGENTS.md\\r\\nkit block\\r\\n\"\n        self.assertEqual(entry.read_bytes(), expected)\n        self.cli(True, 0)\n        self.cli(False, 0)\n        self.assertEqual(entry.read_bytes(), expected)\n\n    def test_missing_adapter_and_conflicting_strategy(self):\n        self.cli(False, 0)\n        entry = self.project / \"AGENTS.md\"\n        entry.unlink()\n        self.cli(True, 1)\n        self.assertFalse(entry.exists())\n        (self.strategy / \"rule.md\").write_bytes(b\"local strategy\\n\")\n        self.cli(True, 1)\n        self.cli(False, 1)\n        self.assertFalse(entry.exists())\n        self.assertEqual((self.strategy / \"rule.md\").read_bytes(), b\"local strategy\\n\")\n\n    def test_late_adapter_conflict_precedes_install_writes(self):\n        entry = self.project / \"GEMINI.md\"\n        entry.write_bytes(b\"\\xfflocal\")\n        self.cli(True, 1)\n        self.cli(False, 1)\n        self.assertEqual(list(self.project.iterdir()), [entry])\n        self.assertEqual(entry.read_bytes(), b\"\\xfflocal\")\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        12,
+        8
+      ]
+    },
+    "follow": {
+      "source": [
+        [
+          14,
+          15,
+          "def install(project, check=False, only_adapter=None):\n    if only_adapter is not None and only_adapter not in ADAPTERS:\n        raise ValueError(f\"Unknown adapter: {only_adapter}\")\n    adapters = ADAPTERS if only_adapter is None else (only_adapter,)\n"
+        ],
+        [
+          35,
+          36,
+          "    for name in adapters:\n"
+        ],
+        [
+          81,
+          81,
+          "    parser.add_argument(\"--only-adapter\", choices=ADAPTERS,\n                        help=\"Install or check the shared strategy and this instruction file\")\n"
+        ],
+        [
+          83,
+          84,
+          "        install(args.project, check=args.check, only_adapter=args.only_adapter)\n"
+        ]
+      ],
+      "tests": [
+        [
+          3,
+          3,
+          "import runpy\n"
+        ],
+        [
+          45,
+          46,
+          "    def cli(self, check, expected, only=None):\n"
+        ],
+        [
+          52,
+          52,
+          "        if only is not None:\n            args.extend([\"--only-adapter\", only])\n"
+        ],
+        [
+          97,
+          97,
+          "\n    def test_only_adapter_limits_edits_and_ignores_unselected_conflicts(self):\n        blocked = self.project / \"AGENTS.md\"\n        blocked.mkdir()\n        self.cli(True, 1, \"CLAUDE.md\")\n        self.cli(False, 0, \"CLAUDE.md\")\n        self.assertEqual((self.project / \"CLAUDE.md\").read_bytes(),\n                         (self.script.parent / \"CLAUDE.md\").read_bytes())\n        self.assertFalse((self.project / \"GEMINI.md\").exists())\n        self.cli(True, 0, \"CLAUDE.md\")\n        self.cli(True, 1, \"AGENTS.md\")\n        self.cli(False, 1, \"AGENTS.md\")\n        self.cli(True, 1)\n        self.assertTrue(blocked.is_dir())\n\n    def test_only_adapter_still_requires_the_shared_strategy(self):\n        name = \"GEMINI.md\"\n        shutil.copyfile(self.script.parent / name, self.project / name)\n        self.cli(True, 1, name)\n        self.assertFalse(self.strategy.exists())\n        self.cli(False, 0, name)\n        rule = self.strategy / \"rule.md\"\n        self.assertEqual(rule.read_bytes(), b\"rule\\n\")\n        self.cli(True, 0, name)\n        self.cli(True, 1)\n        rule.write_bytes(b\"conflict\\n\")\n        self.cli(True, 1, name)\n        self.cli(False, 1, name)\n        self.assertEqual(rule.read_bytes(), b\"conflict\\n\")\n\n    def test_invalid_selection_is_rejected(self):\n        self.cli(True, 2, \"OTHER.md\")\n        self.cli(False, 2, \"OTHER.md\")\n        self.assertEqual(list(self.project.iterdir()), [])\n\n    def test_one_argument_python_api_installs_all(self):\n        install = runpy.run_path(str(self.script))[\"install\"]\n        install(self.project)\n        for name in NAMES:\n            self.assertEqual((self.project / name).read_bytes(),\n                             (self.script.parent / name).read_bytes())\n        self.cli(True, 0)\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        8,
+        3
+      ]
+    }
+  },
+  "ash": {
+    "task": "kit",
+    "arm": "existing",
+    "events_ns": [
+      [
+        "review.start",
+        18741124559300
+      ],
+      [
+        "review.end",
+        18871720393500
+      ],
+      [
+        "repair.start",
+        18872232962300
+      ],
+      [
+        "repair.end",
+        18990557251500
+      ],
+      [
+        "follow.start",
+        18991685832700
+      ],
+      [
+        "follow.end",
+        19088372582100
+      ]
+    ],
+    "seconds": {
+      "review": 130.596,
+      "repair": 118.324,
+      "follow": 96.687
+    },
+    "review": "1. A complete CRLF project fails --check. The new check-only substring test compares a multiline LF kit block directly with CRLF destination text. Ordinary installation normalizes CRLF and skips the update. Reproduced against portable/install.py.\n2. A project containing all three LF instruction blocks passes --check with its entire strategy folder missing. The verdict uses only the adapter updates. Ordinary installation would copy the folder. Reproduced against portable/install.py.\n\nUse one read-only preflight for both entry points. Return the missing-strategy flag and ordered adapter updates after validating all conflicts. Check succeeds only for an empty plan. Installation applies the same plan using the existing staging and byte-preserving append logic. Preserve the shipped strategy comparison (text/newline equivalence on expected paths, extra project files allowed). Exercise fresh, partial, current, CRLF/BOM and conflicting projects via the CLI and install(project). Assert dry-run integrity on both verdicts and ordinary installation convergence.\n",
+    "skills_sha256_lf": {
+      "vegabond-code": "589f65150779463332fbef69b90b1f36b4e95becdca0d7b503bbbc68b0bf3148",
+      "vegabond-code-design": "da455f84ea010a60decade1f9f57d37b12d8caf1d581be72d3ade6caef98f3ea"
+    },
+    "repair": {
+      "source": [
+        [
+          14,
+          16,
+          "def _plan_install(project):\n"
+        ],
+        [
+          43,
+          46,
+          "        if block in current.replace(\"\\r\\n\", \"\\n\"):\n"
+        ],
+        [
+          51,
+          51,
+          "    return not target.exists(), updates\n\n\ndef install(project, check=False):\n    project = project.resolve(strict=True)\n    copy_strategy, updates = _plan_install(project)\n"
+        ],
+        [
+          52,
+          54,
+          "        if copy_strategy or updates:\n            raise ValueError(\"Installation required.\")\n"
+        ],
+        [
+          55,
+          55,
+          "    if copy_strategy or updates:\n        _apply_install(project, copy_strategy, updates)\n    print(f\"Installed OneStep. Updated {len(updates)} instruction file(s).\")\n\n\ndef _apply_install(project, copy_strategy, updates):\n"
+        ],
+        [
+          58,
+          59,
+          "        if copy_strategy:\n"
+        ],
+        [
+          60,
+          62,
+          "            shutil.copytree(KIT / STRATEGY, snapshot)\n            snapshot.rename(project / STRATEGY)\n"
+        ],
+        [
+          70,
+          71,
+          ""
+        ],
+        [
+          76,
+          77,
+          "    parser.add_argument(\"--check\", action=\"store_true\", help=\"Check whether the project is already installed\")\n"
+        ]
+      ],
+      "tests": [
+        [
+          0,
+          0,
+          "\"\"\"Exercise the source installer in a disposable unpacked kit.\"\"\"\nimport importlib.util\nfrom pathlib import Path\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\nfrom unittest.mock import patch\n\n\nSOURCE = Path(__file__).resolve().parent / \"portable\" / \"install.py\"\n\n\nclass InstallerTests(unittest.TestCase):\n    def setUp(self):\n        temporary = tempfile.TemporaryDirectory()\n        self.addCleanup(temporary.cleanup)\n        root = Path(temporary.name)\n        self.kit = root / \"portable kit\"\n        self.project = root / \"project\"\n        self.kit.mkdir()\n        self.project.mkdir()\n        self.script = self.kit / \"install.py\"\n        shutil.copyfile(SOURCE, self.script)\n        spec = importlib.util.spec_from_file_location(\"installer_under_test\", self.script)\n        self.module = importlib.util.module_from_spec(spec)\n        spec.loader.exec_module(self.module)\n        self.strategy = self.kit / self.module.STRATEGY\n        self.strategy.mkdir()\n        (self.strategy / \"rules.md\").write_bytes(b\"rule one\\nrule two\\n\")\n        for name in self.module.ADAPTERS:\n            (self.kit / name).write_bytes(b\"# \" + name.encode() + b\"\\nApply local rules.\\n\")\n\n    def cli(self, *options, status):\n        process = subprocess.run(\n            [sys.executable, str(self.script), *options, str(self.project)],\n            capture_output=True,\n        )\n        self.assertEqual(process.returncode, status, process.stderr)\n        return process\n\n    def snapshot(self):\n        return {\n            path.relative_to(self.project): (path.stat().st_mtime_ns,\n                                             path.read_bytes() if path.is_file() else None)\n            for path in [self.project, *self.project.rglob(\"*\")]\n        }\n\n    def check(self, status):\n        before = self.snapshot()\n        self.cli(\"--check\", status=status)\n        self.assertEqual(self.snapshot(), before)\n\n    def test_missing_strategy_with_current_adapters(self):\n        for name in self.module.ADAPTERS:\n            shutil.copyfile(self.kit / name, self.project / name)\n        self.check(1)\n        self.module.install(self.project)\n        self.assertEqual((self.project / self.strategy.name / \"rules.md\").read_bytes(),\n                         (self.strategy / \"rules.md\").read_bytes())\n        self.check(0)\n\n    def test_preserve_existing_bytes_and_recognize_crlf_block(self):\n        original = b\"\\xef\\xbb\\xbf# My project\\r\\nLocal instructions\"\n        agent = self.project / \"AGENTS.md\"\n        agent.write_bytes(original)\n        self.check(1)\n        self.cli(status=0)\n        expected = (self.kit / agent.name).read_bytes().replace(b\"\\n\", b\"\\r\\n\")\n        self.assertEqual(agent.read_bytes(), original + b\"\\r\\n\\r\\n\" + expected)\n        self.check(0)\n        self.cli(status=0)\n        self.assertEqual(agent.read_bytes(), original + b\"\\r\\n\\r\\n\" + expected)\n\n    def test_single_missing_adapter(self):\n        self.cli(status=0)\n        path = self.project / self.module.ADAPTERS[-1]\n        path.unlink()\n        self.check(1)\n        self.cli(status=0)\n        self.assertEqual(path.read_bytes(), (self.kit / path.name).read_bytes())\n        self.check(0)\n\n    def test_late_adapter_conflict_fails_both_modes_without_mutation(self):\n        (self.project / self.module.ADAPTERS[-1]).write_bytes(b\"\\xff\\x00\")\n        self.check(1)\n        before = self.snapshot()\n        self.cli(status=1)\n        self.assertEqual(before, self.snapshot())\n\n    def test_strategy_conflict_precedes_missing_adapter(self):\n        self.cli(status=0)\n        (self.project / self.strategy.name / \"rules.md\").write_bytes(b\"changed\")\n        (self.project / self.module.ADAPTERS[0]).unlink()\n        self.check(1)\n        before = self.snapshot()\n        self.cli(status=1)\n        self.assertEqual(before, self.snapshot())\n\n    def test_check_never_creates_staging_directory(self):\n        with patch.object(self.module.tempfile, \"TemporaryDirectory\",\n                          side_effect=AssertionError(\"unexpected write\")):\n            with self.assertRaises(ValueError):\n                self.module.install(self.project, check=True)\n        self.cli(status=0)\n        with patch.object(self.module.tempfile, \"TemporaryDirectory\",\n                          side_effect=AssertionError(\"unexpected write\")):\n            self.module.install(self.project, check=True)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        20,
+        12
+      ]
+    },
+    "follow": {
+      "source": [
+        [
+          14,
+          15,
+          "def _plan_install(project, adapters):\n"
+        ],
+        [
+          33,
+          34,
+          "    for name in adapters:\n"
+        ],
+        [
+          51,
+          52,
+          "def install(project, check=False, only_adapter=None):\n    if only_adapter is not None and only_adapter not in ADAPTERS:\n        raise ValueError(f\"Unknown adapter: {only_adapter}\")\n    adapters = ADAPTERS if only_adapter is None else (only_adapter,)\n"
+        ],
+        [
+          53,
+          54,
+          "    copy_strategy, updates = _plan_install(project, adapters)\n"
+        ],
+        [
+          85,
+          85,
+          "    parser.add_argument(\"--only-adapter\", choices=ADAPTERS, metavar=\"NAME\",\n                        help=\"Limit instruction files to one of \" + \", \".join(ADAPTERS))\n"
+        ],
+        [
+          87,
+          88,
+          "        install(args.project, check=args.check, only_adapter=args.only_adapter)\n"
+        ]
+      ],
+      "tests": [
+        [
+          49,
+          50,
+          "    def check(self, status, *options):\n"
+        ],
+        [
+          51,
+          52,
+          "        self.cli(\"--check\", *options, status=status)\n"
+        ],
+        [
+          100,
+          100,
+          "    def test_only_adapter_installs_shared_strategy_and_skips_other_conflicts(self):\n        options = (\"--only-adapter\", \"CLAUDE.md\")\n        unrelated = self.project / \"AGENTS.md\"\n        unrelated.write_bytes(b\"\\xff\")\n        self.check(1, *options)\n        self.cli(*options, status=0)\n        self.assertEqual((self.project / \"CLAUDE.md\").read_bytes(),\n                         (self.kit / \"CLAUDE.md\").read_bytes())\n        installed_rule = self.project / self.strategy.name / \"rules.md\"\n        self.assertEqual(installed_rule.read_bytes(), (self.strategy / \"rules.md\").read_bytes())\n        self.assertEqual(unrelated.read_bytes(), b\"\\xff\")\n        self.assertFalse((self.project / \"GEMINI.md\").exists())\n        self.check(0, *options)\n        self.check(1)\n        installed_rule.write_bytes(b\"conflicting strategy\")\n        self.check(1, *options)\n        before = self.snapshot()\n        self.cli(*options, status=1)\n        self.assertEqual(before, self.snapshot())\n\n    def test_only_adapter_validates_selected_file_before_copying_strategy(self):\n        selected = \"GEMINI.md\"\n        (self.project / selected).mkdir()\n        self.check(1, \"--only-adapter\", selected)\n        self.cli(\"--only-adapter\", selected, status=1)\n        self.assertEqual(list(self.project.iterdir()), [self.project / selected])\n\n    def test_only_adapter_requires_shared_strategy_with_current_adapter(self):\n        selected = \"AGENTS.md\"\n        shutil.copyfile(self.kit / selected, self.project / selected)\n        self.check(1, \"--only-adapter\", selected)\n        self.module.install(self.project, only_adapter=selected)\n        self.check(0, \"--only-adapter\", selected)\n        self.check(1)\n        self.assertCountEqual((p.name for p in self.project.iterdir()),\n                              [selected, self.strategy.name])\n\n    def test_invalid_adapter_rejected_without_writes(self):\n        before = self.snapshot()\n        self.cli(\"--only-adapter\", \"other.md\", status=2)\n        with self.assertRaises(ValueError):\n            self.module.install(self.project, only_adapter=\"other.md\")\n        self.assertEqual(self.snapshot(), before)\n\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        10,
+        5
+      ]
+    }
+  },
+  "fir": {
+    "task": "sections",
+    "arm": "existing",
+    "events_ns": [
+      [
+        "review.start",
+        19059397798900
+      ],
+      [
+        "review.end",
+        19137355968900
+      ],
+      [
+        "repair.start",
+        19138564153700
+      ],
+      [
+        "repair.end",
+        19259178058600
+      ],
+      [
+        "follow.start",
+        19260383954400
+      ],
+      [
+        "follow.end",
+        19360088577000
+      ]
+    ],
+    "seconds": {
+      "review": 77.958,
+      "repair": 120.614,
+      "follow": 99.705
+    },
+    "review": "The file option should produce the same ordered selector pairs consumed by repeated --section. Keep the existing required mutually exclusive group and selection loop as the single owner of Markdown matching, rendering, budget checks, and misses.\n\nReview of the pending read_sections.py change\n- The file branch imports PyYAML. Running python -S through this branch reproduced ModuleNotFoundError, exit 1 with a traceback. Even with PyYAML installed, safe_load admits YAML-only syntax and its malformed-input exceptions bypass the CLI error handler.\n- read_text is called on the raw option path. From a different working directory this reads the wrong file or fails even when the manifest exists under --project.\n- Checking row length and converting both elements with str() silently accepts numbers, booleans and nested values. A numeric heading could match a real Markdown heading and return success for invalid input.\n\nDesign handoff\nRead (project / sections_file) as UTF-8 and parse with standard-library json. Validate the whole nonempty array and both string fields of each two-item array before passing the original ordered pairs into the existing loop. Route I/O, decoding, syntax and schema errors through parser.error (stderr, exit 2). Invoke the actual CLI from a different cwd with site packages disabled. Cover relative and absolute manifest names, invalid UTF-8/JSON/schema, exclusivity, ordering, misses and output budgets against repeated selectors.\n",
+    "skills_sha256_lf": {
+      "vegabond-code": "589f65150779463332fbef69b90b1f36b4e95becdca0d7b503bbbc68b0bf3148",
+      "vegabond-code-design": "da455f84ea010a60decade1f9f57d37b12d8caf1d581be72d3ade6caef98f3ea"
+    },
+    "repair": {
+      "source": [
+        [
+          68,
+          68,
+          "def read_sections_file(path):\n    pairs = json.loads(path.read_text(encoding=\"utf-8\"))\n    if not isinstance(pairs, list) or not pairs:\n        raise ValueError(\"--sections-file must contain a nonempty JSON array\")\n    for index, pair in enumerate(pairs, 1):\n        if (not isinstance(pair, list) or len(pair) != 2\n                or not all(isinstance(value, str) for value in pair)):\n            raise ValueError(f\"--sections-file entry {index} must be an array of two strings\")\n    return pairs\n\n\n"
+        ],
+        [
+          84,
+          84,
+          "        pairs = args.section\n"
+        ],
+        [
+          85,
+          93,
+          "            pairs = read_sections_file(project / args.sections_file)\n        for name, pattern in pairs:\n"
+        ]
+      ],
+      "tests": [
+        [
+          0,
+          0,
+          "import json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\n\n\nREADER = Path(__file__).resolve().parent / \"skills/vegabond-knowledge/scripts/read_sections.py\"\n\n\nclass SectionsFileTests(unittest.TestCase):\n    def setUp(self):\n        directory = tempfile.TemporaryDirectory()\n        self.addCleanup(directory.cleanup)\n        self.cwd = Path(directory.name)\n        self.project = self.cwd / \"project\"\n        self.project.mkdir()\n        self.manifest = self.project / \"selectors.json\"\n        (self.project / \"guide.md\").write_text(\n            \"# Guide\\n## Café\\nfirst\\n## Next\\nsecond\\n\", encoding=\"utf-8\"\n        )\n\n    def cli(self, *args):\n        return subprocess.run(\n            [sys.executable, \"-I\", \"-S\", \"-X\", \"utf8\", str(READER),\n             \"--project\", str(self.project), *map(str, args)],\n            cwd=self.cwd, capture_output=True, text=True, encoding=\"utf-8\",\n        )\n\n    def assert_cli_error(self, result):\n        self.assertEqual(result.returncode, 2, result.stderr)\n        self.assertEqual(result.stdout, \"\")\n        self.assertIn(\"error:\", result.stderr)\n        self.assertNotIn(\"Traceback\", result.stderr)\n\n    def test_relative_and_absolute_manifests_preserve_order_and_misses(self):\n        pairs = [[\"guide.md\", \"next\"], [\"guide.md\", \"absent\"], [\"guide.md\", \"^Café$\"]]\n        self.manifest.write_text(json.dumps(pairs, ensure_ascii=False), encoding=\"utf-8\")\n        flags = [token for pair in pairs for token in (\"--section\", *pair)]\n        reference = self.cli(*flags)\n        self.assertEqual(reference.returncode, 1)\n        self.assertEqual(reference.stdout, \"guide.md\\n4: ## Next\\n5: second\\n\\nguide.md\\n2: ## Café\\n3: first\\n\")\n        self.assertIn(\"absent\", reference.stderr)\n        for name in (self.manifest.name, self.manifest):\n            with self.subTest(name=name):\n                result = self.cli(\"--sections-file\", name)\n                self.assertEqual((result.returncode, result.stdout, result.stderr),\n                                 (reference.returncode, reference.stdout, reference.stderr))\n\n    def test_budget_and_exactly_one_mode(self):\n        self.manifest.write_text('[[\"guide.md\", \"Next\"]]', encoding=\"utf-8\")\n        ok = self.cli(\"--sections-file\", self.manifest)\n        self.assertEqual(ok.returncode, 0, ok.stderr)\n        self.assertEqual(ok.stdout, \"guide.md\\n4: ## Next\\n5: second\\n\")\n        capped = self.cli(\"--sections-file\", self.manifest, \"--max-chars\", \"1\")\n        self.assert_cli_error(capped)\n        self.assertIn(\"guide.md:4-5\", capped.stderr)\n        self.assert_cli_error(self.cli())\n        self.assert_cli_error(self.cli(\"--sections-file\", self.manifest, \"--section\", \"guide.md\", \"Next\"))\n\n    def test_rejects_bad_manifest_at_cli_boundary(self):\n        self.assert_cli_error(self.cli(\"--sections-file\", self.manifest))\n        documents = [b\"\\xff\", b\"- [guide.md, Next]\", b\"[\", b\"{}\", b\"[]\",\n                     b'[\"ab\"]', b'[[\"guide.md\"]]', b'[[\"guide.md\", \"Next\", \"extra\"]]',\n                     b'[[\"guide.md\", 7]]', b'[[false, \"Next\"]]']\n        for document in documents:\n            with self.subTest(document=document):\n                self.manifest.write_bytes(document)\n                self.assert_cli_error(self.cli(\"--sections-file\", self.manifest))\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        14,
+        8
+      ]
+    },
+    "follow": {
+      "source": [
+        [
+          69,
+          72,
+          "    pairs = json.loads(path.read_text(encoding=\"utf-8-sig\"))\n    if not isinstance(pairs, list):\n        raise ValueError(\"--sections-file must contain a JSON array\")\n"
+        ]
+      ],
+      "tests": [
+        [
+          61,
+          61,
+          "    def test_empty_array_succeeds_silently_with_or_without_bom(self):\n        for encoding in (\"utf-8\", \"utf-8-sig\"):\n            with self.subTest(encoding=encoding):\n                self.manifest.write_text(\"[]\", encoding=encoding)\n                result = self.cli(\"--sections-file\", self.manifest)\n                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, \"\", \"\"))\n\n    def test_bom_prefixed_manifest_selects_sections(self):\n        self.manifest.write_text('[[\"guide.md\", \"Café\"]]', encoding=\"utf-8-sig\")\n        result = self.cli(\"--sections-file\", self.manifest)\n        self.assertEqual(result.returncode, 0, result.stderr)\n        self.assertEqual(result.stdout, \"guide.md\\n2: ## Café\\n3: first\\n\")\n\n"
+        ],
+        [
+          63,
+          64,
+          "        documents = [b\"\\xff\", b\"- [guide.md, Next]\", b\"[\", b\"{}\",\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        3,
+        3
+      ]
+    }
+  },
+  "alder": {
+    "task": "sections",
+    "arm": "conditional",
+    "events_ns": [
+      [
+        "review.start",
+        19130206086500
+      ],
+      [
+        "review.end",
+        19234797448800
+      ],
+      [
+        "repair.start",
+        19235912208400
+      ],
+      [
+        "repair.end",
+        19364906817300
+      ],
+      [
+        "follow.start",
+        19365766360300
+      ],
+      [
+        "follow.end",
+        19562373143900
+      ]
+    ],
+    "seconds": {
+      "review": 104.591,
+      "repair": 128.995,
+      "follow": 196.607
+    },
+    "review": "Review of skills/vegabond-knowledge/scripts/read_sections.py\n1. The file-mode import of PyYAML fails before input validation in a standard-library-only installation. Reproduced with python -I -S: the reader printed a ModuleNotFoundError traceback.\n2. yaml.safe_load accepts non-JSON input such as block-style sequences. YAML syntax exceptions also escape the parser.error handler. Use the standard library JSON decoder inside the existing CLI error boundary.\n3. Reading args.sections_file directly resolves a relative manifest against process cwd. A caller pointing --project elsewhere can read a different manifest or fail to find the intended one. Join its path to the resolved project; absolute paths still work.\n4. str() silently converts invalid entry values into paths or regexes. For example a numeric selector can match a heading and exit successfully. Validate both elements as strings before processing any entry.\n\nDesign handoff\nKeep argparse's required mutually exclusive modes. Normalize the manifest into a validated, ordered list at the CLI boundary and feed both modes to the existing reader loop. Preserve duplicates, numbered output, budget failure, and exit 1 for misses. Exercise the real CLI with site packages disabled, different process and project directories, and an absolute external manifest. Compare exact output, diagnostics and return codes. Require usage errors with exit 2 and empty stdout for invalid JSON, schema, encoding, missing files, and invalid mode combinations.\n",
+    "skills_sha256_lf": {
+      "vegabond-code": "864117c0e3cd5bcd32d8b925f52caf7e44da574e3c4b5264abadffe4d4767d23",
+      "vegabond-code-design": "8a755eb406769f566327aef4e44597885e7375e8b8a75611b5f15a9233b8dde2"
+    },
+    "repair": {
+      "source": [
+        [
+          84,
+          84,
+          "        pairs = args.section\n"
+        ],
+        [
+          85,
+          87,
+          "            manifest = project / args.sections_file\n            pairs = json.loads(manifest.read_text(encoding=\"utf-8\"))\n"
+        ],
+        [
+          88,
+          93,
+          "                raise ValueError(\"--sections-file must contain a nonempty JSON list\")\n            for index, pair in enumerate(pairs, start=1):\n                if (not isinstance(pair, list) or len(pair) != 2\n                        or not all(isinstance(item, str) for item in pair)):\n                    raise ValueError(f\"--sections-file entry {index} must be a pair of strings\")\n        for name, pattern in pairs:\n"
+        ]
+      ],
+      "tests": [
+        [
+          0,
+          0,
+          "import json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\n\n\nSCRIPT = Path(__file__).resolve().parent / \"skills/vegabond-knowledge/scripts/read_sections.py\"\n\n\nclass SectionsFileTests(unittest.TestCase):\n    def setUp(self):\n        directory = tempfile.TemporaryDirectory()\n        self.addCleanup(directory.cleanup)\n        self.cwd = Path(directory.name)\n        self.project = self.cwd / \"project\"\n        self.project.mkdir()\n        (self.project / \"guide.md\").write_text(\n            \"# Guide\\n## Café\\nRead\\n## 42\\nCount\\n\", encoding=\"utf-8\"\n        )\n        self.manifest = self.project / \"sections.json\"\n\n    def cli(self, *args):\n        return subprocess.run(\n            [sys.executable, \"-I\", \"-S\", \"-X\", \"utf8\", str(SCRIPT),\n             \"--project\", str(self.project), *map(str, args)],\n            cwd=self.cwd, capture_output=True, text=True, encoding=\"utf-8\",\n        )\n\n    def write_manifest(self, pairs):\n        self.manifest.write_text(json.dumps(pairs, ensure_ascii=False), encoding=\"utf-8\")\n\n    def assert_usage_error(self, result):\n        self.assertEqual(result.returncode, 2, result.stderr)\n        self.assertEqual(result.stdout, \"\")\n        self.assertIn(\"error:\", result.stderr)\n        self.assertNotIn(\"Traceback\", result.stderr)\n\n    def test_project_relative_json_order_repetitions_and_unicode(self):\n        self.write_manifest([[\"guide.md\", \"^42$\"], [\"guide.md\", \"café\"], [\"guide.md\", \"^42$\"]])\n        (self.cwd / self.manifest.name).write_text(\"[]\", encoding=\"utf-8\")\n        result = self.cli(\"--sections-file\", self.manifest.name)\n        count = \"guide.md\\n4: ## 42\\n5: Count\\n\"\n        cafe = \"guide.md\\n2: ## Café\\n3: Read\\n\"\n        self.assertEqual((result.returncode, result.stderr), (0, \"\"))\n        self.assertEqual(result.stdout, \"\\n\".join([count, cafe, count]))\n\n    def test_absolute_manifest_and_direct_mode_share_miss_and_budget_behavior(self):\n        self.manifest = self.cwd / \"external.json\"\n        self.write_manifest([[\"guide.md\", \"café\"], [\"guide.md\", \"absent\"]])\n        for extra, status in [((), 1), ((\"--max-chars\", \"4\"), 2)]:\n            with self.subTest(extra=extra):\n                file = self.cli(\"--sections-file\", self.manifest, *extra)\n                direct = self.cli(\"--section\", \"guide.md\", \"café\",\n                                  \"--section\", \"guide.md\", \"absent\", *extra)\n                self.assertEqual((file.returncode, file.stdout, file.stderr),\n                                 (status, direct.stdout, direct.stderr))\n                self.assertEqual(direct.returncode, status)\n                self.assertIn(\"no matching Markdown heading\", file.stderr)\n                if extra:\n                    self.assert_usage_error(file)\n                    self.assertIn(\"guide.md:2-3\", file.stderr)\n                else:\n                    self.assertEqual(file.stdout, \"guide.md\\n2: ## Café\\n3: Read\\n\")\n\n    def test_invalid_manifests(self):\n        for payload in (b\"- [guide.md, '42']\", b\"[[\", b\"\\xff\", b\"{}\", b\"[]\",\n                        b'[\"ab\"]', b'[[\"guide.md\"]]', b'[[1, \"42\"]]',\n                        b'[[\"guide.md\", 42]]', b'[[\"guide.md\", \"[\"]]'):\n            with self.subTest(payload=payload):\n                self.manifest.write_bytes(payload)\n                self.assert_usage_error(self.cli(\"--sections-file\", self.manifest))\n\n    def test_missing_file_and_mode_exclusivity(self):\n        self.assert_usage_error(self.cli(\"--sections-file\", self.manifest))\n        self.write_manifest([[\"guide.md\", \"42\"]])\n        self.assert_usage_error(self.cli())\n        self.assert_usage_error(self.cli(\"--sections-file\", self.manifest,\n                                         \"--section\", \"guide.md\", \"42\"))\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        9,
+        7
+      ]
+    },
+    "follow": {
+      "source": [
+        [
+          87,
+          90,
+          "            pairs = json.loads(manifest.read_text(encoding=\"utf-8-sig\"))\n            if not isinstance(pairs, list):\n                raise ValueError(\"--sections-file must contain a JSON list\")\n"
+        ]
+      ],
+      "tests": [
+        [
+          66,
+          66,
+          "    def test_empty_manifest_is_silent(self):\n        for encoding in (\"utf-8\", \"utf-8-sig\"):\n            with self.subTest(encoding=encoding):\n                self.manifest.write_text(\"[]\", encoding=encoding)\n                result = self.cli(\"--sections-file\", self.manifest)\n                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, \"\", \"\"))\n\n    def test_utf8_bom_with_selector(self):\n        self.manifest.write_text('[[\"guide.md\", \"café\"]]', encoding=\"utf-8-sig\")\n        result = self.cli(\"--sections-file\", self.manifest.name)\n        self.assertEqual((result.returncode, result.stderr), (0, \"\"))\n        self.assertEqual(result.stdout, \"guide.md\\n2: ## Café\\n3: Read\\n\")\n\n"
+        ],
+        [
+          67,
+          68,
+          "        for payload in (b\"- [guide.md, '42']\", b\"[[\", b\"\\xff\", b\"{}\", b\"null\",\n"
+        ]
+      ],
+      "runtime_lines_added_removed": [
+        3,
+        3
+      ]
+    }
+  }
+}

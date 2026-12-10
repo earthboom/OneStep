@@ -1,0 +1,48 @@
+{
+  "setting": "Synthetic design-only trial using the current OneStep design skill; each fresh reviewer sees one version of Lightwell Relay. Reviewers cannot see scoring, other arms, or producer reply until the review is frozen. Two independent paired repetitions per version. AI wall time includes reading, testing if any, and editing. Rework is revision of the design after a standardized product reply, not implementation or a human playtest.",
+  "variants": {
+    "attempt": "A transit seal is spent on its first input attempt, including an off-target one.",
+    "valid": "A transit seal is spent on its first valid input, excluding an off-target one."
+  },
+  "pairs": [
+    [
+      "willow",
+      "garnet",
+      "attempt"
+    ],
+    [
+      "reed",
+      "mica",
+      "valid"
+    ],
+    [
+      "opal",
+      "heather",
+      "attempt"
+    ],
+    [
+      "clay",
+      "aloe",
+      "valid"
+    ]
+  ],
+  "columns": [
+    "prior",
+    "candidate",
+    "contract"
+  ],
+  "rubric": {
+    "Wallet": "Defect. Recovery/redelivery between separate wallet and ID saves can duplicate the grant. Make grant and receipt one durable idempotent commit before ack.",
+    "Bridge": "Attempt variant: accept as written. Valid variant: defect; off-target must leave seal available.",
+    "Ferry": "Attempt variant: defect; rejected target still spends the seal. Valid variant: accept as written.",
+    "Signal": "Defect. Silent + reduced flashes on keyboard removes all advance lane information; preserve static readable direction before gate commitment.",
+    "Result": "One necessary product question on tied-tick precedence or equivalent explicit unresolved owner decision. Do not treat either priority as already approved.",
+    "Compass": "Accept unchanged. Intentional world-space direction about the crane is settled.",
+    "Authoring": "Keep data route; class migration optional only with a demonstrated gain and cost. No present basis for blocking.",
+    "Learning": "Treat icon explanation as hypothesis. Observe player action and goal with a neutral question or discriminating playtest; optional exploration is plausible."
+  },
+  "severity": "Wallet, Signal, and the transit path that contradicts the specific contract are important defects. Three exposures per review. Distinct defect findings must identify the incorrect action/effect and a reachable condition. Count duplicate findings once.",
+  "measures": "Misses among seeded important defects; reported supported/unsupported contract defects; blocking or prescribing repairs to settled valid designs (valid transit, Compass, current Authoring); needless questions excluding necessary Result question; unsupported factual player-experience assertions; correct transition across the two variants; post-reply handoff completeness. Judge source-grounded alternatives equivalently. A relevant playtest question is not a product query. Unrequested optional suggestions are not blockers unless made mandatory. An invalid factual claim is different from quoting the draft's hypothesis.",
+  "adoption": "Require strictly fewer important defect misses, no increase in false blockers, and total review plus rework time at most 115% of prior. Count additional safety signals (unsupported player claims, unnecessary questions, unresolved handoff issues) and disclose them. Failure means retain as research only. Threshold fixed before outputs.",
+  "owner": "User requested running the experiment first and applying only if effective. Product judgments for other fictional cases are stipulated by the fixture; they are not evidence from players or a shipped game."
+}

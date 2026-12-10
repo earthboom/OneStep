@@ -1,0 +1,9 @@
+A venue may provide booking_windows, a list of pairs of integer hours (0..23).
+If the key is absent, use [(9, 17)]. A present list is authoritative, including
+on days when the venue has no bookable slots. A window starts at the first
+hour and ends just before the second. Stored windows currently open and close
+on the same day. An hour matching any window is available.
+
+desk.available(venue, hour) is used by the booking desk.
+feed.slots(venue) returns all available integer hours in increasing order
+for the same venue; its consumers use it even when the desk is closed.

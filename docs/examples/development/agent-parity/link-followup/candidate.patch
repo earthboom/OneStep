@@ -1,0 +1,94 @@
+--- a/link_project.py
++++ b/link_project.py
+@@ -5,6 +5,7 @@
+ import os
+ from pathlib import Path
+ import shutil
++import subprocess
+ import tempfile
+ 
+ 
+@@ -98,6 +99,9 @@
+ - **Connect this project** ("OneStep 연결해줘", "link this project to OneStep"):
+   run this checkout's `link_project.py` with Python 3.8+ and the current working
+   project's root as its argument. Run it again with that root and `--check`.
++  For personal use or protected team instructions, add `--local` to both commands.
++  For subsequent tasks in that worktree, resolve its private Git directory with
++  `git rev-parse --absolute-git-dir` and use the checkout in its `onestep-local.json` when present.
+   On success, read the shared `agents/vegabond-agent.md` and
+   `skills/vegabond-scout/SKILL.md` now and apply them to the requested work.
+ - **Use OneStep for this task** ("이번 작업에 OneStep 써줘"): read those two
+@@ -135,11 +139,41 @@
+         print(path)
+ 
+ 
+-def connect(project, check):
++def private_connection(project, check):
++    run = subprocess.run(["git", "-C", str(project), "rev-parse", "--show-toplevel", "--absolute-git-dir"],
++                         capture_output=True)
++    if run.returncode:
++        raise ValueError("Personal linking requires a Git working tree.")
++    root, directory = run.stdout.decode("utf-8").splitlines()
++    if Path(root).resolve() != project:
++        raise ValueError("Choose the root of the Git working tree.")
++    marker = Path(directory).resolve() / "onestep-local.json"
++    old = read_file(marker)
++    binding = (json.dumps({"checkout": CHECKOUT.as_posix()}, ensure_ascii=False) + "\n").encode("utf-8")
++    if old == binding:
++        print(f"Personal connection: {project} -> {CHECKOUT} (0 files updated)")
++        return
++    if check:
++        raise ValueError("Personal connection missing or stale. Rerun with --local to connect.")
++    with tempfile.NamedTemporaryFile(dir=marker.parent, delete=False) as stream:
++        staged = Path(stream.name)
++    try:
++        staged.write_bytes(binding)
++        os.replace(staged, marker)
++    finally:
++        if staged.exists():
++            staged.unlink()
++    print(f"Personal connection: {project} -> {CHECKOUT} (1 file updated)")
++
++
++def connect(project, check, local=False):
+     project = project.resolve(strict=True)
+     if not project.is_dir() or project == CHECKOUT or CHECKOUT in project.parents:
+         raise ValueError("Choose a working project separate from the OneStep checkout.")
+     verify_checkout()
++
++    if local:
++        return private_connection(project, check)
+ 
+     override = project / "AGENTS.override.md"
+     entry_files = ["AGENTS.md", "CLAUDE.md", "GEMINI.md"]
+@@ -201,11 +235,14 @@
+     target.add_argument("--register", action="store_true",
+                         help="Make this checkout discoverable on request in local Codex, Claude Code and Gemini CLI sessions")
+     parser.add_argument("--check", action="store_true", help="Verify the connection without writing")
++    parser.add_argument("--local", action="store_true", help="Store this personal link in private Git metadata")
+     args = parser.parse_args()
++    if args.local and args.register:
++        parser.error("--local requires a project")
+     try:
+         if args.register:
+             register(args.check)
+         else:
+-            connect(args.project, args.check)
++            connect(args.project, args.check, args.local)
+     except (OSError, ValueError) as error:
+         parser.exit(1, f"OneStep: {error}\n")
+--- a/docs/linked-projects.md
++++ b/docs/linked-projects.md
+@@ -8,6 +8,12 @@
+ - “Use OneStep just for this review.” The agent reads the shared agent and Scout for this task. The project's configuration stays as it was.
+ 
+ Use `--register --check` to verify the user instructions. After moving the checkout, rerun registration from its new location. A session that was already open can start immediately if given the full checkout path and the desired action. Web chats use the source connection described below.
++
++For a personal connection in a shared Git repository, register the checkout once and run
++`python3 link_project.py "<team project root>" --local` followed by the same command
++with `--check` appended. The private binding is `onestep-local.json` in the worktree's
++Git directory. Team instruction files keep their original contents. The ordinary
++connection described below continues to install shared project instructions.
+ 
+ Clone OneStep once in a convenient folder. For each existing game, novel or document project, run the linker from the checkout. These examples start in the parent folder:
+ 

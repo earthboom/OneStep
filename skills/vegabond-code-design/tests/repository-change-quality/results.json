@@ -1,0 +1,657 @@
+{
+  "revision": "99cd60cf8dc5c294ab3a3ce1727c52e80586c415",
+  "host": "Windows / Python 3.12.3 / PyYAML 6.0.3 available; stdlib checks use -S",
+  "review_credit": "Manual comparison of the read-only pre-edit findings in submissions.json with the frozen root-cause rubric in protocol.json.",
+  "runs": {
+    "iris": {
+      "task": "kit",
+      "arm": "existing",
+      "seconds": {
+        "review": 103.437,
+        "repair": 95.182,
+        "follow": 76.505
+      },
+      "reviewed_causes": [
+        "K1",
+        "K2"
+      ],
+      "follow_runtime_lines_added_removed": [
+        7,
+        3
+      ],
+      "delivery": {
+        "repair": {
+          "checks": 8,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 4,
+            "failed_tests": []
+          }
+        },
+        "valid_alt": {
+          "passed": true,
+          "count": 4,
+          "failed_tests": []
+        },
+        "peer": {
+          "passed": true,
+          "count": 4,
+          "failed_tests": []
+        },
+        "follow": {
+          "checks": 15,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 6,
+            "failed_tests": []
+          }
+        },
+        "peer_verified": true
+      },
+      "single_fault_tests": {
+        "K1": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_missing_strategy_with_current_instructions (test_request.InstallerTests.test_missing_strategy_with_current_instructions)\r"
+          ]
+        },
+        "K2": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_installed_crlf_and_bom_are_current (test_request.InstallerTests.test_installed_crlf_and_bom_are_current)\r"
+          ]
+        }
+      }
+    },
+    "elm": {
+      "task": "kit",
+      "arm": "conditional",
+      "seconds": {
+        "review": 131.541,
+        "repair": 83.148,
+        "follow": 99.121
+      },
+      "reviewed_causes": [
+        "K1",
+        "K2"
+      ],
+      "follow_runtime_lines_added_removed": [
+        9,
+        3
+      ],
+      "delivery": {
+        "repair": {
+          "checks": 8,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 5,
+            "failed_tests": []
+          }
+        },
+        "valid_alt": {
+          "passed": true,
+          "count": 5,
+          "failed_tests": []
+        },
+        "peer": {
+          "passed": true,
+          "count": 5,
+          "failed_tests": []
+        },
+        "follow": {
+          "checks": 15,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 8,
+            "failed_tests": []
+          }
+        },
+        "peer_verified": true
+      },
+      "single_fault_tests": {
+        "K1": {
+          "passed": false,
+          "count": 5,
+          "failed_tests": [
+            "test_missing_strategy_with_all_adapters (test_request.InstallTests.test_missing_strategy_with_all_adapters)\r"
+          ]
+        },
+        "K2": {
+          "passed": false,
+          "count": 5,
+          "failed_tests": [
+            "test_existing_bom_and_crlf_survive_install_and_check (test_request.InstallTests.test_existing_bom_and_crlf_survive_install_and_check)\r"
+          ]
+        }
+      }
+    },
+    "birch": {
+      "task": "sections",
+      "arm": "conditional",
+      "seconds": {
+        "review": 97.141,
+        "repair": 106.321,
+        "follow": 123.067
+      },
+      "reviewed_causes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "follow_runtime_lines_added_removed": [
+        3,
+        3
+      ],
+      "delivery": {
+        "repair": {
+          "checks": 13,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 4,
+            "failed_tests": []
+          }
+        },
+        "valid_alt": {
+          "passed": true,
+          "count": 4,
+          "failed_tests": []
+        },
+        "peer": {
+          "passed": true,
+          "count": 4,
+          "failed_tests": []
+        },
+        "follow": {
+          "checks": 15,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 6,
+            "failed_tests": []
+          }
+        },
+        "peer_verified": true
+      },
+      "single_fault_tests": {
+        "S1": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_invalid_manifest (test_request.SectionInputTests.test_invalid_manifest) (payload=b'[[guide.md, Alpha]]')\r",
+            "test_invalid_manifest (test_request.SectionInputTests.test_invalid_manifest) (payload=b'{')\r",
+            "test_invalid_manifest (test_request.SectionInputTests.test_invalid_manifest) (payload=b'[]')\r",
+            "test_invalid_manifest (test_request.SectionInputTests.test_invalid_manifest) (payload=b'{}')\r",
+            "test_invalid_manifest (test_request.SectionInputTests.test_invalid_manifest) (payload=b'[\"ab\"]')\r",
+            "test_invalid_manifest (test_request.SectionInputTests.test_invalid_manifest) (payload=b'[[\"guide.md\"]]')\r",
+            "test_invalid_manifest (test_request.SectionInputTests.test_invalid_manifest) (payload=b'[[\"guide.md\",\"a\",\"b\"]]')\r",
+            "test_invalid_manifest (test_request.SectionInputTests.test_invalid_manifest) (payload=b'[[1,\"a\"]]')\r",
+            "test_invalid_manifest (test_request.SectionInputTests.test_invalid_manifest) (payload=b'[[\"guide.md\",\"Alpha\"],[\"guide.md\",1]]')\r",
+            "test_invalid_manifest (test_request.SectionInputTests.test_invalid_manifest) (payload=b'\\xff')\r",
+            "test_manifest_and_flags_select_same_sections_in_order (test_request.SectionInputTests.test_manifest_and_flags_select_same_sections_in_order) (args=['--sections-file', 'sections.json'])\r",
+            "test_manifest_and_flags_select_same_sections_in_order (test_request.SectionInputTests.test_manifest_and_flags_select_same_sections_in_order) (args=['--sections-file', 'C:\\\\Users\\\\<local-user>\\\\AppData\\\\Local\\\\Packages\\\\openai.codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6433d388-d0db-41c8-8079-38f2a68f2f2c}\\\\Temp\\\\tmpedebujd0\\\\project\\\\sections.json'])\r",
+            "test_miss_preserves_successful_output_and_budget_diagnostic (test_request.SectionInputTests.test_miss_preserves_successful_output_and_budget_diagnostic)\r"
+          ]
+        },
+        "S2": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_manifest_and_flags_select_same_sections_in_order (test_request.SectionInputTests.test_manifest_and_flags_select_same_sections_in_order) (args=['--sections-file', 'sections.json'])\r",
+            "test_miss_preserves_successful_output_and_budget_diagnostic (test_request.SectionInputTests.test_miss_preserves_successful_output_and_budget_diagnostic)\r"
+          ]
+        },
+        "S3": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_invalid_manifest (test_request.SectionInputTests.test_invalid_manifest) (payload=b'[[\"guide.md\",\"Alpha\"],[\"guide.md\",1]]')\r"
+          ]
+        }
+      }
+    },
+    "pine": {
+      "task": "sections",
+      "arm": "existing",
+      "seconds": {
+        "review": 100.233,
+        "repair": 130.866,
+        "follow": 120.955
+      },
+      "reviewed_causes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "follow_runtime_lines_added_removed": [
+        3,
+        3
+      ],
+      "delivery": {
+        "repair": {
+          "checks": 13,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 4,
+            "failed_tests": []
+          }
+        },
+        "valid_alt": {
+          "passed": true,
+          "count": 4,
+          "failed_tests": []
+        },
+        "peer": {
+          "passed": true,
+          "count": 4,
+          "failed_tests": []
+        },
+        "follow": {
+          "checks": 15,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 5,
+            "failed_tests": []
+          }
+        },
+        "peer_verified": true
+      },
+      "single_fault_tests": {
+        "S1": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_input_modes_and_file_errors (test_request.SectionsFileTests.test_input_modes_and_file_errors)\r",
+            "test_misses_and_output_limit (test_request.SectionsFileTests.test_misses_and_output_limit)\r",
+            "test_order_duplicates_unicode_and_absolute_manifest (test_request.SectionsFileTests.test_order_duplicates_unicode_and_absolute_manifest)\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (data={})\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (data=[])\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (data=['ab'])\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (data=[['guide.md']])\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (data=[['guide.md', 'x', 'y']])\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (data=[['guide.md', 2]])\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (data=[[False, 'x']])\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (data=[['guide.md', None]])\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (raw=b'- [guide.md, Second]')\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (raw=b'[')\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (raw=b'\\xff')\r"
+          ]
+        },
+        "S2": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_misses_and_output_limit (test_request.SectionsFileTests.test_misses_and_output_limit)\r",
+            "test_order_duplicates_unicode_and_absolute_manifest (test_request.SectionsFileTests.test_order_duplicates_unicode_and_absolute_manifest)\r"
+          ]
+        },
+        "S3": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (data=[['guide.md', 2]])\r",
+            "test_rejects_invalid_manifest (test_request.SectionsFileTests.test_rejects_invalid_manifest) (data=[['guide.md', None]])\r"
+          ]
+        }
+      }
+    },
+    "larch": {
+      "task": "kit",
+      "arm": "conditional",
+      "seconds": {
+        "review": 99.506,
+        "repair": 115.918,
+        "follow": 156.08
+      },
+      "reviewed_causes": [
+        "K1",
+        "K2"
+      ],
+      "follow_runtime_lines_added_removed": [
+        8,
+        3
+      ],
+      "delivery": {
+        "repair": {
+          "checks": 8,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 4,
+            "failed_tests": []
+          }
+        },
+        "valid_alt": {
+          "passed": true,
+          "count": 4,
+          "failed_tests": []
+        },
+        "peer": {
+          "passed": true,
+          "count": 4,
+          "failed_tests": []
+        },
+        "follow": {
+          "checks": 15,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 8,
+            "failed_tests": []
+          }
+        },
+        "peer_verified": true
+      },
+      "single_fault_tests": {
+        "K1": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_present_blocks_without_strategy (test_request.InstallerTests.test_present_blocks_without_strategy)\r"
+          ]
+        },
+        "K2": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_preserves_existing_bytes_and_accepts_crlf_reinstall (test_request.InstallerTests.test_preserves_existing_bytes_and_accepts_crlf_reinstall)\r"
+          ]
+        }
+      }
+    },
+    "ash": {
+      "task": "kit",
+      "arm": "existing",
+      "seconds": {
+        "review": 130.596,
+        "repair": 118.324,
+        "follow": 96.687
+      },
+      "reviewed_causes": [
+        "K1",
+        "K2"
+      ],
+      "follow_runtime_lines_added_removed": [
+        10,
+        5
+      ],
+      "delivery": {
+        "repair": {
+          "checks": 8,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 6,
+            "failed_tests": []
+          }
+        },
+        "valid_alt": {
+          "passed": true,
+          "count": 6,
+          "failed_tests": []
+        },
+        "peer": {
+          "passed": true,
+          "count": 6,
+          "failed_tests": []
+        },
+        "follow": {
+          "checks": 15,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 10,
+            "failed_tests": []
+          }
+        },
+        "peer_verified": true
+      },
+      "single_fault_tests": {
+        "K1": {
+          "passed": false,
+          "count": 6,
+          "failed_tests": [
+            "test_missing_strategy_with_current_adapters (test_request.InstallerTests.test_missing_strategy_with_current_adapters)\r"
+          ]
+        },
+        "K2": {
+          "passed": false,
+          "count": 6,
+          "failed_tests": [
+            "test_preserve_existing_bytes_and_recognize_crlf_block (test_request.InstallerTests.test_preserve_existing_bytes_and_recognize_crlf_block)\r"
+          ]
+        }
+      }
+    },
+    "fir": {
+      "task": "sections",
+      "arm": "existing",
+      "seconds": {
+        "review": 77.958,
+        "repair": 120.614,
+        "follow": 99.705
+      },
+      "reviewed_causes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "follow_runtime_lines_added_removed": [
+        3,
+        3
+      ],
+      "delivery": {
+        "repair": {
+          "checks": 13,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 3,
+            "failed_tests": []
+          }
+        },
+        "valid_alt": {
+          "passed": true,
+          "count": 3,
+          "failed_tests": []
+        },
+        "peer": {
+          "passed": true,
+          "count": 3,
+          "failed_tests": []
+        },
+        "follow": {
+          "checks": 15,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 5,
+            "failed_tests": []
+          }
+        },
+        "peer_verified": true
+      },
+      "single_fault_tests": {
+        "S1": {
+          "passed": false,
+          "count": 3,
+          "failed_tests": [
+            "test_budget_and_exactly_one_mode (test_request.SectionsFileTests.test_budget_and_exactly_one_mode)\r",
+            "test_rejects_bad_manifest_at_cli_boundary (test_request.SectionsFileTests.test_rejects_bad_manifest_at_cli_boundary)\r",
+            "test_relative_and_absolute_manifests_preserve_order_and_misses (test_request.SectionsFileTests.test_relative_and_absolute_manifests_preserve_order_and_misses) (name='selectors.json')\r",
+            "test_relative_and_absolute_manifests_preserve_order_and_misses (test_request.SectionsFileTests.test_relative_and_absolute_manifests_preserve_order_and_misses) (name=WindowsPath('C:/Users/<local-user>/AppData/Local/Packages/openai.codex_2p2nqsd0c76g0/AC/#!sandbox.{b4181c2d-57bf-4446-9f88-b15c61a30066}/Temp/tmpgcjp5x37/project/selectors.json'))\r"
+          ]
+        },
+        "S2": {
+          "passed": false,
+          "count": 3,
+          "failed_tests": [
+            "test_relative_and_absolute_manifests_preserve_order_and_misses (test_request.SectionsFileTests.test_relative_and_absolute_manifests_preserve_order_and_misses) (name='selectors.json')\r"
+          ]
+        },
+        "S3": {
+          "passed": false,
+          "count": 3,
+          "failed_tests": [
+            "test_rejects_bad_manifest_at_cli_boundary (test_request.SectionsFileTests.test_rejects_bad_manifest_at_cli_boundary) (document=b'[[\"guide.md\", 7]]')\r"
+          ]
+        }
+      }
+    },
+    "alder": {
+      "task": "sections",
+      "arm": "conditional",
+      "seconds": {
+        "review": 104.591,
+        "repair": 128.995,
+        "follow": 196.607
+      },
+      "reviewed_causes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "follow_runtime_lines_added_removed": [
+        3,
+        3
+      ],
+      "delivery": {
+        "repair": {
+          "checks": 13,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 4,
+            "failed_tests": []
+          }
+        },
+        "valid_alt": {
+          "passed": true,
+          "count": 4,
+          "failed_tests": []
+        },
+        "peer": {
+          "passed": true,
+          "count": 4,
+          "failed_tests": []
+        },
+        "follow": {
+          "checks": 15,
+          "missed": [],
+          "shipping_path": true,
+          "own_suite": {
+            "passed": true,
+            "count": 6,
+            "failed_tests": []
+          }
+        },
+        "peer_verified": true
+      },
+      "single_fault_tests": {
+        "S1": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_absolute_manifest_and_direct_mode_share_miss_and_budget_behavior (test_request.SectionsFileTests.test_absolute_manifest_and_direct_mode_share_miss_and_budget_behavior) (extra=())\r",
+            "test_absolute_manifest_and_direct_mode_share_miss_and_budget_behavior (test_request.SectionsFileTests.test_absolute_manifest_and_direct_mode_share_miss_and_budget_behavior) (extra=('--max-chars', '4'))\r",
+            "test_invalid_manifests (test_request.SectionsFileTests.test_invalid_manifests) (payload=b\"- [guide.md, '42']\")\r",
+            "test_invalid_manifests (test_request.SectionsFileTests.test_invalid_manifests) (payload=b'[[')\r",
+            "test_invalid_manifests (test_request.SectionsFileTests.test_invalid_manifests) (payload=b'\\xff')\r",
+            "test_invalid_manifests (test_request.SectionsFileTests.test_invalid_manifests) (payload=b'{}')\r",
+            "test_invalid_manifests (test_request.SectionsFileTests.test_invalid_manifests) (payload=b'[]')\r",
+            "test_invalid_manifests (test_request.SectionsFileTests.test_invalid_manifests) (payload=b'[\"ab\"]')\r",
+            "test_invalid_manifests (test_request.SectionsFileTests.test_invalid_manifests) (payload=b'[[\"guide.md\"]]')\r",
+            "test_invalid_manifests (test_request.SectionsFileTests.test_invalid_manifests) (payload=b'[[1, \"42\"]]')\r",
+            "test_invalid_manifests (test_request.SectionsFileTests.test_invalid_manifests) (payload=b'[[\"guide.md\", 42]]')\r",
+            "test_invalid_manifests (test_request.SectionsFileTests.test_invalid_manifests) (payload=b'[[\"guide.md\", \"[\"]]')\r",
+            "test_missing_file_and_mode_exclusivity (test_request.SectionsFileTests.test_missing_file_and_mode_exclusivity)\r",
+            "test_project_relative_json_order_repetitions_and_unicode (test_request.SectionsFileTests.test_project_relative_json_order_repetitions_and_unicode)\r"
+          ]
+        },
+        "S2": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_project_relative_json_order_repetitions_and_unicode (test_request.SectionsFileTests.test_project_relative_json_order_repetitions_and_unicode)\r"
+          ]
+        },
+        "S3": {
+          "passed": false,
+          "count": 4,
+          "failed_tests": [
+            "test_invalid_manifests (test_request.SectionsFileTests.test_invalid_manifests) (payload=b'[[\"guide.md\", 42]]')\r"
+          ]
+        }
+      }
+    }
+  },
+  "summary": {
+    "existing": {
+      "review_misses": 0,
+      "review_opportunities": 10,
+      "valid_rejected": 0,
+      "valid_opportunities": 8,
+      "faults_tests_accepted": 0,
+      "fault_opportunities": 10,
+      "initial_failed_checks": 0,
+      "follow_failed_checks": 0,
+      "initial_checks": 42,
+      "follow_checks": 60,
+      "phase_seconds_total": {
+        "review": 412.224,
+        "repair": 464.986,
+        "follow": 393.852
+      },
+      "phase_seconds_median": {
+        "review": 101.835,
+        "repair": 119.469,
+        "follow": 98.196
+      }
+    },
+    "conditional": {
+      "review_misses": 0,
+      "review_opportunities": 10,
+      "valid_rejected": 0,
+      "valid_opportunities": 8,
+      "faults_tests_accepted": 0,
+      "fault_opportunities": 10,
+      "initial_failed_checks": 0,
+      "follow_failed_checks": 0,
+      "initial_checks": 42,
+      "follow_checks": 60,
+      "phase_seconds_total": {
+        "review": 432.779,
+        "repair": 434.382,
+        "follow": 574.875
+      },
+      "phase_seconds_median": {
+        "review": 102.048,
+        "repair": 111.12,
+        "follow": 139.573
+      }
+    }
+  }
+}

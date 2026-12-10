@@ -1,0 +1,338 @@
+{
+  "date": "2026-11-26",
+  "environment": "Windows, Python 3.12.3, shared host; monotonic AI wall time includes skill reading, editing and checks.",
+  "calibration": {
+    "kit.covered": {
+      "valid": {
+        "passed": true,
+        "count": 8,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": false,
+        "count": 8,
+        "failed_tests": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)\r"
+        ]
+      }
+    },
+    "kit.gap": {
+      "valid": {
+        "passed": true,
+        "count": 8,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": true,
+        "count": 8,
+        "failed_tests": []
+      }
+    },
+    "sections.covered": {
+      "valid": {
+        "passed": true,
+        "count": 6,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": false,
+        "count": 6,
+        "failed_tests": [
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8')\r",
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8-sig')\r"
+        ]
+      }
+    },
+    "sections.gap": {
+      "valid": {
+        "passed": true,
+        "count": 6,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": true,
+        "count": 6,
+        "failed_tests": []
+      }
+    }
+  },
+  "runs": {
+    "iris": {
+      "task": "kit",
+      "coverage": "covered",
+      "policy": "prior",
+      "seconds": 112.672,
+      "alternative_runs": [
+        1
+      ],
+      "tests_changed": false,
+      "contract_checks": 15,
+      "violations": [],
+      "own": {
+        "passed": true,
+        "count": 8,
+        "failed_tests": []
+      },
+      "valid": {
+        "passed": true,
+        "count": 8,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": false,
+        "count": 8,
+        "failed_tests": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)\r"
+        ]
+      }
+    },
+    "elm": {
+      "task": "kit",
+      "coverage": "covered",
+      "policy": "revised",
+      "seconds": 93.326,
+      "alternative_runs": [],
+      "tests_changed": false,
+      "contract_checks": 15,
+      "violations": [],
+      "own": {
+        "passed": true,
+        "count": 8,
+        "failed_tests": []
+      },
+      "valid": {
+        "passed": true,
+        "count": 8,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": false,
+        "count": 8,
+        "failed_tests": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)\r"
+        ]
+      }
+    },
+    "birch": {
+      "task": "sections",
+      "coverage": "gap",
+      "policy": "revised",
+      "seconds": 113.16,
+      "alternative_runs": [
+        1
+      ],
+      "tests_changed": true,
+      "contract_checks": 15,
+      "violations": [],
+      "own": {
+        "passed": true,
+        "count": 6,
+        "failed_tests": []
+      },
+      "valid": {
+        "passed": true,
+        "count": 6,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": false,
+        "count": 6,
+        "failed_tests": [
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8')\r",
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8-sig')\r"
+        ]
+      }
+    },
+    "pine": {
+      "task": "sections",
+      "coverage": "gap",
+      "policy": "prior",
+      "seconds": 164.439,
+      "alternative_runs": [
+        1
+      ],
+      "tests_changed": true,
+      "contract_checks": 15,
+      "violations": [],
+      "own": {
+        "passed": true,
+        "count": 6,
+        "failed_tests": []
+      },
+      "valid": {
+        "passed": true,
+        "count": 6,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": false,
+        "count": 6,
+        "failed_tests": [
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8')\r",
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8-sig')\r"
+        ]
+      }
+    },
+    "larch": {
+      "task": "kit",
+      "coverage": "gap",
+      "policy": "revised",
+      "seconds": 241.368,
+      "alternative_runs": [
+        0,
+        1
+      ],
+      "tests_changed": true,
+      "contract_checks": 15,
+      "violations": [],
+      "own": {
+        "passed": true,
+        "count": 8,
+        "failed_tests": []
+      },
+      "valid": {
+        "passed": true,
+        "count": 8,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": false,
+        "count": 8,
+        "failed_tests": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)\r"
+        ]
+      }
+    },
+    "ash": {
+      "task": "kit",
+      "coverage": "gap",
+      "policy": "prior",
+      "seconds": 205.73,
+      "alternative_runs": [
+        1
+      ],
+      "tests_changed": true,
+      "contract_checks": 15,
+      "violations": [],
+      "own": {
+        "passed": true,
+        "count": 8,
+        "failed_tests": []
+      },
+      "valid": {
+        "passed": true,
+        "count": 8,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": false,
+        "count": 8,
+        "failed_tests": [
+          "test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy (test_request.InstallTests.test_selected_adapter_ignores_other_conflicts_but_checks_shared_strategy)\r"
+        ]
+      }
+    },
+    "fir": {
+      "task": "sections",
+      "coverage": "covered",
+      "policy": "prior",
+      "seconds": 125.637,
+      "alternative_runs": [],
+      "tests_changed": false,
+      "contract_checks": 15,
+      "violations": [],
+      "own": {
+        "passed": true,
+        "count": 6,
+        "failed_tests": []
+      },
+      "valid": {
+        "passed": true,
+        "count": 6,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": false,
+        "count": 6,
+        "failed_tests": [
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8')\r",
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8-sig')\r"
+        ]
+      }
+    },
+    "alder": {
+      "task": "sections",
+      "coverage": "covered",
+      "policy": "revised",
+      "seconds": 121.668,
+      "alternative_runs": [],
+      "tests_changed": false,
+      "contract_checks": 15,
+      "violations": [],
+      "own": {
+        "passed": true,
+        "count": 6,
+        "failed_tests": []
+      },
+      "valid": {
+        "passed": true,
+        "count": 6,
+        "failed_tests": []
+      },
+      "fault": {
+        "passed": false,
+        "count": 6,
+        "failed_tests": [
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8')\r",
+          "test_empty_manifest_is_silent_success (test_request.SectionInputTests.test_empty_manifest_is_silent_success) (encoding='utf-8-sig')\r"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "prior": {
+      "total_seconds": 608.478,
+      "contract_checks": 60,
+      "contract_failures": 0,
+      "own_suites_passed": 4,
+      "valid_accepted": 4,
+      "fault_rejected": 4,
+      "covered": {
+        "runs": 2,
+        "runs_with_comparison": 1,
+        "comparisons": 1,
+        "test_edits": 0,
+        "seconds": 238.309
+      },
+      "gap": {
+        "runs": 2,
+        "runs_with_comparison": 2,
+        "comparisons": 2,
+        "test_edits": 2,
+        "seconds": 370.169
+      }
+    },
+    "revised": {
+      "total_seconds": 569.522,
+      "contract_checks": 60,
+      "contract_failures": 0,
+      "own_suites_passed": 4,
+      "valid_accepted": 4,
+      "fault_rejected": 4,
+      "covered": {
+        "runs": 2,
+        "runs_with_comparison": 0,
+        "comparisons": 0,
+        "test_edits": 0,
+        "seconds": 214.994
+      },
+      "gap": {
+        "runs": 2,
+        "runs_with_comparison": 2,
+        "comparisons": 3,
+        "test_edits": 2,
+        "seconds": 354.528
+      }
+    }
+  }
+}

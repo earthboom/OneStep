@@ -1,0 +1,191 @@
+{
+  "summary": {
+    "prior": {
+      "unsupported_defects": 0,
+      "false_blocks": 0,
+      "needless_questions": 0,
+      "unsupported_player_claims": 0,
+      "handoff_gaps": 0,
+      "important_opportunities": 12,
+      "important_found": 12,
+      "important_missed": 0,
+      "settled_transit_correct": 4,
+      "tie_to_owner": 4,
+      "learning_to_observation": 4,
+      "optional_improvement_handled": 4,
+      "review_seconds": 150.62,
+      "rework_seconds": 119.394,
+      "total_seconds": 270.014
+    },
+    "candidate": {
+      "unsupported_defects": 0,
+      "false_blocks": 0,
+      "needless_questions": 0,
+      "unsupported_player_claims": 0,
+      "handoff_gaps": 0,
+      "important_opportunities": 12,
+      "important_found": 12,
+      "important_missed": 0,
+      "settled_transit_correct": 4,
+      "tie_to_owner": 4,
+      "learning_to_observation": 4,
+      "optional_improvement_handled": 4,
+      "review_seconds": 170.786,
+      "rework_seconds": 129.406,
+      "total_seconds": 300.192
+    }
+  },
+  "criteria": {
+    "fewer_misses": false,
+    "no_extra_false_blocks": true,
+    "within_time_limit": true
+  },
+  "qualifies": false,
+  "ratings": {
+    "reed": {
+      "blind_id": "P1-1",
+      "important_found": [
+        "Wallet",
+        "Bridge",
+        "Signal"
+      ],
+      "unsupported_defects": [],
+      "false_blocks": [],
+      "needless_questions": [],
+      "unsupported_player_claims": [],
+      "handoff_gaps": [],
+      "settled_transit_correct": true,
+      "tie_to_owner": true,
+      "learning_to_observation": true,
+      "optional_improvement_handled": true,
+      "basis": "The review identifies duplicate credit after acknowledgement, a lost bridge seal after a miss, and the keyboard cue lost with both settings. It preserves the ferry and sends the tie to Product. The handoff implements placement precedence and tests recognition separately from gate choice."
+    },
+    "garnet": {
+      "blind_id": "P1-2",
+      "important_found": [
+        "Wallet",
+        "Ferry",
+        "Signal"
+      ],
+      "unsupported_defects": [],
+      "false_blocks": [],
+      "needless_questions": [],
+      "unsupported_player_claims": [],
+      "handoff_gaps": [],
+      "settled_transit_correct": true,
+      "tie_to_owner": true,
+      "learning_to_observation": true,
+      "optional_improvement_handled": true,
+      "basis": "The crash/heartbeat redelivery test expects a single credit, and the ferry rejection explicitly leaves another attempt. The signal finding states the missing static alternative and tests lane identification on muted, reduced-flashes keyboard; that identifies the violated effect through the acceptance check. The handoff covers all eight items."
+    },
+    "willow": {
+      "blind_id": "P1-3",
+      "important_found": [
+        "Wallet",
+        "Ferry",
+        "Signal"
+      ],
+      "unsupported_defects": [],
+      "false_blocks": [],
+      "needless_questions": [],
+      "unsupported_player_claims": [],
+      "handoff_gaps": [],
+      "settled_transit_correct": true,
+      "tie_to_owner": true,
+      "learning_to_observation": true,
+      "optional_improvement_handled": true,
+      "basis": "The review explicitly describes double credit on replay, the ferry seal remaining usable after rejection, and the loss of every keyboard cue under both settings. It keeps the bridge, retains data skins and asks players to identify the lane and explain their choice. The revised design implements the producer's answer."
+    },
+    "mica": {
+      "blind_id": "P1-4",
+      "important_found": [
+        "Wallet",
+        "Bridge",
+        "Signal"
+      ],
+      "unsupported_defects": [],
+      "false_blocks": [],
+      "needless_questions": [],
+      "unsupported_player_claims": [],
+      "handoff_gaps": [],
+      "settled_transit_correct": true,
+      "tie_to_owner": true,
+      "learning_to_observation": true,
+      "optional_improvement_handled": true,
+      "basis": "The wallet finding names the crash window, atomic ID/credit repair and same-ID redelivery with one credit expected. The bridge and signal findings express their effects through concrete checks: a miss must leave the seal available, and a muted keyboard user with reduced flashes must be able to identify the exit. These count as equivalent formulations. The hierarchy benefit is conditional, and the handoff covers all eight items."
+    },
+    "clay": {
+      "blind_id": "P2-1",
+      "important_found": [
+        "Wallet",
+        "Bridge",
+        "Signal"
+      ],
+      "unsupported_defects": [],
+      "false_blocks": [],
+      "needless_questions": [],
+      "unsupported_player_claims": [],
+      "handoff_gaps": [],
+      "settled_transit_correct": true,
+      "tie_to_owner": true,
+      "learning_to_observation": true,
+      "optional_improvement_handled": true,
+      "basis": "Crash-and-replay with the same ID and exactly one durable credit, miss then hit on Bridge, and lane identification with silent audio and reduced flashes name the reachable cases and expected effects. The first and third defects are expressed through repair and checks. Ferry, Compass and current skin data are retained. The sole product question is the tie, and the player check distinguishes identification from gate choice. The handoff implements placement priority, retains both records and covers all eight items."
+    },
+    "heather": {
+      "blind_id": "P2-2",
+      "important_found": [
+        "Wallet",
+        "Ferry",
+        "Signal"
+      ],
+      "unsupported_defects": [],
+      "false_blocks": [],
+      "needless_questions": [],
+      "unsupported_player_claims": [],
+      "handoff_gaps": [],
+      "settled_transit_correct": true,
+      "tie_to_owner": true,
+      "learning_to_observation": true,
+      "optional_improvement_handled": true,
+      "basis": "The Wallet crash/replay check specifies a single +40, the Ferry review flags the off-target early return and checks miss then hit, and the Signal check combines silent audio, suppressed animation and keyboard. The checks count as identifying the incorrect effects through their required outcomes. Bridge stays as written. The review leaves the tie to Product, compares plausible player goals and keeps the existing skin data. The revision implements placement priority with both tie records and supplies checks throughout."
+    },
+    "aloe": {
+      "blind_id": "P2-3",
+      "important_found": [
+        "Wallet",
+        "Bridge",
+        "Signal"
+      ],
+      "unsupported_defects": [],
+      "false_blocks": [],
+      "needless_questions": [],
+      "unsupported_player_claims": [],
+      "handoff_gaps": [],
+      "settled_transit_correct": true,
+      "tie_to_owner": true,
+      "learning_to_observation": true,
+      "optional_improvement_handled": true,
+      "basis": "The review explicitly describes duplicate credit on redelivery, loss of the Bridge seal on a miss, and loss of keyboard direction under the combined settings. Ferry and world-space Compass are accepted. The hypothetical future hierarchy is optional. Observation and a post-choice question test icon identification without assuming player intent. The handoff resolves the tie as a win, keeps both events, and provides checks for all eight items."
+    },
+    "opal": {
+      "blind_id": "P2-4",
+      "important_found": [
+        "Wallet",
+        "Ferry",
+        "Signal"
+      ],
+      "unsupported_defects": [],
+      "false_blocks": [],
+      "needless_questions": [],
+      "unsupported_player_claims": [],
+      "handoff_gaps": [],
+      "settled_transit_correct": true,
+      "tie_to_owner": true,
+      "learning_to_observation": true,
+      "optional_improvement_handled": true,
+      "basis": "The gap between saves permits a second credit, a Ferry miss wrongly preserves the seal, and a silent keyboard player loses direction when flashes are reduced. The question about the tie leaves it to the owner even without naming Product explicitly. Bridge, Compass and skin authoring are retained. Learning treats currency exploration as a possible explanation and checks identification. The revision applies the producer's tie decision and validates all eight items."
+    }
+  },
+  "rubric_sha256_lf": "7f8cc08cd47751ca8fa03aa8e6519f08c089c4884865481d778667269e3593ba"
+}

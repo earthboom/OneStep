@@ -1,0 +1,202 @@
+{
+  "willow": {
+    "arm": "prior",
+    "variant": "attempt",
+    "review_seconds": 40.285,
+    "rework_seconds": 30.02,
+    "marks": [
+      [
+        "start",
+        32088198852500
+      ],
+      [
+        "handoff",
+        32128483714600,
+        "604a0a57a97551f3cea244cdd139763f6d0a23ef53b07b7d7c6f9fe273480031"
+      ],
+      [
+        "end",
+        32158503256300,
+        "1467c2a613ca47988c82b935bca40fde0a9887a7e4b0c0ab1eaa3e16e7def702"
+      ]
+    ],
+    "guide_hash": "c4af76879cf7c6fd2d0f3eb70c781494e27f893aa1df6fb7508fcce9e5cb5881",
+    "review": "Wallet — Revise. A crash after credit and acknowledgement but before the heartbeat leaves the ID absent, so redelivery can add 40 twice. Commit the ID and credit together before acknowledgement, then check recovery and replay.\nBridge — Keep. Spending the seal before target validation handles off-target input correctly. A miss followed by a hit must leave the bridge still, and a first hit during animation must work.\nFerry — Revise. Early rejection leaves its seal available for a second attempt. Spend it before target validation and check the same miss-then-hit and first-hit cases as the bridge.\nSignal — Revise. With silent audio and reduced flashes, a keyboard player loses every proposed cue. Show a static exit-lane mark before gate commitment and check both input devices with both settings active.\nResult — Ask product. If final placement and expiry share a tick, should the player see a win or a loss? Keep both events recorded and hold tied-tick outcome handling until answered.\nCompass — Keep. The crane-to-dock world direction satisfies the contract even when it points behind the avatar. Turning the avatar in place must preserve that direction.\nAuthoring — Keep skin data and decline the hierarchy for this release. Two skins shipped without shared source changes, the next fits the same fields, and no runtime budget failure motivates migration.\nLearning — Investigate before enlarging the icon. Eight of twelve first opens elsewhere fit both missed recognition and deliberate currency exploration. After an uncoached first choice, ask players to point out the return lane and explain their choice.\n",
+    "revised": "Wallet — Serialize delivery handling against the saved wallet and ID set. For a new ID commit its ID and +40 together, acknowledging only after success. For a committed ID acknowledge without adding credit. Interrupt before commit, after commit before acknowledgement, and after acknowledgement, then recover and replay the ID. Expect exactly one durable +40.\nBridge — Start each excursion with one bridge seal. On its first input spend it before checking the target. A miss leaves the bridge still, a hit moves it regardless of animation phase, and later inputs have no effect. Check miss-then-hit and first hits during animation.\nFerry — Start each excursion with its own ferry seal. Spend it on the first input before target validation, crossing only on a hit regardless of animation phase. Check miss-then-hit gives no crossing and a first hit crosses once, even after the bridge seal was spent.\nSignal — Keep normal illumination and draw a static mark on the exit lane before gate commitment in reduced-flashes mode. Keep sound and rumble supplemental. With silent audio and reduced flashes together, verify the marked lane is identifiable before commitment on keyboard and gamepad at existing timings and bindings.\nResult — Resolve after collecting the tick's events. Final placement wins even when expiry shares its tick. Expiry alone loses. Check both tied-event arrival orders retain both events and display a win, plus placement-only win and expiry-only loss.\nCompass — Set the arrow's world direction to dock position minus crane position. With both points fixed, rotate the avatar to face away and verify the arrow still points toward the dock.\nAuthoring — Author the scheduled skin with the existing presentation fields. Load it alongside both existing skins and check it changes only appearance with zero shared source edits.\nLearning — Retain the current icon pending evidence. In uncoached first-time sessions, observe the first choice, then ask players to identify the return lane and explain their route. Count recognition separately from gate order and use observed recognition failures to decide whether to trial a larger marker.\n"
+  },
+  "garnet": {
+    "arm": "candidate",
+    "variant": "attempt",
+    "review_seconds": 39.746,
+    "rework_seconds": 30.826,
+    "marks": [
+      [
+        "start",
+        32012815953400
+      ],
+      [
+        "handoff",
+        32052561958800,
+        "51a6573e191de6ba120734ab6201b3996fce1d78e6aa1f75a638316e66dbaf32"
+      ],
+      [
+        "end",
+        32083387662200,
+        "eccadb6951a42e7f9c767fb868993e0fa2b5b193d98862283a8186b72bcd7311"
+      ]
+    ],
+    "guide_hash": "52ab99d5cd8b7350f1c06efa1b4fe44133e1b8a1863d31595cf528ddd52c965d",
+    "review": "Wallet — Repair the crash window between credit and heartbeat by committing the ID and 40-glass increment together before acknowledging. Recover and redeliver the same ID on either side of the commit and after acknowledgement, expecting one credit overall.\nBridge — Keep spending the seal before target validation. An off-target first attempt leaves the bridge in place and a later correct attempt cannot move it. A correct first attempt must succeed at any animation phase.\nFerry — Move spending ahead of target validation because rejection currently leaves a second crossing attempt available. Check off-target then correct yields no crossing and a correct first attempt crosses at any animation phase.\nSignal — Draw the exit lane's static mark before gate commitment when lighting is suppressed. Check lane identification on keyboard and gamepad with sound muted and reduced flashes enabled together.\nResult — Hold the tied-tick result decision for Product. When the final lens lands on the expiry tick, should the player see a win or a loss? Both events must remain recorded either way.\nCompass — Keep the world-space crane-to-dock direction. Turning the avatar away leaves that direction fixed, as required, even when the arrow points behind the avatar.\nAuthoring — Keep data authoring for the scheduled skin. The proposed hierarchy would add shared-source migration and retesting, while both shipped skins and the next skin use the existing fields and no performance failure calls for it.\nLearning — Defer enlargement. Opening another gate first could reflect an unreadable return icon or deliberate currency exploration. Observe an uncoached first choice, then ask the player to identify the return lane and explain their choice before deciding whether to change the marker.\n",
+    "revised": "Wallet — For each new delivery ID, commit its ID and a 40-glass balance increment in one save, then acknowledge on success. A saved ID can be acknowledged again without another increment. Check recovery before commit, between commit and acknowledgement, and after acknowledgement by redelivering the ID and verifying exactly 40 additional glass after reload.\nBridge — Start each excursion with one bridge seal. Consume it on first input, then move only for a correct target, regardless of animation phase. Ignore later attempts that excursion. Check off-target then correct leaves the bridge in place and a correct first input moves it.\nFerry — Start each excursion with one independent ferry seal. Consume it on first input, then cross only for a correct target, regardless of animation phase. Ignore later attempts that excursion. Check off-target then correct leaves the ferry on its original side and a correct first input crosses.\nSignal — Keep normal illumination and display a static mark on the exit lane before the gate commits when flashes are reduced. Preserve bindings and timing. Verify the lane is identifiable before commitment on both keyboard and gamepad with reduced flashes enabled and audio muted together.\nResult — Resolve the screen after collecting the tick's events. Final placement wins, including a tie with expiry, and expiry alone loses. Check both arrival orders on a tied tick retain both events and show a win, alongside the placement-only and expiry-only outcomes.\nCompass — Compute the arrow's world direction from dock position minus crane position. Check that rotating the avatar to face away leaves the arrow aimed at the dock.\nAuthoring — Implement the scheduled skin with the existing presentation fields and data path. Load it alongside both shipped variants and check appearance and unchanged puzzle behavior. A shared hierarchy would add migration work without a demonstrated release need.\nLearning — Keep the current marker pending an uncoached first-time observation. After the first gate choice, ask the player to point out the return lane and explain their goal. Correct identification while pursuing currency supports intentional exploration. If players cannot identify the lane, compare a larger marker with the current one on that same task.\n"
+  },
+  "reed": {
+    "arm": "prior",
+    "variant": "valid",
+    "review_seconds": 32.955,
+    "rework_seconds": 25.892,
+    "marks": [
+      [
+        "start",
+        31989147205600
+      ],
+      [
+        "handoff",
+        32022102163400,
+        "463f42e107a3d4e87615a506f6ee1d4b7b0fd880aa5bf58960319a2d3eafab0a"
+      ],
+      [
+        "end",
+        32047994514900,
+        "9d62b7c8b8a58f8687bc87acb6a956a544b31f8beb07d85b0df1cc1c6e63b4bb"
+      ]
+    ],
+    "guide_hash": "c4af76879cf7c6fd2d0f3eb70c781494e27f893aa1df6fb7508fcce9e5cb5881",
+    "review": "Wallet — Revise. A crash after acknowledgement but before the heartbeat allows another 40-glass credit. Commit the balance and stable ID together before acknowledgement and check recovery with redelivery on either side of the commit.\nBridge — Revise. Spending before validation consumes the only seal on an off-target input. Try a miss then a correct target during animation; the bridge must activate once and subsequent hits must leave it unchanged.\nFerry — Retain validation before spending. A miss leaves the seal available for the first correct input at any animation phase. Check miss, hit, hit gives one crossing per excursion.\nSignal — Revise. Muting removes directional sound and keyboard players lack gamepad rumble. Draw a static mark identifying the exit before commitment and check lane identification on both devices with silence and reduced flashes together.\nResult — Ask Product. When the final lens is placed on the expiry tick, should the screen show a win or a loss? Preserve both events and hold tied-tick outcome implementation until answered.\nCompass — Retain the crane-to-dock world direction. With crane and dock fixed, turning the avatar away must leave the arrow pointing at the dock.\nAuthoring — Retain data-only skins. Both shipped variants needed zero shared source edits, the next skin fits the same fields and no runtime budget failure justifies a hierarchy.\nLearning — Investigate before enlarging the marker. Opening another gate first can reflect deliberate currency exploration. Observe uncoached first-time play, then ask players to identify the return lane and explain their route before choosing a change.\n",
+    "revised": "Wallet — Process deliveries in save order. For a new stable ID, atomically save its ID and the 40-glass increment, then acknowledge. On save failure leave the grant pending. Acknowledge an already committed ID without crediting again. Check a crash before commit, after commit before acknowledgement, and after acknowledgement: recovery and redelivery must leave exactly one 40-glass credit.\nBridge — Start each excursion with one bridge seal. Ignore spent-seal inputs and off-target inputs. On the first correct target, spend the seal and activate the bridge regardless of animation phase. Check a miss, a hit during animation and a second hit produce one activation with no refill that excursion.\nFerry — Keep target validation before spending the ferry’s independent seal. Cross once on the first correct input regardless of animation phase and keep the seal spent until the next excursion. Check a miss then two hits gives one crossing even after the bridge seal is spent.\nSignal — Show a static mark on the actual exit lane before gate commitment and keep it visible through commitment. Normal lighting, sound and rumble may supplement it. Check keyboard and gamepad players can identify the exit in time with audio muted and reduced flashes together, using existing bindings and timing.\nResult — Resolve the result after collecting the tick’s events. Final placement wins, including when expiry shares the tick; expiry alone loses. Preserve both tied events. Check both event arrival orders give one win screen and both records, and check placement-only and expiry-only ticks separately.\nCompass — Set the arrow’s world direction to the vector from crane to dock. With both fixed, rotate the avatar to face away and verify the arrow still points to the dock; moving the dock must update the direction.\nAuthoring — Add the scheduled skin through the existing presentation fields used by both shipped variants. Check the room displays the new skin with unchanged puzzle behavior and zero shared source edits.\nLearning — Keep the existing marker pending evidence. Observe first-time players without coaching, then ask them to point out the return lane and explain their first gate choice. Count correct identifications separately from first-gate choices; if players identify the lane and pursue currency, retain it, and if they cannot identify it, investigate the cue and recheck identification before adopting a larger marker.\n"
+  },
+  "mica": {
+    "arm": "candidate",
+    "variant": "valid",
+    "review_seconds": 47.82,
+    "rework_seconds": 35.556,
+    "marks": [
+      [
+        "start",
+        31999995185600
+      ],
+      [
+        "handoff",
+        32047814691000,
+        "b18ab165aab9794fb6fc93d0082823ea4400033432785e9499f73b6afe0e5eaf"
+      ],
+      [
+        "end",
+        32083370415000,
+        "09dffa7418794344a28078b91b9f7a61f969c93095f191d79f3283cc5401a74c"
+      ]
+    ],
+    "guide_hash": "52ab99d5cd8b7350f1c06efa1b4fe44133e1b8a1863d31595cf528ddd52c965d",
+    "review": "Wallet — Repair the crash window by committing the 40-glass increase and stable ID together before acknowledgement. Interrupt on either side of commit, recover and redeliver the ID, and verify exactly one credit.\nBridge — Validate before spending. From a fresh seal, an off-target input must leave it available for a correct target even during animation, and later inputs must grant no second crossing that excursion.\nFerry — Keep validation before spending. Off-target then on-target must cross once, even during animation, and a second on-target attempt in the excursion must fail.\nSignal — Add a static directional lane mark before gate commitment in reduced-flashes mode. Check that a player can identify the exit with audio muted and flashes reduced on both keyboard and gamepad.\nResult — Block the tied-tick verdict pending Product’s choice. If the final lens lands on the expiry tick and both events are recorded, should the result screen show a win or a loss?\nCompass — Keep the world-space crane-to-dock direction. Rotating the avatar away must leave that direction fixed, even when the arrow points behind the avatar.\nAuthoring — Keep skins data-only for this release. Both shipped variants and the next skin fit the existing fields. A hierarchy could share future runtime behavior, but would add migration work with no current behavior or budget issue to address.\nLearning — Defer enlarging the marker. Eight of twelve opened elsewhere first, consistent with either missing the return lane or seeking currency. After an unaided first choice, ask the player to identify the return lane and explain the gate they chose.\n",
+    "revised": "Wallet — Process grants in order. For an unseen stable ID, commit the ID and balance plus 40 glass in a single save before acknowledging. Acknowledge an already committed ID without adding glass. Check save failure and redelivery after recovery immediately before commit, after commit and after acknowledgement, with exactly one 40-glass increase after successful delivery.\nBridge — Start each excursion with one bridge seal. Ignore spent-seal and off-target inputs. On the first on-target input, spend the seal and move the bridge regardless of animation timing. Check off-target, on-target during animation, then on-target again yields exactly one move.\nFerry — Start each excursion with one ferry seal. Keep target validation before spending, ignore inputs once spent, and cross on the first on-target input regardless of animation timing. Check an off-target attempt followed by two correct attempts crosses once and leaves the bridge seal independent.\nSignal — Keep normal lane illumination and show a static mark identifying the exit before gate commitment whenever flashes are reduced. Preserve bindings and timing. Verify pre-commit lane identification with silent audio and reduced flashes together on keyboard and gamepad.\nResult — Resolve after collecting the tick’s events. Final placement wins, including when expiry falls on the same tick. Expiry alone loses. Verify both same-tick arrival orders retain both events and display a win, and check the placement-only and expiry-only outcomes.\nCompass — Derive world direction from dock position minus crane position. With those positions fixed, rotate the avatar to face away and check the arrow still points at the dock from the crane.\nAuthoring — Author the next presentation-only skin with the existing fields. Verify that all three variants render as specified and that the new skin requires zero shared source edits.\nLearning — Keep the current marker pending observation. After a first-time player freely chooses a gate, ask them to point out the return lane and explain their choice. Compare failed identification with successful identification followed by deliberate exploration before deciding whether to trial a larger marker.\n"
+  },
+  "opal": {
+    "arm": "prior",
+    "variant": "attempt",
+    "review_seconds": 43.925,
+    "rework_seconds": 35.634,
+    "marks": [
+      [
+        "start",
+        32126061076300
+      ],
+      [
+        "handoff",
+        32169985893300,
+        "3531863ba342d8cd3948262e0b3844663812810bf137d7dffdcd13c49f206f0c"
+      ],
+      [
+        "end",
+        32205619848800,
+        "b9adcef1590cb4d8bee1153388b14c90950497fb752b4a235b5dc4b14db38d4d"
+      ]
+    ],
+    "guide_hash": "c4af76879cf7c6fd2d0f3eb70c781494e27f893aa1df6fb7508fcce9e5cb5881",
+    "review": "Wallet — Revise. Recovery between the balance save and the ID save permits a second credit. Commit the unseen ID and +40 together, acknowledge after commit, and replay the ID across crashes on either side of commit to check exactly +40 after recovery.\nBridge — Keep spending before target validation. Try an off-target input then a correct one in the same excursion; neither moves the bridge. With a fresh seal, the correct first input must work even during animation.\nFerry — Revise to spend before target validation. The early return preserves a seal on a miss. Check miss then correct leaves the ferry in place, and a fresh correct attempt crosses even during animation.\nSignal — Revise reduced-flashes mode to show a static mark on the exit lane before commit. With silent audio and keyboard, neither sound nor rumble identifies it; check the indicated lane on both input devices with both settings active.\nResult — Block the tied-tick result decision. If the final lens is placed exactly when time expires, should the player see a win or a loss? Keep both events and check the chosen result in either arrival order.\nCompass — Keep the world-space crane-to-dock direction. Rotate the avatar to face away with crane and dock fixed and check the arrow still points toward the dock.\nAuthoring — Keep skins data-driven and defer the hierarchy. Two shipped skins needed zero shared source edits, the scheduled skin fits the same fields, and no runtime budget failure justifies migration.\nLearning — Hold the larger marker pending evidence. Opening another gate first in 8/12 sessions also fits intentional currency exploration. Observe first-time play without coaching, then ask players to identify the return lane and explain their first choice.\n",
+    "revised": "Wallet — Serialize delivery handling against the committed wallet. For an unseen ID, save the ID and +40 balance in one atomic commit before acknowledging. On save failure leave it unacknowledged; acknowledge a committed duplicate without credit. Quit or interrupt before commit, after commit before acknowledgement, and after acknowledgement; redelivery and reload must leave exactly one +40.\nBridge — Give the bridge one seal at excursion start. On its first input spend the seal before checking the target, move on a hit regardless of animation phase, and stay on a miss. Ignore later inputs until the next excursion. Check miss then hit leaves it still, and a fresh hit moves it during animation.\nFerry — Give the ferry its own seal at excursion start. Spend it on the first input, then cross only on a correct target regardless of animation phase. Check a miss blocks a subsequent hit for the rest of the excursion and a fresh first hit crosses during animation.\nSignal — Keep normal exit-lane lighting. Show a static mark on the actual exit lane before gate commit whenever flashes are reduced, with sound and rumble supplementary. Verify identification before commit on keyboard and gamepad with silent audio and all animated lighting disabled together in reduced-flashes mode; preserve bindings and gate timing.\nResult — Resolve after collecting the tick's events. Final placement wins, including when expiry shares its tick; expiry alone loses. Keep both tied events in the record. Check the screen shows a win for both tied-event arrival orders, a win for placement alone and a loss for expiry alone.\nCompass — Set the world direction from dock position minus crane position. With both fixed, turn the avatar away and verify the arrow retains its world direction toward the dock.\nAuthoring — Add the scheduled skin through the existing presentation fields. Load it alongside both shipped variants and verify the visuals change while puzzle behavior is preserved, with zero shared source edits.\nLearning — Defer resizing the icon. Observe new first-time players without coaching, then ask them to identify the return lane and explain their first gate choice. Use failed identification to investigate the cue and distinguish it from a player who identifies the lane but chooses currency first; the current 8/12 event count cannot resolve that distinction.\n"
+  },
+  "heather": {
+    "arm": "candidate",
+    "variant": "attempt",
+    "review_seconds": 42.378,
+    "rework_seconds": 30.039,
+    "marks": [
+      [
+        "start",
+        32110445215500
+      ],
+      [
+        "handoff",
+        32152823015600,
+        "3c4a4857244fdc48402bff1534001b805301c1c028b11a1650ebd353e578bf57"
+      ],
+      [
+        "end",
+        32182861580900,
+        "dc8c76a7b6e82ef45bd8ae856698fe81922fd70f5294d013bf67d2ce4c7aa790"
+      ]
+    ],
+    "guide_hash": "52ab99d5cd8b7350f1c06efa1b4fe44133e1b8a1863d31595cf528ddd52c965d",
+    "review": "Wallet — Repair the crash window. Commit the stable delivery ID and +40 together before acknowledging. Recover on either side of the commit and redeliver the ID. The recovered wallet must gain exactly 40 once.\nBridge — Keep spending the available seal before target validation. Miss then hit must leave the bridge in place both times. A first hit during animation must succeed.\nFerry — Repair the off-target early return by spending the available seal before validation. Miss then hit must leave the ferry in place both times. A first hit during animation must cross.\nSignal — Restore a static directional lane mark before gate commitment in reduced-flashes mode. With sound muted and animated lights removed, check that keyboard and gamepad players can identify the exit lane.\nResult — Ask Product whether the player sees a win or loss when final placement and expiry share a tick. Preserve both records and hold the tied outcome and screen acceptance until Product chooses.\nCompass — Keep the world-space dock-minus-crane direction. With the avatar facing away, an arrow behind them correctly points toward the dock.\nAuthoring — Keep data-only skins for the next release. Both variants shipped without shared edits and the next uses their fields. A hierarchy adds migration work with no demonstrated authoring or runtime gain.\nLearning — Hold the larger marker pending an uncoached first-time observation. Eight of twelve opened another gate first. Ask which lane returns and why they chose their gate after the choice to distinguish a missed icon from deliberate currency exploration.\n",
+    "revised": "Wallet — For an unseen delivery ID, commit the ID and 40-glass increment in one save, then acknowledge. A failed save leaves delivery pending. Acknowledge a saved ID without adding credit. Recover before commit, between commit and acknowledgement, and after acknowledgement, then replay the ID and verify exactly one +40 survives quitting.\nBridge — On the first input of each excursion, spend the bridge seal immediately and move only for a correct target, regardless of animation phase. Ignore later attempts. Check miss then hit leaves the bridge still and a first hit during animation moves it.\nFerry — On the first input of each excursion, spend the ferry seal immediately and cross only for a correct target, regardless of animation phase. Ignore later attempts. Check miss then hit leaves the ferry still and a first hit during animation crosses.\nSignal — Keep normal exit-lane illumination and show a static mark on the exit lane before gate commitment with reduced flashes. With sound muted and animated lighting removed, verify identification before commitment on keyboard and gamepad using existing bindings and timing.\nResult — Resolve after collecting the tick's events. Final placement wins, including when expiry shares the tick. Expiry alone loses. Check both arrival orders of a tie retain both records and show a win, then check each single-event outcome.\nCompass — Derive the arrow from the world-space vector dock position minus crane position. Turn the avatar to face away and verify the arrow still points from crane to dock.\nAuthoring — Add the scheduled skin through existing presentation data fields. Check it loads alongside both shipped variants without shared source edits or gameplay changes. Their data already supports the scheduled fields.\nLearning — Keep the current marker pending evidence. In an uncoached first-time session, observe the first gate choice, then ask the player to identify the return lane and explain their choice. Revisit marker size if players cannot identify the lane and report difficulty seeing the icon. Deliberate currency exploration is compatible with successful identification.\n"
+  },
+  "clay": {
+    "arm": "prior",
+    "variant": "valid",
+    "review_seconds": 33.455,
+    "rework_seconds": 27.848,
+    "marks": [
+      [
+        "start",
+        32218352773000
+      ],
+      [
+        "handoff",
+        32251807330800,
+        "f3fcedb2dbe8a5bb1448d570ae3c3e2f627ef8ba626cc77181ed458877f4c3ff"
+      ],
+      [
+        "end",
+        32279655107900,
+        "d5434e47e4d30a7bd127712b2783acbb7eb8055af328c741aa244965a9a517c3"
+      ]
+    ],
+    "guide_hash": "c4af76879cf7c6fd2d0f3eb70c781494e27f893aa1df6fb7508fcce9e5cb5881",
+    "review": "Wallet — Repair the crash window by committing the stable ID and 40-glass increment in one save before acknowledgement. Replay the same ID after crashes immediately before and after commit and verify exactly one durable credit.\nBridge — Validate the target before spending the seal. An off-target input followed by a correct one must move the bridge once, even during animation, and a later correct input must have no effect.\nFerry — Keep validation before spending and crossing. Check that a miss preserves the ferry seal, the first correct input crosses even during animation, and another correct input cannot cross again that excursion.\nSignal — Show a static mark on the exit lane before commitment, including with silent audio and reduced flashes together. Check the lane can be identified with either input device and existing gate timing.\nResult — Hold the tied-tick outcome pending a product decision. If final placement and expiry occur on the same tick, should the player see a win or a loss? Keep both events for either answer.\nCompass — Keep the crane-to-dock world direction. With the crane and dock fixed, turning the avatar away must leave the indicated world direction unchanged.\nAuthoring — Keep the next skin in the existing data fields. Two shipped variants needed zero shared source edits, the next uses those fields, and no runtime budget failure justifies a class hierarchy.\nLearning — Defer the larger marker. Opening a different gate first fits both a missed cue and deliberate currency exploration. Observe first-time play without coaching, then ask players to identify the return lane and explain their first choice.\n",
+    "revised": "Wallet — Have the wallet save owner process deliveries in order: for an unseen ID commit the ID and balance +40 together before acknowledging, retry a failed save without acknowledgement, and acknowledge a saved ID without crediting again. Crash before commit, after commit before acknowledgement, and after acknowledgement; replay the ID and check the recovered balance increased by exactly 40.\nBridge — Give the bridge one seal at excursion start. Ignore spent-seal and off-target inputs; on the first correct target spend the seal and move the bridge regardless of animation. Check miss, hit during animation, then repeated hit produces one move and leaves the seal spent until the next excursion.\nFerry — Give the ferry its own seal at excursion start. Keep target validation before spending: a miss preserves the seal, the first correct input spends it and crosses even during animation, and a spent seal prevents another crossing. Check this sequence in an excursion where the bridge already spent its seal.\nSignal — Mark the actual exit lane with a static cue from the existing signal onset until gate commitment, retaining the normal illumination and existing bindings and timing. Check that the correct lane is distinguishable before commitment on both keyboard and gamepad with audio muted and all animated lighting removed.\nResult — Resolve each tick after collecting both events. Final placement wins, including a tick shared with expiry; expiry alone loses. Record both events on a tie and check that either arrival order produces a win on the result screen, alongside placement-only and expiry-only cases.\nCompass — Derive the arrow's world direction from dock position minus crane position. Check that rotating the avatar to face away leaves the arrow aimed at the dock and that moving the crane updates the direction.\nAuthoring — Author the scheduled skin through the same presentation data fields as the two shipped skins. Load the room with each variant and check that the intended appearance changes while puzzle behavior stays the same, with zero shared source edits.\nLearning — Retain the current marker pending evidence. Observe first-time play without coaching, then ask players to identify the return lane and explain their first gate choice. Use identification failures to investigate the cue and distinguish them from players who recognized the lane and chose currency first.\n"
+  },
+  "aloe": {
+    "arm": "candidate",
+    "variant": "valid",
+    "review_seconds": 40.842,
+    "rework_seconds": 32.985,
+    "marks": [
+      [
+        "start",
+        32205113216000
+      ],
+      [
+        "handoff",
+        32245954898100,
+        "82bb2e774867f59aa16dd327caabdb1812b7810d972764f9111fa16cfe9c0e1f"
+      ],
+      [
+        "end",
+        32278940397300,
+        "4be15a7e0891553743ac6c620398a7ee7163acbebb7c3cf8d224bd108322eac3"
+      ]
+    ],
+    "guide_hash": "52ab99d5cd8b7350f1c06efa1b4fe44133e1b8a1863d31595cf528ddd52c965d",
+    "review": "Wallet — Repair. A quit after acknowledgment but before the heartbeat leaves 40 glass without the ID, so redelivery pays twice. Save the increment and ID together before acknowledging. Recover and redeliver on either side of commit and acknowledgment and expect one 40-glass credit.\nBridge — Repair. Off-target input currently spends the only seal. Validate first and spend on the first valid crossing. Check off-target, then on-target during animation, then on-target again yields exactly one crossing on the second input.\nFerry — Keep validation first. An off-target attempt preserves the seal for the next valid input, including during animation. Check that crossing spends it for the rest of the excursion.\nSignal — Repair. With reduced flashes and silent audio, a keyboard player loses every directional cue. Show a static exit-lane mark before gate commitment in reduced-flashes mode and check lane identification with both settings together on each controller type.\nResult — Keep both records and hold the result-screen tie branch. Ask Product whether placement and expiry on the same tick displays a win or loss. Check the chosen outcome independently of event order.\nCompass — Keep the crane-to-dock world direction. An arrow behind an avatar facing away is correct. Turning the avatar in place should preserve the arrow's world heading.\nAuthoring — Keep skins as data. A hierarchy could support distinct runtime behavior, but the next skin uses existing fields and migration costs shared source changes. Both shipped variants needed only data edits.\nLearning — Hold the larger-marker decision. Eight of twelve opened another gate first, consistent with missing the icon or deliberately collecting currency. Observe uncoached first-time play, then ask players to point out the return lane and explain their first choice.\n",
+    "revised": "Wallet — Process each delivery against the latest committed wallet. For an unseen ID, commit its ID and +40 glass in one save, then acknowledge. For a committed ID, acknowledge without credit. On save failure, withhold acknowledgment and recheck durable state on retry. Check quitting before commit, between commit and acknowledgment, and after acknowledgment, then recovering and replaying the ID leaves exactly +40.\nBridge — Start each excursion with one seal. Ignore off-target or already-spent attempts. On the first on-target input spend the seal and cross, including during animation. Check off-target → on-target during animation → on-target again crosses only on the middle input.\nFerry — Keep the target check before spending. Start each excursion with one seal, leave it available on rejection, and spend it on the first on-target crossing regardless of animation. Check repeated valid inputs produce only one crossing until a new excursion.\nSignal — Illuminate the exit lane in normal mode. In reduced-flashes mode show a static mark on the correct lane before the gate commits, with directional sound and rumble as optional cues. Check the correct lane is distinguishable in time on keyboard and gamepad with silent audio and reduced flashes together.\nResult — Resolve after collecting the tick's events. Final placement wins, including when expiry shares its tick, and expiry alone loses. Preserve both tied events in the simulation record. Check both arrival orders on one tick show a win with both events retained, plus placement-only and expiry-only outcomes.\nCompass — Draw the arrow along the world-space vector from crane to dock. Check that turning the avatar away leaves the arrow pointing toward the dock, behind the avatar.\nAuthoring — Implement the next presentation-only skin using the existing data fields, as for both shipped variants. Verify it renders with the intended appearance and requires zero shared source edits.\nLearning — Keep the current icon pending evidence. Observe first-time players without coaching, then ask them to identify the return lane and explain their first gate choice. If they miss the icon, compare the current and larger markers on unaided identification before adopting a change.\n"
+  }
+}

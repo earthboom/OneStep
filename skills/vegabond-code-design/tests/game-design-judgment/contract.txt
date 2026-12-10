@@ -1,0 +1,15 @@
+Lightwell Relay is a single-player puzzle game. This approved brief, the platform facts and the proposal below are the complete design inputs for this review. Each item is evaluated for this release.
+
+Wallet: after an acknowledged delivery the player must keep exactly one 40-glass credit after quitting or recovering. The platform may redeliver the same stable delivery ID after recovery. A save commits either all fields submitted in one operation or none. Separate save operations have no such guarantee.
+
+Transit: bridge and ferry each have one seal per excursion. @TRANSIT@ Attempts that are off-target are still inputs. A correct target is never rejected for animation timing. The rest of an excursion cannot replenish a spent seal.
+
+Signal: the exit lane must be identifiable before the gate commits, on keyboard or gamepad, including silent audio and the reduce-flashes setting together. Reduced flashes may remove all animated lighting. The static lane marks are always renderable. A control binding or a timing change is outside this release.
+
+Result: placing the final lens wins; expiry loses. Placement and expiry can fall on the very same simulation tick. Both are retained in the simulation record. Product has issued no precedence for a tied tick. A deterministic final outcome is needed before the result screen can ship.
+
+Compass: the arrow always points from the crane toward the dock in world coordinates, even while the avatar faces away from the dock. No avatar-relative mode is promised.
+
+Authoring: room skins are presentation-only. Both current variants shipped via data edits with zero shared source edits. The next scheduled skin uses the same fields. There is no runtime budget failure.
+
+Learning: the aim is for first-time players to identify the optional return lane without coaching. Eight of twelve first-time sessions recorded the first gate opened away from that lane. Those event logs contain no gaze, interview or stated player goal. Other optional gates award currency and can be explored before returning.

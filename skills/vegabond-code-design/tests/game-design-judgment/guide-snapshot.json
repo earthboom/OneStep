@@ -1,0 +1,34 @@
+{
+  "revision": "99cd60cf8dc5c294ab3a3ce1727c52e80586c415",
+  "include": [
+    "agents/vegabond-agent.md",
+    ":(glob)agents/references/*.md",
+    ":(glob)skills/vegabond-*/SKILL.md",
+    ":(glob)skills/vegabond-*/references/*.md",
+    ":(exclude,glob)**/*.kr.md"
+  ],
+  "changes": {
+    "skills/vegabond-code-design/SKILL.md": [
+      [
+        21,
+        21,
+        "For a shared rule, public contract, or dependency that could silently break a supported path, point implementation to the caller\u2019s expected result and the existing public-path test that asserts it. If that assertion would catch the plausible fault and allow equivalent implementations, the handoff is complete. Only when either verdict is unclear, name the unresolved behavior and the smallest comparison that would settle it. A clear local edit proceeds directly.\n\n"
+      ]
+    ],
+    "skills/vegabond-code/SKILL.md": [
+      [
+        37,
+        37,
+        "For a shared rule, public contract, or dependency that could silently break a supported path, use the handoff or governing caller to identify the expected observation. Run the relevant existing test on the delivered change. If it passes and its assertion distinguishes the suspected fault while allowing equivalent implementations, finish this check immediately. If either verdict is unclear, exercise just the alternative in doubt at the supported entry point and check the observable result against the contract. Strengthen the assertion if needed and stop when that uncertainty is resolved. A clear local edit goes straight to its visible result.\n\n"
+      ]
+    ],
+    "skills/vegabond-research/SKILL.md": [
+      [
+        31,
+        32,
+        "Keep raw benchmark measurements, evaluation responses and scoring criteria with the tests that use them, in their original format. Link that evidence from the knowledge entry that relies on it. When the user requests a standalone report, deliver it at the requested or project-appropriate location and capture reusable decisions in the domain knowledge store.\n"
+      ]
+    ]
+  },
+  "normalized_manifest_sha256": "5cb962b5f60d3bc5cb7246f1c5ba791e33f259b78c578fbfadc5b382428a0086"
+}
