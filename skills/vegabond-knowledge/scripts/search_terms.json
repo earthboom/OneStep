@@ -1,5 +1,16 @@
 {
   "groups": [
+    ["복셀", "voxel", "voxels"],
+    ["연막", "smoke", "gameplay smoke"],
+    ["머리카락", "hair", "groom"],
+    ["전환", "transition", "transitions"],
+    ["감쇠", "damping", "exponential damping"],
+    ["uobject", "uobjects"],
+    ["할당", "allocation", "allocations"],
+    ["방향 간선", "directed edge", "directed edges"],
+    ["프레임 시간", "frame time", "frame pacing", "complete frame", "per-frame", "cadence"],
+    ["누적기", "accumulator", "backlog", "fixed timestep"],
+    ["publicationtoack", "publication-to-acknowledgement", "publication to acknowledgement"],
     ["메모리", "memory"],
     ["풀링", "메모리 풀링", "메모리풀링", "pooling", "pool", "객체 풀", "memory pool", "메모리풀"],
     ["가독성", "readability", "읽기 쉬운"],
@@ -72,6 +83,11 @@
     ["오디오 믹싱", "audio mixing", "loudness"]
   ],
   "concepts": [
+    {"id": "editable-chunk-surface", "all": [["청크", "chunk"], ["굴착", "복셀", "이음새", "seam"]], "expand": ["voxel"]},
+    {"id": "hair-rendering", "all": [["머리카락", "헤어", "hair"], ["그림자", "렌더링", "실루엣", "shadow"]], "expand": ["hair"]},
+    {"id": "interpolation-timing", "all": [["보간", "interpolation"], ["전환", "시간", "duration"]], "expand": ["interpolation"]},
+    {"id": "camera-following", "all": [["카메라", "시점"], ["따라오", "따라가", "추적", "감쇠"]], "expand": ["damping", "camera"]},
+    {"id": "directed-flow-field", "all": [["directed", "방향 간선"], ["field", "경로장"], ["cost", "비용"]], "expand": ["flow field"]},
     {"id": "decorative-window-depth", "all": [["창문", "유리창"], ["장식", "가짜", "비진입", "들어갈 수 없"], ["깊이", "실내", "방"]], "expand": ["interior mapping"]},
     {"id": "cave-exit-connectivity", "all": [["동굴", "던전"], ["출구", "통로"], ["연결", "도달", "보장"]], "expand": ["dungeon"]},
     {"id": "shared-crowd-exit", "all": [["군중", "대피"], ["같은", "공유"], ["출구", "목표"]], "expand": ["flow"]},
@@ -95,7 +111,7 @@
     {"id": "isolated-python-encoding", "all": [["파이썬", "python", "cpython"], ["격리", "독립 모드", "isolated", "-i", "-e"], ["출력", "stdout", "인코딩", "문자", "한글", "unicode", "유니코드"]], "expand": ["isolated", "encoding"]},
     {"id": "overlapping-audio-level", "all": [["음악", "배경음", "오디오"], ["재생", "플레이"], ["두 번", "두 음악", "동시", "중복", "겹쳐", "겹치"], ["볼륨", "커져", "크게", "소리"]], "expand": ["audio mixing"]}
   ],
-  "stopwords": ["a", "an", "the", "and", "or", "to", "of", "for", "in", "is", "how", "what", "should", "can", "with", "대한", "대해", "어떻게", "정보", "찾아", "찾아줘", "알려줘", "할까", "하는", "할", "때", "것", "있나", "해줘", "위한", "같은", "안", "한", "두", "어떤", "이미", "전에", "보이는", "가지", "하기", "된다고", "했어", "싶어", "싶다", "싶어요", "하려면", "하려고", "해야", "돼", "있어", "있다", "있어요", "없어", "없다", "않게", "말고", "너무", "조금씩", "것을", "중에", "다음", "다시", "현재", "때문", "여부", "모든", "관련", "정도", "방법", "필요", "무엇", "무슨", "언제", "왜", "그", "이런", "저런", "좀", "더", "잘", "있는", "없는"],
-  "broad_terms": ["korean", "dialogue", "music", "sound", "camera", "save", "memory", "module", "output"],
+  "stopwords": ["a", "an", "the", "and", "or", "to", "of", "for", "in", "is", "how", "what", "should", "can", "with", "대한", "대해", "어떻게", "정보", "찾아", "찾아줘", "알려줘", "할까", "하는", "할", "때", "것", "있나", "해줘", "위한", "같은", "안", "한", "두", "번", "어떤", "이미", "전에", "보이는", "가지", "하기", "된다고", "했어", "싶어", "싶다", "싶어요", "하려면", "하려고", "해야", "돼", "있어", "있다", "있어요", "없어", "없다", "않게", "말고", "너무", "조금씩", "것을", "중에", "다음", "다시", "현재", "때문", "여부", "모든", "관련", "정도", "방법", "필요", "무엇", "무슨", "언제", "왜", "그", "이런", "저런", "좀", "더", "잘", "있는", "없는"],
+  "broad_terms": ["transition", "korean", "dialogue", "music", "sound", "camera", "save", "memory", "module", "output"],
   "postpositions": ["으로부터", "에게서는", "에서는", "으로는", "에게서", "이라도", "에서", "으로", "에게", "부터", "까지", "보다", "처럼", "이라", "라도", "하고", "은", "는", "이", "가", "을", "를", "와", "과", "의", "에", "로", "도", "만"]
 }

@@ -1,5 +1,6 @@
 """Exercise the distributed files via the same entry points as end users."""
 
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -62,6 +63,18 @@ def distribution_errors(source, zip_path, web):
 
 
 class DistributionTests(unittest.TestCase):
+    def test_packaged_library_and_helpers_match_current_sources(self):
+        spec = importlib.util.spec_from_file_location("portable_builder", HERE / "build.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        web = dict(web_sections((HERE / "OneStep-Web.txt").read_text(encoding="utf-8")))
+        with ZipFile(HERE / "OneStep-Project.zip") as archive:
+            for name, source in builder.runtime_helpers().items():
+                self.assertEqual(archive.read(name), source.encode("utf-8"), name)
+            for name, source in builder.game_library().items():
+                self.assertEqual(archive.read("onestep-strategy/" + name), source.encode("utf-8"), name)
+                self.assertEqual(web[name], source.rstrip() + "\n", name)
+
     def test_agent_entry_matches_canonical_guidance_in_both_formats(self):
         name = "agents/vegabond-agent.md"
         expected = (HERE.parent / name).read_text(encoding="utf-8").rstrip("\n") + "\n"

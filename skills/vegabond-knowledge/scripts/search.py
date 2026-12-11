@@ -114,6 +114,10 @@ def analyze_query(query):
         if stem not in stop and [stem] not in groups and [stem] not in remaining:
             remaining.append([stem])
     groups.extend(remaining)
+    # A sentence made entirely of filler words has no independent keywords.
+    # Keep it searchable as a phrase without promoting a lone counter to a hit.
+    if not groups and len(tokens) > 1:
+        groups.append([text])
     if not groups:
         raise ValueError("query has no searchable terms")
     return groups, inferred
