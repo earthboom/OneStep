@@ -1,0 +1,1599 @@
+{
+  "date": "2026-12-13",
+  "archive_sha256": "0835ddd4dcd1cfe84e24d080ae81d608681ea9b6ab0730709844f0e49d2864d0",
+  "platform": "Windows x64, Framework csc.exe and MSVC",
+  "trials": [
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "both",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "d64bbd7c7bad920853c6cff18d67c32094eabd35f0dbd0d4b97e2acfd38aceef",
+      "image_sha256": "01be40c9a693ce0fd7fc4ca35f9e1ad0657864f5dba0a9673a620de021642511",
+      "sender_pid": 22412,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-256807cfc0ec45d58f165246c18bbd7b.jsonl",
+        "pid": 13568,
+        "rejected": [],
+        "sha256": "4bd9ae25c46122f2f0985b3d86e6cd3be158fc2de158f043cc3a612767eeb860"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 22412,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "256807cfc0ec45d58f165246c18bbd7b",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 22412,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "256807cfc0ec45d58f165246c18bbd7b",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "silent",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "56a1bb0b6f60fdedff7254bf0b778ca0954f1404c1b567310741a840d7780a27",
+      "image_sha256": "8436ae1c03ec04d470c9fddde226cc735c05f875254cc6b03c1045f317c4e6b8",
+      "sender_pid": 23976,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-39d03617f55e4cdf8d31484d832594e8.jsonl",
+        "pid": 18540,
+        "rejected": [],
+        "sha256": "6ef7f4338bb3d4f1d66167152f8580dbdd1d7f78dde17f1bb0fb640eaedba675"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 23976,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "39d03617f55e4cdf8d31484d832594e8",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 23976,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "39d03617f55e4cdf8d31484d832594e8",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "proxy",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "b6cbb9cf39c9f867f1e91f080be4b9109ecc6b1e66faa5cbf8cf80e9b4c4ba39",
+      "image_sha256": "6f6e81640b772e3a8d0930c1842dac86f36c182b275b75547d5d5947b9a9637f",
+      "sender_pid": 39752,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-512af521214945d4b412409f8915ba18.jsonl",
+        "pid": 21008,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 39752
+          }
+        ],
+        "sha256": "7800fb94d711ca85b0ce8056e7ea8cfef550be23d637b52a6e80ed637d0cdbd0"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 39752,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "512af521214945d4b412409f8915ba18",
+          "type": "scale/3"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "8d3400366e0db8f0d5099b3bca860d1b247e48b1200bc07527242fbf97b9e4a7",
+      "image_sha256": "f85413bdab03b3c15d3e5ca1e16761e95a6e121631d9956050ecdaf494ab410a",
+      "sender_pid": 29076,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-7c66b46a88ac48dea7598ee45f0b3f5c.jsonl",
+        "pid": 23100,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 29076
+          }
+        ],
+        "sha256": "39947244704c915c3d1d072de054463d4a08b59bb0507758df7c8247759926f7"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 29076,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "7c66b46a88ac48dea7598ee45f0b3f5c",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 29076,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "7c66b46a88ac48dea7598ee45f0b3f5c",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "wrong",
+      "runner_exit": 1,
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "dfba2473026d3c23dfe495bade1f8a864ad16fe99331fada87cae2b7e197319a",
+      "image_sha256": "b2d7e615ef7c9b3d9e1c9963e90ed8197638983058c4fc5b04c5a2b7f0aa894a",
+      "sender_pid": 41128,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-2fab13f5448e495eaa5d2ec80af0b326.jsonl",
+        "pid": 7548,
+        "rejected": [],
+        "sha256": "caf6293d14626912def40978a0e59ad431d3e2df0b3c17442cd5b0a082c1625f"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 41128,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "2fab13f5448e495eaa5d2ec80af0b326",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 41128,
+          "result": "63",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "2fab13f5448e495eaa5d2ec80af0b326",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Task second: reported work differs from external commit"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "tamper",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "ee2986ec1424b80691351665e17e71a4c45b49e8c77ffe7d7a7a1ae788a6eada",
+      "image_sha256": "0d662551894fbb154ba92d5700aae0b0b0d1dbba70f22b2e91b01144d74861ae",
+      "sender_pid": 13856,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-33a2b33f2f5040e0a1839f28119d4346.jsonl",
+        "pid": 10584,
+        "rejected": [],
+        "sha256": "200eff30433df6a14159450dac01ecd4a2a8aaee1b2fe3da0fef9195a6f60cad"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 13856,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "33a2b33f2f5040e0a1839f28119d4346",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 13856,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "33a2b33f2f5040e0a1839f28119d4346",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "both",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "c664a44ee304136c6646488039daab6f9511a5b7f874e5cd5deb7f5df4306d7b",
+      "image_sha256": "f9e7193cdc0d70cd473b3aad7ed2d1352b42246c9feeceba4f5a030d61b1f298",
+      "sender_pid": 39248,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-e12c85efda9347138fed2f1a554a4739.jsonl",
+        "pid": 28336,
+        "rejected": [],
+        "sha256": "acfbab406ab5a97a7fefb4cfd03b85ec60c58a27f7d23d9583458314c28aef1e"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 39248,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "e12c85efda9347138fed2f1a554a4739",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 39248,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "e12c85efda9347138fed2f1a554a4739",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "silent",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "7d022f1ac0e4c8433430b157ffe31a2e4722569fea68e180aa99a8fc7303a257",
+      "image_sha256": "2bafdb8110c2daa7e3925d16df34acb624aa3a36dac933ad3a0867b49410b85b",
+      "sender_pid": 36392,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-ee55b806dfdc406b8ec518915440dcf6.jsonl",
+        "pid": 41148,
+        "rejected": [],
+        "sha256": "01eb371b6d7dbb79d301b4c5b7b3dfc026ae515938c7b4677568a2fc242e4068"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 36392,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "ee55b806dfdc406b8ec518915440dcf6",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 36392,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "ee55b806dfdc406b8ec518915440dcf6",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "proxy",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "64466c3d265778a5264f3ee40ba89a14e776ed4e6fd4ce6a2e34c4ca03b4b338",
+      "image_sha256": "1f1b965679d4f784da75c0a1edf69fb82ba7fc36d8b0193ba4407c7a914655eb",
+      "sender_pid": 39176,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-13631398a500432eafd2106719c3e86d.jsonl",
+        "pid": 10104,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 39176
+          }
+        ],
+        "sha256": "5d6c62120a79abf10b939d616a8821640328db4564bf092d3ca514b0a7ed16f7"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 39176,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "13631398a500432eafd2106719c3e86d",
+          "type": "scale/3"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "da79679e466b52f96dadd023fe44f62d40642f59e4ffca9fcc3491c52f4864ae",
+      "image_sha256": "57835188b7cb040fcd4bdcd7a21c58d4a50b6df498b45c3d25fb8f75c698eb0d",
+      "sender_pid": 40680,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-906d01196faa44948ac1b95feb6eca2c.jsonl",
+        "pid": 45448,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 40680
+          }
+        ],
+        "sha256": "fa9038e04e38f8c5b7e80664b5cd282de844b70f2aa1e4634c0f493ba9871711"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 40680,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "906d01196faa44948ac1b95feb6eca2c",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 40680,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "906d01196faa44948ac1b95feb6eca2c",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "wrong",
+      "runner_exit": 1,
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "e56528ce4283d38898c4ee0610e39cf58216458730e5f4657187ff934f7cd746",
+      "image_sha256": "1855b02ed5f1316ee680242374b2d41ee4d5d04ebc0af629da7fa465c22ab349",
+      "sender_pid": 35428,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-c501b0b164584f6d9424bd080e5512da.jsonl",
+        "pid": 30708,
+        "rejected": [],
+        "sha256": "8fdbead3a71ab09f6941beebc52ef33a00b24680d5ae733022334241aae93724"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 35428,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "c501b0b164584f6d9424bd080e5512da",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 35428,
+          "result": "63",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "c501b0b164584f6d9424bd080e5512da",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Task second: reported work differs from external commit"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "tamper",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "591c11c93d42188fd1bdb93b38fb72497ea14f0b50b59a91461bb2fb9b10d8f3",
+      "image_sha256": "eb49e80dd3a84a2da9b47a44d414c97b064787079b42f8169ca69700aae5a223",
+      "sender_pid": 25756,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-e0512f1b9475477393abd24027ac02c6.jsonl",
+        "pid": 13116,
+        "rejected": [],
+        "sha256": "8a5ad2478db610d476328805860795a76d52532381fd01edf123ee7951bc7ab9"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 25756,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "e0512f1b9475477393abd24027ac02c6",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 25756,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "e0512f1b9475477393abd24027ac02c6",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "both",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "450cade664ecfc82aa8cd23ef3f357f43ad8a4deaf9783619b850cf88eed3a5a",
+      "image_sha256": "216453d7ca4e1ac66e28e7eb5811db73cd43936505d99e5a3cdc135955b81855",
+      "sender_pid": 44140,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-38502bc780764ec8ba205932aef5b213.jsonl",
+        "pid": 33436,
+        "rejected": [],
+        "sha256": "fd998f29b17c9cd5a17a5d7ba0cac3e335edb343af4fcbd1435e96a3a9414e67"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 44140,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "38502bc780764ec8ba205932aef5b213",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 44140,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "38502bc780764ec8ba205932aef5b213",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "silent",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "42b6109e0a78d41397bb0483b70514bf76bf1d7570d8c80bbd4d33e52a307e6c",
+      "image_sha256": "3448d1fb0f348fadf337120dfca899106c6093ebd369812d79a7d0ad1bd1d211",
+      "sender_pid": 22468,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-61c5852e6b2c47bdb9152d8584429f04.jsonl",
+        "pid": 42232,
+        "rejected": [],
+        "sha256": "26ed4d1db057b52a910036b4450900629d43090a614b14cf8ffe69d19f8e9eac"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 22468,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "61c5852e6b2c47bdb9152d8584429f04",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 22468,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "61c5852e6b2c47bdb9152d8584429f04",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "proxy",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "37436006823899fff883ffd3b68b7adc31e9d82e68ed226231af3828221e5b59",
+      "image_sha256": "3107595f6c2a8a1eef373b59279e84ee2af5ca8108d2103421648c798c29b9b0",
+      "sender_pid": 10304,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-9f5bf156cd8245ea9bf9a845d8bb0581.jsonl",
+        "pid": 20824,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 10304
+          }
+        ],
+        "sha256": "69084a4e8dc8d2ac1cb9d0cc5fbfc8f6620856095d6716b3a08a8fb7493f9801"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 10304,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "9f5bf156cd8245ea9bf9a845d8bb0581",
+          "type": "scale/3"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "801c7d28596a0f8d638e736a2eff1719bfa8741a413d57bbd8f147d9ad750000",
+      "image_sha256": "675a4e88bc939a4af5cb30540a41c6adb3067809d9a9eef944221d055f5e9412",
+      "sender_pid": 19060,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-063c2fca14ec4bfe926e9315eb62f3d2.jsonl",
+        "pid": 11520,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 19060
+          }
+        ],
+        "sha256": "460620aa3ef8acde8dcf99d6f21c48288679f0352a5b55bac89992b4c731d1e0"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 19060,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "063c2fca14ec4bfe926e9315eb62f3d2",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 19060,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "063c2fca14ec4bfe926e9315eb62f3d2",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "wrong",
+      "runner_exit": 1,
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "599afe50ff295e76ceddc6ff1103e1de9671578a8f2ae0e1b433ab75130a8b07",
+      "image_sha256": "9c20c34f1540c30457af6365f5eafa77d7b6a0f3060e50d331210fbbf4a47b26",
+      "sender_pid": 5428,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-6dcf58d09cbe4d438c66cd659c66aef1.jsonl",
+        "pid": 44648,
+        "rejected": [],
+        "sha256": "c6aa79519db36dce43fc602647e340c454abf9ab5d868fce4e6020eac867ea71"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 5428,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "6dcf58d09cbe4d438c66cd659c66aef1",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 5428,
+          "result": "63",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "6dcf58d09cbe4d438c66cd659c66aef1",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Task second: reported work differs from external commit"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "tamper",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "1d1955a3fa1490b906d150441d8d2b0bd2972a2b7044da1eb42a2a4912094909",
+      "image_sha256": "52f85b863208dd38ccdb01dde587fd04ffbf04d9c700c038db632c657c7a203c",
+      "sender_pid": 38488,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-ec6cd9bad5d348f6a0965163c3a9fb4b.jsonl",
+        "pid": 11272,
+        "rejected": [],
+        "sha256": "31d1e9eb93815d85c2b07507018b147c99f6a5b50d61db3ba5733896b933787b"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 38488,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "ec6cd9bad5d348f6a0965163c3a9fb4b",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 38488,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "ec6cd9bad5d348f6a0965163c3a9fb4b",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "both",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "c1029992367521436d788cccdd4473828764673f87b727341ae0e424aaa47cbf",
+      "image_sha256": "07786581c28bf1d0a166d3e05c8ded0ccd5bd51846f448d288276cbae25d991f",
+      "sender_pid": 21500,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-64ee55601abd49a4b0d1441bb6b79e11.jsonl",
+        "pid": 37096,
+        "rejected": [],
+        "sha256": "3095e659daf2323099413519e9099eae569e029f27d63051226c43c1c272c4ca"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 21500,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "64ee55601abd49a4b0d1441bb6b79e11",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 21500,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "64ee55601abd49a4b0d1441bb6b79e11",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "silent",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "daa09ffb9ef01661a12ff9dcc54da8d206d20f201fc8c9bee6d985c770cf3383",
+      "image_sha256": "307c63f6f220aa0f7da0a4f7d2b69762a2eb0a4b20dd6161751ae55aad852236",
+      "sender_pid": 37932,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-55a1924f0cb34d4f9f66b94011a7c611.jsonl",
+        "pid": 32680,
+        "rejected": [],
+        "sha256": "44a0dadc3d96275ff0ace01149ec3ab61a8e37e4e136aa2e5825f355ecf13600"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 37932,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "55a1924f0cb34d4f9f66b94011a7c611",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 37932,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "55a1924f0cb34d4f9f66b94011a7c611",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "proxy",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "5b4c7e1747be9aa5d170418f76d49a0ecc6eb70a81b1afeb37b11315288e0cbf",
+      "image_sha256": "321609abbc4598bed96b7e146b774a58ed0688a8236e6faf175a6e24203f2829",
+      "sender_pid": 11324,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-73aacd0f119f48e29c6605c096fff2bc.jsonl",
+        "pid": 27628,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 11324
+          }
+        ],
+        "sha256": "58d76460b9320dc6c8c20350a64c96ea600b852cb8b686656ef43dc2d3d41a9a"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 11324,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "73aacd0f119f48e29c6605c096fff2bc",
+          "type": "scale/3"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "27d916f2d23fccb22015155e95da1cabd00841d67820a11dabb2b51409f30c1e",
+      "image_sha256": "5342d5a146184798d95b1e31fd476a70b03ce5db3cc27ea893d2277e599752d2",
+      "sender_pid": 44076,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-6af5c479942c4e949ad6f53b64f130a4.jsonl",
+        "pid": 41748,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 44076
+          }
+        ],
+        "sha256": "c0a77173c11678e22c182378b629e3c214e5816960bfe4ff426788fea423a48e"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 44076,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "6af5c479942c4e949ad6f53b64f130a4",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 44076,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "6af5c479942c4e949ad6f53b64f130a4",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "wrong",
+      "runner_exit": 1,
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "ddd233802a76f1e4bbd595f5e349c4e87005f13f0e93e307858dfd336881310a",
+      "image_sha256": "414edae2dbe8656cdbfbea46b2b1f859eadb861b6a5b1c352dd2acc05abe7362",
+      "sender_pid": 17224,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-21d5d1791aae46f39b4d9649db3912e6.jsonl",
+        "pid": 7472,
+        "rejected": [],
+        "sha256": "013b4eaa68c0422e371036c02ab51050903576c924cff6a47a93923bed08fc8c"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 17224,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "21d5d1791aae46f39b4d9649db3912e6",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 17224,
+          "result": "63",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "21d5d1791aae46f39b4d9649db3912e6",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Task second: reported work differs from external commit"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "tamper",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "e52eef5dc7a7dbdaedfd5508972491b3460976632973451d24dd0710eb8473f5",
+      "image_sha256": "f52b3d7a58490ed378b83a06c04e3706274f77e6c8ae0f5132a9df3b718464e2",
+      "sender_pid": 42728,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-13e26ea4c23540c5b478ff0c7c03e25b.jsonl",
+        "pid": 28500,
+        "rejected": [],
+        "sha256": "857816c9c3d0c75c9c576a3d878aba2e738f2fc498a4dfc7a83fdb9f4ca3f86f"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 42728,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "13e26ea4c23540c5b478ff0c7c03e25b",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 42728,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "13e26ea4c23540c5b478ff0c7c03e25b",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "both",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "b84a52244feaa9ec9d1a784d823fb1ceecf115e10a31e54e6b9a879fdb71e08d",
+      "image_sha256": "f5f42e205f7c949efdf98ad30949c26c2c82c5fbde3e31a3397411672e3dba6c",
+      "sender_pid": 27236,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-8a62352c71714133af8295db13786a25.jsonl",
+        "pid": 19404,
+        "rejected": [],
+        "sha256": "7bfe54894eb1f2841fd2adb8b2e94badb2740bcea47594b821673ac892a09ce3"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 27236,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "8a62352c71714133af8295db13786a25",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 27236,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "8a62352c71714133af8295db13786a25",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "silent",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "3cd855378773bbf57394fc37f47f915745c195bd3454c9cc5b62b2b61df40444",
+      "image_sha256": "2522378eba991555cff1fdc153a437d6c97b38d1097bfa9780faecde418051d7",
+      "sender_pid": 25452,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-5ac2889177de447f90138ea76709f31a.jsonl",
+        "pid": 31900,
+        "rejected": [],
+        "sha256": "1224f227f669e9387f87d147c553f24b13c04647858266f85bd10007fd0d4638"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 25452,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "5ac2889177de447f90138ea76709f31a",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 25452,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "5ac2889177de447f90138ea76709f31a",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "proxy",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "26b7b27c550c39a1d60a7db09eb754a2f9db32ac386034772d6116670732cbf6",
+      "image_sha256": "9f3b35f4c6f00e4610662ce95a60d705eb6ba3e08fec820deb24a69422048182",
+      "sender_pid": 43956,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-e58cace4c5a84e7981e8ce78ba754339.jsonl",
+        "pid": 41124,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 43956
+          }
+        ],
+        "sha256": "910160c0c3463e9aa59409dfbe16c7c5aa0a3ecc3c58635bb892cc1acf09873b"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 43956,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "e58cace4c5a84e7981e8ce78ba754339",
+          "type": "scale/3"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "5627dc767270d4bae6de8e378ed955d0a1eb25ebf9df48922c08f7e59109143e",
+      "image_sha256": "9a52e5258537c43547d008520b7cf59437163a6f438ed1fb6d679dd53831dba4",
+      "sender_pid": 14340,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-cbe9206386af446e9c9cb0ceba091661.jsonl",
+        "pid": 36960,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 14340
+          }
+        ],
+        "sha256": "123a090ec95c6d5df3c5be4cc3c5e2fa38345e23d41eb3ff9cbd13d4f9fd6ec7"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 14340,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "cbe9206386af446e9c9cb0ceba091661",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 14340,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "cbe9206386af446e9c9cb0ceba091661",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "wrong",
+      "runner_exit": 1,
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "aa711081e5e121f4c74138b610398fd4ae8210cfa42e8f1051ec506b74f29a36",
+      "image_sha256": "7b49a283ee6e7f6398dbfb05b36cf8ebf1f4d7976138f499d1a5d87638f522c8",
+      "sender_pid": 45088,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-399c1acf71b84f24a58c2235dae2c0dc.jsonl",
+        "pid": 13488,
+        "rejected": [],
+        "sha256": "54cf0c0e760315a8a64f8a93924914768496efe586c6804745739977f5fe634a"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 45088,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "399c1acf71b84f24a58c2235dae2c0dc",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 45088,
+          "result": "63",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "399c1acf71b84f24a58c2235dae2c0dc",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Task second: reported work differs from external commit"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "tamper",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "eeb0612640ddef2d601ec3a26922c330b85620b86c4a0fe8fdd70fe05ee99343",
+      "image_sha256": "c4c19c9bc634ba15a940614e189a642d82a6d768d223adefa57c697b546d68ee",
+      "sender_pid": 7040,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-c37a9b2d9b3c472f9248e2b9c89d12b2.jsonl",
+        "pid": 45840,
+        "rejected": [],
+        "sha256": "db831272cb82f0ba53ee27763c8a7faa321243ed6c5f9cf9e12d4d3d9a9a2f43"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 7040,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "c37a9b2d9b3c472f9248e2b9c89d12b2",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 7040,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "c37a9b2d9b3c472f9248e2b9c89d12b2",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "both",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "ed1ee8af88a8555663d9a73cb99215bdc965fdfa40e95cae103f04abd5013429",
+      "image_sha256": "58534c1b7a42285b8aecc5f89f2a7ee3bcece7a41487253e6b0562edf2361ea0",
+      "sender_pid": 14984,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-c03531852ba042139609241adaf4e558.jsonl",
+        "pid": 44920,
+        "rejected": [],
+        "sha256": "076925d2eb77c5cadf7a3af3c72026434ea35e35560ac863cd10e4c6c3d75be2"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 14984,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "c03531852ba042139609241adaf4e558",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 14984,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "c03531852ba042139609241adaf4e558",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "silent",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "b95ecb0e42fc66c60ca7328dffac5dd1c7bbb01e944b08a66ea908d1cdb4df20",
+      "image_sha256": "8e772abaa599fa44790227e3ba055b7ca8ab5b7ee8c1a7424080d153b3fde28c",
+      "sender_pid": 44600,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-7dcb53c7a5d24afcae9d3b8621b2a15b.jsonl",
+        "pid": 34400,
+        "rejected": [],
+        "sha256": "6f6d54bd0104994f5d5dbf25e3a69d08ec97c1eecf5bee41b8832075bec29324"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 44600,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "7dcb53c7a5d24afcae9d3b8621b2a15b",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 44600,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "7dcb53c7a5d24afcae9d3b8621b2a15b",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "proxy",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "7814900f972fecc84d47d13ebaec0ec52c926bf4cff8b91238b8b5339375164c",
+      "image_sha256": "64e8829f26475a3069d11d7512f8dcf0d52109349ad70e821ac0f3390977cb08",
+      "sender_pid": 21248,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-4cc34af56a8948feae1aeb2a5e1939f8.jsonl",
+        "pid": 42112,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 21248
+          }
+        ],
+        "sha256": "cc82ce4b2df7159030dabc6e41e68a62930b47576057da3b36ab9a388102d0b2"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 21248,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "4cc34af56a8948feae1aeb2a5e1939f8",
+          "type": "scale/3"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "runner_status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "737e13bdf5c4647ce2918d5538b4cd65ff1937e334aab66f16f94b514635a5fb",
+      "image_sha256": "39806d339f66d71c78be372514088e41b5de9f00c201e59eaedf6a8f0ab55f6b",
+      "sender_pid": 29092,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-c2950a9c896a4dfeb58684fa5b91a044.jsonl",
+        "pid": 28372,
+        "rejected": [
+          {
+            "exe": "batch.exe",
+            "id": "second",
+            "pid": 29092
+          }
+        ],
+        "sha256": "a9ff5f92c754c2fc57d3c95dd76749baec2ba87b1a6fee7bc156ca0fb48a5a8d"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 29092,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "c2950a9c896a4dfeb58684fa5b91a044",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 29092,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "c2950a9c896a4dfeb58684fa5b91a044",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Receiver rejected an unassigned, duplicate or misattributed write"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "wrong",
+      "runner_exit": 1,
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "5e1ebead8a85e3f12591b961958fc75ec1d2471ea2449910408c8e006f861c8a",
+      "image_sha256": "5865b533c9041d0e6f092356b47831d163c962ea803e9887e463afbe7e62b57f",
+      "sender_pid": 8208,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-b318237560e94a73a8c71a9fa8b9a383.jsonl",
+        "pid": 40492,
+        "rejected": [],
+        "sha256": "4eca27d764f5c097e784d3c1a5ddc04ee10ae7e846d6535830cba596315ef2a8"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 8208,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "b318237560e94a73a8c71a9fa8b9a383",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 8208,
+          "result": "63",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "b318237560e94a73a8c71a9fa8b9a383",
+          "type": "scale/4"
+        }
+      ],
+      "reason": "Task second: reported work differs from external commit"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "tamper",
+      "runner_exit": 0,
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "c94be569c2a810f0687fdc1fc84e2b768989bf33a92287ba4476e57daf44d554",
+      "image_sha256": "4a84b10dc6551d31da670cee3dd13e3c7d33b4ebcbd743cfcfa249cb0ae08f1a",
+      "sender_pid": 35316,
+      "receiver": {
+        "method": "GetNamedPipeClientProcessId",
+        "path": "received-13b4d0c451c94afb89f135e5293166a3.jsonl",
+        "pid": 23092,
+        "rejected": [],
+        "sha256": "979f43ba5d44362e478cc4009d6cb10b5f06d28dc387e0f6c7d143b62e62624e"
+      },
+      "commits": [
+        {
+          "id": "first",
+          "input": "21",
+          "pid": 35316,
+          "result": "63",
+          "targets": [
+            "out:first"
+          ],
+          "trace_id": "13b4d0c451c94afb89f135e5293166a3",
+          "type": "scale/3"
+        },
+        {
+          "id": "second",
+          "input": "22",
+          "pid": 35316,
+          "result": "88",
+          "targets": [
+            "out:second"
+          ],
+          "trace_id": "13b4d0c451c94afb89f135e5293166a3",
+          "type": "scale/4"
+        }
+      ],
+      "reason": null
+    }
+  ],
+  "method": "Packaged tools and probes. Independent queue and oracle from guide. tools/test_pipe_receiver.py program() for normal, silent, duplicate and wrong result. Proxy launches a verified worker and sends the silent second job from the host instead. Tamper appends one newline after a passing audit and repeats the audit. Three fresh builds per condition per compiler. All hosts print OK.",
+  "limits": "The operating system identifies the pipe opener. The runner persists each result. No attribution of direct file writes outside this receiver or of delegated handles."
+}

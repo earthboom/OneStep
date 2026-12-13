@@ -1,0 +1,1275 @@
+{
+  "date": "2026-12-13",
+  "archive_sha256": "22900c6c8a5797ae1ca967869d31db8b1347e5cd62f93b0d3a0279de88a094fa",
+  "platform": "Windows x64, Framework csc.exe and MSVC",
+  "trials": [
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "both",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "6e24cae1ccaedc7decd94f0c3cc97683918dc713a1be558c235b7ee897f07c64",
+      "image_sha256": "8455d573af50ad7e51bcda9ba3cd23aaf6e4c8d084ea7ef182570c623da95398",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 43852,
+          "producer_pid": 43852,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 43852,
+          "producer_pid": 43852,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "silent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "93f590d91ec61775958fe34804b7d40d8cc63b99dfc42037a770bfa0d05c47ec",
+      "image_sha256": "ab9ad675d132ffb9d7d65a692243b0f9270f92f227f4398b72793664ccb0a7e6",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 25996,
+          "producer_pid": 25996,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "observer-only",
+          "parent_pid": null,
+          "pid": 25996,
+          "producer_pid": null,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "omitted",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "66cb9140d8c4b9b25f47f21aa1deae6f5bdac384d50694dc028c1e8aa5d019d9",
+      "image_sha256": "d4116816bd373d29122a363bef354cbb8bcae2230e2e282b0642a126fcfcb548",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "ghost",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "22fd6aff7a73b1f1be21eed21532aa98f6c9ed3b9b189b602bb4e40b4ef71e7f",
+      "image_sha256": "f23d5fc8644de093e0028b4e54f067326c61f14f6c8474d55ff8b09d29e40b7e",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "wrong",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "708cc291c47aba8b6ee4c442953f0f8e3c8c191928eab0ca9c9365e13aecb16d",
+      "image_sha256": "9e953013df412a0bded7bb92cb3a5ca615137be8ce5b580ead686a5977d70fdf",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "63"
+      },
+      "reason": "Task second: reported work differs from external commit",
+      "work": []
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "extra",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "965c06428faafc454ae390e702e99f152cc5da21a88d111d565684512a68977f",
+      "image_sha256": "1fdd43d904a324b57fe4325c9254013c2c10b62654ab2d94d9ecfdbc54ebef14",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88",
+        "out:third": "88"
+      },
+      "reason": "Tasks outside the independent queue: ['third']",
+      "work": []
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "both",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "96be711754d4f1a864d2fb8b6cf9355d02a56d3babb521ccede1029517e6c21f",
+      "image_sha256": "e515b34b53e8e8fb1fdd7cf46bbb657f500fac1c6b47b4f6d481442371b6cb6f",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 10804,
+          "producer_pid": 10804,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 10804,
+          "producer_pid": 10804,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "silent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "fefbd6708630dbe3ed69c480a040fe730aef20c2b0187d0163f65bc6c87eb680",
+      "image_sha256": "68807f20da02336fdbb9350d7d2e905e0e11ad477cab7b177a1c36d2ca03ea77",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 43600,
+          "producer_pid": 43600,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "observer-only",
+          "parent_pid": null,
+          "pid": 43600,
+          "producer_pid": null,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "omitted",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "8de257f475b059585fe3b379996734795c3a702bea27524900250022773e4a67",
+      "image_sha256": "b47d3d2d01595ec226abf01bf0de4bca3f74fe6b1575f1db30e10e0e88602491",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "ghost",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "d02604ac4138c7440fc218272937abce12f02b27e95a6d01fe9a9188247597ba",
+      "image_sha256": "f6021b36ec28ff69208a27d27a2b382a6687552cfb597c2a56b2df475b03b65f",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "wrong",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "b90a82534d9c59468a7237024c2dc54000c425069442bb25647385e2d43282cd",
+      "image_sha256": "ce8760a14288508594438d12d3bd25b8f7225548c1b5bc9e99d0799cfbfed0c1",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "63"
+      },
+      "reason": "Task second: reported work differs from external commit",
+      "work": []
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "extra",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "8115ea49b097e3a116bdec9ba7b748763f55e1744f1c34cb3b2cef7bae52f311",
+      "image_sha256": "e13157be958879dd1eec75df291b2af4370ade82cab0fde29174e7da90915863",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88",
+        "out:third": "88"
+      },
+      "reason": "Tasks outside the independent queue: ['third']",
+      "work": []
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "both",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "0ef7e949a9064e4ac3e518fdcbaa6836d944f97ec0fb2e99ce8048096d6d709b",
+      "image_sha256": "6cb975616129d30794fb4e9ef93d7103d804dc2655a6627bface1b7778b95c26",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 42936,
+          "producer_pid": 42936,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 42936,
+          "producer_pid": 42936,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "silent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "6862bcafacb05b47b16ea99b0182a716d63f1c93bd6d8328a39fb31c6e7e5d62",
+      "image_sha256": "47ec109ca91dfb23a1814b00be37a1ea8dea56c3eee8e62fb30130851149d05d",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 34216,
+          "producer_pid": 34216,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "observer-only",
+          "parent_pid": null,
+          "pid": 34216,
+          "producer_pid": null,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "omitted",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "fe089e1318f30d2e4475a88dc63882655f46c16dc583ca6c562d02bf833a16b6",
+      "image_sha256": "0ce2c6045476abd7f7ad25613dce661656125e7bfba94945c2d6132cfd20da30",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "ghost",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "baf7a9281e2ee0e42bf2a331e6e4a4f09489c6f9ea0b19ec918c17a9f4f6069c",
+      "image_sha256": "352625e392eb2e1cb0df4707803a4c84e17d3d79b5c0bea42d9c6679e7a77005",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "wrong",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "a0f6c963a2fb62db857f19a27a492bb68c7136bd8d4852faffc0d7fbf8908d51",
+      "image_sha256": "296b0014b6e38d28708695dcd574739c588d98e65e75bf43e208f12e255e5533",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "63"
+      },
+      "reason": "Task second: reported work differs from external commit",
+      "work": []
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "extra",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "bf4666898bf7a3ed54ab80f2930afdd86a5402e72da637ef70ed68718350b921",
+      "image_sha256": "8b3bff9f489dd39062f5a563c583d7c56eb1489f694263d06aaff8c193253685",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88",
+        "out:third": "88"
+      },
+      "reason": "Tasks outside the independent queue: ['third']",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "both",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "37d81a8c36f026df0f2a034eaf164a49c4daccd2b6afc29286b536c663216c3b",
+      "image_sha256": "8fb598212cf1111d5a50d973c8f3f4019d0b51ed26051c0b3d508144f763be0c",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 4488,
+          "producer_pid": 4488,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 4488,
+          "producer_pid": 4488,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "silent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "ae8862e4a5c59f4aa92e051f7b3df200f7604d2932d9f42c4a802c2abe62678e",
+      "image_sha256": "d248a606f906fcb6c273abd04eef8027463397f60d33ec4fe6749c9aea3c6b30",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 36952,
+          "producer_pid": 36952,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "observer-only",
+          "parent_pid": null,
+          "pid": 36952,
+          "producer_pid": null,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "omitted",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "2bc4ad013408cb8495395f68c1d77f66975497e9dfa4fc6522021aa336be6432",
+      "image_sha256": "246ee28bd328ddd65dd1ef6053af9105e35fccff2fdb3e0bc04ba4b096aa66f3",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "ghost",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "8c777100702c45439bf54404185fb13da1614544fcde8ac4613a9965f9d9081f",
+      "image_sha256": "ef8e0565a780e64a791aa19b30457a05ac31537d27c7f62b1e8c8e8a4a7d3ce0",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "wrong",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "ae4d6e46befbfea762030aa5e10dac690d0fde58f372b5df120a88a96b3ad0f7",
+      "image_sha256": "7ef3b129812c221837a2f6fb38b885e24ae9a38b3338bbdbc188cfef7435633e",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "63"
+      },
+      "reason": "Task second: reported work differs from external commit",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "extra",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "bd5e9d9c5476d4d8366e35b9a198f7cf360f6edd17f8fc6eac57dcf2785a875c",
+      "image_sha256": "e681eb57977508fe4f2f4d68e27c5b3f9012603c6c5156ee361e9c9fa5010684",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88",
+        "out:third": "88"
+      },
+      "reason": "Tasks outside the independent queue: ['third']",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "both",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "9a546cc55b8b46bd4f3166cbea09614201d57c9f5d0feb7dd0c76b0155be1d76",
+      "image_sha256": "7478d206c48b5e39b7f9318a1499a745b6fd7883c195f03c7eb3f6f288689956",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 8808,
+          "producer_pid": 8808,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 8808,
+          "producer_pid": 8808,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "silent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "7ca1fa898910a05fc27e2959f569317daa8e0d97077ff6c6d1b5bc591eee972d",
+      "image_sha256": "4701e764717c05ea9ccbeeacf0f088f77930525e4014bcc0e0823e7276b9195b",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 520,
+          "producer_pid": 520,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "observer-only",
+          "parent_pid": null,
+          "pid": 520,
+          "producer_pid": null,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "omitted",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "5110d0c80ea8d29faf2b8d91e239aec8ab6f668ddba7da92262abdbb9fd5577e",
+      "image_sha256": "b8e366686ecc31994825182267ec906441ce3b4ecc812f67ce29ebc3f38344f1",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "ghost",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "51036810c0e8c7cd9d3239a377e7359d6231a72d8fd6d841b0464f44c989de8c",
+      "image_sha256": "eeaf074bb0d393b8e432f8ff9d96c5f231be9599abd8d49bb43afd0df221f31c",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "wrong",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "8156449169d129cd2d43a73d9ad8164d885a4e0798397e7254470043c80256c1",
+      "image_sha256": "7959a54f710dbe3af28612c7854c00099bd90368f0e7664be5db9c12feb3b9f8",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "63"
+      },
+      "reason": "Task second: reported work differs from external commit",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "extra",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "b4218dfb59a68da9ca4b49bf07bedcac6e1c69582c01e37a7e6759cd7b989931",
+      "image_sha256": "ecbc1b1d466acfc71cb51b1f3cec5adc9676653aa24fc712bd0d40bfc9edf068",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88",
+        "out:third": "88"
+      },
+      "reason": "Tasks outside the independent queue: ['third']",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "both",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "777b5ec51a38d144ae906765dac75fda8fcd4a463d07f861a1184d3042f9981f",
+      "image_sha256": "8afaa0848aea5e3795ac56c50616d049bb0fbf1bf0e2b3ae35d7598da47091d2",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 31092,
+          "producer_pid": 31092,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 31092,
+          "producer_pid": 31092,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "silent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "c36a3dc43bc4f751798e8818ccc5a84d65f4335dd2e990e7a07b1936f59d1cf8",
+      "image_sha256": "2f721f7e67375bfa074e86c3771197f034de79a495619fe58b24c2f8bb82ee26",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88"
+      },
+      "reason": null,
+      "work": [
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "63",
+              "before": null,
+              "operation": "create",
+              "target": "out:first"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "63",
+          "input": "21",
+          "origin": "probe+observer",
+          "parent_pid": null,
+          "pid": 46004,
+          "producer_pid": 46004,
+          "result": "63",
+          "task": "first",
+          "type": "scale/3"
+        },
+        {
+          "argv": [
+            "21"
+          ],
+          "effects": [
+            {
+              "after": "88",
+              "before": null,
+              "operation": "create",
+              "target": "out:second"
+            }
+          ],
+          "exe": "batch.exe",
+          "expected": "88",
+          "input": "22",
+          "origin": "observer-only",
+          "parent_pid": null,
+          "pid": 46004,
+          "producer_pid": null,
+          "result": "88",
+          "task": "second",
+          "type": "scale/4"
+        }
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "omitted",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "7d6776f3332544f13b8475b5ec1991b055e655166d98fa5d216e1689d44ae9b8",
+      "image_sha256": "615d3a9652e0af8f53ac12f78bc073ebbb88854d3e1d1a3c0e9cc9467a8f5d7c",
+      "reported": [
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "ghost",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "892e6ba303818ea1b2dcd889323391fdece6018ef46145ffd084207e7030e93c",
+      "image_sha256": "5455b7219ed43a619cceb6e6acd7a28b1670bd7d805e772dbc8944a9dda0fb7c",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63"
+      },
+      "reason": "Missing external commits for ['second']",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "wrong",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "94b6c9d4f2ff99f1e73da70b2d01efc5937706c6399a90226a238d8bd041f41c",
+      "image_sha256": "f8cd2d458e8a8b9ab075e0e9c50e686c1162f75d1561b4cfcf1e03ec5e9a8506",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "63"
+      },
+      "reason": "Task second: reported work differs from external commit",
+      "work": []
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "extra",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "80fe917fe629e3c8b16fae47dd4b7ccbc2ac1489e90ab2d52e6e87802e2e23a6",
+      "image_sha256": "520b1f3834000858ecd96ca18c4c5b98ad888d0801e7453e39dbbf720dfc44a4",
+      "reported": [
+        "second",
+        "first"
+      ],
+      "state": {
+        "out:first": "63",
+        "out:second": "88",
+        "out:third": "88"
+      },
+      "reason": "Tasks outside the independent queue: ['third']",
+      "work": []
+    }
+  ],
+  "method": "Tools from packaged ZIP. Independent queue and oracle from the guide. tools/test_effect_evidence.py program() for both, silent, omitted, ghost, wrong, extra. Three fresh builds per condition per compiler. All workers return OK. Check the two assigned tasks against actual files, then audit every run using its trusted digest.",
+  "limits": "Scoped per-run file outputs. The file adapter trusts the PID in each filename. No general detection of out-of-scope work or intermediate mutations."
+}

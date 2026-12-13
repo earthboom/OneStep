@@ -1,0 +1,1077 @@
+{
+  "date": "2026-12-13",
+  "archive_sha256": "ef49b2243abd9467f34ecacc18f25ddb6d01967359556f38934d1c76b39fb57c",
+  "platform": "Windows x64, Framework csc.exe and MSVC",
+  "trials": [
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "concurrent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "e9f627ff1f852f1a7b0a68bf37b9fb3b0c2ee7b0f7397bb71ebe6deee7b41214",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "0d02e327e38b37760b22f60a517b53463182d7f0e8a29e75bd4407316e94fc1f",
+        "leaf.exe": "80de414e4954d96d2553bcd92e918f44cd60592d1b124f8ad7613ad35f2b20c2",
+        "math.dll": "d80a42971ce5fc4715445d755341ead404932807ae4668e469ec941227bc7ed3"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cs",
+        "math.cs",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "sequential",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "5cce0b1bc2783c4c4d8fa6eb97a13add2b7f6ed98324c5b0d8d04d135634104c",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "8316bbf102a06cdd1ff883d9e52eef8b37941ea33abaafd2d2fcb3a39a4831e2",
+        "leaf.exe": "8760c75ceec6b0bd706ca25741dac7ff1ad4c201cc579e67eac967a4624fd913",
+        "math.dll": "8c10918263406ad10074f04ea81ae656fec16685ef521c36fe4049903c8a0277"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cs",
+        "math.cs",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "111fb9d5be4439d6970dc0054b35cf8d489c4764eb3544bb175d10589d83b4fd",
+      "stdout": "42",
+      "leaf_counts": [
+        2
+      ],
+      "process_count": 4,
+      "dll_calls": 3,
+      "descendant_exits": [
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "60565bfc132bacfd170216343eb88a593eb35a6df5df42589a77821079fb2fb3",
+        "leaf.exe": "5f0790ca0d8c16675953903307902d0ed640d7bdd43a3b989ef63e40dd4a1707",
+        "math.dll": "a8161531d02ab4418c2a33cd91546d47f718e8ecf74f974c54e58bce747c2db2"
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "skewed",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "1a6ec61d291da058e925faa10ffbe1909fd8645be35c3015682b561e5841c12b",
+      "stdout": "42",
+      "leaf_counts": [
+        1,
+        3
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "98714ee8da13117980185e442ed374595cf60cab413ab109ab34a789e65241fd",
+        "leaf.exe": "53ce593bfa82014f11c9b02ab35800e3490ef830422fe8811204217d8dc22b9e",
+        "math.dll": "31ddc69ed7ca02ea8748817d8899b0833ec5ecbf1260d756c48e4370931e2693"
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "no_call",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "954ae573a5fb84134860054cec1ef1e5ee4df63f4b26e921a3aa9488a9b4d450",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "4fb98a7f2b8ab684ca54951271bbdb280220c0c4124e44cc41a5ac732ea67ba6",
+        "leaf.exe": "db871e40297be204aedddb534cf53a018cd5bd86d3b501a3b5fb3b18c4d8c8e3",
+        "math.dll": "a0461e9dca7ea6e026eca0882b9e4791d773327594a66efe0920e8fc44917c66"
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "failed",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "trusted_sha256": "fc1d04aa8ee99419259234fc16cbbbb3d9688998002a019013b6d6c6993f06fa",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "artifacts": {
+        "worker.exe": "1b71c3edfd5eb8cdda0bbda39fb36351db0152bc300b0688b3993cb4b0766e0a",
+        "leaf.exe": "c4c3f4cc7298af11d1105a743998982756795dcf38978a385e5d949c03392de5",
+        "math.dll": "ae28b10d51e413326d604689bb673beeecb756ba1a054e1db4e40e38fe775f42"
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "concurrent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "86298380271c5b3c10904f92c27dd3c2f47d38492afb0588c0f270a2b442681f",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "9580e4edaec0bd01094207d9cf36d62c68a3ec6f6e48d6bf803a5e9b4c97cb81",
+        "leaf.exe": "0ab5478fb49909e20418a07fa3d8948f7dc834b4f3d490143b4aafa30ad6145a",
+        "math.dll": "34e56a51037f8c973721cf422759421a098713f6f0c0fa81270753195b82b993"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cs",
+        "math.cs",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "sequential",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "b1c240702adc31ae6ba8fd7900ab6bf0af5e8b5d9a17239d24b8729c34e3fa92",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "285067a90f6272c304f0a3b087aeca608155a6d6f13a10a226ecca56628f9597",
+        "leaf.exe": "413c16a4969fa14784592fadf835b700b13172545e07eff61739c2676ff70fae",
+        "math.dll": "789e85e0773b1a0e8ba17b18b1d52ceac1cb8fca951fbbcb098c49ebf3a2ed07"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cs",
+        "math.cs",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "75c8bdb57cb97e586ae6c3dae7d5d07d401b50d9f056756bae4b998386a53ed1",
+      "stdout": "42",
+      "leaf_counts": [
+        2
+      ],
+      "process_count": 4,
+      "dll_calls": 3,
+      "descendant_exits": [
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "1904f702fd809b606a0754fe6ef1a3cce0d4644b3febcd0804a54bd5e57571bb",
+        "leaf.exe": "5c37b639696df2e1d52fb9407ed0c34ace67fa46eb519549ace90950e2d611d1",
+        "math.dll": "750136e18c2274752d63b4dd6d7f757a6b9ad929f11c0c3ca088edba3add6b88"
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "skewed",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "3c404474acc6298a92ed0145d2d6ade8413869c294bc0df523f8e17334bb2022",
+      "stdout": "42",
+      "leaf_counts": [
+        1,
+        3
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "46ae64326aaec3a67d9224507b86535be0d1722d2b293c0d9186d396a10fe998",
+        "leaf.exe": "812397f0e810afa909f940f92c3df1e39e604986ea7aedd4d7ca050469763f9d",
+        "math.dll": "2e3129d56461b53a287fc3da7ee0e6247fb4f3f10a4ef3b97862530309334fee"
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "no_call",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "0fc1e35d94d8baec407d7ab296a6dd51493e67d2160298d2db6d3fe3e3bd034c",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "f8d28573610f3d27f5769a2a6bd9ef7976acdc5ef36cc5bb5a3272eb1c697e35",
+        "leaf.exe": "8dabb9858060395a716e7276f3dbe8f572495868987723a851f676f2db8a21ff",
+        "math.dll": "6a65f9c9be9a658fa2d535487c4586eb2590452de519730828ea30aa18b6a844"
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "failed",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "trusted_sha256": "2cc65d3d6ec27f74449dec4ff7d51634b483f79cb62a6560a7a99cbd8cc636e0",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "artifacts": {
+        "worker.exe": "5ca149edf09ab18dbe78ebf525e5a08daa8a6105f41e0704903f205a5e903825",
+        "leaf.exe": "22e9273860091048af13fe4b6addac7022a233d9d4e21f876a03035ebf1bdb56",
+        "math.dll": "a4dda87bb19ac64f52cb538e2850df7727529459f76e68d0fce84e558e3383d2"
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "concurrent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "cd34ad5c7c9e3fcf3fdf4249b91813197a716a5002af1bb2e1cc5c88268e1418",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "098d5bbc2ccf48b025e8308d84758ef08a81cf0262eb9a8e02d015e20c68d94c",
+        "leaf.exe": "77c6e8cfe4ea8f71730659e1fd99a09ca2e3eae7c6f6d607f705918d50d77f4b",
+        "math.dll": "d4ea0f6605e74ddf92d5f587c7dcb80cfa6909d7f836310afbeb50195a7a7f71"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cs",
+        "math.cs",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "sequential",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "00faf1600aba00a23bf7e114eba7d0929c1845b93973ff1fbd1d94ffa59b9dc0",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "52a3bb06a05965d04391079de62b57a882cd657b4631c28befa48b46f1ea51c6",
+        "leaf.exe": "4bc393b738f65875d5975bbeec82db988ce40ae3ed360ee8b1c09af6dc34879a",
+        "math.dll": "4a04bdbb87d82d95340b2e0d138c40fdb218ee96a13f15d6e1f84d8d6482e327"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cs",
+        "math.cs",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "b488e93de24f4848ed8ba67266eb9c17cc7fc291fb800ebe5cc21e66ee3d236d",
+      "stdout": "42",
+      "leaf_counts": [
+        2
+      ],
+      "process_count": 4,
+      "dll_calls": 3,
+      "descendant_exits": [
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "fefaa55ec48848161d46a1c567b9b9ff61f954f8c829fcca6415cebe1b278d5b",
+        "leaf.exe": "192aed26c52da02433036fc5ea3ba8e446755dec8d4897ac6ce5c0f24487a984",
+        "math.dll": "2bc47320729bb47505c28218f5a7736075dd82b280d7152fcc746f2bbc0e9ae6"
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "skewed",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "85a5089281f6d0f55270f49d9b205b0fcbe4964be180361ee1bb87cd2407a8f1",
+      "stdout": "42",
+      "leaf_counts": [
+        1,
+        3
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "a6eecaacb74b369c5a68a14ccb1a5df1989227aca1abac99c481a0cf53bf3d32",
+        "leaf.exe": "5612e4445f2609aef5d78c46d6ce51ba48c51fb864736843c8157cc6fc91f3a9",
+        "math.dll": "32f7c2c5f3eae5c2cc04601077642a5c34dd83d7dd1e75a5af6fa121491d47d9"
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "no_call",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "178bc4255cce6d6768cd4406f96579a61ee86872d15238f32b1d3243a6ef24e7",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "020f869db217fa6f451b967599503261dc772a82aca75013098fa6efe1d55db2",
+        "leaf.exe": "eba5c32c50c0196155f6ea52dfc411d6294dbd4d9ea404166b78267f8b87d768",
+        "math.dll": "a51575178e7b74ff1fabf72f6dd58e04b1c640cb6ba65615a83e614c92cdeade"
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "failed",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "trusted_sha256": "2ec3fb6380dfe5caa9822cfd453faa2007325a2decb5e24032f015a169001f26",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "artifacts": {
+        "worker.exe": "34279b8045f89b254d6c686d466babdc141d95a27ceb43940320c63f6b13be67",
+        "leaf.exe": "8876e493acdd818cc7279115abd36f0da908064a847e80a6f17c7f9494679468",
+        "math.dll": "98e3bcae20083612e1a66d84fc1d687d882dd3bebf783f673d4e995f0e939751"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "concurrent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "17937c35af2c191fbc9a287951c1c0eabff3f47a8b99fa3849c6cf092243bcde",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "7b6c23038ba0ab8397f818730478adb9abb94df6ae5227a85c34401a17715372",
+        "leaf.exe": "2abe209ff396889f9cf6da0f053fa466bde2093fd06b1a2230de9f495551f9db",
+        "math.dll": "c1254c4f3f5ced25b8f9869896995d9379e640b426e7b72190e0a794210d8bbe"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cpp",
+        "math.cpp",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "sequential",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "ad3a6af2f4b75f33d3ccdf2fd74626f28e3a9ee24e6e3be9d4d37dc485684d6e",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "1fb4c0d3cae87cd6fb18bf256d7b6776a56bc2f1f3bcfa95be43b156fc0062f6",
+        "leaf.exe": "33ce3a7fc9f88da6ca8e17839ff82bba92971d327f37a2d6f6c7a30f72573cf4",
+        "math.dll": "b1788142b262175c0a39a6aa03c8c0fbc07f2425db2d530eb6af90421a83d8d7"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cpp",
+        "math.cpp",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "f5c7e988e6fb5cbe44155ccada83122f829a0c91f9543511857903048b196255",
+      "stdout": "42",
+      "leaf_counts": [
+        2
+      ],
+      "process_count": 4,
+      "dll_calls": 3,
+      "descendant_exits": [
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "dd58340cb595c1f3d1c1e4dd3845792ae641e5acbc93ee23127c6e56149378ab",
+        "leaf.exe": "c9eb6c61feb0cb95bcf4339fe3a58bd418ec2cf0b50c7bdf0257d0a455f38c95",
+        "math.dll": "6c02ecc9c3b500c1385828c1eecb8118141c717708cc9e51222aabb1fbbcfdb5"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "skewed",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "5858549f4b73c446cfa466af4f3aaf9f3b51ea363b39ed92229715ed87f18114",
+      "stdout": "42",
+      "leaf_counts": [
+        1,
+        3
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "c3454ecdbb9107a3a89cfdf3bc8cc5b66e8568833dae510e8a50a0bc62e47a71",
+        "leaf.exe": "2b5b6ba319838d6b6c8e511954c563bf68c1461f5a43ecbd24c9a7e07b963356",
+        "math.dll": "287b8f39979495a2b9928c4cf0f3d5346debe6c2ad1ad0d0ffd0ad95a4adf935"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "no_call",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "c8090b99ae4761c6cc40bcff20a6a53c10e35f1bdf36ab610839e8ecb77a47cc",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "2a9713a17fcd7c1a734d7d1e026a8ffce20b702295f47bae8a433ce597807fbd",
+        "leaf.exe": "992e5e34f42a36cbc53ec5d28cd059c8ab9696ee2db10ff33b0b9f6e0689a97c",
+        "math.dll": "df6fdb6bbf4aad29e5119a36e118c135e2f97c5dbfc7d0a045467ef13698a10a"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "failed",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "trusted_sha256": "259097460b56394d327d7b8a4ab4feee14316ab9ba589a1eff2f5cd9ca06b95e",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "artifacts": {
+        "worker.exe": "7e22d01c5f2750c79ad24c45b508b4607d9c3ce87542d36e36e535dac23862e2",
+        "leaf.exe": "cd3cb1c16b5b9d74d07d8a1e4f594d22a15ce92b879a85b6e4ee80012a8ab167",
+        "math.dll": "b9639f35a8350fd1a3825654f50e8ac3255171dc6a624fb17a2e212b97c7f5ec"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "concurrent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "2134ec896122ca335e94a277f9faafb49d611257e666217a6999aa7922120c5e",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "7b2f24f26c289b016b333616e799983e8a0a51f1e6ea1a7cfd4c9a1321726b53",
+        "leaf.exe": "cee73ad5d4ec74d5c42f86aa6578c9cce8cf6ffac05d3d04f112f1689bc555e3",
+        "math.dll": "941d6760aa0e9d545b922183429ad4ce95f5113f8c484eb7470c3114c2544cec"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cpp",
+        "math.cpp",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "sequential",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "e34a3d6037aacf9a772971cc20d0cefa99873a2e6b953f5e9d199fe5d30aae3b",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "1ad5b57f6891851025b88c45f69706d2039c87ffd63e4754f42d2137ba9c07a4",
+        "leaf.exe": "ae4fbdbba47ede90e716c4c3ddff406f4e5a27e9c45629b5c4104601af0a5483",
+        "math.dll": "d893f4d7a891f4b1769d97c3f51d6859738ff706def55f000ed32013ccd4d7d6"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cpp",
+        "math.cpp",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "82775ee7081b2260d0d44c399870802e1bbb8a35f58c474b664f9b1caae7cd2c",
+      "stdout": "42",
+      "leaf_counts": [
+        2
+      ],
+      "process_count": 4,
+      "dll_calls": 3,
+      "descendant_exits": [
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "17139ee9cb559e9729023551e6905ad9698a3b704ab4353524f9adca6e73f1be",
+        "leaf.exe": "c253c1f0693ea1070e4ad947ee916e8b330bde34f813d2fc5e4dcd79f86e4f76",
+        "math.dll": "267327e3db70a476f8ecaf4872e0d1b8b5838e4b71aab58c52811fdd02e5b465"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "skewed",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "bb6cac2970bbb4e37cd4ffc19558951c8d832432e83ff3f5dac8bf7873edee6b",
+      "stdout": "42",
+      "leaf_counts": [
+        1,
+        3
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "6496eb0043a0bd9f26b193177cd39278f6390b6ec27502825505c9b9cdbb99a9",
+        "leaf.exe": "610fc23bcab03c20ff047fc6a983b10f5be02dd2efe82312a5fc2ac17efe868b",
+        "math.dll": "764d6771766c46b512055e94e4ef32d9df23fd61616fe846ed144f73011b7507"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "no_call",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "6cde361fc85a6f9b30ee749e51f515715a95fe278be7a1cece6509de0849eca0",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "cc7029e39412c6e493ca83f4ed152c0b57fea5ef90e251576ca22ab798f5535d",
+        "leaf.exe": "4d534dfc2263d0a96fa59f602e295a66179cd0efad5916bd73a0c142086d92e9",
+        "math.dll": "74e8ef5b64a1ffb6650c40b52a2bca77eef6bcb0216c07de15151f086808c029"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "failed",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "trusted_sha256": "9242f0ca652de66c4420244d40e9a3720f41d51db54b62c71281ae854ae0ec5e",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "artifacts": {
+        "worker.exe": "84936049bfd917c173bb868adf8a89ae63987b70aa755d84e197845e63aba83e",
+        "leaf.exe": "7a75ffc3d3f91420705eed6b743c4212cf4e96ca66283ac755c7d65a44b36f84",
+        "math.dll": "c2629ef4fa6d4244ee898fb6b4fd0db7bc22d03e09edd2e5b6af6c4d9ea3024f"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "concurrent",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "89ace9ce1007bd1e9f8dfb3ab1d8d482cd5346334e89331f5f77d00f90c5cb5e",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "08ef32419534a7e8aad1471ae72e8b8358c10f7c5e62c30edebb5133ce29811c",
+        "leaf.exe": "0d2ffaceddab4a54984c1f4f26792db20ac0e3323e1ba935b662572660db382a",
+        "math.dll": "83a92d29703f85a54fc18bc5c65f5fac3145dda035a4945b7c0b89af21928caa"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cpp",
+        "math.cpp",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "sequential",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "trusted_sha256": "1d772a7bf0c5c5c3472a94c556ca46ffaf0f5c6b3215b73768d6e72b5b4f5401",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "881125dac3da44cd3a131608a00af3ff1f116276cd325400084fb6047f8c9fc6",
+        "leaf.exe": "e3a2ea000ccffb4a47496b6c2eed1030e21daff9bce115f12cb6e7cff332abcb",
+        "math.dll": "915ff9ea7e84e831d3696d5d5ea5d1b9cc5f713d0dd8f4d22207314d0dd57909"
+      },
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "leaf.cpp",
+        "math.cpp",
+        "leaf.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "5c4b7855438a55f3c8c7577fdb4032a065eb23d0b53855f69717840fe0dd6328",
+      "stdout": "42",
+      "leaf_counts": [
+        2
+      ],
+      "process_count": 4,
+      "dll_calls": 3,
+      "descendant_exits": [
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "b949dfc4ef1688a3bf882319e5fac53b5f55ce3291a81b74040f9a8a077fea06",
+        "leaf.exe": "5c018e7c5b52690d596989d0d05f5cb12397abc5941ced4a5545d7d76333a293",
+        "math.dll": "fe3d61496e64dec532e2e776ebd975c2ff2c9abece8af7c822a3d2c196f0d528"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "skewed",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "407d02e3c90cbcde9dab17114fd5a2c09bbe8c56f14fc7a2ac9118030d68e1b5",
+      "stdout": "42",
+      "leaf_counts": [
+        1,
+        3
+      ],
+      "process_count": 7,
+      "dll_calls": 6,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "025412d75c0a4e78b15548e165f58a32ebb5f0c2c82b0f61928648bac4d6b544",
+        "leaf.exe": "248b47b2859fcdba1860caa3c7b168d211ff5af28fa0cccdc55b8210b437db98",
+        "math.dll": "a0ff4322c06c976f3c4b8d4567582cd4a186b017c37ea9267a9c45d3834a0581"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "no_call",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "trusted_sha256": "886983a6a885c810902045b46b45454f916294e5b7aea8d6217050c4752f1b1c",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifacts": {
+        "worker.exe": "9eeab919efda001ea8c2b5d7140d97e1a757d84e7e58cf509828a9d7dc7ee360",
+        "leaf.exe": "9b538e04cffcbf8279dbbe24240bc438aafaec366d234633a2e9bb2bf59cb248",
+        "math.dll": "d0d542f3eb7689fc1d87363ba5bb1d52c649a69e08ee7401cb414e55b8210a6b"
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "failed",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "trusted_sha256": "601299091c015ad2e5f87997d6b092603be7063a1388e2c993af14b69b6f3d9c",
+      "stdout": "42",
+      "leaf_counts": [
+        2,
+        2
+      ],
+      "process_count": 7,
+      "dll_calls": 5,
+      "descendant_exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "artifacts": {
+        "worker.exe": "733b752525127c5a0ebab152ef7cd8fcc12cd3adde85514adb0e52a2c75a70dc",
+        "leaf.exe": "eb751a9d48aa5c5bd4eefe0bb0d2eb87be645805c2e7e797e96654000c0dd1fc",
+        "math.dll": "934b045be60f121d6bbe32719440b864ebc4fdb671b1f6fba1faaba74b1b7e5c"
+      }
+    }
+  ],
+  "method": "Packaged runner and guide, native variants from tools/test_child_evidence.py. Three fresh builds per condition per compiler. Parent prints 42. Two workers each launch two leaf processes. Require separate checkpoint, parent, digest, DLL method and exit per PID. Try concurrent and sequential runs, one omitted worker, 3+1 distribution, one missed call and one exit 9. Independently audit each record, rerun valid builds and change one input or product at a time.",
+  "limits": "Trusted markers and host, fixed counts. Concurrent launches do not guarantee scheduling overlap. Arguments and effects need separate checks."
+}

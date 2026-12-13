@@ -1,0 +1,1551 @@
+{
+  "date": "2026-12-13",
+  "archive_sha256": "fb8e7a0164aed11e5d58d0b8e4aa64d85ed2b0f10044b92ae5efc8cf509dba74",
+  "platform": "Windows x64, Framework csc.exe and MSVC",
+  "trials": [
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "variable",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "b692f652a5e35c954116139115109348414eeae1578a48f5f27c1cab25c710bd",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "2c22c39455315cd71a3f859c152ed449cb85fe5eef46c38ae8d0eddd55db5b8c",
+        "dispatch": [
+          "A",
+          "B",
+          "C"
+        ],
+        "work": [
+          {
+            "argv": [
+              "A",
+              "21",
+              "north lane",
+              ""
+            ],
+            "result": "42"
+          },
+          {
+            "argv": [
+              "B",
+              "32",
+              "south"
+            ],
+            "result": "64"
+          },
+          {
+            "argv": [
+              "C",
+              "9"
+            ],
+            "result": "18"
+          }
+        ],
+        "completion": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "reversed",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "ee7cec6c64d32a722eca557efdf1ce5c0101917c21a92a94fb167c9f2751250a",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "arguments",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "85e23b3bb065ded7611251b2c5822c08792c44a02f58142279ce972add4a0925",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north",
+            "lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "0b15e88755e20aa307ce95620c42dc259b47723ed3d9c16988bf26e8afa0dcc2",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "64"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "42"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "b085bd21654187fb3aef2977b60d320992546b0a86855a7946b3748304193cea",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": null
+        }
+      ],
+      "completion": [
+        "A"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "7a41ace76e8300535439c14ab8556e9c949d985577325e2989af3eaa7c069a82",
+      "dispatch": [
+        "A",
+        "A"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "A",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "variable",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "d0fefc4c9cb80ac8ddbd7de9b38f463d3d8dbfcc0a19d44b9596221bd010dc2c",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "05ee2a74200fbd87131648b13e0329b960ca762a1e2d54728177015ff6c86ffa",
+        "dispatch": [
+          "A",
+          "B",
+          "C"
+        ],
+        "work": [
+          {
+            "argv": [
+              "A",
+              "21",
+              "north lane",
+              ""
+            ],
+            "result": "42"
+          },
+          {
+            "argv": [
+              "B",
+              "32",
+              "south"
+            ],
+            "result": "64"
+          },
+          {
+            "argv": [
+              "C",
+              "9"
+            ],
+            "result": "18"
+          }
+        ],
+        "completion": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "reversed",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "c68066a602642e65366dfd132b9529cde1cc22968728470e3ce8a3a27b55235f",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "arguments",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "3d843c92bfd13d0b13c049e8e9b88bbdbe3047f205bfd514c1bdc1c9085f9935",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        },
+        {
+          "argv": [
+            "A",
+            "21",
+            "north",
+            "lane",
+            ""
+          ],
+          "result": "42"
+        }
+      ],
+      "completion": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "4b911ccb8223a7a46aee2d07e4ecb00ca2b7d665d107dd685485fe8a9921d198",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "64"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "42"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "60bbd702a167ae96e7c0d1521f5ba91b4fc19120df839c98a8df9adafa7f935d",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": null
+        },
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        }
+      ],
+      "completion": [
+        "A"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "ebc9886f0ddccde7dfb51f96766d2554b4f88091e4677d1c3a7bee3b8cf216fa",
+      "dispatch": [
+        "A",
+        "A"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "A",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "variable",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "166cd47e79f3a507a384d4875b71883bf96237822920ceeeb658a30bf01d1d38",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "3086c4253eabee6c3c542a16cbf13338e8cc0d0c158f418b05df70debb01dfe3",
+        "dispatch": [
+          "A",
+          "B",
+          "C"
+        ],
+        "work": [
+          {
+            "argv": [
+              "A",
+              "21",
+              "north lane",
+              ""
+            ],
+            "result": "42"
+          },
+          {
+            "argv": [
+              "B",
+              "32",
+              "south"
+            ],
+            "result": "64"
+          },
+          {
+            "argv": [
+              "C",
+              "9"
+            ],
+            "result": "18"
+          }
+        ],
+        "completion": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "reversed",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "a3e48eba5b4f4096cad75fb7565788eb72bb4a4e05efd8cabfce5237b44c34ea",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "arguments",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "244ef4a694e318345c7c63a5023cb244f3eff88886eb4b6a397f0037ddee785c",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north",
+            "lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "3e56de6932d5b03e128257269f368208ce8ff62a26f2cdbdc08c2156d24af047",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "64"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "42"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "4084cc7bb985b9c95535c1a72e743fe035e1d2c9180d7555355db7b4eb7826df",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": null
+        }
+      ],
+      "completion": [
+        "A"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "032284c48f116fae4d742f7495297135617bc132493ca0b59590bf70494cdba6",
+      "dispatch": [
+        "A",
+        "A"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "A",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "variable",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "7d775bc90b7df6982529c9462277ef4833c08089450e1cebfef6a2d7076bf1c1",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "b05280e1956047303023b8a2ed494b1c79508d4005606ab17b76447f9af6b52e",
+        "dispatch": [
+          "A",
+          "B",
+          "C"
+        ],
+        "work": [
+          {
+            "argv": [
+              "A",
+              "21",
+              "north lane",
+              ""
+            ],
+            "result": "42"
+          },
+          {
+            "argv": [
+              "B",
+              "32",
+              "south"
+            ],
+            "result": "64"
+          },
+          {
+            "argv": [
+              "C",
+              "9"
+            ],
+            "result": "18"
+          }
+        ],
+        "completion": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "reversed",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "8ac6fe5705d68b7176fb94982bcae7b85f452f576a7bd068d21fe23207151202",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "arguments",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "01499ab7154cfdc30bb7bb8d3ff14ab318618050e5be5e99c7d8d665a530736b",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north",
+            "lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "e4a6507be5742b24ec8bef39b943c16fb0caa22f1a91f4199cda2e06fa27312e",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "64"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "42"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "b6062a856c611458feac731dedaadb6795d75be622d2ecc1299afb3f5a7506a1",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": null
+        }
+      ],
+      "completion": [
+        "A"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "f73c8526e0f3933d0eb259b52d9eb9780c0ebfc3876942049a569e066166f7d8",
+      "dispatch": [
+        "A",
+        "A"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "A",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "variable",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "6391627a3ec4da39e7a53bc104dd09dafbe60395d61eef4a11403e6f190deef8",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "a7acb362b3ff4b50023b32ed734fcfe5e27b0f79b81afc8efaadc8fa0640db9b",
+        "dispatch": [
+          "A",
+          "B",
+          "C"
+        ],
+        "work": [
+          {
+            "argv": [
+              "A",
+              "21",
+              "north lane",
+              ""
+            ],
+            "result": "42"
+          },
+          {
+            "argv": [
+              "B",
+              "32",
+              "south"
+            ],
+            "result": "64"
+          },
+          {
+            "argv": [
+              "C",
+              "9"
+            ],
+            "result": "18"
+          }
+        ],
+        "completion": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "reversed",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "90a8c654264e848fcbb660be867e0cc179e790e188b2aabeb25dca8b74c44845",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "arguments",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "6282727576772c5137cb94aa74a19601435dca5c9a05553b7e5d5e6f5b823a99",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north",
+            "lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "2f39aa9259bc38cd4519779d5300b533fbd7ef3682bdfaed30da855936f00f6f",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "64"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "42"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "7848f00aba58297036194858f16c7541a2e5b99c39291d4085a9c8843382b587",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": null
+        }
+      ],
+      "completion": [
+        "A"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "e5477a790b5d161a62eec223af3e1ca58107ce0fd8ae4e7a5c2f1699bad94580",
+      "dispatch": [
+        "A",
+        "A"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "A",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "variable",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "7b80f105b83a87e03402ebb2739c5f01fdb1c1e5c86b4d90d112907bfe4f30c8",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "a0c8b7a13077d250963a386a06b6a0d2faad51a1e9272fe70111e933fa746ab9",
+        "dispatch": [
+          "A",
+          "B",
+          "C"
+        ],
+        "work": [
+          {
+            "argv": [
+              "A",
+              "21",
+              "north lane",
+              ""
+            ],
+            "result": "42"
+          },
+          {
+            "argv": [
+              "B",
+              "32",
+              "south"
+            ],
+            "result": "64"
+          },
+          {
+            "argv": [
+              "C",
+              "9"
+            ],
+            "result": "18"
+          }
+        ],
+        "completion": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "reversed",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "884baa1223bd682bfe14f9050010d78f1dc982ff4ae6299a636e5c4227a4ce54",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "arguments",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "5dd9a5fba70a4e00c8a8c91814100a882616746373d5bc8a119d04385d0a4b83",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north",
+            "lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "9e0050a18d9f4c0c26015fb18f6f480db5c053fe7927db1e3ca610f6b848b088",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "64"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": "42"
+        }
+      ],
+      "completion": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "4c9653775658a58d065bda36617de3593c6de6799c08df6a664c1de8e0bf3cb6",
+      "dispatch": [
+        "A",
+        "B"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "B",
+            "32",
+            "south"
+          ],
+          "result": null
+        }
+      ],
+      "completion": [
+        "A"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "duplicate",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "2d4b5af44a18405f77606e044ee14e071cc4c23e9b75ca026ddca876f1e63f34",
+      "dispatch": [
+        "A",
+        "A"
+      ],
+      "work": [
+        {
+          "argv": [
+            "A",
+            "21",
+            "north lane",
+            ""
+          ],
+          "result": "42"
+        },
+        {
+          "argv": [
+            "A",
+            "32",
+            "south"
+          ],
+          "result": "64"
+        }
+      ],
+      "completion": [
+        "A",
+        "A"
+      ]
+    }
+  ],
+  "method": "Packaged runner and guide, native variants from tools/test_work_evidence.py. Three fresh builds per condition per compiler. The parent prints OK. Match prior dispatch, received arguments, actual parent, PID, DLL checkpoint, result and exit. Reuse each variable build with three jobs after two. For reversed order A waits for B to finish reporting. Split a quoted argument, swap correct outputs, omit a result or dispatch an ID twice. Audit each attempt with its own trusted digest.",
+  "limits": "Trusted checkpoints, finite case set, one job per process. Work selection policy and independent effects remain separate checks."
+}

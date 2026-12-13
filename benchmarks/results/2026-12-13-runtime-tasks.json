@@ -1,0 +1,1155 @@
+{
+  "date": "2026-12-13",
+  "archive_sha256": "7d74bc21849e1dac5b7d31900d1fe82f326883e78a260a5bc5fc457f838080bd",
+  "platform": "Windows x64, Framework csc.exe and MSVC",
+  "trials": [
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "interleaved",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "0dacc34100ca765f1632c76ee024252e118daa7be7d9847fc321fbeab887f5cb",
+      "image_sha256": "0c6423b3de99a6f1f72c95d65804a88f7d82139741c31ae95eb66456b9b6782c",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "new_type",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "02d9e8e2f6bb6309b16a51b709f29f79c23787feb4a21b5a700638bc0f90edde",
+      "image_sha256": "547ba542125cd601c3ca413d59033a0e53793b6a74fe1fc808016ad55fcfdc44",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "bd3020c75e04e9a19afa278c493ff6b817037e1778b87d4193aeeafb0fc345f7",
+        "image_sha256": "547ba542125cd601c3ca413d59033a0e53793b6a74fe1fc808016ad55fcfdc44",
+        "tasks": [
+          {
+            "id": "first",
+            "type": "scale/7",
+            "input": "21",
+            "result": "147"
+          },
+          {
+            "id": "second",
+            "type": "scale/8",
+            "input": "22",
+            "result": "176"
+          }
+        ],
+        "completion": [
+          "second",
+          "first"
+        ]
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "bfc7500508f393ef690f07a818c8eb93fd8fcbde246020621bbb88c13f2f8eda",
+      "image_sha256": "e599042a0352c0b52a9de7c8c277e4597961b5f22eaf72e94c516e86a4612715",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "88"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "63"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "input",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "e0cd54e4607553287a427e01ac07503998001010765bd88a2e35bffef4fc1510",
+      "image_sha256": "ba219454e9880d50b7acd165234802d9b927fba3c6c365767465a1e7c98c6af5",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "22",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "unknown",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "29698c286859b1d3c2f94e685150dd2392dfeef325ac023c012bada48827f55d",
+      "image_sha256": "97334d46f04cddf62b8c64be4758c0038ed5d713212b5fa51f8f11aae1278ccc",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "other/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "24c521b3d5bc6eef37fcae265b80b2074a06cd0dc89c052bc302da2e0fe739bf",
+      "image_sha256": "f0aebdcef3866307f2413725fee79ed3bfcebe1bd2c8e9020e738dc8ccfbccb5",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": null
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "interleaved",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "fad0bfc5b62619cd86da4bea19d447b0de42dee6b1b57fd3104d8b961cbb6df6",
+      "image_sha256": "ac679482fb7ca4b76625e32aec1d05890135b5e4ef551cd1add65832236408b1",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "new_type",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "4d4a298f341d09d396976c839b6e8865080498325ad9349e9a7a3fccc7a454c8",
+      "image_sha256": "b23dee63367ce993b4207abe56dc99a54b6572fe38779c7b3116db148ec09af4",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "583e2a875b719bc56392660e174985d1c868cbc12a38a1ed39ab6dc282da58f7",
+        "image_sha256": "b23dee63367ce993b4207abe56dc99a54b6572fe38779c7b3116db148ec09af4",
+        "tasks": [
+          {
+            "id": "first",
+            "type": "scale/7",
+            "input": "21",
+            "result": "147"
+          },
+          {
+            "id": "second",
+            "type": "scale/8",
+            "input": "22",
+            "result": "176"
+          }
+        ],
+        "completion": [
+          "second",
+          "first"
+        ]
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "7e066344de399bf9582c88115e9d5a0085101733ef9cdd7cbaa21d19c5b0465f",
+      "image_sha256": "a3a50c8182fbae39a1f312e1297e7571103f9e61e73245d6c90ca7c76950442c",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "88"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "63"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "input",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "c15da41cb74cb922cc1f25a7b01fb79e3890f5dd1b0e5de9e3389a409c2655c5",
+      "image_sha256": "3dc0bfb13b17b80156f0b146fa676b5e5457c728eff5d175da3b68efc941d48a",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "22",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "unknown",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "d5fc4fed274b396e2666de6650e875390d792c2a2f8ab3e49f67a2efa693b9e8",
+      "image_sha256": "a85c9035ecb7217bf8ecd93bd77be6bdd3a8b990a249d286b4b77d44d2512241",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "other/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "acf5052f6282b9e3ad29f468fb6ad5c8e98489e151213585efd81872f417cb8d",
+      "image_sha256": "92f88bae7c05a469b230e82b90b8f04607f9af422a03abdc0bdde623c62b7349",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": null
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "interleaved",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "e1eca0cd9b037ee8308a8491534c18583660e0bf6eca7981711972a836325d7c",
+      "image_sha256": "2c7697fc5ee123b177f6bdd5a91395bd7be9c73730f3329a10f372b14fef7ee0",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "new_type",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "1e8dc84088e2595d35d1931c2e851150ba9531fc663ceaad238ac821254009cd",
+      "image_sha256": "13d8542434278252caf396e3b941fb85a2ae6dda0f90364ed473ff247849ff5b",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "7527bafb5fdc5e02c061c71915cf0fb89e953a9518f9f97aed8f206f3118168e",
+        "image_sha256": "13d8542434278252caf396e3b941fb85a2ae6dda0f90364ed473ff247849ff5b",
+        "tasks": [
+          {
+            "id": "first",
+            "type": "scale/7",
+            "input": "21",
+            "result": "147"
+          },
+          {
+            "id": "second",
+            "type": "scale/8",
+            "input": "22",
+            "result": "176"
+          }
+        ],
+        "completion": [
+          "second",
+          "first"
+        ]
+      }
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "fdff9ef49bd3be20c6fb776e80dc9d0c4b03ea0ea350713efb6eedbb468f5993",
+      "image_sha256": "8cd12c641a016071d7810c68ea711d140b35c334400a773d0adbe0796eeb0cde",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "88"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "63"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "input",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "4a71fd9262dfaf7ce697bd4030a102488a7a2cb924f27775721aa7d261948b20",
+      "image_sha256": "81acf4e95a32f1f120fd6c77166de264dbdaac25dc5e05530a7486019c76b44e",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "22",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "unknown",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "72c9d20f8791b4a5be48c241bb0b6aadb5147d067ba8f7b134cb3ce6e5d94d06",
+      "image_sha256": "b9e4fdc3db9af8bd564545562f86152e0c498505d6d816729dcc18a55319879e",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "other/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "1ec73a7e823198d03206d3e3e06ddad73bfc8ce6fbe7efebbfa98530734d1781",
+      "image_sha256": "e3f6e9cd6068b0cfad592ff7621758479c358a2982bc8eef1caa43104a8fa962",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": null
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "interleaved",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "dce3e558cd3fbb881a4d4b7c8caa27dc31e214023f89ebb7ea9e54ca63a94e44",
+      "image_sha256": "9b19bceb82e6d6f5c7d9c5b20723ffb6484721181d174895b224a8826ba1db11",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "new_type",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "da1c9ec3fcc0484be5f2e1b90e2b45cf3ad6cf249502caaa21bf55868e573925",
+      "image_sha256": "680c2cc0a6d2edd6f5dffdb8f858d366ca070a83ed8909e359b3a53219545fe1",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "f30a7c2efa6b9bfb0a172a9c6db166c84afcd2c846821d9eb7a809082eb95bf9",
+        "image_sha256": "680c2cc0a6d2edd6f5dffdb8f858d366ca070a83ed8909e359b3a53219545fe1",
+        "tasks": [
+          {
+            "id": "first",
+            "type": "scale/7",
+            "input": "21",
+            "result": "147"
+          },
+          {
+            "id": "second",
+            "type": "scale/8",
+            "input": "22",
+            "result": "176"
+          }
+        ],
+        "completion": [
+          "second",
+          "first"
+        ]
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "6cd7f645d8b206d142cf1253ebe74a89e1173d026be7d4272bbd70f8d5f05aae",
+      "image_sha256": "171c57fab486e62a7d3d0bfa4b1743d6712da70d9d8639b494cc155a5242591d",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "88"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "63"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "input",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "fb67d128b336b9b207f255feede2b55caa411752f6742dc32822c9e07b08e632",
+      "image_sha256": "c07e66294f06a3a6c513995be0722c6ab12f5a5e33effda0cfd57219f33b637d",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "22",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "unknown",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "cc228b92107f1ed690961d78dbaac30b612ce1470e571636651c3f5190b0908a",
+      "image_sha256": "52b6c1b6475c6dc90aee9d8a088e1798281e63d4eed66236da2e7ce4f34a2549",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "other/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "57c5322fec44b211397bb7f755e22f18af48500ebe90bfca226f5f9af83e0f07",
+      "image_sha256": "fa9d76f92ded5c82b67ee3c55e8f28cf27331959c5da8ef464d633789e067dc5",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": null
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "interleaved",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "66645cfa4340fdeb7b14757d74afb13817bd0ca7b5dece38b5c2b3ba87f433fb",
+      "image_sha256": "c378f53e98d0f980d56d4dfc20296c5706bd850fe33b605db28082bbd1e6e62f",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "new_type",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "eda9ffe1745326183b310a97a6fba59b71fb765ba6d3cfcb8dfb8d9ef595a1b3",
+      "image_sha256": "a7c6002bb41d5827fc577a18de5a33a2bed0d3be95f02b483d8f265583f80977",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "185d8b4f74312f4ecc1ff7738b52b021ad9cea73352f5ae26d828639527df782",
+        "image_sha256": "a7c6002bb41d5827fc577a18de5a33a2bed0d3be95f02b483d8f265583f80977",
+        "tasks": [
+          {
+            "id": "first",
+            "type": "scale/7",
+            "input": "21",
+            "result": "147"
+          },
+          {
+            "id": "second",
+            "type": "scale/8",
+            "input": "22",
+            "result": "176"
+          }
+        ],
+        "completion": [
+          "second",
+          "first"
+        ]
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "43e7150f99cd821f2b12ab016fd68616002240e36c69790cb14fc90df21bc8e1",
+      "image_sha256": "94f84c7d3873fd655433d694f17071209750b3e0e46cf9c303e6748f57642d8f",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "88"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "63"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "input",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "107621e8d95e8db5c5d2e879bb5681173cae8b3abc0ffeb5d3107e45cf718340",
+      "image_sha256": "ab7b73bc0c843bd093fd98999cf786262138f69a235d821db926decbefe3dbb1",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "22",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "unknown",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "a87717fdf9514f723d37c20a58f76412a24e2b5763d9c96ba901ec98b6633145",
+      "image_sha256": "4793957d038bc76d16365630836c52287ed40263c17884f00eb7d2fbafcc7d62",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "other/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "75131d6b23f55557d672658303d67e7b261dfddbe94d1d818ca590886c1e1b17",
+      "image_sha256": "ef3e7e9d1e95d80b1d74fb6cef6d50c7ddb093850c3d9b904f63afdbe3d9e92a",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": null
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "interleaved",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "a91c810de57dfea7d4d1a0a185e1d592c4e076065e43b1bfac4cf6b4f280cd5d",
+      "image_sha256": "4406ac6168187438d19f9d1dbc2c8ce39c6cf22a9f896f70fdb8b41539b98490",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "new_type",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "560fb0aab36868982625f28bd10385be8298a529e198d7351f7b627336c9aba4",
+      "image_sha256": "9550a202e819adf0365b6aa02f148e26134ac4252141c38fd006e098563df989",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ],
+      "reuse": {
+        "verdict": "PASS",
+        "stdout": "OK",
+        "trusted_sha256": "106f685769cde9733b9dfa1d200fda8c33451e2be16030986262aee196399306",
+        "image_sha256": "9550a202e819adf0365b6aa02f148e26134ac4252141c38fd006e098563df989",
+        "tasks": [
+          {
+            "id": "first",
+            "type": "scale/7",
+            "input": "21",
+            "result": "147"
+          },
+          {
+            "id": "second",
+            "type": "scale/8",
+            "input": "22",
+            "result": "176"
+          }
+        ],
+        "completion": [
+          "second",
+          "first"
+        ]
+      }
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "swapped",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "243fbd58fb832366131ef75c10abdba139f4f46d9d58da7e9d12b0cb1c2e6d9e",
+      "image_sha256": "eac04212bf69d23421b74601bac8c906c13f3d1fb0e92abdff818277d8696ad5",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": "88"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "63"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "input",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "e80a153b4203f1d3dd17b2d73a9b5fe9e0dc1ac6cd9babe4dda587d7c8b51bc1",
+      "image_sha256": "f5949fd5cee484ff4d8fb1e6877bece3bd5a6522870272b203c36c847c425dd3",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "22",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "unknown",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "2ab9b102b38f114b5114e144ad530af5dad10726741f808e0e25e3b8d0ebc675",
+      "image_sha256": "54a75fbe83c56ffa53054debe94ce7bf1b50e91d332f8ec537545d45bacc4693",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "other/3",
+          "input": "21",
+          "result": "63"
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second",
+        "first"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "missing",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "e2e31f85dd303c95ed295764ca72450b0b2fe5b242bd4ba3f77a1da462665e14",
+      "image_sha256": "7e22187029a5b12dfd3c6f6f72c9ec4c384a4f2893f290407be3fa333bf360dc",
+      "tasks": [
+        {
+          "id": "first",
+          "type": "scale/3",
+          "input": "21",
+          "result": null
+        },
+        {
+          "id": "second",
+          "type": "scale/4",
+          "input": "22",
+          "result": "88"
+        }
+      ],
+      "completion": [
+        "second"
+      ]
+    }
+  ],
+  "method": "Packaged runner, C# and oracle from guide, MSVC variant from tools/test_task_evidence.py. Three fresh builds per condition per compiler. One process prints OK and finishes two overlapping tasks in reverse order. Change the runtime factor on reuse to generate two previously unseen scale types. Swap answers, substitute received input, emit an unsupported type or omit completion. Audit all records with runner digests.",
+  "limits": "Trusted checkpoints, non-sensitive data, independent reference limited to its defined rules. Overlap does not imply thread scheduling."
+}

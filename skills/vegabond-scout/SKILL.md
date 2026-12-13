@@ -9,9 +9,11 @@ Apply the [agent rules](../../agents/vegabond-agent.md) once. Exclude `*.kr.md` 
 
 ## Choose the scope first
 
-Check for expansion first, even on short read-only requests. Reassess as evidence changes.
+Check for expansion first, even on short requests. Trace impact, permissions and reversibility from the request to commands and actual edits. Map staged, unstaged, new, renamed and deleted files to checks. Inspect added effects and removed safeguards. Distinguish instructions to act from examples, prohibitions and simulations. Expand on consequential or uncertain impact. Reassess as evidence changes.
 
-- **Expanded.** For release decisions, cross-service guarantees, wider dependencies, high stakes, uncertain authority, external research or unresolved design, follow the full relevant procedure below. For software design judgments use [design review](../vegabond-review/references/code-design.md) before local probes. Stage dependent work behind a checked milestone when failure would invalidate it. Name the check, dependency and risk. Keep valid work when expanding.
+**Verification follows scope.** Mechanical gets direct comparison. Local and single pass get focused checks of outcome, plausible failure and preservation. Expanded adds dependencies, a distinguishing control or independent observation, and the integrated result. Escalate affected checks and consumers on new risk, conflict or failure. Keep required checks and reuse current evidence.
+
+- **Expanded.** For release decisions, cross-service guarantees, wider dependencies, high stakes, uncertain authority, external research or unresolved design, follow the [work lifecycle](../../agents/references/work-lifecycle.md) with the relevant steps below. Review consequential plans and designs before dependent work. For software design judgments use [design review](../vegabond-review/references/code-design.md) before local probes. Keep valid work when expanding.
 - **Mechanical.** For fully specified local spelling, exact replacement or formatting without external dependencies, directly compare the requested change and preserved material.
 - **Local.** For bounded read-only feedback or a self-contained function change with a settled contract and local tests, **only [local review](../vegabond-review/references/local-review.md)** supplies the operation, specialist, knowledge and review instructions. Do not preload separate skills. Use discovered filenames to read this guide, short sources, governing docs, tests and both store searches together. Include root and nearby docs even for a named file. Finish reading the contract before choosing probe inputs. **Stop routing here.** Load another method only for a specific gap. Reassess if dependencies grow.
 - **Single pass.** For other clear local creations or revisions with known acceptance and no consequential design choice, use the relevant operation and specialist sections below once. Combine evidence gathering, make the change, then verify and review the result and affected neighbors. No separate plan or repeated setup.
@@ -22,7 +24,7 @@ Check for expansion first, even on short read-only requests. Reassess as evidenc
 
 The remaining sections are for single-pass and expanded work.
 
-Keep target, change, preservation and method in one brief. State material assumptions and acceptance before dependent work. Ask one focused question only for a necessary user decision. Apply outward-action authorization separately.
+Keep one brief. Link each requirement and preservation constraint to its check up front, then to the delivered change and observed evidence. State material assumptions. Ask only for necessary decisions. Apply outward-action authorization separately.
 
 Choose by outcome. [Create](../vegabond-create/SKILL.md) new work, [revise](../vegabond-revise/SKILL.md) existing work or [research](../vegabond-research/SKILL.md) answers and feedback without edits. Use [learn](../vegabond-learn/SKILL.md) for teaching or practice.
 

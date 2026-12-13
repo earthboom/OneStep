@@ -1,0 +1,729 @@
+{
+  "date": "2026-12-13",
+  "archive_sha256": "ebb668a44c058f81378aff1a3553858d374514294d78f838357cab9d75f0e5b0",
+  "platform": "Windows x64. C# Framework and MSVC C++.",
+  "method": "Fresh builds, packaged verifier, real local SQLite. Use tools/test_checkpoint_evidence.py interrupt() in separate processes. Stop before input, after first commit or before output. Inject final output error. For partial delivery stop again before or after repair dispatch/commit. Resume from persisted notices and recheck original trace, six distinct changes, final state and repeat.",
+  "limits": "Process termination and injected storage errors. No reboot or sudden power loss. Trusted local programs.",
+  "trials": [
+    {
+      "runtime": "Framework",
+      "case": "dispatch",
+      "repeat": 1,
+      "run_id": "a1f3d13446ff4629837d7c6eced0c5b7",
+      "checkpoint_sha256": "563a552448933501e18f17c93d663a41eba37e509f6d74d731d042f26bad7be7",
+      "resumed_sha256": "ed78dc189ebb5b0f512bc98920fdf3d0b192d06aec289a735c4f57cc7e47a0ac",
+      "initial_writes": 0,
+      "repair_writes": 6,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "commit",
+      "repeat": 1,
+      "run_id": "94d85f43f7784ae6b8e6673bfd0d3749",
+      "checkpoint_sha256": "6704098e4ba59f9b41710ac84e6c6dac6199f589fbd6f729478e231ec43e64bd",
+      "resumed_sha256": "a3d74077a41db73b41266f74baddc8479a4eb1ea87e351d43dd2e587ff1d2e02",
+      "initial_writes": 3,
+      "repair_writes": 3,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "result",
+      "repeat": 1,
+      "run_id": "2bab135faf414dbb8156bc025fc5106b",
+      "checkpoint_sha256": "95449e39d54c574a0015e18ca87ba6e852a12132e5534def4a74a0aca126e6a3",
+      "resumed_sha256": "b3722939193ed8595a1f0bb22d95fbc88e68973adafb384d6e4c8f57f23d6403",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "storage",
+      "repeat": 1,
+      "run_id": "17b041f3f2b84841bc48afa583f836e5",
+      "checkpoint_sha256": "3ee208fc821b1e8e6cbc0b6e1a9a2c160728c319eefa78b98b34a980552916dc",
+      "resumed_sha256": "bb90fce28a7b66e79b1662bd83f94ef8a63fd6e72b924669657354ab8329ebac",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "repair-dispatch",
+      "repeat": 1,
+      "run_id": "2727fb5207e547cd9c58f5a2059655a7",
+      "checkpoint_sha256": "a84c552b5833e306c1382cb04545da054b808ae7494fbd6a6fd0264ad7b53d71",
+      "resumed_sha256": "054ad5ac311c1d18eeb3dc84db76b8b1d14b3ade6e194a075cfa1281a34a5b6f",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "repair-commit",
+      "repeat": 1,
+      "run_id": "cd4162de42194fe5a28500cd2d149277",
+      "checkpoint_sha256": "2594abee819df4866e068c869a5a51682d23e25b934294aea27eb55dd38cac28",
+      "resumed_sha256": "df6a6c103f8f65d23dc24b4cf4b8aa98a1428513f30825038754467648f5a23f",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "dispatch",
+      "repeat": 2,
+      "run_id": "13917da1e1cb46589355b8462c4f3644",
+      "checkpoint_sha256": "e0a3fab0cbd92eb1057dd60dd4fd00b833760bcf10d589ae78c2ab7d3bd1f24b",
+      "resumed_sha256": "bf4ac70abd47eadeb7c5d10507cc35ab8d756ed5ff9a1c299a66548ed5223662",
+      "initial_writes": 0,
+      "repair_writes": 6,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "commit",
+      "repeat": 2,
+      "run_id": "e8419adebab2498b93491cb56792df42",
+      "checkpoint_sha256": "5942b6ebd189410cf6380e8085a91a9cdd7df86282f7d4da2c43506a3420d39a",
+      "resumed_sha256": "fb1bc33446d2bc525d777941aa5b8a4bf52802d13675a5e86b1f04b03b2ff297",
+      "initial_writes": 3,
+      "repair_writes": 3,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "result",
+      "repeat": 2,
+      "run_id": "42c908efe3d44f99b49795785f55dcf2",
+      "checkpoint_sha256": "515e5678a150f56f4b11a679d65042597639d612a3bf4e8f3d438a8999405067",
+      "resumed_sha256": "f3a3e7403bbe440a98d3f13a6099d399a9a336769966aadd4bf8e26660b777fd",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "storage",
+      "repeat": 2,
+      "run_id": "9a95c2e2510b46e3b82b20be04beeb6a",
+      "checkpoint_sha256": "ca532445afff018b2075b051ed21c909ca9ac361a8f82fd7ca8e255be9e1bc1a",
+      "resumed_sha256": "5ce8fe5cdb1c91d8f8b0ce51af5dfa7744a87e15eb0c703d0f821524ea428ca5",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "repair-dispatch",
+      "repeat": 2,
+      "run_id": "28e9cd45ea824c3095ed2e445af931d6",
+      "checkpoint_sha256": "9a5128315983ce6ca1d70d3ed269564ccc354ff9c56bb0ccea188b292b47c6fb",
+      "resumed_sha256": "5ad8c96aca03fdae668d66a3e3095c7ff91e9405580d87643bec76af8037ca88",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "repair-commit",
+      "repeat": 2,
+      "run_id": "0bddc6fdc3d940afa7ade6e306177805",
+      "checkpoint_sha256": "87aafeffdf105497ee701873a16cb21ff13e21229593002809e8083327ec82a9",
+      "resumed_sha256": "86571e74a785a0038abbe416c293f7c41a79f006e418979acb5466f10524532e",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "dispatch",
+      "repeat": 3,
+      "run_id": "dd590b9c4060483ea857bcf961099b1c",
+      "checkpoint_sha256": "88a22f8d6ac80dda36d31b6c7279ed0fc0cbb10903719b7713110cb795885499",
+      "resumed_sha256": "324ded382bc97ab2074bf4c7916a41d4b048c3549696c4b847323e448d1a5ac0",
+      "initial_writes": 0,
+      "repair_writes": 6,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "commit",
+      "repeat": 3,
+      "run_id": "3a0667b343504f40a0b24e321e0ee8bf",
+      "checkpoint_sha256": "fb240c275674f02d60c0f22aecdf97c3a2dfa6c1a9a7109230185d0b079a662d",
+      "resumed_sha256": "69e0ef6db8e8b74a368dcbb7e6d968d794ed131a27fccec785b821af08174576",
+      "initial_writes": 3,
+      "repair_writes": 3,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "result",
+      "repeat": 3,
+      "run_id": "9a7b30939e644daa93b77df7c16ff45f",
+      "checkpoint_sha256": "859b93d0ab13505b14d149edb42e011a6019ef66b1553bf142cee0a38f292dcc",
+      "resumed_sha256": "0cd7a01ad758bfc503338fbc11172de9536c620623d81fbcf75f463c5876a2ee",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "storage",
+      "repeat": 3,
+      "run_id": "1248355627ab42b595573eacbe67f3bb",
+      "checkpoint_sha256": "bb7948f923df1fff4da3cbd8618f1aa6c3f1f710db7596cea54bd076ddcc5792",
+      "resumed_sha256": "8ba8c191f37ccac74cf305258d0f9b4eb6f22e25e96fc4aef6662130f949648a",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "repair-dispatch",
+      "repeat": 3,
+      "run_id": "4b290a1b57b04317adca9f217caefaa8",
+      "checkpoint_sha256": "d3397364145c4fea4720da77918ad97c007d6a98d683e7cf437a55adb007dd32",
+      "resumed_sha256": "15ed19ca3dfe0c8373694613d72c40f8ec1fbf1b9bfb8379ff7616497dc1f7a6",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "Framework",
+      "case": "repair-commit",
+      "repeat": 3,
+      "run_id": "2a0602999da644f7819de4f3b73185c6",
+      "checkpoint_sha256": "342cadb0ca997f48cb6966fbc4076d00731a7f0eb4b3b0ec1b26fd8912cca3ca",
+      "resumed_sha256": "b4e496714d747bcd5cd6c290b6068be61fac92ab1f8ec75ca1f1d7dbade602a1",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "dispatch",
+      "repeat": 1,
+      "run_id": "51b78954a3f04beca51b22c0ee2bf62d",
+      "checkpoint_sha256": "bfb130dace2e69d69e527a1bb4e75d25e5069bc803aeaa9bfeee63b8104c7e45",
+      "resumed_sha256": "8126dfa117ad83e34f578c966e3a7dff7f6cca36ceb6815b8f39051258270ed6",
+      "initial_writes": 0,
+      "repair_writes": 6,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "commit",
+      "repeat": 1,
+      "run_id": "5f2b1660b80b4e0c8a428a6793441a4c",
+      "checkpoint_sha256": "c90cc12b205e56960e84bd5237897b6c442d490463530f86bce2050863faa5b3",
+      "resumed_sha256": "22de603c6dd1df2309383215807a7152ed117ea51eee98578b750d99ed9efe8f",
+      "initial_writes": 3,
+      "repair_writes": 3,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "result",
+      "repeat": 1,
+      "run_id": "5207e44628914715bd1853210e1e6e1c",
+      "checkpoint_sha256": "a1d818a8f6f8571914f267a55dbfd6ed8e568bbaf46bb7791e94ceb41e9fdfd8",
+      "resumed_sha256": "526ebdd64292a661e41199e0cddf5233bad47ec6eb6072396e65a926f24592d0",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "storage",
+      "repeat": 1,
+      "run_id": "9d0e5c01bd25404d908b4beb27933934",
+      "checkpoint_sha256": "c1728b4556ca692fcc58cfe63dd54a3d7011a8bcaf11a145f2d6e7d04b016fce",
+      "resumed_sha256": "134c4d3163f2cc29b0f969919369de157bdd7124de9aa4c912167554f8a9b8a4",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "repair-dispatch",
+      "repeat": 1,
+      "run_id": "d192269575934f5fa11763a3846f8300",
+      "checkpoint_sha256": "b7e1c278c77c4152e81e5031165768f25c1d07afe9a776a10c2f4e38f06c8070",
+      "resumed_sha256": "c8588be1710fe5de237ca1617e0747cde29fac1343af16d0f31c138e91cdbcd3",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "repair-commit",
+      "repeat": 1,
+      "run_id": "4bccffb524b54ca0ba37c0a01b9cc90b",
+      "checkpoint_sha256": "5ae0a31ecd29f21a012e7a57ca9bb2bfe8f226c68a4e6c4f78619d5121d152d6",
+      "resumed_sha256": "06c340f46dc9062f1aaac974f0e25cdc1a748df7bae510d3df42bb112cac5d54",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "dispatch",
+      "repeat": 2,
+      "run_id": "db7f2950c26947c99d8e94355b9ca30a",
+      "checkpoint_sha256": "5b001718c4100b68b64eda3c65c2d6f5d3649532ac6df7d46aaf84160621bd33",
+      "resumed_sha256": "58a1f188549d9a66b32a742b2fd803604b70d49aa1b36a9ac4a4b07038fd6fe5",
+      "initial_writes": 0,
+      "repair_writes": 6,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "commit",
+      "repeat": 2,
+      "run_id": "281d886a13b4428698c915c0cf8506f5",
+      "checkpoint_sha256": "667d3fba359f028b16a55e5a0efed95cd458a1e10b964eb3244dcf43faea6f1e",
+      "resumed_sha256": "92c66d84302b82c3165c13ebd19a0b06da6b017258217e78a32f95d26fa4b832",
+      "initial_writes": 3,
+      "repair_writes": 3,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "result",
+      "repeat": 2,
+      "run_id": "b3c1a02ce8bb4171aa0015db7fe6cda8",
+      "checkpoint_sha256": "037e8db8688143b6be5a7771376ab280091ddb20ae9afeb658c73bb3353c5eaa",
+      "resumed_sha256": "9c48f9bbca7ecfe19443cc50a4d1e5b8387a65f724c76b01bdae3bcc1ea9bddf",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "storage",
+      "repeat": 2,
+      "run_id": "3e8b95d424094370b16aa3ca7434d341",
+      "checkpoint_sha256": "c3a7fd2243fec35f79f42a6802b26190384f6b3f80f664cd2d0658195a372f70",
+      "resumed_sha256": "f287bce5d823fd25e4214da302ff52f1b3d954122dbb60ac7f94ce57d4560a9c",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "repair-dispatch",
+      "repeat": 2,
+      "run_id": "178359568abc48589ac8d1fe5f4f3b29",
+      "checkpoint_sha256": "6142769b5ea0f6c0e5d450b4597d27cacf2e60604de0d5028c523b7ecdd17e14",
+      "resumed_sha256": "af2d6b630ba1e2ba40f34295c953cff3bfd0f3455fb5cada1764b7b065f9c6f7",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "repair-commit",
+      "repeat": 2,
+      "run_id": "4ce8f1a4d69f4989907ce264668d3545",
+      "checkpoint_sha256": "a8468cc030f5819b5c294ecffa4062a65c06b093d9f1ece3847e8fd1c4a590cf",
+      "resumed_sha256": "04a2b85fccdd19b256a11b6fbb5f80590d1ea50526cfd9f61a9b2cab6a09f716",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "dispatch",
+      "repeat": 3,
+      "run_id": "b5be7bd54e1447d1b81bd8221fc44472",
+      "checkpoint_sha256": "323a222ce37ffedd2de763161342eb88389dab148e79c3b39e56d3297f82dd8d",
+      "resumed_sha256": "65f6a2f89dbf61256da8107605cba4a634f532b3c80710608c659d7a096f9579",
+      "initial_writes": 0,
+      "repair_writes": 6,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "commit",
+      "repeat": 3,
+      "run_id": "2a1b102a05ab4053ac458b084dfa864b",
+      "checkpoint_sha256": "3532ebdcdd417cd76d64f4b43dc2c91170b7eaa5918ff3aacc9d6345d6a6cd1e",
+      "resumed_sha256": "1821757de57332f759842bd572561b6d22029316caaa9fb9f4fa93963c94bdab",
+      "initial_writes": 3,
+      "repair_writes": 3,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "result",
+      "repeat": 3,
+      "run_id": "93853e60ff154b59b6f75484140e5d71",
+      "checkpoint_sha256": "1fff9594e042dffcc4689b7438c1f3f2429461b8ccffe7f36da9dfc2e266d78d",
+      "resumed_sha256": "da4aebf1c435bf26872434ec209821c05e54de7913e2e3780b0890ada0a1a314",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "storage",
+      "repeat": 3,
+      "run_id": "a9c9d4d3b9cb46e7b6a8949ab40e8669",
+      "checkpoint_sha256": "dea0a5c869c996e53b8a49265e33658b383ab9830f3eaa6264454f780e096188",
+      "resumed_sha256": "5147b7846f34240fe83799aed695679b06c50a27e6fa1b3b486436203d81a94b",
+      "initial_writes": 6,
+      "repair_writes": 0,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "repair-dispatch",
+      "repeat": 3,
+      "run_id": "5411883b9a094541a1be55f6b6a537c8",
+      "checkpoint_sha256": "33f33a08713150c70f152c4d1e7692308569017635f35b6affbb96bea9d13e5f",
+      "resumed_sha256": "059b8f4a21ddead530dc01b1dd5599169ff9f639cd6b98ee3ddba36f9b58742d",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": true,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "runtime": "MSVC",
+      "case": "repair-commit",
+      "repeat": 3,
+      "run_id": "2b8fb725005641c88b9ceba7e62691cb",
+      "checkpoint_sha256": "52234ddc8e9ddc699c8859c4dede275c02399e2f61a65e9222bf4838dca2297c",
+      "resumed_sha256": "85f2b0ba26c9c5c67efff1e503b55f4647dae3707be9166a5d220ec17b3f1cd1",
+      "initial_writes": 4,
+      "repair_writes": 2,
+      "unique_effects": 6,
+      "db_changed_on_resume": false,
+      "repeated_unchanged": true,
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "verdict": "PASS"
+    }
+  ]
+}

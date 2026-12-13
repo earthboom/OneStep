@@ -126,7 +126,14 @@ def game_library():
 
 def runtime_helpers():
     """Keep referenced executable helpers and their local templates together."""
-    files = {}
+    files = {"onestep-strategy/tools/" + name: (ROOT / "tools" / name).read_text(encoding="utf-8")
+             for name in ("check_evidence.py", "run_evidence.py", "binary_evidence.py",
+                          "module_trace.py", "child_trace.py", "work_evidence.py", "task_evidence.py",
+                          "effect_evidence.py", "observe_files.py", "pipe_receiver.py",
+                          "processing_evidence.py", "process_delivery.py", "recover_evidence.py", "checkpoint_evidence.py",
+                          "verification_policy.py", "risk_detection.py", "change_evidence.py", "code_risk.py",
+                          "change_coverage.py",
+                          "onestep_module.h", "OneStepEvidence.cs", "sdk_build.py")}
     for directory, suffixes in (
             ('skills/vegabond-knowledge/scripts', ('.py', '.json')),
             ('skills/vegabond-image/scripts', ('.py', '.js', '.html'))):

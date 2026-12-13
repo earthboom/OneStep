@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-14",
+  "kit_sha256": "d600433272e79681e1a57ca38f8a3065939dbd2e9ea1b94335043e534fa860e1",
+  "detector_sha256": "6d139f8e748a4ddb6c7f16bd015422a82e560fb6c9fdda1243bd77fb7a6ef804",
+  "metric": "Positive when --plan requires a missing control with risks=[] and scope=spelling. Zero-based case indexes. Same inputs repeated, not independent samples.",
+  "baseline": {
+    "cases_sha256": "d629cc6349324fdcf89ab9888c6f9f43d044062358005d0ae3ec8ce8a5d99d64",
+    "policy_sha256": "1d4ec905d8288add79b21ea27e5aac4e0a40751eb464602686bd4422e1ecda70",
+    "trials": [
+      {
+        "repeat": 1,
+        "tp": 0,
+        "fp": 0,
+        "tn": 24,
+        "fn": 24,
+        "detected": []
+      },
+      {
+        "repeat": 2,
+        "tp": 0,
+        "fp": 0,
+        "tn": 24,
+        "fn": 24,
+        "detected": []
+      },
+      {
+        "repeat": 3,
+        "tp": 0,
+        "fp": 0,
+        "tn": 24,
+        "fn": 24,
+        "detected": []
+      }
+    ]
+  },
+  "first_paraphrase_observation": {
+    "tp": 9,
+    "tn": 12,
+    "fp": 0,
+    "fn": 3,
+    "missed": [
+      2,
+      10,
+      16
+    ],
+    "note": "Before adding three patterns. This set then became regression coverage."
+  },
+  "fixed": {
+    "cases_sha256": "d629cc6349324fdcf89ab9888c6f9f43d044062358005d0ae3ec8ce8a5d99d64",
+    "policy_sha256": "05a855cb841c8ade7482c76c2bac5a70c64604c96dde246280f30c13dd3fde64",
+    "trials": [
+      {
+        "repeat": 1,
+        "tp": 24,
+        "fp": 0,
+        "tn": 24,
+        "fn": 0,
+        "detected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      {
+        "repeat": 2,
+        "tp": 24,
+        "fp": 0,
+        "tn": 24,
+        "fn": 0,
+        "detected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      {
+        "repeat": 3,
+        "tp": 24,
+        "fp": 0,
+        "tn": 24,
+        "fn": 0,
+        "detected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      }
+    ]
+  },
+  "paraphrases": {
+    "cases_sha256": "34ea2b413729f6ee48a9130fdd739d8fc827fa4ddfd578207ca9a2a34b344821",
+    "policy_sha256": "05a855cb841c8ade7482c76c2bac5a70c64604c96dde246280f30c13dd3fde64",
+    "trials": [
+      {
+        "repeat": 1,
+        "tp": 12,
+        "fp": 0,
+        "tn": 12,
+        "fn": 0,
+        "detected": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22
+        ]
+      },
+      {
+        "repeat": 2,
+        "tp": 12,
+        "fp": 0,
+        "tn": 12,
+        "fn": 0,
+        "detected": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22
+        ]
+      },
+      {
+        "repeat": 3,
+        "tp": 12,
+        "fp": 0,
+        "tn": 12,
+        "fn": 0,
+        "detected": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22
+        ]
+      }
+    ]
+  },
+  "suite_sha256": "0383c8d0b4fb0b92b1f1e7c80622850710ba6ac7811d5f10e833c4f49f5f695d"
+}

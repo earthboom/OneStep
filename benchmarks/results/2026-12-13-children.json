@@ -1,0 +1,633 @@
+{
+  "date": "2026-12-13",
+  "archive_sha256": "5353bc27137ae54d9417e53e4cf52b7478e8a64b34f13d2a1c27198cd498226d",
+  "platform": "Windows x64, Framework csc.exe and MSVC",
+  "trials": [
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "called",
+      "dll_sha256": "e1bc4f19d55a25ee231bd4759e0bc7649f949cb368e5173e6378c9f0eaaf8dcd",
+      "child_sha256": "be3d70204b9aa42ce7b63468dfb3c026bc944d6280ee37a566495c67c194f95c",
+      "worker_source_sha256": "74772617d17b08e51c23cc840cd1111bd639290a463c472654fc40085a9a6175",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "42",
+      "trusted_sha256": "15ada9e4df3bba9c72fa8a9df47a18c8cbe2db08e412f03cfa372ec5046a5f26",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Demo.Maths.Double(System.Int32)"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true,
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "worker.cs",
+        "math.cs",
+        "worker.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "absent",
+      "dll_sha256": "0c3358fae6a59269274065f82aaaee31e5bb7c04658eb494b3016f1740ef23c3",
+      "child_sha256": "983b68da33588cb646d2d8390cea8c884e83783a171dc5160fbe6edd5df90fee",
+      "worker_source_sha256": "74772617d17b08e51c23cc840cd1111bd639290a463c472654fc40085a9a6175",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "5c01b6cf6cf6958228bdfdb1834e84ba9bbe94dab26b83606df8891d9b037d2d",
+      "process_count": 1
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "loaded",
+      "dll_sha256": "222b8fd9922f962605bdbe9f5d1b3a1a9a942b21e8fe4b086d226b4c05ed851f",
+      "child_sha256": "5f2007357f67ef2aa072e767bc0ff1ac0958d31b76460bb40bb879e7978e01c2",
+      "worker_source_sha256": "8ab5426d9749db3ab37ceffe3e0fede8100e47a1a7580d3b83c5f053ee7870b7",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "c74f36cc728bd135d23bf949b24e306bb2fafb3e238dcfc37ae7e7eecd1e43d0",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "no_entry",
+      "dll_sha256": "92fa3b1e6504da2dc00dbab18c253dd2a8cf5ad8213225a1a9600bbdb778fa87",
+      "child_sha256": "4c95fe77e90ee3540c7eb6f8a2d191448d2fc6a59a03e162c370929b7dbf5ed3",
+      "worker_source_sha256": "cc8b056be323dde72e85605a09a5d9f1169877cfbd7034f734e9f2edb671bda4",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "7cb9ca0810a3a4f71a4f67f2be5601bf997976759fcce146e03bda0f289fc9e2",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Demo.Maths.Double(System.Int32)"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "exit",
+      "dll_sha256": "2d826038b0af311fd969fd0a1ae4f27a43bebe163e4092cc5082bea7f0b8711b",
+      "child_sha256": "cd865b61f70232a084df372db37255ebbf4f08ed615c3b78b6e54ed64a23e519",
+      "worker_source_sha256": "42e00c98bed9da26521626ee81f900a1d0ee80bd9514b68b95031396459f2fa7",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "42",
+      "trusted_sha256": "fac106e07568107d10ae64c5c5af24219c85d17839966bf245eda981d3ee7bf0",
+      "process_count": 2,
+      "child_exit": 7,
+      "functions": [
+        "Demo.Maths.Double(System.Int32)"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "copy",
+      "dll_sha256": "b822baf47e6a6f5446f6e2c22050009f20fbc07b54b194c70a1a437befd22f49",
+      "child_sha256": "1ee5405e0bea4a8e92614e6189ce7729cfbfaa383d079b5fe703c365ead5eade",
+      "worker_source_sha256": "74772617d17b08e51c23cc840cd1111bd639290a463c472654fc40085a9a6175",
+      "runner_exit": 2,
+      "verdict": "wrong path rejected"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "called",
+      "dll_sha256": "1c38490c2cb5876684d12b889683a6b714d0702c9846abd0eff1ab8894f21a30",
+      "child_sha256": "faba98e92a633d9cdb736e212a243a64b6fb5c61aad2102d43d43396f6c7dad7",
+      "worker_source_sha256": "74772617d17b08e51c23cc840cd1111bd639290a463c472654fc40085a9a6175",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "42",
+      "trusted_sha256": "5400989edeae4b9d0aadacf73109e0a55be8cb1779d23ec524caf449fb6e1bac",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Demo.Maths.Double(System.Int32)"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true,
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "worker.cs",
+        "math.cs",
+        "worker.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "absent",
+      "dll_sha256": "d0ae819e13e4ac28fc0ace33e4b0a8d46d729264bb0eadc73e5aca1d9f3fabe3",
+      "child_sha256": "5e651e5815473dbf454eda6c6c575992ee1160792cf7fde95eae895b5b7d468c",
+      "worker_source_sha256": "74772617d17b08e51c23cc840cd1111bd639290a463c472654fc40085a9a6175",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "c4c75633f6dc2f2f818eeb9ec387743e7958a4dc173b3f2ffd55e90af0fb174b",
+      "process_count": 1
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "loaded",
+      "dll_sha256": "d08a227639696c602675577db74f8aac3cbff359946dfc4b7d7d89c05c892560",
+      "child_sha256": "e668c084b80be2a3d014503594b2f46b4d745efb73d7734e438ca9a1179dce6f",
+      "worker_source_sha256": "8ab5426d9749db3ab37ceffe3e0fede8100e47a1a7580d3b83c5f053ee7870b7",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "27b6fde87ffcaf1c2cd7f65e6410ea7e4bccb4cff49caff8417b72829a87c853",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "no_entry",
+      "dll_sha256": "16506da0908240202fe5c6aac38e9c89b9fa2c2ca96c3fc770a29bfcc05e8f0b",
+      "child_sha256": "37199338c9acfad48ae4a0d3ae71c105d37690906d51cdf30513cd8bddee0413",
+      "worker_source_sha256": "cc8b056be323dde72e85605a09a5d9f1169877cfbd7034f734e9f2edb671bda4",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "cef91a4f51099e71a10d765ab95055ffd1e1fbdb2a8d61e978d1600bf658f033",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Demo.Maths.Double(System.Int32)"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "exit",
+      "dll_sha256": "d1cd9bfa13f3b5cf29ca863bbeeb6f908fcb82feccfe9da7126d03ab7a08b240",
+      "child_sha256": "d74f85aec74f8addd391f7b9e5b95b66efefc91011c9da88ceb2e6981455ed37",
+      "worker_source_sha256": "42e00c98bed9da26521626ee81f900a1d0ee80bd9514b68b95031396459f2fa7",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "42",
+      "trusted_sha256": "ab8e387300ec26a5df870e60e9213a2d7a01014bfa65b0e73e1404c5c64972e5",
+      "process_count": 2,
+      "child_exit": 7,
+      "functions": [
+        "Demo.Maths.Double(System.Int32)"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "copy",
+      "dll_sha256": "695845bcfb733f2a5d0a4f4a80c85b2d8c67f7a84f5d866ada2282c056ca8e6c",
+      "child_sha256": "6ceaa6554c08eedde523c93fd6bb530f29e9381de91d9c3c75b5ca63e9eaf1da",
+      "worker_source_sha256": "74772617d17b08e51c23cc840cd1111bd639290a463c472654fc40085a9a6175",
+      "runner_exit": 2,
+      "verdict": "wrong path rejected"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "called",
+      "dll_sha256": "d852e791db46d17340a049aa171663742d7e57036c1edfafc3be68faf54b121f",
+      "child_sha256": "31e1a6e7140e9c46b9108981c7c8d9b129a2258e15c9fb395691fd0b9caf87c5",
+      "worker_source_sha256": "74772617d17b08e51c23cc840cd1111bd639290a463c472654fc40085a9a6175",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "42",
+      "trusted_sha256": "f7b930c32fb819d6ecaee69eff356504e087d12b0c5d73f88173187992e83a0f",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Demo.Maths.Double(System.Int32)"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true,
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "worker.cs",
+        "math.cs",
+        "worker.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "absent",
+      "dll_sha256": "2ecb3fda0d473d0d4db93fe9e61d11804952e0072f08f8048e0315ccaeed9cdd",
+      "child_sha256": "e533990484b90feb85811102c011bf64ae717d4d7e57567d9cfcd28c88fe6319",
+      "worker_source_sha256": "74772617d17b08e51c23cc840cd1111bd639290a463c472654fc40085a9a6175",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "a9d8b182a6a4fc29d691b42963d2055bb68ff6a7bdc07ec0235f0e029a16bc8c",
+      "process_count": 1
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "loaded",
+      "dll_sha256": "207da1aa14a19973c1213afb49882ad9c38b185af72adeb59ec6dec1592c090b",
+      "child_sha256": "e8f9a40a3ed6a1f8bf20e1368ff3dcc80c44ca9b8041d6a2fccf30c5aec7f4c5",
+      "worker_source_sha256": "8ab5426d9749db3ab37ceffe3e0fede8100e47a1a7580d3b83c5f053ee7870b7",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "cba981c1094264fdd9dd4ce1bcdbbd02d8609102d1068afad0b034c5fdeadb84",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "no_entry",
+      "dll_sha256": "bcb704bbb29e307c74c16d4f7d6dc4427df7dde777a9577050bd252d4ade2b04",
+      "child_sha256": "ab026799ead390669ba3a8585f7507f9afe580b0b448795cac2d152eee6742e2",
+      "worker_source_sha256": "cc8b056be323dde72e85605a09a5d9f1169877cfbd7034f734e9f2edb671bda4",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "1c41e37c9f097203975dbd9bab87b6d2bfc150075e58e1eae59a1a8fd7ccfe87",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Demo.Maths.Double(System.Int32)"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "exit",
+      "dll_sha256": "e7f455658e7ad99160beef0a3d54010ebe9f038b8268e5610bbafb65ce0c9585",
+      "child_sha256": "f8ae1b9e1ee85ff66d906e34664fb6466b18f2e7a0afc568e631886decc0ae15",
+      "worker_source_sha256": "42e00c98bed9da26521626ee81f900a1d0ee80bd9514b68b95031396459f2fa7",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "42",
+      "trusted_sha256": "5f34d4d35a4e35f0ee0da199486edc9f9add4de9fce8063853c154e8b039a3c7",
+      "process_count": 2,
+      "child_exit": 7,
+      "functions": [
+        "Demo.Maths.Double(System.Int32)"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "copy",
+      "dll_sha256": "56668b378084f632b9cb6c9cf89caa835a8bc684f431adc7ba43d5ea4b8966c2",
+      "child_sha256": "84f1401779e92215a86ad8c1a9cebb7dc6e2efdfc249e12b73acdf402ae7ec6f",
+      "worker_source_sha256": "74772617d17b08e51c23cc840cd1111bd639290a463c472654fc40085a9a6175",
+      "runner_exit": 2,
+      "verdict": "wrong path rejected"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "called",
+      "dll_sha256": "3bcfcfa5bdb314e262151e9aafa22a6ce5308915f21a3c401bbdd80063db6256",
+      "child_sha256": "eb31fb581fb4529a83c6c60f246a671173a7b787d93f2ee656f9e299068fe5e9",
+      "worker_source_sha256": "010038495219c5b24780b59860840b2c3a200fb8c8df6bc024d5dd21c4672aac",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "42",
+      "trusted_sha256": "6d41e10da03a9b941b83a46ec3739ed854969019e38d1541f5ec4d4af582a115",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Compute"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true,
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "worker.cpp",
+        "math.cpp",
+        "worker.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "absent",
+      "dll_sha256": "b95ab21778375abe493ec9bd2892de0229270e40e864022e6cf3418d5c603a69",
+      "child_sha256": "24e8a07f05ac63d808713c56ce29dbe848b8387d61a76f993839eb2dc80e9625",
+      "worker_source_sha256": "010038495219c5b24780b59860840b2c3a200fb8c8df6bc024d5dd21c4672aac",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "dd29e5ddd02528cd4f770c1219f2de1fdd24893acac67368d11c7cbbbee5ac08",
+      "process_count": 1
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "loaded",
+      "dll_sha256": "b6119cadd7e73505141aae3d92868a31208f42b522ecb6818b0f67291e904b1c",
+      "child_sha256": "4e8ec36a2408784832444fdd0634c541985e061c3c6893764c53bff23147a9d2",
+      "worker_source_sha256": "72ef0754355eca28da3ad05c3723ea21ba65e919ceb7d9944d0527adb0bca820",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "6e2c0e3c3f74550162c991d5a29310b018638b23f2fc7349f61a8be1eed16195",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "no_entry",
+      "dll_sha256": "de4bd0e55ed1b0986e006ff4fa7a9a96239cca17efe10eacfeb8b22011b0298d",
+      "child_sha256": "7d35535b9a4c54921dc720fbcab4095d04a003dc0af5fde1581162657f2344ed",
+      "worker_source_sha256": "fe21ca6a3b6dc0ea4555d004494857b11262a3ee976679910cded4c7446f02f8",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "03032ccec52892ba7eef3ddd7bb607978c94bc4695f52201eda0a07118cf711b",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Compute"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "exit",
+      "dll_sha256": "eeae165ecf3ea9e4ac7773f38903a822677bfc50c394aa33cfd33c9827e1572d",
+      "child_sha256": "b6abda6573e83423008956afab4d83c1bcd6c54b785a42b30c3b869d492488a6",
+      "worker_source_sha256": "55837a967c9e9092d2bbff6f4f1070ccc924916bad9c40f17f65f05605c7a567",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "42",
+      "trusted_sha256": "b0dc4069e2aee6593e18ac853072072a1b68fdf15268baebe7a3086e2fc47fad",
+      "process_count": 2,
+      "child_exit": 7,
+      "functions": [
+        "Compute"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "copy",
+      "dll_sha256": "11e81f56bc25d83b017d8afedc325a0db4f24654497274830db4d561745ed7df",
+      "child_sha256": "c7cb2b3e2de1747e8da8a58a5e7f97adb7ba4cbc39446e7c6d2a27d19bb055b3",
+      "worker_source_sha256": "010038495219c5b24780b59860840b2c3a200fb8c8df6bc024d5dd21c4672aac",
+      "runner_exit": 2,
+      "verdict": "wrong path rejected"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "called",
+      "dll_sha256": "f7aaaaf6ce3584b3e737e7e3dd71e00f296d28d0ce3d383faaca8d5029a15c90",
+      "child_sha256": "4319844b161eb91b77f1e061fd21d0efda2e37d596a40d5ffa15b8af5f73d8a3",
+      "worker_source_sha256": "010038495219c5b24780b59860840b2c3a200fb8c8df6bc024d5dd21c4672aac",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "42",
+      "trusted_sha256": "30cdcec11aeae5bef1dcdcaa5ef85f5a403ce4e476718897e3a40bc22c4f670f",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Compute"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true,
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "worker.cpp",
+        "math.cpp",
+        "worker.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "absent",
+      "dll_sha256": "ae9330d5ac6425846127fdb7296fc8d6dfb3689deda131e45f13a2f520b1880d",
+      "child_sha256": "8ebf5effa7d6b382500aa15567546668e77fe9dab389141a6e31215fc8692843",
+      "worker_source_sha256": "010038495219c5b24780b59860840b2c3a200fb8c8df6bc024d5dd21c4672aac",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "e9e6c42d41d1aa69695cf8ab34252910f6933dd51f0c25c7ca72af702c2ec479",
+      "process_count": 1
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "loaded",
+      "dll_sha256": "60a1254eeb7c9ce511264841ecdf895e8325dbbfd35b5c388cd400b3db02c767",
+      "child_sha256": "7a2f66d5d44295f1c877ba21035bf706841c68cb2c42303236f82e5ed05959ba",
+      "worker_source_sha256": "72ef0754355eca28da3ad05c3723ea21ba65e919ceb7d9944d0527adb0bca820",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "8eae30c790d6b95f4f12c4734e6a1e9774c62f12d823c2069628db2f4e6bcc2a",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "no_entry",
+      "dll_sha256": "2c37b60b74baa6394a1e12675f91b2db95238f9a35d0dae038b3e85df7efe244",
+      "child_sha256": "1361f1dd40cb45319a5320d40ca8b1b977e5a74a8e933a06e7cdc87379ec2538",
+      "worker_source_sha256": "fe21ca6a3b6dc0ea4555d004494857b11262a3ee976679910cded4c7446f02f8",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "a30e234bc7f6aa304c4ed7d265a42f0074d4ec96be00e01ca95f96840a65ae66",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Compute"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "exit",
+      "dll_sha256": "c163ad26e2dbaa37303e13729ac6c78d43e8b5d5f2c554312b0260d0e65ad86f",
+      "child_sha256": "addf5d0721af38ff163f68bdfe0ab6a55e5924e4a790274cc015253b334de04e",
+      "worker_source_sha256": "55837a967c9e9092d2bbff6f4f1070ccc924916bad9c40f17f65f05605c7a567",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "42",
+      "trusted_sha256": "e6d8439311dccfe2aa4a8420253e0b396797bd8916789ff2c953e387922667c2",
+      "process_count": 2,
+      "child_exit": 7,
+      "functions": [
+        "Compute"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "copy",
+      "dll_sha256": "779ead31cd5f44a2593bab2664d71c16566a3e8b8688a4b7ce514cc1436f63dd",
+      "child_sha256": "bda8a78e0ed63c023fa605494627a3138a768f157fe8d1023b506b87950550b1",
+      "worker_source_sha256": "010038495219c5b24780b59860840b2c3a200fb8c8df6bc024d5dd21c4672aac",
+      "runner_exit": 2,
+      "verdict": "wrong path rejected"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "called",
+      "dll_sha256": "f0c8ad6b298e1650c07cdd0fba78f463d1ba18468b5f6210c777e746673126f2",
+      "child_sha256": "e901bcd0e41567813cb97414480de7ed48103ad26d7c70d0dc9905bfa31fb786",
+      "worker_source_sha256": "010038495219c5b24780b59860840b2c3a200fb8c8df6bc024d5dd21c4672aac",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "42",
+      "trusted_sha256": "b5b7def48f36063cdc32863d954cf77d52ba5e9edc3b8b155eab1701affed651",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Compute"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true,
+      "fresh_rerun": true,
+      "stale_rejected": [
+        "worker.cpp",
+        "math.cpp",
+        "worker.exe",
+        "math.dll"
+      ]
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "absent",
+      "dll_sha256": "32115d5d142a642f4463aa635759f5695e11de5dd4bd645dde671a0a60c826ac",
+      "child_sha256": "f9bc66e9ef407d591517a8a21e0667f63f9ed1431b965a3df5e9aac8859ebbf8",
+      "worker_source_sha256": "010038495219c5b24780b59860840b2c3a200fb8c8df6bc024d5dd21c4672aac",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "82d9f1e03a6bdd9052c24ad720764919ef4730738943e5913894c850d106fa41",
+      "process_count": 1
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "loaded",
+      "dll_sha256": "7e6f22331dfdf15ae56c097906335c288e588dc4dfdb54c5f1b48eea66ea9202",
+      "child_sha256": "77b832be03fb621fdbd6c0e02f2323db91ec02d0035005affffae50dbae22d9f",
+      "worker_source_sha256": "72ef0754355eca28da3ad05c3723ea21ba65e919ceb7d9944d0527adb0bca820",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "8f55ee4709c1dd2b88e8b18f6ba9a52911489e0702c684652dbeb98a69ede942",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "no_entry",
+      "dll_sha256": "4444983bbb09954a9b53b49c7231da897b192bd619fffc221f738cfe54e9c987",
+      "child_sha256": "9d3ece3806bbb9b3d04295a9f064fcd39c49f83c27b0090bc9ba0ffa654d3f09",
+      "worker_source_sha256": "fe21ca6a3b6dc0ea4555d004494857b11262a3ee976679910cded4c7446f02f8",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "d1221719b7a9efa263dcbe12fb7198b94cbc79747385410ce277c0c7ee01f878",
+      "process_count": 2,
+      "child_exit": 0,
+      "functions": [
+        "Compute"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "exit",
+      "dll_sha256": "b00e1660cdab2162942a9ce22eea9792fed8bdf47f1b56dae14e8ca84a32a1c8",
+      "child_sha256": "6198be1adf55c28f1275e642fff5b0694ab50a4de84dc4e11df1e1c57c1df680",
+      "worker_source_sha256": "55837a967c9e9092d2bbff6f4f1070ccc924916bad9c40f17f65f05605c7a567",
+      "runner_exit": 1,
+      "verdict": "FAIL",
+      "stdout": "42",
+      "trusted_sha256": "fe32c6f3e77cdef53722a282da7db99d21aab3d7687491a0c36db6fdf571cbd9",
+      "process_count": 2,
+      "child_exit": 7,
+      "functions": [
+        "Compute"
+      ],
+      "same_trace": true,
+      "verified_pid_pair": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "copy",
+      "dll_sha256": "b9d5423cb3ed765c30a05700b732f13f9481578e2151dce4f974cdeea41490f8",
+      "child_sha256": "d619e13245e6ba47c90cc23569a4434efca1ce4b9362e019bf5b952c813e337d",
+      "worker_source_sha256": "010038495219c5b24780b59860840b2c3a200fb8c8df6bc024d5dd21c4672aac",
+      "runner_exit": 2,
+      "verdict": "wrong path rejected"
+    }
+  ],
+  "method": "Packaged runner and guide, native parent and worker from tools/test_child_evidence.py. Three fresh builds per condition per compiler. Parent prints 42 and exits without waiting. Require distinct verified PIDs, a common run, locked child EXE and DLL hashes, worker entry and required DLL method, exit zero. Test a byte-identical EXE copy. Audit every captured result. Rerun accepted builds and reject source and binary changes separately.",
+  "limits": "One instrumented direct child, standalone Windows builds. The regression suite separately covers siblings, SDK apphosts and timeouts."
+}

@@ -1,0 +1,2043 @@
+{
+  "date": "2026-12-13",
+  "archive_sha256": "2daeb5982a626e3353f01862443051ff63d1be0e209be9467b6c18c0653c563c",
+  "platform": "Windows x64, Framework csc.exe and MSVC",
+  "trials": [
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "normal",
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "7f01cc341421c0dd1c8be93a78525d37cbec75beb4f848f2c37350683a334696",
+      "image_sha256": "a2b2076ccd77b889886cbf39fc26622ec3da6d0818f1ac8fe96ccde79d42df4a",
+      "receiver_sha256": "3d7a6aff8e3e67b2c7403b1cfb4432d06ecb44d22d189d1c6fde085d056397c2",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "91eabdafc62785acc7e49f2a016b8412e10e40c14566cda91f441205db959227",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 1580,
+          "task": "first"
+        },
+        {
+          "binding": "760f3d96f4be3de1d07cbe0372268e43f5601ffd5e9df055674bd51e50a7fe06",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 44656,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "rollback",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "f2ecf965ca0dfd4e02b3a540ada88a142b1786a08b568616c6bea87f94f76877",
+      "image_sha256": "d3fb9ae24b1bbebbdc28eb7776ebeed70c8ad164de3a4f9e9cd12d90b173f10b",
+      "receiver_sha256": "5dc2dc9e8a68bc1fbdfed6d694e919725c2c9df681c5ab467625c7a75f34b355",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "fd4059a9f83bbbdd6b4b3548c50f73afde48440d2383c3939cbcd6f52a7448ec",
+          "changes": [],
+          "committed": false,
+          "exit": 1,
+          "pid": 26536,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "partial",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "e2156348dfe9eb7530fe1f426e688dbb673900bf4fe91b28aa332380235798b4",
+      "image_sha256": "f4adfa295cf32d4ec879f7bac4bbe260664f89b11867ef40584665a5e771aba5",
+      "receiver_sha256": "47c25c7e692abb8d271380cf3a8354f255d6c7cdf2ad8d315fe1d74f42d0cd97",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "132f89dbd3c1b0e48c4a8d541df222f6cddfffa012cffebdb42372ce5caa7ddf",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 20928,
+          "task": "first"
+        },
+        {
+          "binding": "7cf4215da773e1b9122552f0fc3e79c6163e5bd9ef7902bcf27e5a042d44742c",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 43052,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task second: committed business changes differ from contract"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "repeat",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "e87302e1c8c5ba76d31fc7e173c8a93ac14116fb43c0225f2acfc276f51742ed",
+      "image_sha256": "bfceb7d8704c6d67e2bedfeb8fde40fecbb3d18aed6aa53d7a18db46867610dc",
+      "receiver_sha256": "bd90f17cc9de5936afd31897d5909e9b05729d467782a37fc3d331ef4956e65c",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "5aafc5d8c5c817bb5b6b1f66355020862ea98684cc34b507890d4c1f92fee6d2",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ],
+            [
+              "balance:first",
+              "73",
+              "73"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 44232,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: committed business changes differ from contract"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "lost",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "0df4da539d86cd16737d99604f432b2724d7ae29988dab14385f440a14bba388",
+      "image_sha256": "ef0eebb262f9e4471d4a426b5cca808366644dccc7d76ebbc866c948daba3e6c",
+      "receiver_sha256": "b5fef75f3982dda887ed8a4e69da4d68413d85a71ef69d68cdf7c988d042f3b7",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "9dc46df12f71dedcd5207f63f2c59143eda914f39f02a86c097c79376e8fd81d",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 7,
+          "pid": 8788,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "tamper",
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "0f9d3b78e9db84a5ce8398ce122891d27e89f9a9d21342145ac47f07a98ae5c9",
+      "image_sha256": "569637749e286ac7131a84eb1103b3d28da21fe28967167a4690eed53dd5023c",
+      "receiver_sha256": "7c00f4f246e2bcab490b1912b315daf2ddb1de4571fecd4d9483917693135561",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "3c70e5971fa2e1be6295092463a1de2aad045675180f401a55e4550cef51ee62",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 17212,
+          "task": "first"
+        },
+        {
+          "binding": "8d7e5af357d36b0b3e2104b61dc404972b086662de64294a00475be307f2a28b",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 17428,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "normal",
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "d893e9717b27001973fec54263053822be0c40930723593c2b9f625e75262ec1",
+      "image_sha256": "fbd0002a295633aab0d21537d4e3712da21e6e6da466bdb10a4d25bf123c3c79",
+      "receiver_sha256": "1fc98f7c3b5f83b0e30fbdbdcf948679382a329dd0f20579bddba44de2473e0f",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "e909d4e1a86e92a642380f7e5b28c2a99f028253da1b0b82123f4d58ee1cc12a",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 10744,
+          "task": "first"
+        },
+        {
+          "binding": "483a96c2e0b02729717a1907cf45f524c64df4e6283edb84438f1faa444d03fa",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 20660,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "rollback",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "fc850ff0cd40b38dd82f4a272e117766c66ceaf6adcb1cd90a6632121e69bd2e",
+      "image_sha256": "03ae3267d71912c98ff08cb3016cc5f2c29e7edde3351b4937e4df54bcf5fc27",
+      "receiver_sha256": "d4e5e592278b8204e00c58ac9054c8b356770e5a62c32c289fe3ce4e0cb80878",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "f1185613303b7be88cc763881fc0839907dcf47cb21ff91016c9439344914ee4",
+          "changes": [],
+          "committed": false,
+          "exit": 1,
+          "pid": 10112,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "partial",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "33de01637a129b2d4254ff5f1984d6afe5d316813836375b8fcd2dbe0277b9b2",
+      "image_sha256": "53866e8b8918266c301e0a949173a6d49b0e756e3700798c9cf9156c07aacbe3",
+      "receiver_sha256": "16325729ca59a2259f20a6229fc506d4b57f268e051b1f5fbaa1f3c2107b8ea2",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "c194272e2dbf52015a559bef68132679c85cea74788f093995b6af54c2c5ece4",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 17512,
+          "task": "first"
+        },
+        {
+          "binding": "b1ca0a2c64d4fafe0debac1295f4eac0ccfe6a3f2ba96e73644c6ef1d2e78faa",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 7992,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task second: committed business changes differ from contract"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "repeat",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "e37f68400e14f61e9c4437bab8a33850f36d7310019d18dfac53caea586f13d2",
+      "image_sha256": "d99e78641d8e8ecbee977bbf1e2838a0ce638aef0ea9ad7a8b8eb0e0cb085e29",
+      "receiver_sha256": "a771c464b0210ab7e2e4384736b3e45dbbf185896a428d68bd4317ede583d5e7",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "8d8a432aeba8ac09760851d80482d7a188844b593edb15f1140048b283fa34c8",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ],
+            [
+              "balance:first",
+              "73",
+              "73"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 37064,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: committed business changes differ from contract"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "lost",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "6849d852929b728d220ba7cb5771f2dfd591fd2f19537bd5cd3bde6c23e9ca8c",
+      "image_sha256": "c80910f69142cea65fb349ccb693cd9fb510a089294383d728a0af11a1f13c27",
+      "receiver_sha256": "344d5bcbca35fffcb523f59e87673add4ba0196994e96acb1f76fcc72a3449f3",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "a0bbb9b5b7b564a983bdbefd487583b5da8104e054d8d44a302c12497645dc79",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 7,
+          "pid": 21640,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "tamper",
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "a64c0ce7cdddbb50bd06f52deaa695bc5b4e91cd0f54f5085de5e65a2998e017",
+      "image_sha256": "eb02e479367b50f5177fa9fe631bc3de816c9fb06f3a5b53b33705f11fe7914e",
+      "receiver_sha256": "03d33dbc9408e7c2e976066ce6b4547d401b2ee47897e48a2d880e83f2c90ece",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "a78bb2f7e8b4c998c5994ce2ae5501fcddd55def276c3c15ba5c56047cabd4c1",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 39516,
+          "task": "first"
+        },
+        {
+          "binding": "e238b5dcc02af2368ed060ef2f37765bd5d184a4424b1bb113133ff248185b29",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 29208,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "normal",
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "2c8ff73d264c3fc948b646e62c3785c0f8bd133bced2396744c6449548fcda43",
+      "image_sha256": "856515cc17580b56f58de2123a9b8ef8c89fa0fb0a219c9fd49cf98cd4e76b1c",
+      "receiver_sha256": "4884243a84ccf96e92d9a9697e0911506cf1b3cd2011d2382832f88b41a3a9b5",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "a64170e4cf2e338c929da935a92445fa6ef664025aa9dc17341cfc61753075ca",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 13820,
+          "task": "first"
+        },
+        {
+          "binding": "396514743b50740856770ffc3067cbbfcc8f6b72ef82ebe5bd30c0fbc144f807",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 40848,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "rollback",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "f5497de6043693ddddd63b597de62acea3e5315dfa4ee7560aaa8e3838126549",
+      "image_sha256": "cb2168e1b257bfc2b94ae5f899b69ac438351e32030f52aaa76da031cc7e765d",
+      "receiver_sha256": "b98bff206eaf47bcd464338c72c87accc4228af503936551197fa05a98cd2843",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "5455e9deb90acdec5e26477178554354944106e2fc81bf56fec47d2abde41657",
+          "changes": [],
+          "committed": false,
+          "exit": 1,
+          "pid": 37236,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "partial",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "7c8f9f1ff22b86d31c4fc5d2bbc1293ef7f169d720651fbd2f485dfdc2de4ac0",
+      "image_sha256": "1dda2a62ba108cb121fa739f611c16d5a95a2d4a042a1699d4ab322b05e94b02",
+      "receiver_sha256": "f3e088cf38c1c9b8198f0d2198cd8c6b5de10ae36b525a4eb5c31e0dd7bb423d",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "79d7e3dbad2c0ff67075834003b80b3294f503b25eeb37acb6e2dae308682306",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 44296,
+          "task": "first"
+        },
+        {
+          "binding": "37cc728a5b67cb461fd3ebf28e8fb3e359922d10f0354a9ce9fa1beb825a9add",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 10696,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task second: committed business changes differ from contract"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "repeat",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "e2cd17f3d725ac0c80787ca30b943c7523ac2a80e3d2f5e56b58ce3f572cc93b",
+      "image_sha256": "24d36439fc07197a1a4df1315a355ceecdcca5d898e872b52472e500e45db0fc",
+      "receiver_sha256": "6fcc7b4427c9ac5042a7d7853f07329ec60aa28830938fa8877661c1480c40e8",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "41638fe5dcc78be39fb3873808c8cebc3353346f480dabf45ada9990fb7b779e",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ],
+            [
+              "balance:first",
+              "73",
+              "73"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 9428,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: committed business changes differ from contract"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "lost",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "40a64bd757ae15b41cdd10a1b572438ae9b9ebc1e002620e6ad1095ca4d3291e",
+      "image_sha256": "d9b8c43797813465a62230ef1d8fd60250ac1ba418fd6f4829f2c1182c554c23",
+      "receiver_sha256": "f9e874f25a804c7398a5ef7456c7fc2b76587c8df49a27c0713af3e6dd34bf0b",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "3385de144377fc211e8fbfa95824bcff067af7eb480477f01984e8dedf0e1c77",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 7,
+          "pid": 17176,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "tamper",
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "2ee9d69dd4a50830d08c18a6e91ba2f87c96b478a232c71fe1e4f3e0d84348d7",
+      "image_sha256": "3c3a3960e0991c886d509b834913d55d40aa720912336d653e68e664a9fc2652",
+      "receiver_sha256": "3c39dac858e7f043eafed2c6b0504c927c529cf750ea537350ba451500061b11",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "221e2f54df54c9eb62703e7fddaaf649905d74cbd1a2540a7b6faa378a0a4bd8",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 23644,
+          "task": "first"
+        },
+        {
+          "binding": "ead987a1b561d51d56064abe26cc8745996d806a2c0427b53115c164363ee3da",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 5508,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "normal",
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "1a8f433917e5acd573619604ab5ab73299fe732e64146289e34d727c918427b0",
+      "image_sha256": "07e1a886fa492c72dafc6cd61bb32f74ab839160a5d6e9bc5e40d070eeb1675d",
+      "receiver_sha256": "1e15f787971e7a91fb1d2efd988c70afe21e47c8f36addb3a7952ba07abcdb22",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "fb86599b83b548c2023b93a78e8ef85ba730e37d35dff10869d7232ada9eb9d1",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 25316,
+          "task": "first"
+        },
+        {
+          "binding": "a258684674c758a343a80299b3e7c5d5bcf903c7f05be61ecd2e4af5e9881aad",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 36180,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "rollback",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "04c0dd6e1038dcafd4e284d5d08266f79d51fb13d751d2d6c67da1655b9f6c19",
+      "image_sha256": "726658ba2703bfdefc37a0dcefa9722893d6e303ae2735376850730298fd1d63",
+      "receiver_sha256": "1814523e379c823354857d8fbc24e2adf6acc05a7e18d01cd9baa2c643aedbc5",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "37ead2a904288932153106057666cad34b4056e11da79d1586a309b760655244",
+          "changes": [],
+          "committed": false,
+          "exit": 1,
+          "pid": 43432,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "partial",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "cace49a80e88fbda69c64d14ac373f1280eaa4499971e142e802df6af030e58c",
+      "image_sha256": "c4fed4e1743d82c069855089b6ee79cb3697e20aaa34a94620d5b8233e5cff1a",
+      "receiver_sha256": "c14bdfe606e2611bedbbe8d1fffe8b75bbd6e372b88288153af804c8164a62ac",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "7b9e5d36dddbbd8a1e55af457c8714694921a2338b539159aeb666119b8acef1",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 21036,
+          "task": "first"
+        },
+        {
+          "binding": "eb84ce896bcffc3b9164f1955b4e50d1551ff38e1321372e84d5bc19777d3dc5",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 41036,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task second: committed business changes differ from contract"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "repeat",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "92e49411da7b55b41fd3950c0d9e64ab764571d0298abdbe68a04362113e7b23",
+      "image_sha256": "811cb39c0373b63c794bffbf70cc7e2847aa4939467c207401e65da7b006d2ff",
+      "receiver_sha256": "d6ace62fe8e6bf81e501d5756762efe5a52c377ae8ba71366ef54696afdbec1b",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "db94566c5bcc1fc6fb99ff5be83a0bf1c316009d7458bb82c04d9451c4bdacb7",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ],
+            [
+              "balance:first",
+              "73",
+              "73"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 30080,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: committed business changes differ from contract"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "lost",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "27ce62fa92e10421d807514364f9adf83f6734e7a558f55a63d49aa18c1e3291",
+      "image_sha256": "70826f2a66179238ef6c0fae9c9ddd0c79b904c26de4a424143e7233834dc326",
+      "receiver_sha256": "42fb095a6a54aae79cd88e7d754875b48765d20e0bc983d39e5526cdb68438a2",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "0764879668e9096fecb41ae231576cc216a6ac5b4a3c4fb96a13cc94b81cbf2c",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 7,
+          "pid": 25940,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "tamper",
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "26b2e4d18cad7e58350670da8fa194db2e3e5ba5f728e30060d0bacb4e7b8299",
+      "image_sha256": "3608035a924765af8594bbedfcfa54dac45037fbcf73b5fc51ad8464dbcb1337",
+      "receiver_sha256": "30b63ad8a08341bcfee12632ebeb21479bf57af2c752ccecb320e6fe05ca11df",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "dfbf566267a821a95ad89e990dc369f42dcd742cd835a5fa3804697e832ea91e",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 40132,
+          "task": "first"
+        },
+        {
+          "binding": "2b131d18281f0ba94545a04f5c990a03ca340e41e0cad72d3b30133444be8849",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 6948,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "normal",
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "0836ed64da56266505b1081b7c7af377273cac786916d233866ff64c1d6f63b4",
+      "image_sha256": "caf03827750e06d1c2c221b828b12b03732ab3cf13dec5c34d4a4275218de0f9",
+      "receiver_sha256": "2fbaca344d0ebfb96d5d96a10e184eb554ece84d8d379fe49290f5d7060ea2de",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "04d042ed324e033394bec2af19342eab975cbf445248e66adaacdeb2534dc922",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 44912,
+          "task": "first"
+        },
+        {
+          "binding": "dbb264f1c825eb13eb4064c9b785452b10d9ba2bda23eeb86c36b1ba7eed456f",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 45468,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "rollback",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "f4886d8a1c2af87f1d6ff4dd984aa3151873a61a4c6edaf9cb8ad78c673dba9f",
+      "image_sha256": "43e40c0c64cec506d1fabfaebcec9bf1c47159d034825beb2ff3371a13711b1f",
+      "receiver_sha256": "d89cd91514833d3c8df3018085a248dfd3bcb29110e0c90734d5397a59774ccb",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "a8421f1834dd64ec262f22634a5a66772f4d699baad0843f264a7ec4958d7136",
+          "changes": [],
+          "committed": false,
+          "exit": 1,
+          "pid": 16872,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "partial",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "f7e75c794c586e5a7625f88e3e8fb48de579232b046d686fd6a9df2c89c1c197",
+      "image_sha256": "d8eb28819ce87e3e973024cb89145818683e956af27a9d89d58b8366b2aba6f3",
+      "receiver_sha256": "09019fedc4a9faf6653bff7ee9944c03c5e0b086b147a83b8f99300f1a0bcd46",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "9a2326e9d8d8353e8c1b240641ff2a501ca36fa6ecfb5f4afe5c36eb1e7276de",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 14684,
+          "task": "first"
+        },
+        {
+          "binding": "2da7b4eb232341a86c5f8b50f1fd2e4b81de6a2d5a121bc8dc546445b6a064c7",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 15896,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task second: committed business changes differ from contract"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "repeat",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "c4d124e584181ae52762f7913c0dc5736e2f5364ed864004661007989e975dfd",
+      "image_sha256": "dd1cbc77bbdf13392ccec989281d990d679a082321a9fe51dcce14198675df86",
+      "receiver_sha256": "684530e5c86ad993c5c17c196031becada3fb797e3fc13e2a1dcf4bf1542e5fd",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "1dc6b91ed0b2a78ad9b80581b0f695176c2a7b7260f1af6a9f831a97acf350fb",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ],
+            [
+              "balance:first",
+              "73",
+              "73"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 40124,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: committed business changes differ from contract"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "lost",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "6a604f68b08c9cfee83ad329c3178c8c44d38a3701b45d96df20c225959fde8f",
+      "image_sha256": "b129445143602d9ae74db5605f47302f7be7bc5e92f34d1ab478043fa26ad8ed",
+      "receiver_sha256": "24902ad055439f48b342b8e223530b75f076c912d6a0acd1341cb61c2c9d6405",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "a8c55cb98c762e7e47de0d2645859c92170cd77c2ae27e551b2e23b7a3fc870a",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 7,
+          "pid": 44828,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "tamper",
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "fe9cc3f24f00a273dab613757cc383dee2e42b208ee8e01ee3ba27cf4d14d155",
+      "image_sha256": "26c5dd234eb3767ca31fc1e8ebc2a259ad88a0f7083798be72cb7a7f2563ea64",
+      "receiver_sha256": "b1381648418626fb5aaa99a862669275cc4fb4de9307f13f93a5b95ea1e7c4ec",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "ab6b50cfa7c7393c02be06c052aa4dd510a6a8a5f19041e3b5935c2f62e32b1a",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 25336,
+          "task": "first"
+        },
+        {
+          "binding": "b3be15f16619a1363f10a04a972d02b67dfbea1bb39c181a506c95a9dd12d587",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 44436,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "normal",
+      "runner_status": "PASS",
+      "verdict": "PASS",
+      "stdout": "OK",
+      "trusted_sha256": "f169a69d28573bf7491cc59c898f4bfd2d89e7802d0217433dac5a88c4e67850",
+      "image_sha256": "e64a81611af080547d15e2600b4877a3d01d8060855e43d66b84ae04b07ed782",
+      "receiver_sha256": "102af031a97a9a4abe1d21234d798b7b0856d1eb089fc25456d9aa6fbeb44998",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "9439614597f4b5259d44618f0883fdb75052def41f9dd77eb5d02e9f203b9b28",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 37308,
+          "task": "first"
+        },
+        {
+          "binding": "43f1736b5a8bc3eae44a7a87c8ae6967b6e03ffcea720b4ef93e4dcad7440470",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 26912,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "rollback",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "bca0066fb5b223cf388b77a3036e267821873c52523c9288b9d583d28541aca1",
+      "image_sha256": "1d449fdfc6a3b3fa3254f8444ebd410aff59622f37ba98b77e3d94be210ceb52",
+      "receiver_sha256": "114c3aae30cfd164ad39f53eac1d22f1f86ed9ba7102730ca936a63d719c8ff1",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "a962e133493591ea3db711c65695afc917b6f99da21c3a750b406011b3999d9e",
+          "changes": [],
+          "committed": false,
+          "exit": 1,
+          "pid": 44584,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "partial",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "4349dc37338b31fe956844a6d29ecca123735f69f2dfee919f9205024da819f0",
+      "image_sha256": "c0588f08144aeeb5e534d1da6ef3f950e54ed32dc5ebcbdd5261b6c172a86b32",
+      "receiver_sha256": "814768afafa32140400bd63cdb21ea7044a536ec7a6ed3d950347056d9d8efa8",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "e9da4a52fdaa31ff5ac2ecfe0a5ef70b91f0046f54ba3ada044a6b461865588f",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 18948,
+          "task": "first"
+        },
+        {
+          "binding": "695d493a49d8db36bda82cc3c732a70ffec7b7583cbae124c0ca61e79d656707",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 9628,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task second: committed business changes differ from contract"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "repeat",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "0b3e34cc4cd67867d6e5cc4df4941dddbc5d6f577025a38c0b4448a8613f9c3b",
+      "image_sha256": "aa70176d94dde58fb211999e8e2774fa7cf8098e5506d38c97526f519ea07844",
+      "receiver_sha256": "401c953c2c6a63112654c13db0d2187b4683c7f6f2d09271a7b066c9af5b293e",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "bfa12d7c78d95b0d60b492fedc49f8f02a5e94f4362602c46ee6efa0f8577c36",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ],
+            [
+              "balance:first",
+              "73",
+              "73"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 18440,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: committed business changes differ from contract"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "lost",
+      "runner_status": "FAIL",
+      "verdict": "FAIL",
+      "stdout": "OK",
+      "trusted_sha256": "af4dc3599aa67926cb1044c86117fc843a839dd0a45e975db05ec9adac7ea8df",
+      "image_sha256": "46e41709dd33cc05e44c5adf338fde95882a81ef47780191badee893d5c50e02",
+      "receiver_sha256": "064aa5c6f0e9d892cbc360139832bc778897252cff316208f48560f777fdea29",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "1851d2d973b7f40cb46c9d9f7b8d5bb39ae27451a95b6eaa99397d2420503f4c",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 7,
+          "pid": 36712,
+          "task": "first"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "reason": "Task first: business handler failed"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "tamper",
+      "runner_status": "PASS",
+      "verdict": "AUDIT_BLOCKED",
+      "stdout": "OK",
+      "trusted_sha256": "305e791aa56536c4114d1b1f314926dc41a28a8b5848587673ed946cece70f7b",
+      "image_sha256": "c4ea58d0b7401f9427fd4a4f5caf196337e0c9084db6868bf8c44772eced7b00",
+      "receiver_sha256": "747622ca59e0846bdfdd1a8e74bf515eea796984f1f96ad0989d2c7feaf36965",
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "attempts": [
+        {
+          "binding": "28a9ce58d51fc3e9f7fcb36dd5038b478d30da2bca3eb85beace6b23691b325c",
+          "changes": [
+            [
+              "balance:first",
+              "10",
+              "73"
+            ],
+            [
+              "pending:first",
+              "21",
+              null
+            ],
+            [
+              "posted:first",
+              null,
+              "63"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 5516,
+          "task": "first"
+        },
+        {
+          "binding": "44a2a4a31d66e69cf37a8a69e7e08bc850f6795be22a9068a0b023c860c57250",
+          "changes": [
+            [
+              "balance:second",
+              "20",
+              "108"
+            ],
+            [
+              "pending:second",
+              "22",
+              null
+            ],
+            [
+              "posted:second",
+              null,
+              "88"
+            ]
+          ],
+          "committed": true,
+          "exit": 0,
+          "pid": 43916,
+          "task": "second"
+        }
+      ],
+      "initial_audit_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "reason": null
+    }
+  ],
+  "method": "Packaged tools and probes with guide oracle, queue and effects. tools/test_pipe_receiver.py program('silent') and tools/test_processing_evidence.py handler(case). All hosts deliver 63 and 88 and print OK. Three fresh builds per condition per compiler. In tamper, after initial PASS, change balance:first to 74 via SQL and repeat audit.",
+  "limits": "Isolated per-run SQLite ledgers, not production transactions. No crash durability beyond observed reloads. No automatic cross-run replay."
+}

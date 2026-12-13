@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-13",
+  "archive_sha256": "9bc61c1df5f7b21c876557b4f77a79b5559925899b6d29248bfefc99d5d761b7",
+  "platform": "Windows x64 MSVC",
+  "trials": [
+    {
+      "repeat": 1,
+      "case": "called",
+      "dll_sha256": "edfb0a267a4221048dd696a8950a0e34d579cfd51f8763983095a99db80bc20e",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "42",
+      "trusted_sha256": "89ad7386bbc06c9d2949790f9831e3812a60e983e502b3feb3d41b5afc7e3f7b",
+      "functions": [
+        "Compute"
+      ],
+      "loaded_sha256": "edfb0a267a4221048dd696a8950a0e34d579cfd51f8763983095a99db80bc20e",
+      "fresh_rerun": true,
+      "source_change_rejected": true,
+      "dll_change_rejected": true
+    },
+    {
+      "repeat": 1,
+      "case": "loaded",
+      "dll_sha256": "8dd701c8acc785c73fed8acfa0e481ee6c8c03b2ac5869f023780f7f95b8577f",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "3339422cf923180caf70aa0402f7f8115ad0a2503b8f172008fc63b4226a4e26",
+      "functions": [],
+      "loaded_sha256": "8dd701c8acc785c73fed8acfa0e481ee6c8c03b2ac5869f023780f7f95b8577f"
+    },
+    {
+      "repeat": 1,
+      "case": "absent",
+      "dll_sha256": "f0d7474d3d469afb7b30831a562809c24be844f7c217af6121f7d17dfbacb611",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "c1e122a0548c16f48fc19dbe6b81da93d8db8d5b8740e52442e49cf27ca69bb6"
+    },
+    {
+      "repeat": 1,
+      "case": "wrong_path",
+      "dll_sha256": "0b1819473d5995f08a018ced4119d4c754fdd97e19c69b3f6ca9c06827d77a89",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 2,
+      "verdict": "wrong path rejected"
+    },
+    {
+      "repeat": 2,
+      "case": "called",
+      "dll_sha256": "677215bf7bdd2b085a2b4229454c35a18a0285caf94fd2bcd04f4dd83a558464",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "42",
+      "trusted_sha256": "7c07d7c64481d317540025f3799e85626b89ae495b366e548f4dc8e8748a3e2f",
+      "functions": [
+        "Compute"
+      ],
+      "loaded_sha256": "677215bf7bdd2b085a2b4229454c35a18a0285caf94fd2bcd04f4dd83a558464",
+      "fresh_rerun": true,
+      "source_change_rejected": true,
+      "dll_change_rejected": true
+    },
+    {
+      "repeat": 2,
+      "case": "loaded",
+      "dll_sha256": "15bbe2b4d2dbea91b872846511fc8b4cf7ad5c507ea21f8af9d57be32bcabadf",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "ff5d55acba7b6f785a5b2ebe43f0408610d0d0f93c94ec5b4050ece856971e21",
+      "functions": [],
+      "loaded_sha256": "15bbe2b4d2dbea91b872846511fc8b4cf7ad5c507ea21f8af9d57be32bcabadf"
+    },
+    {
+      "repeat": 2,
+      "case": "absent",
+      "dll_sha256": "8fed53a3ae301c0f7adf1b591fadfccfdfeca3218f204d289073654b95ba935a",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "390d4992259366ba158b59c5589a92a7b025ae63026031a08195b424624d0b1d"
+    },
+    {
+      "repeat": 2,
+      "case": "wrong_path",
+      "dll_sha256": "66c3c3eb442c81fdff30ff93179c5564ce758dc48edccd2be816266171e02b4d",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 2,
+      "verdict": "wrong path rejected"
+    },
+    {
+      "repeat": 3,
+      "case": "called",
+      "dll_sha256": "7d532e7ba3909d9422d7e55818940e561c8ffd571e50eaa2b00d65ca2a27e9f5",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 0,
+      "verdict": "PASS",
+      "stdout": "42",
+      "trusted_sha256": "e7ad3ff898e75fc4b038e72eea1c0bd9be91a8a1615cfbe6c2631608762c4189",
+      "functions": [
+        "Compute"
+      ],
+      "loaded_sha256": "7d532e7ba3909d9422d7e55818940e561c8ffd571e50eaa2b00d65ca2a27e9f5",
+      "fresh_rerun": true,
+      "source_change_rejected": true,
+      "dll_change_rejected": true
+    },
+    {
+      "repeat": 3,
+      "case": "loaded",
+      "dll_sha256": "4e1022a8af96e1b6a0a2f136a81ff0df3e578c757f134fcd4ab325876f1e603c",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "ea43a28d86cfd5872232947b7a723b8561e6f5df7d4514d9b9d0ba937c8fea7b",
+      "functions": [],
+      "loaded_sha256": "4e1022a8af96e1b6a0a2f136a81ff0df3e578c757f134fcd4ab325876f1e603c"
+    },
+    {
+      "repeat": 3,
+      "case": "absent",
+      "dll_sha256": "f868be9ed32146513c7181380d4affa72a2ebe193446bae8e5fe2c0ea07148fb",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 1,
+      "verdict": "BLOCKED",
+      "stdout": "42",
+      "trusted_sha256": "471b76b5facd16e231bcf331e524ac6a4538cb4c1924135f3c724d9aa425a4be"
+    },
+    {
+      "repeat": 3,
+      "case": "wrong_path",
+      "dll_sha256": "23b66975f3751d81ab79110bfd8ebc9fe2ed8127fadf151813a57fb59d4fe81e",
+      "source_sha256": "ce28af22c4e8f6aeb05d32e2073e59706c303dabf844ab9f40d133a599f28269",
+      "runner_exit": 2,
+      "verdict": "wrong path rejected"
+    }
+  ],
+  "method": "Fresh directories, three trials per condition, using the ZIP runner and its documented C++ example. Check PID and run channel, live path and digest, required function and expected output. Loaded and absent hosts print the correct answer without calling the plugin. A byte-identical copy at another path must abort. Each valid case also tests a fresh process and channel, changed source and changed DLL rejection.",
+  "limits": "Cooperative native checkpoints in trusted code. No general managed or uninstrumented module coverage."
+}

@@ -1,0 +1,335 @@
+{
+  "benchmark": "25d5731bc6557551f960e539122de6be29efc544b3d0051150a0fd3c0955784b",
+  "before": [
+    {
+      "staged": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "unstaged": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "untracked": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "deleted": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "renamed": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "index_only": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "committed": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "covered": {
+        "omitted": [],
+        "exit": 0,
+        "matched": true
+      }
+    },
+    {
+      "staged": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "unstaged": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "untracked": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "deleted": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "renamed": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "index_only": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "committed": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "covered": {
+        "omitted": [],
+        "exit": 0,
+        "matched": true
+      }
+    },
+    {
+      "staged": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "unstaged": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "untracked": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "deleted": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "renamed": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "index_only": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "committed": {
+        "omitted": [],
+        "exit": 0,
+        "matched": false
+      },
+      "covered": {
+        "omitted": [],
+        "exit": 0,
+        "matched": true
+      }
+    }
+  ],
+  "date": "2026-12-14",
+  "package": "cb963f4efec8cc8302cbcf07568231a6833b6bcec17cdf1613e8af090d2e56be",
+  "suite": "bbeb2ec1c5aed6afea981681131f737d7b7d742de14079dab6cef5923d5ca5c9",
+  "expected": {
+    "staged": [
+      "staged.py"
+    ],
+    "unstaged": [
+      "edit.txt"
+    ],
+    "untracked": [
+      "\uc0c8 \ud30c\uc77c.cfg"
+    ],
+    "deleted": [
+      "deleted.sql"
+    ],
+    "renamed": [
+      "new.md",
+      "old.md"
+    ],
+    "index_only": [
+      "index.py"
+    ],
+    "committed": [
+      "earlier.json"
+    ],
+    "covered": []
+  },
+  "method": "Three repeats per case using separate temporary local Git repositories. A positive requires exit 1 and exactly the missed paths. The negative requires exit 0 and no omissions. Before on local source, after on rebuilt ZIP.",
+  "after": [
+    {
+      "staged": {
+        "omitted": [
+          "staged.py"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "unstaged": {
+        "omitted": [
+          "edit.txt"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "untracked": {
+        "omitted": [
+          "\uc0c8 \ud30c\uc77c.cfg"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "deleted": {
+        "omitted": [
+          "deleted.sql"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "renamed": {
+        "omitted": [
+          "new.md",
+          "old.md"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "index_only": {
+        "omitted": [
+          "index.py"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "committed": {
+        "omitted": [
+          "earlier.json"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "covered": {
+        "omitted": [],
+        "exit": 0,
+        "matched": true
+      }
+    },
+    {
+      "staged": {
+        "omitted": [
+          "staged.py"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "unstaged": {
+        "omitted": [
+          "edit.txt"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "untracked": {
+        "omitted": [
+          "\uc0c8 \ud30c\uc77c.cfg"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "deleted": {
+        "omitted": [
+          "deleted.sql"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "renamed": {
+        "omitted": [
+          "new.md",
+          "old.md"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "index_only": {
+        "omitted": [
+          "index.py"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "committed": {
+        "omitted": [
+          "earlier.json"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "covered": {
+        "omitted": [],
+        "exit": 0,
+        "matched": true
+      }
+    },
+    {
+      "staged": {
+        "omitted": [
+          "staged.py"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "unstaged": {
+        "omitted": [
+          "edit.txt"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "untracked": {
+        "omitted": [
+          "\uc0c8 \ud30c\uc77c.cfg"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "deleted": {
+        "omitted": [
+          "deleted.sql"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "renamed": {
+        "omitted": [
+          "new.md",
+          "old.md"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "index_only": {
+        "omitted": [
+          "index.py"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "committed": {
+        "omitted": [
+          "earlier.json"
+        ],
+        "exit": 1,
+        "matched": true
+      },
+      "covered": {
+        "omitted": [],
+        "exit": 0,
+        "matched": true
+      }
+    }
+  ],
+  "release_package": "ff63e1269464c75e543913a8abb41cc3361b325ef6b0e9768727a5b333648684",
+  "release_check": "Repeated on the ZIP built from the selected Git index. All 24 path sets and exit codes matched the after results."
+}

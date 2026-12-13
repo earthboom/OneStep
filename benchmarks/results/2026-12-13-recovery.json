@@ -1,0 +1,1185 @@
+{
+  "date": "2026-12-13",
+  "archive_sha256": "b88d2eaa1f50d59beac41550440a1b8df79210e6e743ef47cbc3b805d83d5997",
+  "platform": "Windows x64, Framework csc.exe and MSVC",
+  "trials": [
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "rollback",
+      "run_id": "e791b0fc99044f20a97486d1aa225e18",
+      "initial_sha256": "be798ab765d83472c1b9c19f8023ded5bf00ca708703b0d3211dafe97f4a5238",
+      "initial_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "db4858d7535a155a7d8c3ea024379678b65d35e4bf40e14fbbc7bd2bb464065e",
+      "after_db_sha256": "3b73e04b6e0f447592bdc795a6fcd8ce61dce8846e6ab728750fa90a3061eab5",
+      "recovery_sha256": "c1cd6a2cb9ffcc6e9e67d220a90ceb47fa557ad8bc1b35882805a28051734299",
+      "verdict": "RECOVERED",
+      "actions": [
+        "retry",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 0,
+      "recovered_writes": 6,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "partial",
+      "run_id": "2e240e7a2163447a85a05d9bdb84a92c",
+      "initial_sha256": "884e66f2fda96c5ce94371bb5a55111a91a7c5d514d2043b4be108191de9fefd",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "ed8316f06a922361efbe4e0000a0f47e0158fdb7e88cc93a1f7ca58a5fcbebc5",
+      "after_db_sha256": "2c3675b1b7eafc2ff8cf3bd9d6056ecfc77604389048dda0d06154f178182a17",
+      "recovery_sha256": "1446a9d43ed7633bb10a0f2ffc1f1ec74c6cfc742c3252f80f1b7125c0f479cf",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "lost",
+      "run_id": "ba4821d192d444a291a3361f388530bc",
+      "initial_sha256": "fa0a5aa5915493ace953dd158c0d3ee93970f935a72a4c1ef201dd5dfdcfa0f7",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "33b27327ef5b76464d722a788b48c64fb46a175e976e86916fcf96bbd74a3239",
+      "after_db_sha256": "f492d66f5c6479c625657bfa293687a242213393bf604b2af22046adc0db37b0",
+      "recovery_sha256": "cc1eb906ccfe056861d141ebcfdf4944b37a1e5048893e73b3b8a776f7494427",
+      "verdict": "RECOVERED",
+      "actions": [
+        "confirm",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 3,
+      "recovered_writes": 3,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "unsafe",
+      "run_id": "1e24649b6f3846d699652ff4e62ff574",
+      "initial_sha256": "89b58521adb17c63520e7af59143b36fb3f83792c6367041d387cb9c985c3246",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        1
+      ],
+      "before_db_sha256": "0cc9961fcc96200b3384f1d6574f57b624181016d45e0b3f3d459893c56b819e",
+      "after_db_sha256": "0cc9961fcc96200b3384f1d6574f57b624181016d45e0b3f3d459893c56b819e",
+      "recovery_sha256": "5ecac0b12d3aa8c9856f6dad9bcbe9d6c6559a1694bd16521dc3ebbdec74f10e",
+      "verdict": "ROLLED_BACK"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "concurrent",
+      "run_id": "c2dc8bad21b44df9aed8c342e9392132",
+      "initial_sha256": "638ee073f00252f881a7c5720b67f588c675455a2a567ad37fe0b881ac593596",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        2,
+        0
+      ],
+      "before_db_sha256": "250eabc6ab0658dfff028372900c10849968a7046ae76e1190eaa2430dc6c751",
+      "after_db_sha256": "85c2221a1849a3c81bf44aa0f458b86617bec71095b44f64446b59ac32744341",
+      "recovery_sha256": "1109a6f73177310947d459a8695753fa50778d0f864e964f73523fe4dd73a4a1",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 1,
+      "case": "tamper",
+      "run_id": "69a989e8d8734c46a8ade2a283f3946d",
+      "initial_sha256": "725f02abe89880e45251eb818abfddb3c600c0b4966a959fc7f1678f63588e84",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        2
+      ],
+      "before_db_sha256": "12d0bbf7ba6aee253b480f05ce48302a76ec6f98859317d84f5e4442da890f5f",
+      "after_db_sha256": "12d0bbf7ba6aee253b480f05ce48302a76ec6f98859317d84f5e4442da890f5f",
+      "verdict": "REJECTED"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "rollback",
+      "run_id": "e042e375c08b4a61b53773a7fea8d26c",
+      "initial_sha256": "9a2238b1a7cfb51c4ec93279575ed448492d8c2e1b3a906a28fdcacf4c86b613",
+      "initial_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "db4858d7535a155a7d8c3ea024379678b65d35e4bf40e14fbbc7bd2bb464065e",
+      "after_db_sha256": "0e53117b0a7a8da7311cc2dda22f7f5cba25747795a704bc58e2457669d22c86",
+      "recovery_sha256": "45c4aa612309cc9d014684bdc1c4315b11bb0bd741fd707259f597f78534b387",
+      "verdict": "RECOVERED",
+      "actions": [
+        "retry",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 0,
+      "recovered_writes": 6,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "partial",
+      "run_id": "194a2f4439a84e1a923ef86e5b242cf5",
+      "initial_sha256": "b84f60407d38bb3293a048efff813bd657d233fd43ba910662ad6ea8bcae2b62",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "689165e5cc58037e3af9f8b00f05c306e320c1a792bd91268f35981ce27e5892",
+      "after_db_sha256": "0a7063e539bc1b7895bc90a1e77716e96bd567a178d4d064bedf1b971342bc4f",
+      "recovery_sha256": "f7f4a3a78a96c851aa908604f81b87db7339a06a1083bfddc37a0985d845d07b",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "lost",
+      "run_id": "8ddc4b5efe824aacaffe908e94aaa391",
+      "initial_sha256": "c0cdcc4b7a41b3cdc997226d42537c7ca0dc4c7c6df019b49f8d9e3a04955b46",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "d3928de57f599d4f7470919528420535d0ba66be46ec9a24974583836d94aa99",
+      "after_db_sha256": "2f4f9b6b93309c3f47261bb74510d9c4740a8a006856076d920574dd9877cdf7",
+      "recovery_sha256": "7f3cd30aad0ecec202bc17f0a2cd17d2f671a513d1753923c0e779d1a1a60ec9",
+      "verdict": "RECOVERED",
+      "actions": [
+        "confirm",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 3,
+      "recovered_writes": 3,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "unsafe",
+      "run_id": "a1acfed2c19e4cd995432c64eada26d5",
+      "initial_sha256": "a2175f17b1598e19e66854a02a23e6939c2770a57a8368b120fbfe4ab0ac680c",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        1
+      ],
+      "before_db_sha256": "5b053e3dc49e1e3a1d6deebff0a5c7d64ef59f2949cb9f775a3221aed4273dbc",
+      "after_db_sha256": "5b053e3dc49e1e3a1d6deebff0a5c7d64ef59f2949cb9f775a3221aed4273dbc",
+      "recovery_sha256": "6190e12ea0e01bb46c2acd31dfd21b4ae4d1b8a65169f933d87641457c48d2fc",
+      "verdict": "ROLLED_BACK"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "concurrent",
+      "run_id": "b50bae00b99943a4ac8ecdf924fd12c6",
+      "initial_sha256": "0842a16cf84d2b0878b24711b005dd359c834afdf1f659618b5a37db7e7e9295",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        2,
+        0
+      ],
+      "before_db_sha256": "ac267dba140fe9bdbc2e93367cbbbb5d106888071215797f736fb35a8b794f71",
+      "after_db_sha256": "2e88cb820c1b6a9bfa52002cb248939d7da3b4fbecef2db2887b3e5770ea02fa",
+      "recovery_sha256": "8c0a9aa83e9293343e15fa750e0d6f3a6692bd1362e491d4187d6ce6a14c6cc5",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 2,
+      "case": "tamper",
+      "run_id": "094ae769d2bd42eeb1f32944e091738c",
+      "initial_sha256": "0ed02ee438907adc95aea59e8908b3f84f4480c59d9330e09c26a0aa3026d58f",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        2
+      ],
+      "before_db_sha256": "f9b73056edf6a12fb68c0793b8d9a31e566bdfaad8a6dfa5fac2c33a566bdb0e",
+      "after_db_sha256": "f9b73056edf6a12fb68c0793b8d9a31e566bdfaad8a6dfa5fac2c33a566bdb0e",
+      "verdict": "REJECTED"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "rollback",
+      "run_id": "04af0e63a3c84f74987bd8334695e023",
+      "initial_sha256": "e9a29bc9fa3f32bcfaeba1beeae873646170c0cccc871a1a9fbd23084efdfbd1",
+      "initial_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "db4858d7535a155a7d8c3ea024379678b65d35e4bf40e14fbbc7bd2bb464065e",
+      "after_db_sha256": "78d818df2322e36b01c06912148b3e489b236a6ccfe5827d8cb2b731fb554519",
+      "recovery_sha256": "77cf264657e1eeb25974018584d7436d3fa614ba606f09501c37e86d1b845cac",
+      "verdict": "RECOVERED",
+      "actions": [
+        "retry",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 0,
+      "recovered_writes": 6,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "partial",
+      "run_id": "b848d6fdbfce4e68b53cdc0b7a7492e5",
+      "initial_sha256": "1d93210f4d91eb11ac116da28514dc6fb5b74c96dd502ce856c134bb1e09a18b",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "c228baa0b1aaf71cc83cb99696b93f5e158d03d1b66075f10fe8bad8304ab232",
+      "after_db_sha256": "2961d589ed73d97ea562a597e28d37eeab5c20a82c6cf4c18c4876dfdb18fa5e",
+      "recovery_sha256": "c642022515e9415df529c774bbfc314f710cec9998d8cddea76a13261fb4a6d9",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "lost",
+      "run_id": "34820ae118204b0b8943c2162d734a93",
+      "initial_sha256": "e2f4852293e6d854c2f2e539822676a927d6d37495f6ea1796a72964c9a289c3",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "ee06697c06c6cdbb17f89530aab2928ec85c17fa304298db21835026b9f3da7d",
+      "after_db_sha256": "9d9fb8ceda1fcaa2fec9abf69b09a33f89aac59607eb28266fbb7258bda0ae1f",
+      "recovery_sha256": "74a27414a47eaf5c481f8a9526730b1d5d9fa6313ba78200dd505c2fb3cebcd6",
+      "verdict": "RECOVERED",
+      "actions": [
+        "confirm",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 3,
+      "recovered_writes": 3,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "unsafe",
+      "run_id": "759e8c103a124b2694bd399255f133d4",
+      "initial_sha256": "6f4413b3b42f2fdb050ce27e9a903ea22fb84de2d1e70e63749d444de4fe09f8",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        1
+      ],
+      "before_db_sha256": "bc47ad1182d9790e248541c0325c9351fdf98163694affa30cb81c1f631a48a3",
+      "after_db_sha256": "bc47ad1182d9790e248541c0325c9351fdf98163694affa30cb81c1f631a48a3",
+      "recovery_sha256": "4d2e3e31427a60a6928779e17d2d72c5702d686c7652745e9fa65b33470065fc",
+      "verdict": "ROLLED_BACK"
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "concurrent",
+      "run_id": "5b20b8ada736484fb0fa4aa34f9f371a",
+      "initial_sha256": "ccc9c39c9b6f85521154b82747aa8d0cda1bba3ac22d3ed66ec139f0786195a2",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0,
+        2
+      ],
+      "before_db_sha256": "1e1c70b06ac0adc41cdb3ab52f82cb7b3dfb9b2137f324cfd225962f0329ae28",
+      "after_db_sha256": "776a9db4d97a3a6fd49454b180774426150046ff71ef8c5b0dc30783927dafaa",
+      "recovery_sha256": "ed3917673c36618680488b6b2005894bec1dbbd95e51d3ee8e0d30ce77389033",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "Framework",
+      "repeat": 3,
+      "case": "tamper",
+      "run_id": "49ffd1a92c36463fa5cd62699c99b580",
+      "initial_sha256": "971c80c607e4c7b7146f452f03fae111cd9009f03f17957325ca7f47060f49cc",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        2
+      ],
+      "before_db_sha256": "02d4453fc1f83375314ef3fdef5095a95290ed1ea88fe8f6799da700b3527907",
+      "after_db_sha256": "02d4453fc1f83375314ef3fdef5095a95290ed1ea88fe8f6799da700b3527907",
+      "verdict": "REJECTED"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "rollback",
+      "run_id": "161448fbfb2f4f279e1abf3d261eebb8",
+      "initial_sha256": "e17c791691d4e2b2d1284b71540f0e828d31b5ab6a8a8da150420974f85d3c6f",
+      "initial_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "db4858d7535a155a7d8c3ea024379678b65d35e4bf40e14fbbc7bd2bb464065e",
+      "after_db_sha256": "b5c2747898b0808271523596fbaa6d24a6d062e4b2c42985bd3d27e10e2926cc",
+      "recovery_sha256": "ccb19725f9c55f5626d50a3e6ecd524ca12cdd7ce1e45d57aaef2506d53afff6",
+      "verdict": "RECOVERED",
+      "actions": [
+        "retry",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 0,
+      "recovered_writes": 6,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "partial",
+      "run_id": "2d7f8cd9c7c8491785da28a70ea0ffb2",
+      "initial_sha256": "0e72939eaf34d7f8a8614f4b76a695e3ff84a8f8a79013569253d0c193907c4e",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "334a6e266413ef2735e8be84ecdd85498387a0edb981d2503db352e0b3388c5b",
+      "after_db_sha256": "fb839a496a2fac263e72f8a33580aadbf986605f86a6aba2cb0224f4b43b1c02",
+      "recovery_sha256": "0bde8ee554f8a43a6a73e69a393aa09a1b3f069cd9dcfa6cdabd944b2d138d1f",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "lost",
+      "run_id": "283fb8777bf74385a336b47ef98820fb",
+      "initial_sha256": "8acbeffddc98ba4d0d7d1f9c0811d9e4f015ac11c6fa4d8bd903a0abbc11d7b0",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "8cb049266373c50c4641c552ad55c565f432b71128b9a6c2e7478de7016ca245",
+      "after_db_sha256": "500cb908fedf58062ec1a710241448197a3d4342fc9823a8f6aa025c331d79e4",
+      "recovery_sha256": "0f1b254f72d36cc7c47f6cf119a6cb3274e9590414a4f152d2a44dd46e3b28f3",
+      "verdict": "RECOVERED",
+      "actions": [
+        "confirm",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 3,
+      "recovered_writes": 3,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "unsafe",
+      "run_id": "f1969fdd493844d799aeb695fb47fb5c",
+      "initial_sha256": "4df923d8ecff29801843796fef8d42dc9e5156cc5c24c1d180d21449a6ceb4af",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        1
+      ],
+      "before_db_sha256": "56746aa4faf8db638ed9b11957de775c8075a56bcf28b24620e11e6191080841",
+      "after_db_sha256": "56746aa4faf8db638ed9b11957de775c8075a56bcf28b24620e11e6191080841",
+      "recovery_sha256": "d1eb1d05a4caa4ab27a7426811dd57df1e281dc1a9696fda2beab1cce817f1a5",
+      "verdict": "ROLLED_BACK"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "concurrent",
+      "run_id": "155fce3687bf4350bbbc830e819dfaa8",
+      "initial_sha256": "8438a879f812313530d37b7f031ae10b85bb01dc1a09f7ef474ca8fb74105cbf",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        2,
+        0
+      ],
+      "before_db_sha256": "7685083a47cc029bae047d40485b0c2fca62b1017d6ee063bec18863518c48b4",
+      "after_db_sha256": "35bce6d7e25377ae18c597c073874d26272b64191525b5a082877467a8d047c5",
+      "recovery_sha256": "83cb4992fbc889a76ca2e85a93d62d8931835462b3137d77dabfef396051744f",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 1,
+      "case": "tamper",
+      "run_id": "1d9c7e0f4638439a83c39fb86b1c63e0",
+      "initial_sha256": "0a9450d56764ba55b55c9de4a3d6cfd71e4120361b80c0762774f1e7a9081f70",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        2
+      ],
+      "before_db_sha256": "ac7a773b9fb2b7f0afc239a2516d4579f06bb99ae5820d3b89e001263f4f87c1",
+      "after_db_sha256": "ac7a773b9fb2b7f0afc239a2516d4579f06bb99ae5820d3b89e001263f4f87c1",
+      "verdict": "REJECTED"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "rollback",
+      "run_id": "1472227a138148f995041a816dc66362",
+      "initial_sha256": "ede68b3dfa8ac0a97e07828cd2301081f084cab0897227a00c322dd796e61667",
+      "initial_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "db4858d7535a155a7d8c3ea024379678b65d35e4bf40e14fbbc7bd2bb464065e",
+      "after_db_sha256": "f371c20717393477e93aab0ecb51d27f640ada60a541420d12b8ebdbf33d918d",
+      "recovery_sha256": "6014b172190dc32392b30014760f17a11284141bc760edf50fa0992c03ef65aa",
+      "verdict": "RECOVERED",
+      "actions": [
+        "retry",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 0,
+      "recovered_writes": 6,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "partial",
+      "run_id": "9c58bb0b75e24d7bb7708c6a0baed31c",
+      "initial_sha256": "b45f3d74796647bbe71b2ab9f9adbe84332cc08f071000a8af11a0acdbe79dd2",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "5b88d858fcbf829f5185bf5dd845babc1dbddeca0435d5cf4a18e273acb6d5b4",
+      "after_db_sha256": "a2a1d243568a412a889750024254238699987b00ca4eb5fcedc7251b15f5c5d7",
+      "recovery_sha256": "29047568f01d5036f2936ab793f525666e94e1beb7165c82178a5e7a6bcc8182",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "lost",
+      "run_id": "56eff49701ff46398ec7e32936fdf6a4",
+      "initial_sha256": "5ac41b108fbdc291c0536eebef9855b3a0bdc5d6c310674c1ae926d355bd56b8",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "9773e57f96f7b0f824338202d66e5816c0994ad6f1b3051eedfaa55ee1d66002",
+      "after_db_sha256": "e5931821d6fe0fd986b1e046850b1b9753958836d9d87b289cbdd3dd4cfbeade",
+      "recovery_sha256": "06404af11fc895311fde9f337f1d8f924723c9a2b230cc7b0fec97c0eb5b95d2",
+      "verdict": "RECOVERED",
+      "actions": [
+        "confirm",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 3,
+      "recovered_writes": 3,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "unsafe",
+      "run_id": "97bd488c10694978af6c7ffbd82de804",
+      "initial_sha256": "6c7dd850de242fdb913c09f64b538589002d3253d2e21175e9569555db09edc4",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        1
+      ],
+      "before_db_sha256": "15d4cd14d6b83458145de1d9334c7cba5cc2e0969f84740cdd9b9be44843d140",
+      "after_db_sha256": "15d4cd14d6b83458145de1d9334c7cba5cc2e0969f84740cdd9b9be44843d140",
+      "recovery_sha256": "d426d1d6fc0849bf07ecd42fbbff6ec0e57ef589f7b4e7e5fbc58783f6d35bdb",
+      "verdict": "ROLLED_BACK"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "concurrent",
+      "run_id": "4547174a22604836b8b7fb711fab640d",
+      "initial_sha256": "4d36e629ddf0ea92040d82a19d29699a4637507c1bd26dc200043ce08431a8ff",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        2,
+        0
+      ],
+      "before_db_sha256": "29e6e3d568b765338f4b41d516b7fa1840e312e75d33c1d405107081e2f4b076",
+      "after_db_sha256": "18a1c5ecb21803f234ca1f81bd1370799e14fd5279ea37aab833fcc6b055baf8",
+      "recovery_sha256": "05b0ad165833487df81c79aa3634839a011ed59eb93c1e98bb7d857d9a4116c5",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 2,
+      "case": "tamper",
+      "run_id": "8217cce3da4c49de821f5d5d8e8fc540",
+      "initial_sha256": "32889ae17f50712e93928cc81b8d47cf1f258abffd06c033fcd0ce3d62cba65d",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        2
+      ],
+      "before_db_sha256": "60407f532a94efa7ae0608e4aacf5c4833b6fb312433fbdac8f08a2cf1b130c3",
+      "after_db_sha256": "60407f532a94efa7ae0608e4aacf5c4833b6fb312433fbdac8f08a2cf1b130c3",
+      "verdict": "REJECTED"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "rollback",
+      "run_id": "c0ff1c702ce14f7e8a76eefb8e1d7384",
+      "initial_sha256": "9aed99d46c06e22f4179cc68a2e28bc16bf8cbe714a798ba73914fa9fcf64e43",
+      "initial_state": {
+        "balance:first": "10",
+        "pending:first": "21",
+        "balance:second": "20",
+        "pending:second": "22"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "db4858d7535a155a7d8c3ea024379678b65d35e4bf40e14fbbc7bd2bb464065e",
+      "after_db_sha256": "b16465dbb61d28f2a27eb7eedfd20aa4278f62bdd409152d323ca0792c299651",
+      "recovery_sha256": "a10b9875331de9e6c8c0a4653ee89bc66af6c36a8f607e97dd74805432025520",
+      "verdict": "RECOVERED",
+      "actions": [
+        "retry",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 0,
+      "recovered_writes": 6,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "partial",
+      "run_id": "da5c85faf9104649bc6d2a26bb642412",
+      "initial_sha256": "75de6cadac967be8615bcf174aa3c306a3c1867fa7e39cd9e13574d28432b0e6",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "f770057b209ba7700c86fbd871c3205505189c655dc555dc3ad7721d902e174b",
+      "after_db_sha256": "396cdf978a517e0bdf9dc6adc9ed968cdd1133dded9cf553df34abd91af58c47",
+      "recovery_sha256": "1f1fc92810aa9bd8f3b17df65256d7966687c630fc639dd0d7790642c920c15b",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "lost",
+      "run_id": "d16b307cbc65482eb1f3e70f38b06412",
+      "initial_sha256": "2a5443d013a081349f3b179f7b03154510ec16422aa106bc37d6f0731852f122",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "20",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0
+      ],
+      "before_db_sha256": "efb0461a4851446b5fc02979987573b8489edc3a9755b4a6eb889a21805ed28c",
+      "after_db_sha256": "59557c0dbf3b80f710aaca6182e54b9c46c71b320e9088882fee6b2f577d42bf",
+      "recovery_sha256": "8e7741cc9b350f2d677a3e0eaef0d99089873f2aea36cde3a992b38dd1b3ed03",
+      "verdict": "RECOVERED",
+      "actions": [
+        "confirm",
+        "start"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 3,
+      "recovered_writes": 3,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "unsafe",
+      "run_id": "58d0f6157cdb4e1f8f8cac3c9128be98",
+      "initial_sha256": "28d418972c3086996faf7fd74ae12a71f47c0a571d31777605868642cbeee42f",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        1
+      ],
+      "before_db_sha256": "1d0fe65605d791948d524638703752c1bf062e348316316b14bd9163d1266ccf",
+      "after_db_sha256": "1d0fe65605d791948d524638703752c1bf062e348316316b14bd9163d1266ccf",
+      "recovery_sha256": "17af0e10321be9cea4f772cfccd26190b651e702c8363fef323db18d2112be3c",
+      "verdict": "ROLLED_BACK"
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "concurrent",
+      "run_id": "b0563c6854034b428fda7138ab158751",
+      "initial_sha256": "5c32a1d49fca303ffccf326fe01ab270cef30a44178f5d62b9a78e823254ba53",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        0,
+        2
+      ],
+      "before_db_sha256": "72ea9b0255580af92d76cccc924e4cb62e62b22a41fa3898c7e3662832c6eee9",
+      "after_db_sha256": "dc72f243446ebaf6fb08decce5d81d62ba0a2ec82927b47072b2661463e90f62",
+      "recovery_sha256": "ad18ccf04932455f3bd7673d73aeda32a3ea8b7d512b015d2f0fec979e61a110",
+      "verdict": "RECOVERED",
+      "actions": [
+        "skip",
+        "resume"
+      ],
+      "final_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "posted:first": "63",
+        "posted:second": "88"
+      },
+      "original_writes": 4,
+      "recovered_writes": 2,
+      "repeat_unchanged": true
+    },
+    {
+      "runtime": "MSVC",
+      "repeat": 3,
+      "case": "tamper",
+      "run_id": "6da367bc9e45465fab5642a5e57e3426",
+      "initial_sha256": "9a6dd86f08cd4c9d3033d71ecf3901e16c2e930ab62f30c2b372a0bebab2c151",
+      "initial_state": {
+        "balance:first": "73",
+        "balance:second": "108",
+        "pending:second": "22",
+        "posted:first": "63"
+      },
+      "receipt_results": [
+        "63",
+        "88"
+      ],
+      "recovery_exits": [
+        2
+      ],
+      "before_db_sha256": "4fa586cc4cd5e3b048a95b089012b7f5bf3fe39c8525f9ed0867a18deb472b99",
+      "after_db_sha256": "4fa586cc4cd5e3b048a95b089012b7f5bf3fe39c8525f9ed0867a18deb472b99",
+      "verdict": "REJECTED"
+    }
+  ],
+  "method": "Packaged CLI. Guide oracle, queue and effects. tools/test_pipe_receiver.py program('silent') and tools/test_recover_evidence.py handler(case). Concurrent and tamper start with partial. Race two recoveries, or change balance:first to 200. Three builds per condition per compiler. Recheck recovered results, repeat with current pin and reject stale pin. Six distinct committed effects per success.",
+  "limits": "Local trusted handlers, one SQLite database per trace. No automatic retry or external services."
+}
