@@ -85,7 +85,7 @@ def analyze_query(query):
         matches = [[fragment for fragment in alternatives
                     if re.search(r"(?<!\w)" + re.escape(normalized(fragment)), text)]
                    for alternatives in rule["all"]]
-        if matches and all(matches):
+        if matches and all(matches) and not any(contains(text, normalized(term)) for term in rule.get("exclude", [])):
             inferred.append(dict(id=rule["id"], matched_fragments=matches, expanded_terms=rule["expand"]))
             hinted.update(normalized(term) for term in rule["expand"])
     tokens = TOKEN.findall(text)
@@ -689,11 +689,23 @@ def evaluate(documents, cases):
                 limitation="Recall covers only declared required IDs; forbidden-hit checks are not a general precision estimate.")
 
 
-def lookup(documents, args, query, filters, roots):
+def brief_result(result):
+    """Keep routing evidence and source outcomes after ranking and verification."""
+    fields = ("id", "path", "summary", "scope", "status", "cause_status",
+              "prevention_status", "caveats", "source_checks")
+    for page, key in ((result, "results"), (result.get("relations"), "related")):
+        if page:
+            page[key] = [{k: hit[k] for k in fields if k in hit} for hit in page[key]]
+    for key in ("expanded_terms", "inferred_concepts", "relevance_policy", "diversity"):
+        result.pop(key, None)
+    result["brief"] = True
+
+
+def lookup(documents, args, query, filters, roots, *, store=None):
     if args.command == "related":
         result = related(documents, args.id, depth=args.depth, limit=args.limit, offset=args.offset)
     else:
-        result = search(documents, query, domains=args.domain, store=args.store, statuses=args.status,
+        result = search(documents, query, domains=args.domain, store=store or args.store, statuses=args.status,
                         scope=args.scope, context=filters, include_superseded=args.include_superseded,
                         limit=args.limit, offset=args.offset, diversify=not args.all_variants)
         ids = [h["id"] for h in result["results"]]
@@ -701,6 +713,8 @@ def lookup(documents, args, query, filters, roots):
     verification = annotate_sources(args.project, documents, result, verify=args.verify_sources, roots=roots)
     result["source_verification"] = verification
     result["retrieval_ok"] = True
+    if args.brief:
+        brief_result(result)
     if verification["statuses"].get("invalid", 0):
         return result, 2
     return result, int(verification["ok"] is False)
@@ -709,7 +723,11 @@ def lookup(documents, args, query, filters, roots):
 def add_lookup_options(parser):
     parser.add_argument("--query", action="append", help="Repeat for separate questions sharing the same filters and index load.")
     parser.add_argument("--domain", action="append", default=[])
-    parser.add_argument("--store", choices=("knowledge", "records", "both"), default="both")
+    parser.add_argument("--store", choices=("knowledge", "records", "both", "each"), default="both",
+                        help="Use each for independent knowledge and records pages per query.")
+    parser.add_argument("--brief", action="store_true",
+                        help="Return search candidates with paths, scope, warnings and source checks. "
+                             "Omit this flag for snippets, ranking details and hashes.")
     parser.add_argument("--status", action="append", default=[])
     parser.add_argument("--scope")
     parser.add_argument("--context", action="append", default=[])
@@ -730,7 +748,21 @@ def execute(args):
     documents = None
     try:
         if yaml is None:
-            raise ValueError("PyYAML is required; use the existing catalog runtime")
+            runtime = dict(executable=sys.executable, required="Python 3.9+ with PyYAML")
+            checkout = HERE.parents[2]
+            cache = checkout / ".cache/onestep"
+            directory = "python-win" if os.name == "nt" and (cache / "python-win").exists() else "python"
+            candidate = cache / directory / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+            if candidate.is_file():
+                runtime["candidate_to_verify"] = str(candidate)
+            if (checkout / "tools/codex_cli.md").is_file():
+                runtime["setup"] = str(checkout / "tools/codex_cli.md")
+            return dict(ok=False, retrieval_ok=False, error="PyYAML is required for this helper.",
+                        runtime=runtime, fallback="Search knowledge/ and records/ in the working project "
+                        "with rg -g '!*.kr.md' -e '<term>' knowledge records or read their English "
+                        "indexes and matching details. No lookup was performed."), 2
+        if args.command != "search" and (args.brief or args.store == "each"):
+            raise ValueError("--brief and --store each apply only to search and session")
         if not args.project.is_dir():
             raise ValueError("--project must be an existing directory")
         if not 1 <= args.limit <= 100 or not 0 <= args.depth <= 3:
@@ -759,12 +791,16 @@ def execute(args):
                 raise ValueError("human translations are not evaluation inputs")
             result = evaluate(documents, json.loads(args.cases.read_text(encoding="utf-8"))["cases"])
             exit_code = int(result["passed"] != result["total"])
-        elif args.command == "search" and len(args.query) > 1:
+        elif args.command == "search" and (len(args.query) > 1 or args.store == "each"):
             results, exit_code = [], 0
+            stores = ("knowledge", "records") if args.store == "each" else (args.store,)
             for query in args.query:
-                entry, code = lookup(documents, args, query, filters, roots)
-                results.append(dict(query=query, ok=code == 0, **entry))
-                exit_code = max(exit_code, code)
+                for store in stores:
+                    entry, code = lookup(documents, args, query, filters, roots, store=store)
+                    if args.store == "each":
+                        entry["store"] = store
+                    results.append(dict(query=query, ok=code == 0, **entry))
+                    exit_code = max(exit_code, code)
             result = dict(queries=results)
         else:
             query = args.query[0] if args.command == "search" else None
@@ -821,7 +857,10 @@ def main():
         args.project = args.project.resolve()
         return search_session(args)
     response, code = execute(args)
-    print(json.dumps(response, ensure_ascii=True, indent=2))
+    if args.brief:
+        print(json.dumps(response, ensure_ascii=True, separators=(",", ":")))
+    else:
+        print(json.dumps(response, ensure_ascii=True, indent=2))
     return code
 
 

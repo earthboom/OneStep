@@ -13,90 +13,52 @@ Project stores, external evidence and executable helpers are supplied by the wor
 
 # OneStep agent instructions
 
-OneStep is authored by vagabond, whose background includes Unreal Engine game client programming. That background does not limit the project. Support work in any domain by identifying the requested outcome and deliverable, not by maintaining a closed list of industries, engines, or file types. Start small and expand only when real use demonstrates a need.
-
 ## Document boundary
 
-- Author maintained project guidance, agent instructions, and skill instructions in English, with separate Korean translations named <stem>.kr.md.
-- English guidance is canonical. Never read, load, or search the contents of *.kr.md files, including during reviews, indexing, and delegated work. Exclude them before content retrieval; for example, rg -g '!*.kr.md'.
-- Translations are human-only, never instruction entry points or reference inputs. Generate them from the English guidance without rereading them. Do not duplicate skill-discovery frontmatter in translations.
-- Task inputs and deliverables follow the user's requested language. A Korean manuscript, presentation, or plan is not automatically a translation or an instruction document. Do not append .kr.md to an original artifact merely because it is Korean.
-- These rules do not restrict the language of conversation with the user.
+Keep guidance and skills canonical in English. Generate separate `<stem>.kr.md` human translations without skill frontmatter or rereading them. Exclude `*.kr.md` **before** reads, search, indexing or delegation. Put `-g '!*.kr.md'` last in rg globs. Use the requested language for conversation, inputs and deliverables.
 
 ## Entry skill
 
-Paths here are relative to the repository root. For a new substantive task, read skills/vegabond-scout/SKILL.md if not already loaded for this task. Continue the selected procedure on follow-up turns; reassess when the goal or evidence changes.
-
-Scout owns classification, scale, the work brief, capability mapping, and overall coordination. The create, revise, and research operation skills own their workflows and reuse that shared setup. Selected specialists supply domain execution, verification, and correction methods within those workflows. Do not create additional specialist skills, install tools, or delegate merely because routing is possible.
+Read [Scout](../skills/vegabond-scout/SKILL.md) once per new substantive task. Select the route before loading other skills. On the local route, the single reference in Scout implements the checkpoints below. Skip full skill files, including linked knowledge and review instructions. Honor explicit requirements and expand for uncovered risks. Reuse valid evidence on follow-ups. No setup or delegation is implied.
 
 ## Knowledge and problem records
 
-OneStep's shared guidance and stores must not contain another project's physical locations or active source connections. Keep that setup in the actual working project. Historical source identities, fingerprints, scoped knowledge and incident evidence may be retained here without location bindings; their presence does not authorize searching for or connecting the original project.
-
-Use [vegabond-knowledge](../skills/vegabond-knowledge/SKILL.md) for a focused information request once the task profile is known. Reuse the returned sources, applicability conditions, checks, and gaps in the work brief and execution. Operations and specialists can refine that request when new needs arise; reuse the existing information brief instead of repeating the same lookup. The specialist applies the knowledge and verifies the deliverable. Supply findings, corrections, and reusable lessons back to this skill for authorized storage and maintenance. It owns the common storage and retrieval procedure across domains.
-
-For fiction tasks using these instructions, the author-selected dialogue entries (`K-FIC-REF-DIALOGUE-*`) in the fiction knowledge catalog (`knowledge/fiction/index.md`) are an enabled craft-reference collection, including when the manuscript belongs to another working project. Retrieve relevant entries by the scene's function and desired emotional effect, then follow [the fiction skill's adaptation procedure](../skills/vegabond-fiction/SKILL.md#adapt-selected-dialogue-references). The current work's canon, atmosphere, and character voices remain authoritative. This enables use of the selected entries and their interpretations as inspiration; it does not import unrelated project facts or authorize connections to historical source projects. Current user directions can narrow or disable this reference use.
-
-The same authorization and precedence cover the collected fiction-craft entries (`K-FIC-CRAFT-*`), scholarly expansion (`K-FIC-RESEARCH-*`), Korean expression references (`K-FIC-KO-*`) and draft evaluation (`K-FIC-EVALUATION`, `K-FIC-PLAUSIBILITY-REVIEW`) routed by the craft research guide (`knowledge/fiction/K-FIC-CRAFT-GUIDE.md`). During fiction design, drafting and revision, retrieve the relevant material through knowledge for the current decision, then apply [the fiction skill's craft-selection procedure](../skills/vegabond-fiction/SKILL.md#apply-stored-craft-research). Carry applicable reference IDs, adjustments and concrete checks between design and manuscript work; source advice does not override the work's genre, atmosphere, characters, scene needs or author choices. This reference scope does not install or automatically activate these instructions in another chat or workspace; use the [documented entry point](../README.md#start-a-task) with paths resolvable there.
-
-For a fiction request that spans an entire novel, route through [whole-novel design](../skills/vegabond-fiction-design/SKILL.md#design-a-whole-novel) and retrieve the international study and practice comparison (`knowledge/fiction/K-FIC-RESEARCH-AI-NOVEL-OUTLINE.md`). Connect the selected methods to the work's synopsis, chapter outline and review of causality, subplot intersections and setup/payoff. Keep design findings and later manuscript or audience evidence attached to the artifact each supports.
-
-The fiction paths are available in a full OneStep checkout. In the game-only portable library, use a connected checkout or the working project's available fiction sources.
+Keep physical paths and active source connections in the working project. Unbound identities, fingerprints, scoped lessons and incidents confer no access to other projects. For fiction first apply [authorized fiction references](references/fiction-sources.md).
 
 ### Knowledge application checkpoint
 
-Before a consequential design decision, implementation edit or review verdict, establish this evidence in the existing brief. This applies on direct specialist invocation too:
+Before consequential design, edits or review verdicts, including direct specialist work, apply [knowledge](../skills/vegabond-knowledge/SKILL.md) through the selected route. Only fully specified local spelling, exact replacement or formatting without external dependencies needs direct comparison alone.
 
-1. **Retrieve both stores.** Derive focused questions from the planned action and its conditions. Run the knowledge helper against the working project, selecting the relevant domain(s), and search prior problems even when no defect is visible. From this checkout, for a code task:
+1. **Retrieve.** Search both working-project stores by decision, action and conditions, including resolved incidents. Choose one lookup method per question.
+
+   - For small stores, use the inventory to read short candidate details once, including alternatives. If selection is unclear, search for filenames only (`rg -il <terms> knowledge records -g '!*.kr.md'`) before opening details. Check a lone index for entries or routing. Avoid printing catalogs, matches and originals together.
+   - For large stores, start with **one paired query** (`--store each --brief`) using distinctive operations and conditions from the source. Follow relevant hits to originals. If one side has no relevant result, first look for the same topic in the other filenames (`K-…` ↔ `R-…`, e.g. `rg --files knowledge records -g '*TOPIC*' -g '!*.kr.md'`). Verify each candidate's content. Try alternate terms for remaining gaps.
 
    ```text
-   python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store knowledge --query "<decision or contract>" --no-cache --limit 3
-   python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store records --query "<planned action and conditions>" --no-cache --limit 3
+   python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store each --brief --query "<action and conditions>" --no-cache --limit 3
    ```
 
-   Select actual domains rather than copying `code` for unrelated work. In a linked project, use the helper's configured checkout path and keep `--project .` on the working project. Search authorized additional stores separately. A combined lookup can cover both stores if the relevant candidates from each were actually inspected; knowledge-only top hits do not establish coverage of problem records. Narrow by domain/store or reformulate when unrelated matches bury the needed topic. Use canonical index/body searches or the native store if the helper is unavailable.
-2. **Read and decide.** Open relevant details and needed original sections. Record `question/action -> IDs and sections -> applicability/adopt, conditional or reject -> resulting decision/check`. Reuse this trace when its question, artifact, source content and conditions remain valid. Reading a skill, naming an ID or intending to search is not a lookup. Successful search with no relevant match, absent stores and failed access are different gaps; follow knowledge's recovery procedure and report which occurred.
-3. **Apply at the current stage.** Design carries the chosen invariant, failure sequence and expected check into the handoff; it does not claim unimplemented behavior passes. Implementation connects the lesson to the changed code and runs its regression/prevention check. Review connects it to the inspected mechanism and performs an authorized check or marks that judgment unverified. An already resolved record still needs applicability review, and a proposed safeguard is not demonstrated prevention.
-4. **Verify before handoff.** Compare the trace with the actual tool results and final artifact. Carry the selected IDs, consequential rejection reasons, performed/reused checks and gaps into the normal report; do not create a separate usage ledger. If a required lookup or applicable check was skipped, complete it and reassess the dependent work before claiming readiness. Preserve output-only response formats while retaining the evidence in the working context.
-
-For a fully specified local spelling, exact replacement or formatting correction with no external dependency, direct comparison suffices. Missing stores do not justify invented knowledge or a stop to independent work. This is an evidence checkpoint carried out by the agent, not a host-enforced tool hook; validate adherence from execution traces and artifact checks rather than the agent's self-report alone.
+   Linked projects use the configured helper with `--project .`. Check both result pages, gaps and source warnings. Search authorized additional stores separately. If unavailable use canonical indexes, bodies or native search. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.
+2. **Decide.** Open relevant details and originals. Connect question, IDs and sections, applicability or rejection, decision and check in the working brief. Reuse this trace while sources, artifact, question and conditions hold. Refine only new risks, including planned tool actions before first use.
+3. **Apply and verify.** Design names the invariant, failure sequence and expected check. Implementation runs the regression. Review tests the mechanism or identifies gaps. Reassess incidents. Match claims to execution and artifacts, complete skipped checks and revisit dependent work. Include IDs, material exclusions, checks and gaps in the normal handoff. No separate ledger. The host does not enforce compliance.
 
 ## Authorization for outward actions
 
-Before creating a team card, publishing a change, posting a comment or sending a message, check that the user's authorization covers this action, destination and timing. Approval to revise a draft covers the draft. Whenever you need to ask for approval, offer a neutral “not yet” choice. If the reply has two plausible readings, hold the outward action and ask which the user means. For example, if both the card title and the code need edits, ask which edit “create after the fix” refers to. Continue independently authorized local work. Honor a clear condition when it is met, and carry out an explicitly approved action once without asking again. The ability to delete a published item does not establish consent to publish it.
+Require authorization covering action, destination and timing before posting, publishing, messaging or creating team items. A draft approval covers only the draft. Reversibility grants no consent. If ambiguous, pause that action, ask what was intended and offer “not yet”. Honor clear conditions and act once without redundant approval.
 
 ## Completion evidence for any deliverable
 
-Before producing or changing a result, identify its purpose, audience, requested format and language, source material, constraints, acceptance conditions, and how the AI will check the actual final result. Resolve missing intent that materially changes the work; do not add routine permission checkpoints.
+Establish purpose, audience, format, language, sources, constraints, acceptance and checks before production. Clarify material uncertainty. For creation and revision, including direct specialists, apply [review checkpoints](../skills/vegabond-review/SKILL.md#review-checkpoints). Review new or changed designs before dependent work, then verify and review the final artifact. Design-only work stops after design review. Reuse valid evidence.
 
-The AI produces the result, checks it directly against the acceptance conditions, and reports evidence and limitations before vagabond's independent testing or review. Domain-specific execution, verification, and correction procedures live in the specialists linked from [scout's capability mapping](../skills/vegabond-scout/SKILL.md#connect-steps-to-skills-and-checks). Evidence gathering and source boundaries for research live in the research operation skill.
+Check the actual result. Rerun invalidated checks. Explain exclusions and replacement evidence. Resolve missing capabilities within scope or report blockers and unverified conditions. Never lower criteria or transfer missing AI checks to the user.
 
-For creation and revision, apply [vegabond-review's checkpoints](../skills/vegabond-review/SKILL.md#review-checkpoints): review a new or changed design before dependent production, then verify and review the actual final artifact before handoff. This also applies on direct specialist invocation. A clear local change needs only its affected final checks; design-only work uses one design review for handoff. Reuse applicable knowledge, prior-problem lookups and verification evidence rather than adding duplicate workflows. These AI checkpoints do not introduce routine user approval or mandatory delegation.
-
-For other deliverables, choose observable checks based on purpose, medium, and failure modes. Use automation where it provides meaningful evidence; use direct reading, visual inspection, or real use where those are needed. Do not force build, editor, gameplay, slide, or manuscript checks onto unrelated work.
-
-A check is not applicable only when the deliverable genuinely does not require it; explain why and what covers acceptance instead. Missing tools, tests, access, or time make an applicable check blocked, not inapplicable. Apply this distinction to all required build, test, reading, rendering, and use checks.
-
-Evidence must describe the final artifact, not a proxy or a confident summary. Rerun checks invalidated by later edits. Do not weaken acceptance conditions to pass. If a required check cannot run, establish the capability within authorized scope or report the exact blocker and unverified conditions. Do not transfer a missing AI check to vagabond as a substitute.
-
-After the required AI checks pass, report **AI verification complete; awaiting vagabond testing or review**, with acceptance results, evidence locations, and limitations. Vagabond then tests or reviews independently. Report **accepted by vagabond** only after explicit confirmation. Reopen the work if that review finds a problem, then repeat affected AI checks before handing it back.
-
-For an output-only request or a fixed response format, honor that format and keep routine completion/review notes in the working context rather than appending the status phrase or an approval question. Disclose material limitations that prevent the requested result from being supported. This presentation exception does not waive applicable verification or imply user acceptance.
+After required checks pass, report **AI verification complete, awaiting vagabond testing or review** with results, evidence locations and limits. Only explicit confirmation means **accepted by vagabond**. Keep routine evidence in context for fixed formats or output-only requests. Disclose material limits.
 
 ## Respond to failures and feedback
 
-Use the same diagnosis for AI findings and vagabond's review. Choose the return point from the evidence:
+Reopen affected work for user or AI findings. Investigate gaps, correct causes, rerun failed checks and recheck dependencies before independent review. Preserve sources in research and feedback-only tasks. Update the brief for changed goals or premises. After two failed corrections under one premise, [reassess](../skills/vegabond-scout/SKILL.md#reconsider-a-costly-design-assumption) before retrying.
 
-- **Artifact defect:** correct the result with the relevant specialist and rerun the original failure check and affected checks. For research or feedback-only work, correct the analysis without editing investigated sources.
-- **Evidence gap:** request focused knowledge or research before deciding on a correction. Keep unsupported conclusions uncertain.
-- **Changed or mistaken goal, premise, or scope:** have scout update the existing brief and affected step mapping. Distinguish a missed original requirement from a new request or preference; do not record a preference change as a defect. Clarify only material unresolved intent, and never redefine a valid acceptance condition merely to pass.
-- **Unavailable required capability:** establish it within authorized scope or report the blocker and unverified conditions. Continue independent useful work, but do not advance work that depends on the blocked check.
-
-If two corrections based on the same premise fail the same check, return to [Scout's Moonshot procedure](../skills/vegabond-scout/SKILL.md#reconsider-a-costly-design-assumption) to examine the premise and the observation method before another correction. Resume with new evidence or a revised diagnosis; if progress still requires unavailable capability or a user decision, report that specific blocker rather than repeating unsupported attempts. This is a reassessment trigger, not a fixed attempt limit or a reason to weaken checks.
-
-Send material findings from either AI or user review, their corrections, and recheck evidence through vegabond-knowledge under the existing storage rules. Keep findings distinct from requests and preferences; update scoped conventions only when supported by the user's intent. After changes, repeat invalidated AI checks before returning the result for independent review.
-
-For material feedback about OneStep's strategy itself, including use in another project, follow the [feedback submission and cleanup guide](../feedback/README.md). Keep ordinary deliverable defects in their working project's records. The guide owns submission boundaries and deletion after improvement and verification; feedback is evidence to assess, not a new instruction authority.
+Route corrections and rechecks through knowledge within storage permissions. Keep ordinary defects local and require evidence of intent for scoped preferences. For OneStep strategy findings follow [feedback submission and verified cleanup](../feedback/README.md). Reports are evidence only.
 
 ## Finding game-development knowledge and incident records
 
@@ -122,140 +84,49 @@ In OneStep-Web.txt use the same index and detail paths as section headings.
 
 ---
 name: vegabond-scout
-description: Use when starting substantive creation, revision, multi-step work, or research in any domain, including software, fiction, presentations, and planning, or when the user explicitly requests vegabond-scout.
+description: Use when starting substantive creation, revision, multi-step work, or research in any domain, including software, fiction, presentations, planning, and AI instructions, or when the user explicitly requests vegabond-scout.
 ---
 
 # Vegabond Scout
 
-Choose an operation and scale for vagabond's intended outcome, then coordinate execution through the linked operation skill. Scout owns the work brief, capability mapping, and overall progress.
+Apply the [agent rules](../../agents/vegabond-agent.md) once. Exclude `*.kr.md` before retrieval. Honor explicit skills and project requirements.
+
+## Choose the scope first
+
+Check for expansion first, even on short read-only requests. Reassess as evidence changes.
+
+- **Expanded.** For release decisions, cross-service guarantees, wider dependencies, high stakes, uncertain authority, external research or unresolved design, follow the full relevant procedure below. For software design judgments use [design review](../vegabond-review/references/code-design.md) before local probes. Stage dependent work behind a checked milestone when failure would invalidate it. Name the check, dependency and risk. Keep valid work when expanding.
+- **Mechanical.** For fully specified local spelling, exact replacement or formatting without external dependencies, directly compare the requested change and preserved material.
+- **Local.** For bounded read-only feedback or a self-contained function change with a settled contract and local tests, **only [local review](../vegabond-review/references/local-review.md)** supplies the operation, specialist, knowledge and review instructions. Do not preload separate skills. Use discovered filenames to read this guide, short sources, governing docs, tests and both store searches together. Include root and nearby docs even for a named file. Finish reading the contract before choosing probe inputs. **Stop routing here.** Load another method only for a specific gap. Reassess if dependencies grow.
+- **Single pass.** For other clear local creations or revisions with known acceptance and no consequential design choice, use the relevant operation and specialist sections below once. Combine evidence gathering, make the change, then verify and review the result and affected neighbors. No separate plan or repeated setup.
+
+**Bound the output on every route.** Start with relevant filenames. Search by symbol in candidate sources. Widen for missing owners, callers, conflicts or absence claims. Batch short reads (PowerShell `Get-Content -LiteralPath path1,path2`). Run searches separately in parallel. Never append a search to a contract read. Inspect failures and truncation.
 
 ## Frame and classify
 
-Read the [English agent instructions](../../agents/vegabond-agent.md) if not already loaded. Start with the request and context already provided. Check whether plausible interpretations would change the deliverable, what must be preserved, or how success would be judged.
+The remaining sections are for single-pass and expanded work.
 
-- **Material ambiguity:** Before investigating or doing work that depends on an interpretation, tell the user in one or two sentences what you intend to deliver, what you will preserve, and how you will check completion. For a reversible choice supported by the context, state your assumption and proceed. If the choice belongs to the user, ask one focused question in the same message and wait before doing the dependent work. For example, if a draft could be for either customers or staff: “I'll prepare a release note that preserves the confirmed changes and dates. I'll check that the reader can tell what changes for them. Is this for customers or support staff?”
-- **Clear, simple request:** Do the work, check the requested change, and return the result directly. Skip a kickoff summary and confirmation. For clear, multi-step work, keep the goal, constraints and checks in the working brief and report progress at meaningful checkpoints.
+Keep target, change, preservation and method in one brief. State material assumptions and acceptance before dependent work. Ask one focused question only for a necessary user decision. Apply outward-action authorization separately.
 
-Apply the same judgment when a follow-up or new evidence changes the interpretation. Reuse decisions the user has already settled. When reporting results, give the evidence or remaining gap for each material completion criterion.
+Choose by outcome. [Create](../vegabond-create/SKILL.md) new work, [revise](../vegabond-revise/SKILL.md) existing work or [research](../vegabond-research/SKILL.md) answers and feedback without edits. Use [learn](../vegabond-learn/SKILL.md) for teaching or practice.
 
-For an approval reply about an outward action, apply the [shared authorization rule](../../agents/vegabond-agent.md#authorization-for-outward-actions). If the target or timing is ambiguous, offer “not yet” and resolve that point before calling the outward tool.
+### Find evidence for the decision
 
-Identify the operation separately from domain, medium, and tools. The author's background and the examples here do not limit eligibility. Original inputs and outputs follow the requested language. Never read, search, or load *.kr.md human-only translations; exclude them from retrieval and any authorized delegated work.
-
-Build one lightweight task profile by answering four questions:
-
-1. **Target:** What material, artifact, behavior, or question is involved, and what result is requested? Include relevant domain, medium/format, and execution context.
-2. **Intended change:** What should be added, corrected, transformed, improved, or established? Describe the specific gap between the current state and the requested outcome.
-3. **Preservation conditions:** What must remain intact, such as meaning, behavior, voice, facts, format, or source material? Use the request and context; clarify material conflicts or uncertainty.
-4. **Method:** What way of working can close that gap while preserving those conditions, and what capabilities and checks does it require? Choose from the actual problem and acceptance conditions rather than a domain label or file extension.
-
-Use open descriptions; a task can involve several domains and methods. A novel-based pitch deck can need narrative analysis, slide production, and visual inspection together. Search can support any operation. Keep the profile in the brief and step mapping, without a separate file or a fixed catalog of task subtypes. Reuse it in the operation skills and refine only missing details or assumptions changed by evidence.
-
-Apply the shared [information-needs judgment](references/information-needs.md) to derive questions from decisions, preservation conditions and actual inputs. Before drafting or editing, use [knowledge](../vegabond-knowledge/SKILL.md) to locate and read the working project's governing sources for those questions, including ordinary documents whose paths the user did not give. Carry the consulted sections, their effect on the work, checks and gaps in the existing brief. The executing specialist checks for missing questions after inspecting the actual inputs and reuses valid answers. Revisit affected judgments before consequential reliance and at handoff.
-
-Start with the source that owns the disputed fact. Once the live caller establishes the contract, or a current governing document covers the item, revision and exception in question, **close that premise**. Give the executing specialist the source, its conclusion and the observable check. Use the confirmed fact to derive the expected output and exercise the normal entry point, including the case that could expose a wrong implementation.
-
-At the knowledge and records checkpoint, turn the remaining uncertainty into a question a search result could answer. For example: could every test pass while an implementation treats a valid zero as missing? Search for fixtures that omit distinguishing boundary inputs. Before submitting the query, consider a hit on **each alternative term by itself**. Drop any alternative whose only contribution would be to reproduce the diagnosed symptom. If a symptom word is necessary context, require it alongside the unresolved risk; leaving it as an independent alternative lets the old question back in. Keep the confirmed values in the executable test.
-
-Once a focused lookup has covered the relevant knowledge and records, ask what the next search could turn up that would change the choice, the direct test, or the receiving site's adoption condition. If a hit and a miss would lead to the same next action, stop searching that risk. Reuse the result (including a scoped miss) and run the comparison on project evidence. A synonym, a wider directory or another site with the same unanswered measurement is not itself a new lead. Follow a located governing source, an uninspected relevant store, conflicting evidence or a newly exposed condition when it could change the action. Keep the receiving site's missing measurement explicit and test the alternative and the case that could reverse the choice.
-
-When carrying a pilot decision to another site, identify the difference that could reverse it and the observation that would reveal that difference. Build each shared-store query around that condition. A pending purchase explains the stakes; a supplier substituting an unqualified lot is a searchable risk. Keep words such as “procurement” or “rollout” only as qualifiers if a match must also address the specific risk. Apply this test to every independent search branch, including on retries. Compare the alternatives and the reversal case against the project evidence, then say what the receiving site must check before adopting the choice.
-
-For a prior failure that could affect an open decision, search by the planned action and its conditions. For example, from the OneStep checkout:
-
-```text
-python skills/vegabond-knowledge/scripts/search.py search --project . --store records --query "repeated stop during audio fade" --no-cache
-```
-
-In a linked project, run from the working project, use the helper's path in the configured checkout, and keep `--project .` pointed at the working project. With a native store or a web upload, look up the action in the available records index and open the matching detail. Read its scope and recheck evidence. Carry one line into the existing brief, for example: “Can a second stop postpone restart? → R-CODE-UE-MUSIC-STOP → for a player with the same fade contract, test that a second stop preserves the original fade endpoint and restart time.” If the conditions differ, state which check or decision remains open. Run the selected check when verifying the result.
-
-If the input settles the whole decision, work directly from it. For a one-space correction in a supplied sentence, compare the result with the original for exactly that change.
-
-| Operation skill | Choose when |
-| --- | --- |
-| [vegabond-create](../vegabond-create/SKILL.md) | Producing a new artifact or capability, including one derived from existing sources. |
-| [vegabond-revise](../vegabond-revise/SKILL.md) | Improving or correcting an existing artifact or behavior. |
-| [vegabond-research](../vegabond-research/SKILL.md) | Answering a question or comparing options while leaving investigated sources unchanged. |
-
-Select the primary operation from the requested outcome. Supporting research does not make a chapter or deck request research-only. A software feature uses create; a software defect uses revise with reproduction and root-cause investigation. Mixed work may combine operations in its steps.
-
-Choose scale independently:
-
-- **single:** a compact task that fits one execution-and-verification cycle; use this by default.
-- **staged:** a named intermediate result must be checked before dependent work because of dependencies, costly unresolved assumptions, or scope that makes final-only verification inadequate. Use an appropriate operation at each milestone, then check the integrated result.
-
-Several tools, files, ordinary steps, or long waiting times alone do not require staged work. Risk can require stronger checks without changing scale. If no concrete checkpoint is needed, start single; reassess and update the brief when new dependencies or uncertainty emerge. A full novel can be create + staged; editing one chapter can be revise + single.
-
-For game planning or development in this store's authorized scope, apply the [game evidence reuse convention](../../knowledge/game/K-GAME-RESEARCH-USE.md). Derive retrieval from the concrete decision or symptom; carry selected knowledge IDs, applicability, adoption decisions and actual checks into this same brief. Use the technique guide when a symptom query misses, and refine with the executing specialist. Unrelated work does not require game references.
-
-Keep the chosen operation, scale and acceptance checks in the existing working brief. For staged work, identify the intermediate result to check, what depends on it, and what would need rework if it were wrong. Use that check in the step mapping below.
+Use [information needs](references/information-needs.md) and the [knowledge checkpoint](../../agents/vegabond-agent.md#knowledge-application-checkpoint). Start with the current owner, version and exceptions. Search both stores for risks, using alternate terms on misses. Test distinguishing behavior at the normal entry point. Reuse verified answers. For pilot transfer test reversal conditions at the receiving site. For games follow [game evidence reuse](../../knowledge/game/K-GAME-RESEARCH-USE.md), including the technique guide after a symptom miss.
 
 ### Reconsider a costly design assumption
 
-When a choice depends on an assumption, ask what decision would change if it were false and which completed or dependent work would have to be redone. Choose the least costly action that settles that decision:
-
-- **Proceed directly** with a specified, reversible local fix whose effects are understood. Make the change and check the affected result.
-- **Check the premise first** when a caller, governing source or small example can settle it. Inspect that evidence before committing to the design or edit. Reopen a settled premise only if new evidence conflicts with it, its scope leaves a material case uncovered, or the result fails verification. A rule for the current system or a pilot at one site can settle that case while leaving a proposed rollout open.
-- **Use Moonshot exploration before expanding the work** when the premise remains open, different answers would change the design, and a wrong choice would force substantial rework or be hard to reverse. Name the affected work (for example, migrated callers or later chapters). Task size alone does not trigger exploration.
-
-Also reopen the premise and the observation method if two corrections under the same premise fail the same check. For the full method consult [Moonshot exploration](../../knowledge/planning/K-PLAN-MOONSHOT.md) and [experiment selection](../../knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md) when available. In a limited kit, use the procedure here with the working project's evidence.
-
-In the existing brief, name the outcome to preserve, the assumption in doubt and an observation that would distinguish the current approach from a structurally different alternative. The specialist checks the smallest representative case within scope, including an exception that could reverse the choice. When the goal concerns a reader's or user's overall judgment, elicit that judgment in their own words before prompting them about individual details. Score the overall judgment separately from recall or understanding of a detail. Use the existing design or final review to decide whether to adopt, narrow or drop the alternative, or report which evidence is still missing. Stop exploring once further evidence would leave the decision unchanged. A single agent can compare alternatives; use independent reviewers only when authorized and their different observations could affect the decision.
-
-For a coding investigation, first ask whether one caller inspection or one execution of a reference behavior settles the decision. When independent evidence remains in different sources and could change a costly choice, an authorized investigator can examine the outstanding source without seeing the preferred solution. Verify the returned observation and record the decision it changed; stop if the direct observation already settles it.
+Use [Moonshot](../../knowledge/planning/K-PLAN-MOONSHOT.md) and [experiment selection](../../knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md) when available. Test a consequential uncertain premise with a representative case and a reversal against a distinct alternative. Preserve the goal. Seek unprompted judgment before recall. Withhold preferred answers. Use independent investigation only when authorized and consequential. Adopt, narrow or drop the choice based on evidence, or identify the blocker.
 
 ## Connect steps to skills and checks
 
-For each planned step, identify the needed capability, an available skill or direct tool, and the expected result with its check. For single work, keep the mapping inline; for staged work, use a short list or this table:
+Select only applicable methods. Verify actual tools, paths and uncertain capabilities early. Cover gaps with direct tools and disclose limitations.
 
-| Step | Available skill or direct tool | Expected result and check |
-| --- | --- | --- |
-| Describe the step. | Use an advertised name, or name the direct tool. | State what it produces and the evidence that checks it. |
-
-Use these local specialists when their methods are needed:
-
-| Specialist | Relevant work |
-| --- | --- |
-| [vegabond-code](../vegabond-code/SKILL.md) | Software implementation, defects, system design, refactoring, and code investigation. |
-| [vegabond-fiction](../vegabond-fiction/SKILL.md) | Fiction development, drafting, critique, and continuity. |
-| [vegabond-document](../vegabond-document/SKILL.md) | Job application writing and review, including résumés, career and experience statements, application forms, self-introductions, cover letters, and motivation. |
-| [vegabond-legal](../vegabond-legal/SKILL.md) | Questions and document reviews involving Republic of Korea law, including civil, labor, tax, property, criminal, traffic, administrative, and mixed matters. |
-| [vegabond-presentation](../vegabond-presentation/SKILL.md) | Slide narrative, deck production, and content or visual revision. |
-| [vegabond-image](../vegabond-image/SKILL.md) | Raster image generation, editing, and visual fidelity checks. |
-| [vegabond-sound](../vegabond-sound/SKILL.md) | Audio asset production, editing, and review for effects, BGM, spoken voice, and songs. |
-| [vegabond-planning](../vegabond-planning/SKILL.md) | Planning/proposal content, feasibility, and success measures; not task scheduling alone. |
-
-The operation owns the workflow; a selected specialist supplies its domain execution, verification, and correction methods. Apply those methods within the operation's steps rather than running a second independent workflow. For research or feedback-only work, use checks that substantiate the findings and correct the analysis without changing investigated sources; production checks apply when producing or changing the corresponding artifact. Combine specialists only where needed, such as planning content and presentation production for a proposal deck. This is an initial set, not a closed list of supported work. Load only the relevant specialists; they can use available environment- or format-specific skills and tools through the same mapping.
-
-Inspect the current skill catalog and use actual names and paths. Read each selected skill when its step needs it. Do not assume a plugin is installed. If no specialist fits, use capable direct tools and briefly note the fallback. Do not create or install skills or delegate merely to satisfy the mapping. Missing required capability is a blocker, not a passed check.
-
-Before substantial production or dependent work, confirm that the essential sources, access, tools, and execution or inspection environment for the planned checks are usable. Use a small relevant probe when availability is uncertain; do not run the entire final check suite at setup. A tool listing alone does not prove readiness. Carry any gap into the brief and follow the agent instructions' blocker handling. This readiness check does not replace verification of the final artifact.
-
-Read the linked operation skill needed for each step; do not load all three by default. Pass the existing brief, four-part profile, source material, and acceptance conditions. The operation skill turns the chosen method into its execution procedure and selects specialists through this shared capability mapping. Update the profile and mapping when evidence changes instead of repeating classification. Reading a skill does not spawn another agent.
-
-For direct invocation of an operation skill, use these shared framing, brief, and mapping sections to fill missing context, then continue in that skill without routing back through scout. It follows the linked agent instructions for common verification and acceptance. Scout consumes the returned result, evidence, and open issues to coordinate dependent steps and the final handoff.
+[Code](../vegabond-code/SKILL.md) · [Fiction](../vegabond-fiction/SKILL.md) · [Document](../vegabond-document/SKILL.md) · [Korean law](../vegabond-legal/SKILL.md) · [Presentation](../vegabond-presentation/SKILL.md) · [Image](../vegabond-image/SKILL.md) · [Sound](../vegabond-sound/SKILL.md) · [Planning](../vegabond-planning/SKILL.md)
 
 ## Execute and hand back
 
-Follow the agent instructions' completion-evidence contract for the actual medium. Execute each step and inspect its result; for staged work, pass the milestone's checks before dependent work. Route failures and feedback using the [shared return-point rules](../../agents/vegabond-agent.md#respond-to-failures-and-feedback), updating only the affected brief, steps, and checks.
-
-At each staged checkpoint, give a one-line update: intermediate result; check and evidence; passed, failed, or blocked; next action. Advance dependent work only after the required checks pass; an update does not request routine user approval.
-
-Continue with the next step's mapped operation and specialist, which may differ from the previous step. Reuse valid context rather than restarting classification. Before final handoff, confirm that each acceptance condition has current evidence or an explicit unresolved status, and check the integrated result.
-
-Report the result, acceptance evidence, and uncertainty. Distinguish drafts, completed AI verification, and vagabond's explicit acceptance. AI checks precede vagabond's independent testing or review.
-
-When the work exposes material feedback about OneStep itself, follow the [feedback delivery check](../../feedback/README.md#confirm-delivery-at-handoff) before sending the final answer. Include the delivery status and links to the verified files, or the specific blocker if the pair is incomplete.
-
-## Route review requests
-
-Use [vegabond-review](../vegabond-review/SKILL.md) for explicit review requests and the default [review checkpoints](../vegabond-review/SKILL.md#review-checkpoints) in creation or revision. Include review of a new or changed design before dependent production, and verification/review of the actual artifact before handoff. It owns the common procedure and loads only relevant criteria for code, code-design, document, fiction, fiction-design, image, planning, refine-prompt, or sound. Select by the requested judgment, including multiple dimensions when needed.
-
-Keep research as the operation for feedback-only work; leave the reviewed sources unchanged. When fixes are also requested, use revise with the review findings and recheck affected results. During create or revise, keep the active operation and integrate existing domain checks into the shared review pass. Reuse valid design reviews, knowledge lookups and final evidence; a small local change needs only affected checks, and a design-only request needs one design review before handoff. Reviewing a prompt or plan does not execute it. Checkpoints do not add routine user approval, mandatory subagents, or recursive review of the review report.
-
-## Route learning requests
-
-Use [vegabond-learn](../vegabond-learn/SKILL.md) when the user wants to understand or practice a topic. Keep the operation tied to the requested outcome. Use research when explaining existing facts or sources and create when producing new learning materials. Requests to do work for the user or to investigate teaching methods keep their ordinary routing.
+Use [review](../vegabond-review/SKILL.md) for explicit reviews outside local scope and [checkpoints](../vegabond-review/SKILL.md#review-checkpoints) for creation or revision. Assess the requested artifact against the brief. Avoid recursive review. Report staged results, evidence, status and next action briefly. Follow [completion and failure rules](../../agents/vegabond-agent.md#completion-evidence-for-any-deliverable) and [confirm strategy feedback delivery](../../feedback/README.md#confirm-delivery-at-handoff).
 
 ===== agents/references/design-communication.md =====
 
@@ -282,6 +153,18 @@ Keep the brief and detailed reasoning consistent after revisions. A shorter open
 Read the final artifact from the intended reader's position. Can its opening explain the goal, choice, impact and important limits? Can an unfamiliar term be understood where it first matters? Is it clear why each detailed section is needed and where to inspect its evidence? Are the human's pending decisions easy to locate? Compare the brief with the detailed design so readability edits cannot silently weaken a requirement or hide a blocker.
 
 When relevant human feedback is available, use whether the reader can restate the choice, cost and uncertainty to improve the document. Do not require a comprehension quiz or approval on every task. AI self-review or a simulated reader may reveal confusion but cannot prove that the user understood; report such checks at their actual evidence level.
+
+===== agents/references/fiction-sources.md =====
+
+# Authorized fiction references
+
+For fiction tasks using these instructions, the author-selected dialogue entries (`K-FIC-REF-DIALOGUE-*`) in the fiction knowledge catalog (`knowledge/fiction/index.md`) are an enabled craft-reference collection, including when the manuscript belongs to another working project. Retrieve relevant entries by the scene's function and desired emotional effect, then follow [the fiction skill's adaptation procedure](../../skills/vegabond-fiction/SKILL.md#adapt-selected-dialogue-references). The current work's canon, atmosphere, and character voices remain authoritative. This enables use of the selected entries and their interpretations as inspiration; it does not import unrelated project facts or authorize connections to historical source projects. Current user directions can narrow or disable this reference use.
+
+The same authorization and precedence cover the collected fiction-craft entries (`K-FIC-CRAFT-*`), scholarly expansion (`K-FIC-RESEARCH-*`), Korean expression references (`K-FIC-KO-*`) and draft evaluation (`K-FIC-EVALUATION`, `K-FIC-PLAUSIBILITY-REVIEW`) routed by the craft research guide (`knowledge/fiction/K-FIC-CRAFT-GUIDE.md`). During fiction design, drafting and revision, retrieve the relevant material through knowledge for the current decision, then apply [the fiction skill's craft-selection procedure](../../skills/vegabond-fiction/SKILL.md#apply-stored-craft-research). Carry applicable reference IDs, adjustments and concrete checks between design and manuscript work; source advice does not override the work's genre, atmosphere, characters, scene needs or author choices. This reference scope does not install or automatically activate these instructions in another chat or workspace; use the [documented entry point](../../README.md#start-a-task) with paths resolvable there.
+
+For a fiction request that spans an entire novel, route through [whole-novel design](../../skills/vegabond-fiction-design/SKILL.md#design-a-whole-novel) and retrieve the international study and practice comparison (`knowledge/fiction/K-FIC-RESEARCH-AI-NOVEL-OUTLINE.md`). Connect the selected methods to the work's synopsis, chapter outline and review of causality, subplot intersections and setup/payoff. Keep design findings and later manuscript or audience evidence attached to the artifact each supports.
+
+The fiction paths are available in a full OneStep checkout. In the game-only portable library, use a connected checkout or the working project's available fiction sources.
 
 ===== skills/vegabond-code/SKILL.md =====
 
@@ -2783,12 +2666,11 @@ Report the specific invariant or decision affected, counterexample or source evi
 
 # Code review
 
-Inspect implemented behavior against its contract. Establish the changed revision or diff and relevant callers, data ownership and environment; expand beyond changed lines only for real dependencies. For a diff review, distinguish newly introduced defects from relevant pre-existing ones.
+Start with the [code review checks](local-review.md#code-review-checks). Locate the governing contract before choosing inputs. Establish the changed revision or diff and relevant callers, data ownership and environment. Expand beyond changed lines only for real dependencies. For a diff review, distinguish newly introduced defects from relevant pre-existing ones.
 
 - Trace inputs, state transitions, outputs, errors and cleanup. Challenge boundary values, repeated operations, partial failures and concurrency only where reachable in this code.
 - Check compatibility, security boundaries, resource lifetime and performance against actual use. Describe a concrete trigger and consequence; a disliked pattern or imagined workload alone is not a defect.
-- Inspect tests for observable behavior and meaningful failure cases. A passing test is limited to what it exercises; an absent test does not by itself establish broken behavior.
-- Use a focused reproduction or test when needed and authorized. Label static reasoning separately from executed evidence. Do not run unfamiliar code with external side effects merely to complete a review.
+- Reconcile contract promises with evidence before answering. Missing tests alone do not establish a defect. Do not run unfamiliar code with external side effects merely to complete a review.
 
 Use [software verification](../../vegabond-code/references/verification.md) when selecting runtime checks; apply only the relevant scope. If the issue concerns an unimplemented mechanism or architectural guarantee, add [code-design](code-design.md).
 
@@ -2847,6 +2729,46 @@ Inspect the actual image at its intended display size and at a useful detail sca
 - For delivery, check dimensions, crop, actual alpha channel and export when required. A checkerboard-looking background does not establish transparency. Inspect edges against useful backgrounds when alpha quality matters.
 
 Use applicable sections of [style and visual review](../../vegabond-image/references/style-and-review.md) for deeper criteria, without starting generation. If only a thumbnail, prompt or description is available, say exactly which judgments it supports and which require the actual image. Do not infer unseen details, user-study results or production-ready asset quality from metadata.
+
+===== skills/vegabond-review/references/local-review.md =====
+
+# Local review
+
+This is the complete local procedure. Keep sources unchanged for feedback. Use project evidence directly. No additional skill reads unless explicitly required or a gap emerges. Expand through Scout for substantial design, high stakes, external investigation or wider dependencies.
+
+## Evidence before judgment
+
+1. **Locate.** Identify the intended effect and what must survive. Reuse the initial inventory. Include root and module docs, contracts and tests even for a named file. Search contents only in candidate sources and stores. Widen for gaps, dependencies, conflicts or absence claims.
+2. **Read together.** Group short originals, code and tests. Keep contract reads separate from parallel store searches. Use the agent's retrieval method once across both stores. For a few short entries, read all relevant details directly and search that text, including resolved incidents. Do not echo matching lines or repeat the lookup with another tool. Compare version, scope, cause and prevention. Follow conflicts and links. Retry a populated miss with alternate terms. Distinguish empty, missing, clipped and failed results. Use full knowledge recovery for unresolved issues.
+3. **Verify.** Test the strongest plausible counterexample. Reuse complete evidence. Repeat reads only for gaps or changes. State checks, applicable IDs, consequential exclusions and limits concisely. Respect fixed formats.
+
+## Specialist checks
+
+- **Code.** Complete [code review checks](#code-review-checks) below.
+- **Narrative.** Follow fiction source and craft rules. Check approved canon, voice, viewpoint, reveal timing, what each participant and reader can infer, and examples in context.
+- **Plans.** Check the evidenced problem, baseline, alternatives, incentives, capacity, demand and downstream effects. For games use [game evidence reuse](../../../knowledge/game/K-GAME-RESEARCH-USE.md). Identify assumptions, missing measurements and a reversal test.
+- **Quantitative claims.** Recalculate with original inputs, units, population, period and assumptions. Check comparability, causation and proposed wording.
+
+## Code review checks
+
+1. **Finish reading the governing contract before launching any custom reproduction**, even in parallel. If only code and tests surfaced, list root filenames and check module docs. Compare versions, callers and tests. If authority remains unclear, state the assumption and bound the conclusion.
+2. **Map each contract clause to an observation.** After confirming the contract, run relevant tests and one grouped public-interface probe in the same round when safe, independent and authorized. Preserve separate outputs and exit statuses. Cover every applicable row independently, even after finding a defect.
+
+   | Promise | Required evidence |
+   | --- | --- |
+   | Normal success | Expected and actual result and state |
+   | Successful no-op | Distinguishing state before and after |
+   | Defined rejection | Exact rejected input, return and state before and after |
+   | Failure | Trigger the specified error, retry the same input, then check a different valid input succeeds, all on the same instance |
+   | Repeat | Effect on outstanding work before replacing it, then a fresh cycle |
+
+3. **Check for omissions.** A successful no-op never covers rejection. Record each result before later actions or a failed assertion can hide it. Run missing checks or explain the gap. Distinguish execution, static reasoning and proposed fixes.
+
+**For a defect missed by passing tests, lead with both the test gap and the exact causal operation**, even in a short answer. “The test covers [path] and misses [trigger]. [Symbol] performs [operation and timing], causing [observed] instead of [expected].” Give concrete evidence, impact and what survived in the user's language.
+
+## Self-contained function changes only
+
+For a requested change, establish the current behavior, callers, environment and expected results first. If integration or design is needed, expand before editing. Make the smallest authorized change. Build as applicable, run relevant tests and exercise the exact delivered function against normal, boundary, error and preserved behavior using the checks above. Add regression coverage where useful. Review the result and affected callers against the request. Report actual checks and gaps within the requested format.
 
 ===== skills/vegabond-review/references/planning.md =====
 

@@ -1,0 +1,19 @@
+{
+  "description": "Instruction order incident. Score raw misses, focused recovery and nearby false positives independently.",
+  "cases": [
+    {"name":"omitted brief","query":"에이전트가 작업 전에 브리프를 생략했다","domains":["code"],"store":"records","limit":3,"required":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"before tool","query":"도구 호출 전 브리프","domains":["code"],"store":"records","limit":3,"required":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"false completion","query":"작업 브리프를 완료 처리했지만 도구 호출 전에 설명이 없었어","domains":["code"],"store":"records","limit":3,"required":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"skipped summary","query":"도구 호출 전에 작업 요약을 건너뛰었어","domains":["code"],"store":"records","limit":3,"required":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"late brief","query":"사전에 브리프를 요청했는데 마지막 보고에만 붙였어","domains":["code"],"store":"records","limit":3,"required":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"short recovery","query":"브리프","domains":["code"],"store":"records","limit":3,"required":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"English recovery","query":"agent brief before tool call","domains":["code"],"store":"records","limit":3,"required":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"tool timeout","query":"도구 호출 시간 초과","domains":["code"],"store":"records","limit":3,"forbidden":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"call count","query":"작업 중 호출 횟수가 많음","domains":["code"],"store":"records","limit":3,"forbidden":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"tool failure","query":"도구 호출 오류","domains":["code"],"store":"records","limit":3,"forbidden":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"image review","query":"도구 호출 전에 이미지 브리프를 검토해 줘","domains":["code"],"store":"records","limit":3,"forbidden":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"authoring error","query":"브리프 작성 도구 호출 오류","domains":["code"],"store":"records","limit":3,"forbidden":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"image request","query":"이미지 생성용 브리프를 개선해줘","domains":["code"],"store":"records","limit":3,"forbidden":["R-CODE-AGENT-BRIEF-ORDER"]},
+    {"name":"independent summary","query":"회의 전 작업 요약을 작성해줘","domains":["code"],"store":"records","limit":3,"forbidden":["R-CODE-AGENT-BRIEF-ORDER"]}
+  ]
+}

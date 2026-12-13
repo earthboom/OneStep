@@ -2,7 +2,7 @@
 
 Usage: python tools/codex_cli.py <normal Codex arguments>
 Sandbox, approval policy, configuration, cwd and stdio remain unchanged.
-An existing .cache/onestep/python runtime is checked and prepended to child PATH.
+Check the checkout's prepared Python before prepending it to the child PATH.
 """
 
 import json
@@ -34,6 +34,12 @@ def command():
     return [node, str(entry)]
 
 
+def runtime_path(cache, windows):
+    """Prefer an explicitly prepared Windows venv, even if it needs repair."""
+    dedicated = cache / "python-win"
+    return dedicated if windows and dedicated.exists() else cache / "python"
+
+
 def python_directory(runtime):
     """Use an explicitly prepared project runtime; never install on launch."""
     if not runtime.exists():
@@ -54,8 +60,12 @@ def python_directory(runtime):
 def child_environment(environ, windows, python_dir=None):
     # This flag selects Desktop's registered package launcher; it is not a
     # sandbox/approval switch. Keep every permission and sandbox setting intact.
+    omit = {"CODEX_WINDOWS_REGISTERED_CORE"}
+    if python_dir:
+        # A uv parent can export its own base, overriding the selected venv.
+        omit.add("PYTHONHOME")
     child = {key: value for key, value in environ.items()
-             if not (windows and key.upper() == "CODEX_WINDOWS_REGISTERED_CORE")}
+             if not (windows and key.upper() in omit)}
     if python_dir:
         path_keys = [key for key in child if (key.upper() if windows else key) == "PATH"]
         old_path = child.get(path_keys[0], "") if path_keys else ""
@@ -68,7 +78,8 @@ def child_environment(environ, windows, python_dir=None):
 def main(argv=None):
     try:
         cmd = command()
-        runtime = Path(__file__).resolve().parents[1] / ".cache/onestep/python"
+        cache = Path(__file__).resolve().parents[1] / ".cache/onestep"
+        runtime = runtime_path(cache, windows=os.name == "nt")
         return subprocess.run(
             cmd + list(sys.argv[1:] if argv is None else argv),
             env=child_environment(os.environ, windows=os.name == "nt",

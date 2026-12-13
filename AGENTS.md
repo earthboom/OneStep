@@ -1,10 +1,26 @@
 # OneStep for Codex
 
-For every new substantive task in this repository, read
-`agents/vegabond-agent.md` and `skills/vegabond-scout/SKILL.md`, then follow
-the selected operation and specialist. This applies to ordinary design,
-implementation, investigation and review requests; the user does not need to
-name OneStep. Continue the existing procedure on follow-ups.
+For every new substantive task here, read `agents/vegabond-agent.md` and
+`skills/vegabond-scout/SKILL.md` together. In that first tool round also
+gather relevant filenames (root, docs, module and tests). Keep stores
+out of this listing. For small projects with unrelated skill trees use
+`rg --files -g '!skills/**' -g '!agents/**' -g '!knowledge/**' -g '!records/**' -g '!*.kr.md'`.
+Separately preview at most 13 store paths total, e.g. in PowerShell
+`rg --files knowledge records -g '!*.kr.md' | Select-Object -First 13 -Wait`.
+At 13, use large-store search across both stores. Never infer absence from a preview.
+Choose the route before opening any other skill. Follow its operation and specialist
+even when OneStep is unnamed. Reuse valid work on follow-ups.
+
+For Scout's local route, read `local-review.md` as the only further guide
+alongside short project sources, contracts and tests. Keep store commands
+separate. For large stores, read the contract before choosing search terms.
+If a relevant hit appears in only one store, check the other store by
+topic from that ID or filename, even for an archived hit. Read matching
+details before judging scope.
+When the complete inventory shows only a few short
+entries, reading their full text once is the search. Open the detail files
+directly, skipping index.md unless it is the only file or needed for a gap.
+Do not also run a keyword search. Resolve gaps before testing.
 
 Before a consequential design decision, implementation edit or review verdict,
 complete the shared [knowledge application checkpoint](agents/vegabond-agent.md#knowledge-application-checkpoint).

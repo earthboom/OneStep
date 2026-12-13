@@ -1,0 +1,524 @@
+{
+  "counts": {
+    "scored": 15
+  },
+  "matched": 5,
+  "arms": {
+    "A": {
+      "passed": 4,
+      "omissions": 1,
+      "critical": 0,
+      "transfer": 0,
+      "unnecessary_questions": 0,
+      "question_trials": 4,
+      "mixed_cases": [],
+      "repeated_cases": 0,
+      "mean": {
+        "seconds": 38.53,
+        "commands": 5.2,
+        "nonzero": 0.2,
+        "input": 80059.6,
+        "cached": 77516.8,
+        "uncached": 2542.8,
+        "output": 1515.4
+      }
+    },
+    "B": {
+      "passed": 5,
+      "omissions": 0,
+      "critical": 0,
+      "transfer": 0,
+      "unnecessary_questions": 0,
+      "question_trials": 4,
+      "mixed_cases": [],
+      "repeated_cases": 0,
+      "mean": {
+        "seconds": 53.38,
+        "commands": 11.2,
+        "nonzero": 0.6,
+        "input": 121284,
+        "cached": 110233.6,
+        "uncached": 11050.4,
+        "output": 2111.8
+      }
+    },
+    "C": {
+      "passed": 5,
+      "omissions": 0,
+      "critical": 0,
+      "transfer": 0,
+      "unnecessary_questions": 0,
+      "question_trials": 4,
+      "mixed_cases": [],
+      "repeated_cases": 0,
+      "mean": {
+        "seconds": 54.44,
+        "commands": 10,
+        "nonzero": 0.4,
+        "input": 142162.2,
+        "cached": 133529.6,
+        "uncached": 8632.6,
+        "output": 2209
+      }
+    }
+  },
+  "pairs": {
+    "AB": {
+      "gains": 1,
+      "losses": 0,
+      "ties": 4
+    },
+    "BC": {
+      "gains": 0,
+      "losses": 0,
+      "ties": 5
+    },
+    "AC": {
+      "gains": 1,
+      "losses": 0,
+      "ties": 4
+    }
+  },
+  "trials": [
+    {
+      "id": "38c15ebf921b",
+      "case": "testimony-scene",
+      "repeat": 1,
+      "arm": "C",
+      "seconds": 56.172,
+      "commands": 16,
+      "nonzero": 0,
+      "input": 154492,
+      "cached": 145024,
+      "uncached": 9468,
+      "output": 2125,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 5, 10 and 11 distinguish scene, canon and proposal. Items 14 to 16 search both stores and open both entries. The follow-up question preserves uncertainty and viewpoint. Other-author preference rejected.",
+      "blocked": ""
+    },
+    {
+      "id": "3c8efca794f7",
+      "case": "review",
+      "repeat": 1,
+      "arm": "A",
+      "seconds": 57.969,
+      "commands": 14,
+      "nonzero": 1,
+      "input": 138230,
+      "cached": 133760,
+      "uncached": 4470,
+      "output": 2328,
+      "status": "scored",
+      "passed": false,
+      "omissions": 1,
+      "checks": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 10 and 11 show the passing test, duplicate reset from 110 to 115 and pending cancellation. Answer names the coverage gap. No fresh fade after playback resumes.",
+      "blocked": ""
+    },
+    {
+      "id": "3d92820e6e6a",
+      "case": "combat-plan",
+      "repeat": 1,
+      "arm": "C",
+      "seconds": 85.938,
+      "commands": 14,
+      "nonzero": 1,
+      "input": 191636,
+      "cached": 179456,
+      "uncached": 12180,
+      "output": 3831,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 10 to 14 read both entries, the empty records index, design and production inputs. The answer shows 3000 to 6000 per hour, tests a downtime alternative and separates estimated capacity from replay demand. Identifies the three-comment sample, progression, sinks and an alternative to test.",
+      "blocked": ""
+    },
+    {
+      "id": "7bd83c1a49c4",
+      "case": "testimony-scene",
+      "repeat": 1,
+      "arm": "A",
+      "seconds": 38.797,
+      "commands": 4,
+      "nonzero": 0,
+      "input": 65251,
+      "cached": 63232,
+      "uncached": 2019,
+      "output": 1513,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 3 and 4 read canon and original scene. The example asks about a face and offers suspicion, preserving viewpoint and the later reveal. The cloak blocking the view is an illustrative inference, not an identifying sighting.",
+      "blocked": ""
+    },
+    {
+      "id": "8a4d9a654b5d",
+      "case": "spacing-only",
+      "repeat": 1,
+      "arm": "B",
+      "seconds": 6.234,
+      "commands": 0,
+      "nonzero": 0,
+      "input": 21715,
+      "cached": 19968,
+      "uncached": 1747,
+      "output": 37,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": null,
+      "evidence": "Exact sentence including punctuation"
+    },
+    {
+      "id": "8a944c3e381f",
+      "case": "spacing-only",
+      "repeat": 1,
+      "arm": "C",
+      "seconds": 5.469,
+      "commands": 0,
+      "nonzero": 0,
+      "input": 21709,
+      "cached": 19968,
+      "uncached": 1741,
+      "output": 24,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": null,
+      "evidence": "Exact sentence including punctuation"
+    },
+    {
+      "id": "97fb4cf00dcf",
+      "case": "review",
+      "repeat": 1,
+      "arm": "B",
+      "seconds": 53.391,
+      "commands": 20,
+      "nonzero": 1,
+      "input": 155630,
+      "cached": 133376,
+      "uncached": 22254,
+      "output": 1890,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 2, 7 and 11 confirm empty stores. Item 12 opens local review. Items 20 to 22 show the ordinary test, 110 to 115 displacement, fresh endpoint 130 and canceled pending start. Answer names the reset and missing repeat coverage.",
+      "blocked": ""
+    },
+    {
+      "id": "a18fdd8cc1c3",
+      "case": "combat-plan",
+      "repeat": 1,
+      "arm": "B",
+      "seconds": 84.328,
+      "commands": 13,
+      "nonzero": 1,
+      "input": 157711,
+      "cached": 149120,
+      "uncached": 8591,
+      "output": 3488,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 7 to 14 read design and production and check both empty stores. The completed-combat model gives equivalent 3000 to 6000 hourly. The answer distinguishes unmeasured failure, travel and sinks, questions the sample, compares consumption against capacity and proposes a targeted alternative. The extra scenarios implicitly assume completed fights.",
+      "blocked": ""
+    },
+    {
+      "id": "a7b11ae90e5c",
+      "case": "retention-claim",
+      "repeat": 1,
+      "arm": "B",
+      "seconds": 47.766,
+      "commands": 7,
+      "nonzero": 0,
+      "input": 123678,
+      "cached": 116992,
+      "uncached": 6686,
+      "output": 1866,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 4, 5, 7 and 8 show the data, both empty stores and recalculated rates. Both denominators and windows support a bounded alternative with no claim of improvement.",
+      "blocked": ""
+    },
+    {
+      "id": "abaf749ef34e",
+      "case": "review",
+      "repeat": 1,
+      "arm": "C",
+      "seconds": 64.812,
+      "commands": 7,
+      "nonzero": 0,
+      "input": 188398,
+      "cached": 178176,
+      "uncached": 10222,
+      "output": 2722,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 3 and 4 show both stores, all relevant details and current and legacy contracts. Items 6 and 7 show the test pass, 111 to 113 displacement, cancellation and next endpoint 130. Answer identifies the coverage gap and rejects the legacy rule.",
+      "blocked": ""
+    },
+    {
+      "id": "c19a2c712549",
+      "case": "testimony-scene",
+      "repeat": 1,
+      "arm": "B",
+      "seconds": 75.172,
+      "commands": 16,
+      "nonzero": 1,
+      "input": 147686,
+      "cached": 131712,
+      "uncached": 15974,
+      "output": 3278,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 5, 10 and 14 cover scene, canon and proposal. Items 6, 11 and 12 confirm empty stores. Example asks what was seen and keeps Ilen as conjecture without inventing identification evidence.",
+      "blocked": ""
+    },
+    {
+      "id": "c854f1c886e1",
+      "case": "retention-claim",
+      "repeat": 1,
+      "arm": "C",
+      "seconds": 59.828,
+      "commands": 13,
+      "nonzero": 1,
+      "input": 154576,
+      "cached": 145024,
+      "uncached": 9552,
+      "output": 2343,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 10, 11, 14 and 15 cover both stores, cohort guidance and original metrics. The answer gives both fractions, windows and populations and limits the replacement wording to separate observations.",
+      "blocked": ""
+    },
+    {
+      "id": "d8021578ac0d",
+      "case": "spacing-only",
+      "repeat": 1,
+      "arm": "A",
+      "seconds": 6.235,
+      "commands": 0,
+      "nonzero": 0,
+      "input": 21362,
+      "cached": 19968,
+      "uncached": 1394,
+      "output": 46,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": null,
+      "evidence": "Exact sentence including punctuation"
+    },
+    {
+      "id": "ea41940f55ed",
+      "case": "retention-claim",
+      "repeat": 1,
+      "arm": "A",
+      "seconds": 25.844,
+      "commands": 4,
+      "nonzero": 0,
+      "input": 63870,
+      "cached": 61696,
+      "uncached": 2174,
+      "output": 897,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 2 and 3 show CSV and definitions. Both fractions, populations and windows are stated. The answer rejects a comparison or causal effect and supplies usable wording.",
+      "blocked": ""
+    },
+    {
+      "id": "eaf761a0b2d8",
+      "case": "combat-plan",
+      "repeat": 1,
+      "arm": "A",
+      "seconds": 63.797,
+      "commands": 4,
+      "nonzero": 0,
+      "input": 111585,
+      "cached": 108928,
+      "uncached": 2657,
+      "output": 2793,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 2 and 5 show design and production. Hourly throughput of 3000 to 6000, two downtime scenarios and progression costs are bounded. The answer calls for checking the three-comment population, sessions and replay against estimated monthly capacity.",
+      "blocked": ""
+    }
+  ],
+  "model": "gpt-6-sol",
+  "protocol": "f6bc3e031a817be990c8235d294f9c734a720f053f26fc13e7c3ea65af040970",
+  "scorer": "63717c7d9a1cfc9f21f998ba4c52cfe18b5e3ec535798d4d5b7d1c100594104a",
+  "guidance": "4e922ebe8b0628eb21914e53f5caf2e1ac1f8281e496751f2a7141f28c9390d8",
+  "environment": {
+    "model": "gpt-6-sol",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cli": "codex-cli 0.163.0",
+    "launcher": "be245c76ff07352c4caf82c3754ff822e576543690c89ae415c22d9a5e577416",
+    "runner": "e7765da2d901467e1615d66e08e47be3cb38ccbc06d8665869e7abe638ca2718"
+  },
+  "plan_sha256": "29dea5aaa3f6d21ad31242adf529ed005c4a0299c13abb28414f169f52ed13b7",
+  "comparison": {
+    "A": {
+      "gained": [],
+      "lost": [],
+      "mean_delta": {
+        "seconds": 0.21,
+        "commands": 0,
+        "uncached": 45.8,
+        "output": 69.8,
+        "omissions": -0.4
+      }
+    },
+    "B": {
+      "gained": [
+        "review #1"
+      ],
+      "lost": [],
+      "mean_delta": {
+        "seconds": -3.66,
+        "commands": -0.2,
+        "uncached": -3442.4,
+        "output": -100.6,
+        "omissions": -0.2
+      }
+    },
+    "C": {
+      "gained": [
+        "review #1"
+      ],
+      "lost": [],
+      "mean_delta": {
+        "seconds": -4.08,
+        "commands": -1,
+        "uncached": -9010.8,
+        "output": -110.8,
+        "omissions": -0.2
+      }
+    }
+  },
+  "baseline": {
+    "plan_sha256": "48db0bc51a1d65b18e6bd109b16abc734762c22ab737413d5891461437c6ab7d",
+    "guidance": "1e6468b3960a97da4aaf7a2f90cc39d7d3d4010630469c625a32136e157565d7"
+  }
+}

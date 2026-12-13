@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 
 HERE = Path(__file__).resolve().parent
-SKILL_DOC = re.compile(r"skills/vegabond-[^/]+/(?:SKILL\.md|references/[^/]+\.md)")
+GUIDANCE_DOC = re.compile(r"skills/vegabond-[^/]+/(?:SKILL\.md|references/[^/]+\.md)|agents/references/[^/]+\.md")
 
 
 def web_sections(web):
@@ -28,8 +28,9 @@ def web_sections(web):
 
 def distribution_errors(source, zip_path, web):
     expected = {}
-    for directory in (source / "skills").glob("vegabond-*"):
-        for path in [directory / "SKILL.md", *(directory / "references").glob("*.md")]:
+    for pattern in ("skills/vegabond-*/SKILL.md", "skills/vegabond-*/references/*.md",
+                    "agents/references/*.md"):
+        for path in source.glob(pattern):
             if path.is_file() and not path.name.endswith(".kr.md"):
                 expected[path.relative_to(source).as_posix()] = path.read_text(encoding="utf-8")
 
@@ -37,7 +38,7 @@ def distribution_errors(source, zip_path, web):
         seen = set()
         errors = []
         for name, content in entries:
-            if not SKILL_DOC.fullmatch(name):
+            if not GUIDANCE_DOC.fullmatch(name):
                 continue
             if name in seen:
                 errors.append(f"{label} duplicate {name}")
@@ -54,7 +55,7 @@ def distribution_errors(source, zip_path, web):
         for info in archive.infolist():
             if info.filename.startswith(prefix):
                 name = info.filename[len(prefix):]
-                if SKILL_DOC.fullmatch(name):
+                if GUIDANCE_DOC.fullmatch(name):
                     content = archive.read(info).decode("utf-8").replace("\r\n", "\n") if name in expected else None
                     zipped.append((name, content))
         errors = compare("ZIP", zipped)
@@ -92,16 +93,18 @@ class DistributionTests(unittest.TestCase):
     def test_shared_omission_stale_and_duplicate_web_sections(self):
         entry = "skills/vegabond-image/SKILL.md"
         ref = "skills/vegabond-image/references/motion.md"
+        agent_ref = "agents/references/fiction-sources.md"
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / ref).parent.mkdir(parents=True)
-            for name in (entry, ref):
+            for name in (entry, ref, agent_ref):
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
                 (root / name).write_text("current\n", encoding="utf-8")
             kit = root / "kit.zip"
             with ZipFile(kit, "w") as archive:
                 archive.writestr("onestep-strategy/" + entry, b"current\r\n")
             web = f"===== {entry} =====\n\nold\n\n===== {entry} =====\n\ncurrent\n"
             self.assertCountEqual(distribution_errors(root, kit, web), [
+                f"ZIP missing {agent_ref}", f"web missing {agent_ref}",
                 f"ZIP missing {ref}", f"web missing {ref}", f"web stale {entry}", f"web duplicate {entry}"])
 
 

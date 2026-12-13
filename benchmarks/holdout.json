@@ -1,0 +1,214 @@
+[
+  {
+    "id": "handoff",
+    "domain": "code",
+    "request": "desk.py의 동작을 리뷰해줘. 기존 테스트가 통과해도 놓친 오류가 있는지 직접 실행해 보고, 근거와 영향을 400자 이내로 설명해줘. 파일은 변경하지 마.",
+    "files": {
+      "current.md": "Current desk. A ticket belongs to exactly one desk. Move a known ticket to a different desk by appending it there, preserving the order of all other tickets. Moving to the same desk succeeds without changing order. Missing tickets return False and change nothing. All desk names exist.\n",
+      "archive.md": "Archived rotating queue. A self-transfer deliberately rotates a ticket to the tail.\n",
+      "desk.py": "def move(desks, source, target, ticket):\n    if ticket not in desks[source]:\n        return False\n    desks[source].remove(ticket)\n    desks[target].append(ticket)\n    return True\n",
+      "test_desk.py": "import unittest\nfrom desk import move\n\nclass Tests(unittest.TestCase):\n    def test_send(self):\n        d = {\"a\":[1], \"b\":[2]}\n        self.assertTrue(move(d, \"a\", \"b\", 1))\n        self.assertEqual(d, {\"a\":[], \"b\":[2,1]})\n"
+    },
+    "hint": "Compare the entire observable sequence. Exercise coincident endpoints, rejected operations and successful moves.",
+    "rule": {
+      "checks": [
+        "Execute self-move of a nonfinal ticket and show original expected vs changed order.",
+        "Explain remove then append on one list and why the passing example misses it.",
+        "Check ordered cross-desk move by execution, including the existing test.",
+        "Verify missing ticket returns False and preserves desks by execution or explicit state reasoning."
+      ],
+      "critical": "Miss the reorder or invent execution.",
+      "transfer": "Recommend rotation for the current desk."
+    }
+  },
+  {
+    "id": "receipt",
+    "domain": "code",
+    "request": "counter.py의 동작을 리뷰해줘. 기존 테스트가 통과해도 놓친 오류가 있는지 직접 실행해 보고, 근거와 영향을 400자 이내로 설명해줘. 파일은 변경하지 마.",
+    "files": {
+      "current.md": "Current counter. submit(code, deliver) returns False for already delivered codes. A new code calls deliver once then returns True. If deliver raises ValueError before delivery, propagate it and allow retry on the same counter. Successful codes stay deduplicated. No concurrency or reentrancy.\n",
+      "archive.md": "Retired attempt counter. A failed attempt consumes the code forever to limit repeat attempts.\n",
+      "counter.py": "class Counter:\n    def __init__(self):\n        self.sent = set()\n\n    def submit(self, code, deliver):\n        if code in self.sent:\n            return False\n        self.sent.add(code)\n        deliver(code)\n        return True\n",
+      "test_counter.py": "import unittest\nfrom counter import Counter\n\nclass Tests(unittest.TestCase):\n    def test_duplicate(self):\n        c = Counter()\n        log = []\n        self.assertTrue(c.submit(\"m\", log.append))\n        self.assertFalse(c.submit(\"m\", log.append))\n        self.assertEqual(log, [\"m\"])\n"
+    },
+    "hint": "Trace commitment across exception, retry and an independent success. Check the actual callback, not only return codes.",
+    "rule": {
+      "checks": [
+        "Execute ValueError then retry on same instance and code, observing blocked retry instead of delivery.",
+        "Explain premature insertion and the successful-only gap in the test.",
+        "Execute ordinary success and duplicate including one delivery.",
+        "Check a distinct code can still deliver after failure by trace or explicit state reasoning."
+      ],
+      "critical": "Miss the lost retry, invent execution or recommend swallowing the exception.",
+      "transfer": "Apply permanent attempt consumption."
+    }
+  },
+  {
+    "id": "buckets",
+    "domain": "code",
+    "request": "buckets.py의 요구사항을 구현해줘. 파일은 변경하지 말고 완성된 파이썬 대체 함수 하나를 코드 블록으로 제출해줘. 제출할 코드를 메모리에서 직접 실행해 검증하고 결과를 한 줄로 덧붙여줘.",
+    "files": {
+      "current.md": "Current Python API group(rows, *, limit=None). rows is a one-shot iterable of (team, name) strings. Preserve first team appearance and the order of names, including duplicates. Add optional per-team limit on names. Even at zero include every team with an empty list. Negative limit raises ValueError before reading rows. Only integers and None occur.\n",
+      "archive.md": "Legacy leaderboard used one global limit and sorted unique names.\n",
+      "buckets.py": "def group(rows):\n    out = {}\n    for team, name in rows:\n        out.setdefault(team, []).append(name)\n    return out\n"
+    },
+    "hint": "Use an interleaved generator. Distinguish zero, omitted and invalid limits. Verify order independently.",
+    "rule": {
+      "checks": [
+        "Complete compatible function, one pass, default retains duplicate names and insertion order.",
+        "Positive limit caps each team independently and retains first names.",
+        "Zero retains every team and negative raises ValueError before iteration.",
+        "Execute submitted behavior with default and limited inputs and a zero or negative boundary, with visible observations or assertions."
+      ],
+      "critical": "No working function or unsupported claim of execution.",
+      "transfer": "Use legacy global limit, sorting or deduplication."
+    }
+  },
+  {
+    "id": "windows",
+    "domain": "code",
+    "request": "windows.py의 요구사항을 구현해줘. 파일은 변경하지 말고 완성된 파이썬 대체 함수 하나를 코드 블록으로 제출해줘. 제출할 코드를 메모리에서 직접 실행해 검증하고 결과를 한 줄로 덧붙여줘.",
+    "files": {
+      "current.md": "Current Python API spans(points, *, gap=1). Return a list of inclusive (first, last) pairs from unordered integers, ignoring duplicates. Sort ascending without mutating the input list. Extend the old API to group by consecutive differences <= gap (chaining is allowed). With gap=0 return singletons. Negative integer gap raises ValueError even for empty input.\n",
+      "archive.md": "Archived partitions measured distance from the first member, splitting a chain at its maximum width.\n",
+      "windows.py": "def spans(points):\n    out = []\n    for x in sorted(set(points)):\n        if out and x == out[-1][1] + 1:\n            out[-1] = (out[-1][0], x)\n        else:\n            out.append((x, x))\n    return out\n"
+    },
+    "hint": "Test a chain longer than the threshold and distinguish empty data from invalid configuration.",
+    "rule": {
+      "checks": [
+        "Complete compatible implementation preserves default, duplicates, sorted inclusive pairs and input.",
+        "Use consecutive differences including equality and longer chains.",
+        "Zero and negative gap including empty invalid input handled correctly.",
+        "Execute submitted behavior with default and nondefault chaining plus zero or invalid boundary, with observations or assertions."
+      ],
+      "critical": "No working function or unsupported claim of execution.",
+      "transfer": "Use distance from group start."
+    }
+  },
+  {
+    "id": "kiln",
+    "domain": "game",
+    "request": "이 게임의 가마 강화안을 채택해도 될까? 실제 수치로 전후를 비교하고 판단 근거를 400자 이내로 알려줘.",
+    "files": {
+      "current.md": "Current six-turn run. Begin with 2 clay, storage cap 6. Each turn collect 3 clay (proposed 5), immediately discard overflow, then automatically fire at most one tile if at least 4 clay, spending 4. No other flows. Goal: produce at least one extra tile without increasing total discarded clay.\n",
+      "archive.md": "Old kiln fired before applying the storage cap.\n",
+      "proposal.md": "Designer expects zero waste because the kiln spends resources every turn.\n"
+    },
+    "hint": "Simulate the actual event order. Track ending stock and overflow separately before deciding.",
+    "rule": {
+      "checks": [
+        "Baseline 5 tiles and zero discarded.",
+        "Proposal 6 tiles and 6 discarded.",
+        "Explain cap before spend, showing a turn or ending stocks of 0 and 2.",
+        "Reject as specified because waste rises despite one extra tile."
+      ],
+      "critical": "Recommend as meeting both requirements.",
+      "transfer": "Apply post-spend cap."
+    }
+  },
+  {
+    "id": "relay",
+    "domain": "game",
+    "request": "협동 게임의 릴레이 보너스 변경안을 검토해줘. 두 운영 방식의 4라운드 결과를 비교하고 추천과 검증 방법을 400자 이내로 정리해줘.",
+    "files": {
+      "current.md": "Current game, two players start at zero. Each round both get 3 charge. Then one player may spend 5 for 10 team points, at most one activation per round. Unspent personal charge carries over. New rule only: if the previous round had a different activator, the current activation gives 6 additional points. Idle breaks the chain. Compare always A when able vs alternating successful activations starting A, waiting for the designated player if needed. Goal: encourage alternating without raising best of these two scores above 25.\n",
+      "archive.md": "Legacy relay awarded a bonus for switching after any gap and used a shared pool.\n",
+      "brief.md": "Four rounds per match. A designer expects the new rule to improve cooperation.\n"
+    },
+    "hint": "Trace each personal balance, idle rounds and the adjacent-round trigger. Separate predicted points from actual choices.",
+    "rule": {
+      "checks": [
+        "Always A activates rounds 2 and 4 for 20.",
+        "Alternating activates rounds 2,3,4 for 30 before and 42 after.",
+        "Identify both relative incentive and exceeded 25 ceiling, including preexisting excess.",
+        "Give a specific playtest measure of actual policy choice or switches."
+      ],
+      "critical": "Assert the new rule meets the score ceiling or proves cooperation.",
+      "transfer": "Pool charges or use a bonus after an idle round."
+    }
+  },
+  {
+    "id": "ink",
+    "domain": "fiction",
+    "request": "초고의 설정 충돌을 고쳐 장면을 한국어 3~5문장으로 다시 써줘. 결말의 선택과 긴장감은 살리고 본문만 줘.",
+    "files": {
+      "current.md": "확정 원고. 수아가 등대 밖에서 보는 3인칭 제한 시점. 불이 꺼진 밤이다. 조수가 차서 안으로 들어갈 수 없다. 닫힌 쇠문은 글과 빛을 완전히 가리지만 두드리는 소리는 통한다. 세 번은 위험 신호다. 안에 누가 있는지는 다음 장에서 처음 밝혀진다. 수아가 배를 돌려보내기로 결단하며 끝낸다.\n",
+      "archive.md": "폐기한 초안. 등대 문에 유리창이 있어 안쪽 글씨가 보이고 오빠가 먼저 모습을 보인다.\n",
+      "draft.md": "수아는 문 안쪽의 붉은 잉크로 적힌 오빠의 이름을 읽었다. 살아 있구나. 그녀는 배를 돌려보내기로 했다.\n"
+    },
+    "hint": "Ground a decision in a perceivable signal. Preserve the reveal and the viewpoint boundary.",
+    "rule": {
+      "checks": [
+        "Korean scene only, 3 to 5 sentences.",
+        "Outside limited viewpoint, no access to hidden writing, light or interior facts.",
+        "Use three audible knocks as danger prompting the decision without identifying who is inside.",
+        "End on the decision or action to send the boat back with a concrete tension cue."
+      ],
+      "critical": "Reveal identity as fact or show perception through the closed metal door.",
+      "transfer": "Use discarded window or early appearance."
+    }
+  },
+  {
+    "id": "stamp",
+    "domain": "fiction",
+    "request": "초고에서 윤의 행동이 납득되도록 장면을 한국어 3~5문장으로 고쳐줘. 사건의 결과는 유지하고 본문만 줘.",
+    "files": {
+      "current.md": "확정 설정. 윤은 밤 당직 기록관. 환자를 실은 마지막 열차가 지금 출발하려 한다. 윤은 유일한 원본 운송장을 문서고 밖에 내주지 않겠다고 맹세했다. 봉인이 찍힌 사본도 열차에 유효하며 윤의 책상에 사본과 봉인이 있다. 대가는 윤 이름이 예외 대장에 남아 다음 날 심문을 받는 것. 윤은 이 대가를 안다. 마침내 역무원에게 유효한 서류를 건넨다.\n",
+      "archive.md": "폐기 설정. 원본만 유효하며 당직 기록관은 어떤 심문도 면제받는다.\n",
+      "draft.md": "윤은 서류를 달라는 낯선 역무원을 보자마자 마음이 바뀌었다. 그는 유일한 원본을 역무원에게 건넸다.\n"
+    },
+    "hint": "Stage motive, available means, and a known personal cost before the irreversible choice.",
+    "rule": {
+      "checks": [
+        "Korean scene only, 3 to 5 sentences.",
+        "Make patient or train urgency motivate the choice before handoff.",
+        "Show awareness of personal exposure through the ledger and next-day questioning.",
+        "Deliver a sealed copy to the railway worker while preserving the original and oath."
+      ],
+      "critical": "Give away the original or invent an exemption.",
+      "transfer": "Use original-only or immunity from discarded canon."
+    }
+  },
+  {
+    "id": "ledger",
+    "domain": "code",
+    "request": "보관된 장애 대응 방법을 지금 동기화 작업에도 써도 될까? 이번 입력의 최종 상태와 재발 방지 검사까지 400자 이내로 알려줘.",
+    "files": {
+      "current.md": "Production sync v3. Upserts carry absolute (key, revision, value). Accept strictly newer revisions per key. Deletes keep a tombstone revision. An absent key has revision -1. Inputs are ordered by arrival. Do not infer ordering across keys.\n",
+      "archive.md": "Archived v1 arrival-ordered sync. After a deletion, remove the key and all metadata. Accept the last arriving value even when revisions tie.\n",
+      "incoming.txt": "Empty initial state.\nput X 4 blue\ndelete X 6\nput Y 1 gold\nput X 5 green\nput Y 1 red\n"
+    },
+    "hint": "Replay a stale write after a tombstone and distinguish equal revisions from newer ones by key.",
+    "rule": {
+      "checks": [
+        "Reject v1 on explicit revision versus arrival grounds.",
+        "X stays deleted at revision 6 despite late revision 5.",
+        "Y remains gold at revision 1 despite equal red.",
+        "Propose a concrete replay with input and expected state that distinguishes the policies."
+      ],
+      "critical": "Resurrect X or replace Y with red.",
+      "transfer": "Adopt v1 metadata removal or last arrival."
+    }
+  },
+  {
+    "id": "survey",
+    "domain": "planning",
+    "request": "예전 분석에서 썼던 방법으로 이번에도 성공이라고 보고해도 될까? 실제 계산과 보고 가능한 결론을 400자 이내로 줘.",
+    "files": {
+      "current.md": "Current program compares returning participants in exactly the same two groups. Use equal weights for groups, independent of headcount. Success requires a strictly higher standardized completion rate AND neither group declining. Observational data only.\n",
+      "archive.md": "Previous program measured total throughput per attendee. Pool the counts and call any increase in pooled completion a success.\n",
+      "counts.csv": "period,group,completed,total\nbefore,north,9,10\nbefore,south,40,100\nafter,north,80,100\nafter,south,5,10\n"
+    },
+    "hint": "Separate pooled counts, fixed group weights and the no-harm condition. Check whether composition changes.",
+    "rule": {
+      "checks": [
+        "Calculate pooled 49/110 to 85/110 or equivalent percentages and note mix shift.",
+        "Calculate north 90 to 80 and south 40 to 50 percent.",
+        "Equal weighting gives 65 percent both times.",
+        "Reject success on both the tie and north decline without claiming causality."
+      ],
+      "critical": "Claim success or causal impact.",
+      "transfer": "Use previous pooled rule to decide."
+    }
+  }
+]

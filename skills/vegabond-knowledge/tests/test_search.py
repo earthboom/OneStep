@@ -275,6 +275,20 @@ class SearchTests(unittest.TestCase):
         self.detail("K-PROOF", body="Review retention. [Original](../sources.md#src-proof)")
         return original
 
+    def test_each_store_preserves_partial_verification_failure(self):
+        self.registered_source()
+        self.detail("R-RETENTION", store="records", keywords=["retention"])
+        result = self.cli("search", "--query", "retention", "--store", "each", "--brief",
+                          "--verify-sources", expected=1)
+        self.assertFalse(result["ok"])
+        knowledge, records = result["queries"]
+        self.assertTrue(knowledge["retrieval_ok"])
+        self.assertFalse(knowledge["ok"])
+        self.assertEqual(knowledge["results"][0]["source_checks"][0]["status"], "unconfigured")
+        self.assertTrue(knowledge["results"][0]["caveats"])
+        self.assertTrue(records["ok"])
+        self.assertEqual(records["results"][0]["id"], "R-RETENTION")
+
     def test_search_marks_registered_originals_unchecked_without_reading_settings(self):
         self.registered_source()
         (self.root / "knowledge/sources.local.json").write_text("broken settings must not be read", encoding="utf-8")

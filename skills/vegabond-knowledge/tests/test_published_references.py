@@ -16,6 +16,7 @@ class PublishedReferenceTests(unittest.TestCase):
     def test_current_store_retrieves_declared_answers(self):
         tests = Path(__file__).parent
         suites = ["retrieval_cases.json", "natural_language_cases.json",
+                  "incident_retrieval_cases.json",
                   "plausibility_retrieval_cases.json", "game-application/retrieval-cases.json",
                   "game-application/extended-retrieval-cases.json",
                   "game-application/native-retrieval-cases.json",

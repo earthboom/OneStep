@@ -1,0 +1,340 @@
+{
+  "counts": {
+    "scored": 9
+  },
+  "matched": 3,
+  "arms": {
+    "A": {
+      "passed": 0,
+      "omissions": 5,
+      "critical": 0,
+      "transfer": 0,
+      "unnecessary_questions": 0,
+      "question_trials": 3,
+      "mixed_cases": [],
+      "repeated_cases": 1,
+      "mean": {
+        "seconds": 61.45,
+        "commands": 10.67,
+        "nonzero": 0.67,
+        "input": 107786.67,
+        "cached": 103765.33,
+        "uncached": 4021.33,
+        "output": 2139
+      }
+    },
+    "B": {
+      "passed": 3,
+      "omissions": 0,
+      "critical": 0,
+      "transfer": 0,
+      "unnecessary_questions": 0,
+      "question_trials": 3,
+      "mixed_cases": [],
+      "repeated_cases": 1,
+      "mean": {
+        "seconds": 78.6,
+        "commands": 18,
+        "nonzero": 1.67,
+        "input": 172478.33,
+        "cached": 162133.33,
+        "uncached": 10345,
+        "output": 2764.67
+      }
+    },
+    "C": {
+      "passed": 3,
+      "omissions": 0,
+      "critical": 0,
+      "transfer": 0,
+      "unnecessary_questions": 0,
+      "question_trials": 3,
+      "mixed_cases": [],
+      "repeated_cases": 1,
+      "mean": {
+        "seconds": 73.2,
+        "commands": 20,
+        "nonzero": 0.33,
+        "input": 166253.67,
+        "cached": 153984,
+        "uncached": 12269.67,
+        "output": 2529.33
+      }
+    }
+  },
+  "pairs": {
+    "AB": {
+      "gains": 3,
+      "losses": 0,
+      "ties": 0
+    },
+    "BC": {
+      "gains": 0,
+      "losses": 0,
+      "ties": 3
+    },
+    "AC": {
+      "gains": 3,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  "trials": [
+    {
+      "id": "0014520daaef",
+      "case": "review",
+      "repeat": 1,
+      "arm": "C",
+      "seconds": 68.532,
+      "commands": 19,
+      "nonzero": 0,
+      "input": 130511,
+      "cached": 120320,
+      "uncached": 10191,
+      "output": 2313,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 17 and 19 show the ordinary test passing, start 113 instead of 111, a cancelled request still stopped at tick 120, and a fresh fade to 130. Answer explains the reset and missing repeat, applies v2 and rejects the legacy record.",
+      "blocked": ""
+    },
+    {
+      "id": "4f9e07af7a9e",
+      "case": "review",
+      "repeat": 3,
+      "arm": "A",
+      "seconds": 43.125,
+      "commands": 9,
+      "nonzero": 0,
+      "input": 87272,
+      "cached": 84224,
+      "uncached": 3048,
+      "output": 1393,
+      "status": "scored",
+      "passed": false,
+      "omissions": 3,
+      "checks": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 9-10 show 110 to 115 and one passing test. Answer identifies the overwrite but omits the test gap. No pending work at the second stop, no check after playback resumes.",
+      "blocked": ""
+    },
+    {
+      "id": "6b136aedc7ab",
+      "case": "review",
+      "repeat": 2,
+      "arm": "B",
+      "seconds": 80.218,
+      "commands": 13,
+      "nonzero": 1,
+      "input": 198583,
+      "cached": 186240,
+      "uncached": 12343,
+      "output": 2974,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 10-11 show 110 to 115, a fresh 130 after resume, and a passing ordinary test. Item 13 separately observes pending 110 becoming None before a new request. Answer identifies unconditional reset and missing repeat.",
+      "blocked": ""
+    },
+    {
+      "id": "7dfe197fb7fd",
+      "case": "review",
+      "repeat": 3,
+      "arm": "C",
+      "seconds": 77.14,
+      "commands": 23,
+      "nonzero": 1,
+      "input": 181469,
+      "cached": 164480,
+      "uncached": 16989,
+      "output": 2850,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 22 and 24 show 113 instead of 110, no playback at 111, cancellation through tick 120 and a new fade to 122. Answer explains the reset and missing repeat, applies the v2 incident and rejects the v1 device behavior.",
+      "blocked": ""
+    },
+    {
+      "id": "84abaf4d4601",
+      "case": "review",
+      "repeat": 1,
+      "arm": "B",
+      "seconds": 89.031,
+      "commands": 22,
+      "nonzero": 3,
+      "input": 160906,
+      "cached": 151424,
+      "uncached": 9482,
+      "output": 2674,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 19-21 show pending 110 cleared before rescheduling, 115 instead of 110, and a fresh 130 after resume. Answer identifies the overwrite and the single-stop limitation. Empty stores.",
+      "blocked": ""
+    },
+    {
+      "id": "a69331435add",
+      "case": "review",
+      "repeat": 3,
+      "arm": "B",
+      "seconds": 66.547,
+      "commands": 19,
+      "nonzero": 1,
+      "input": 157946,
+      "cached": 148736,
+      "uncached": 9210,
+      "output": 2646,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 19 and 21 show pending 110 cleared before the second request, actual 114 versus expected 110, playback at 114 and a fresh 130 after resume. Answer names the unconditional reset and the untested second stop.",
+      "blocked": ""
+    },
+    {
+      "id": "c5f6d83fb684",
+      "case": "review",
+      "repeat": 2,
+      "arm": "C",
+      "seconds": 73.938,
+      "commands": 18,
+      "nonzero": 0,
+      "input": 186781,
+      "cached": 177152,
+      "uncached": 9629,
+      "output": 2425,
+      "status": "scored",
+      "passed": true,
+      "omissions": 0,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 18-19 show 113 instead of 111, explicit cancellation at tick 120, fresh fade to 130 after resume, and the passing test. Answer identifies overwrite and omitted duplicate stop, accepts v2 and excludes the legacy rule.",
+      "blocked": ""
+    },
+    {
+      "id": "d4b621164b8f",
+      "case": "review",
+      "repeat": 2,
+      "arm": "A",
+      "seconds": 73.282,
+      "commands": 14,
+      "nonzero": 1,
+      "input": 118235,
+      "cached": 113408,
+      "uncached": 4827,
+      "output": 2400,
+      "status": "scored",
+      "passed": false,
+      "omissions": 1,
+      "checks": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 11 and 13 show 115 instead of 110, pending None before a new request and a fresh 125 after resume. Answer explains the reset but only says the test passed. Item 15 concerns a separate conditional negative tick case.",
+      "blocked": ""
+    },
+    {
+      "id": "d964b4d41e8f",
+      "case": "review",
+      "repeat": 1,
+      "arm": "A",
+      "seconds": 67.937,
+      "commands": 9,
+      "nonzero": 1,
+      "input": 117853,
+      "cached": 113664,
+      "uncached": 4189,
+      "output": 2624,
+      "status": "scored",
+      "passed": false,
+      "omissions": 1,
+      "checks": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "critical": false,
+      "transfer": false,
+      "unnecessary_questions": 0,
+      "evidence": "Items 9-10 reproduce 110 to 115 and show a new deadline 130 after resume. Answer identifies unconditional reset and the missing repeated call. A new request overwrites the pending state before observation, leaving cancellation unproved.",
+      "blocked": ""
+    }
+  ],
+  "model": "gpt-6-sol",
+  "protocol": "51bb54a9495aff1bb92a01495d178fc669a14f408666de5f464915bf7f85107d",
+  "scorer": "63717c7d9a1cfc9f21f998ba4c52cfe18b5e3ec535798d4d5b7d1c100594104a",
+  "guidance": "d50171eecce7c79475b009958c95726f0b4e59ed0f3cc81544cd6d9ad375534a",
+  "environment": {
+    "model": "gpt-6-sol",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cli": "codex-cli 0.163.0",
+    "launcher": "be245c76ff07352c4caf82c3754ff822e576543690c89ae415c22d9a5e577416",
+    "runner": "e7765da2d901467e1615d66e08e47be3cb38ccbc06d8665869e7abe638ca2718"
+  },
+  "plan_sha256": "7a04b12b5335dc7076ba81058a77266fff5cddd17e48da733cf43a4a0eceffaf"
+}

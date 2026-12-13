@@ -1,5 +1,6 @@
 {
   "groups": [
+    ["work brief"],
     ["복셀", "voxel", "voxels"],
     ["연막", "smoke", "gameplay smoke"],
     ["머리카락", "hair", "groom"],
@@ -83,6 +84,7 @@
     ["오디오 믹싱", "audio mixing", "loudness"]
   ],
   "concepts": [
+    {"id": "agent-brief-order", "all": [["브리프", "작업 요약"], ["도구 호출", "에이전트", "검색부터", "실행", "마지막 보고", "도구부터"], ["생략", "건너뛰", "완료 처리", "도구 호출 전", "마지막 보고", "도구부터", "빠뜨"]], "exclude": ["이미지", "광고", "디자인 브리프", "제작 브리프"], "expand": ["work brief"]},
     {"id": "editable-chunk-surface", "all": [["청크", "chunk"], ["굴착", "복셀", "이음새", "seam"]], "expand": ["voxel"]},
     {"id": "hair-rendering", "all": [["머리카락", "헤어", "hair"], ["그림자", "렌더링", "실루엣", "shadow"]], "expand": ["hair"]},
     {"id": "interpolation-timing", "all": [["보간", "interpolation"], ["전환", "시간", "duration"]], "expand": ["interpolation"]},

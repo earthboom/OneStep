@@ -11,6 +11,7 @@ import venv
 from unittest.mock import patch
 
 import codex_cli
+import check_search_runtime
 
 
 class StandaloneCliTests(unittest.TestCase):
@@ -59,11 +60,54 @@ class StandaloneCliTests(unittest.TestCase):
                                  "CODEX_PERMISSION_PROFILE": "managed"})
         self.assertEqual(original["Path"], "C:/old tools;C:/Windows")
 
+    def test_windows_prepared_runtime_ignores_parent_python_home_only_for_child(self):
+        parent = {"PythonHome": "parent launcher", "PATH": "other", "PYTHONUTF8": "1",
+                  "CODEX_PERMISSION_PROFILE": "read-only"}
+        child = codex_cli.child_environment(parent, windows=True, python_dir="prepared")
+        self.assertNotIn("PythonHome", child)
+        self.assertEqual(parent["PythonHome"], "parent launcher")
+        self.assertEqual(child["PYTHONUTF8"], "1")
+        self.assertEqual(child["CODEX_PERMISSION_PROFILE"], "read-only")
+        self.assertEqual(codex_cli.child_environment(parent, windows=True), parent)
+        self.assertIn("PythonHome", codex_cli.child_environment(parent, windows=False, python_dir="bin"))
+
+    def test_windows_runtime_override_is_explicit_and_does_not_hide_a_broken_setup(self):
+        root = self.prefix
+        generic = root / "python"
+        windows = root / "python-win"
+        generic.mkdir()
+        self.assertEqual(codex_cli.runtime_path(root, windows=True), generic)
+        windows.mkdir()
+        self.assertEqual(codex_cli.runtime_path(root, windows=False), generic)
+        self.assertEqual(codex_cli.runtime_path(root, windows=True), windows)
+        with self.assertRaisesRegex(RuntimeError, "Incomplete"):
+            codex_cli.python_directory(codex_cli.runtime_path(root, windows=True))
+
     def test_incomplete_runtime_is_not_silently_used(self):
         runtime = self.prefix / "runtime"
         runtime.mkdir()
         with self.assertRaisesRegex(RuntimeError, "runtime"):
             codex_cli.python_directory(runtime)
+
+    def test_read_only_probe_needs_both_stores_and_the_selected_executable(self):
+        exe = self.prefix / "Scripts/python.exe"
+        pages = [dict(store=store, ok=True, retrieval_ok=True, query=query, results=[dict(id=ident)])
+                 for query in ("agent instructions audit", "도구 호출 전 브리프")
+                 for store, ident in (("knowledge", "K-CODE-AGENT-INSTRUCTION-AUDIT"),
+                                      ("records", "R-CODE-AGENT-BRIEF-ORDER"))]
+
+        def output():
+            return json.dumps(str(exe)) + "\n" + json.dumps(dict(ok=True, queries=pages, index=dict(entries=2)))
+
+        self.assertEqual(check_search_runtime.verify(output(), exe)["pages"], 4)
+        with self.assertRaisesRegex(ValueError, "prepared Python"):
+            check_search_runtime.verify(output(), self.prefix / "other.exe")
+        pages[-1]["results"] = []
+        with self.assertRaisesRegex(ValueError, "Missing expected"):
+            check_search_runtime.verify(output(), exe)
+        pages.pop()
+        with self.assertRaisesRegex(ValueError, "complete pairs"):
+            check_search_runtime.verify(output(), exe)
 
     def test_absent_runtime_keeps_general_cli_available(self):
         self.assertIsNone(codex_cli.python_directory(self.prefix / "absent"))
