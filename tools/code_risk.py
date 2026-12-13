@@ -4,8 +4,9 @@ from bisect import bisect_left
 from collections import Counter
 import re
 
+from compiled_coverage import SUFFIXES as COMPILED
 
-SUFFIXES = {".py", ".pyw", ".sql", ".cs", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
+SUFFIXES = COMPILED | {".py", ".pyw", ".sql", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
 GUARD = re.compile(r"login_required|permission_required|require_?(?:auth|admin|role|permission)|"
                    r"authorize|check_?permission|is_?(?:admin|authenticated)|has_?(?:role|permission)", re.I)
 SQL = {

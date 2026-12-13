@@ -6,6 +6,8 @@ import re
 import subprocess
 
 import code_risk
+import execution_coverage
+import boundary_coverage
 
 
 LIMIT = 2 * 1024 * 1024
@@ -53,7 +55,7 @@ def blob(repo, commit, name):
     return git(repo, "cat-file", "blob", oid.decode("ascii"))
 
 
-def compare(repo, commit, path):
+def compare(repo, commit, path, mutate=False):
     before = blob(repo, commit, path.relative_to(repo).as_posix())
     after = b""
     if path.exists():
@@ -66,10 +68,34 @@ def compare(repo, commit, path):
     old, new = (data.decode("utf-8-sig").replace("\r\n", "\n") for data in (before, after))
     try:
         signals = list(code_risk.changes(path.suffix.lower(), old, new)) if old != new else []
+        extra = {}
+        if old != new and path.suffix.lower() in {".py", ".pyw"}:
+            extra["points"] = execution_coverage.points(old, new)
+        if old != new and path.suffix.lower() in code_risk.COMPILED:
+            a, b = (code_risk.TOKEN.sub(code_risk.strip_comment, s) for s in (old, new))
+            # Ignore indentation, trailing comments and pure blank edits.
+            a, b = ("\n".join(line.strip() for line in text.splitlines()) for text in (a, b))
+            lines = b.splitlines()
+            extra["compiled_lines"] = [n for n in sorted(execution_coverage.changed_lines(a, b))
+                                       if lines[n-1].strip(" \t{}")
+                                       and not lines[n-1].startswith("#include ")
+                                       and not re.fullmatch(r"(?:namespace|(?:public |internal )?(?:class|struct)) "
+                                                            r"[\w.]+\s*\{?|using [\w.]+;", lines[n-1])]
+            tests, gaps = boundary_coverage.analyze(new, path.suffix.lower(), extra["compiled_lines"])
+            if tests:
+                instrumented = boundary_coverage.instrument(after, tests, path.suffix.lower() == ".cs")
+                extra.update(conditions=tests, compiled_sha256=hashlib.sha256(instrumented).hexdigest())
+            if gaps:
+                extra["condition_gaps"] = gaps
+            if not extra["compiled_lines"] and a.split() == b.split():
+                extra["points"] = None
+        if mutate and old != new and extra.get("points", False) is not None:
+            import mutation_evidence
+            extra["mutants"] = mutation_evidence.candidates(old, after, path.suffix.lower())
     except (SyntaxError, RecursionError, OverflowError) as exc:
         raise ValueError("Cannot analyze changed source syntax") from exc
     return dict(baseline=hashlib.sha256(before).hexdigest(), current=hashlib.sha256(after).hexdigest(),
-                changed=old != new, signals=signals)
+                changed=old != new, signals=signals, **extra)
 
 
 def repository(root):
@@ -121,9 +147,11 @@ def bind(root, specs):
                 spec.setdefault("_removed", {})[name] = entry.split(b"\t", 1)[0].split()[2].decode("ascii")
                 if path.suffix.lower() not in code_risk.SUFFIXES:
                     continue
-            if pair not in cache:
-                cache[pair] = compare(repo, *pair)
-            spec.setdefault("_code", {})[name] = cache[pair]
+            selected = spec.get("mutations")
+            comparison = (*pair, isinstance(selected, list) and name in selected and name not in removed)
+            if comparison not in cache:
+                cache[comparison] = compare(repo, *comparison)
+            spec.setdefault("_code", {})[name] = cache[comparison]
     return specs
 
 

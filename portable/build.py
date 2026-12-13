@@ -132,7 +132,8 @@ def runtime_helpers():
                           "effect_evidence.py", "observe_files.py", "pipe_receiver.py",
                           "processing_evidence.py", "process_delivery.py", "recover_evidence.py", "checkpoint_evidence.py",
                           "verification_policy.py", "risk_detection.py", "change_evidence.py", "code_risk.py",
-                          "change_coverage.py",
+                          "change_coverage.py", "execution_coverage.py", "execution_trace.py", "compiled_coverage.py",
+                          "boundary_coverage.py", "mutation_evidence.py", "mutation_repair.py",
                           "onestep_module.h", "OneStepEvidence.cs", "sdk_build.py")}
     for directory, suffixes in (
             ('skills/vegabond-knowledge/scripts', ('.py', '.json')),

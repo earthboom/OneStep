@@ -12,6 +12,8 @@ import tempfile
 import uuid
 
 import check_evidence as evidence
+import compiled_coverage
+import boundary_coverage
 import effect_evidence
 
 
@@ -30,6 +32,17 @@ def compile_binary(folder, inputs, build, timeout, dll=None, child=None, owner=N
     output.parent.mkdir(parents=True, exist_ok=True)
     if compiler == "cl.exe":
         args = ["/nologo", "/EHsc", "/Fe:" + str(output), *sources, "/link", "/INCREMENTAL:NO"]
+        if "trace" in inputs:
+            args[:0] = ["/Od", "/Z7"]
+            symbols = boundary_coverage.declarations(inputs, build[1:])
+            if symbols:
+                header = output.with_suffix(".onestep.h")
+                with header.open("x", encoding="ascii") as stream:
+                    for symbol, kind in symbols:
+                        stream.write(f"template<class T> static bool {symbol}(T) = delete;\n")
+                        stream.write(f"static bool {symbol}({kind});\n")
+                args.insert(0, "/FI" + str(header))
+            args.extend(["/DEBUG:FULL", "/PROFILE"])
         if "modules" in inputs:
             args[:0] = ["/I" + str(folder)]
         if dll:
@@ -37,6 +50,8 @@ def compile_binary(folder, inputs, build, timeout, dll=None, child=None, owner=N
     elif compiler == "csc.exe":
         target = "library" if dll else "exe"
         args = ["/nologo", "/target:" + target, "/out:" + str(output), *sources]
+        if "trace" in inputs and "modules" not in inputs:
+            args.extend(["/debug:full", "/optimize-"])
         if "modules" in inputs:
             # Keep small methods visible in CLR stack frames, including leaf overloads.
             args.extend(["/optimize-", "/debug:full", str(folder / evidence.probe_path(compiler).name)])
@@ -50,6 +65,8 @@ def compile_binary(folder, inputs, build, timeout, dll=None, child=None, owner=N
     record = dict(recipe=[compiler, *build[1:]], compiler=str(tool),
                   compiler_sha256=evidence.file_digest(tool), args=args,
                   inputs=evidence.fingerprint(inputs), started=now())
+    if "trace" in inputs:
+        record["coverage"] = True
     if compiler == "dotnet.exe":
         from sdk_build import compile_sdk
         references = [] if dll else [folder / n for n in libraries]
@@ -65,6 +82,8 @@ def compile_binary(folder, inputs, build, timeout, dll=None, child=None, owner=N
     if (output.resolve(strict=True) != output or not output.is_file()
             or evidence.file_digest(tool) != record["compiler_sha256"]):
         raise ValueError("Missing build output or compiler changed")
+    if "trace" in inputs:
+        compiled_coverage.symbols(output, compiler, folder, inputs, record)
     record["sha256"] = evidence.file_digest(output)
     if dll or child:
         record["output"] = dll or child
@@ -166,7 +185,7 @@ def launch(path, digest, args, cwd, timeout, modules=None, runtime_files=None, c
     with ExitStack() as stack, locked_image(path, digest), open(os.devnull, "rb") as stdin, \
             tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
         trace = None
-        if modules or children or task_compiler:
+        if modules or children or task_compiler or runtime_files:
             from module_trace import Trace
             tracked = dict(modules)
             for name, item in (children or {}).items():
@@ -252,13 +271,15 @@ def launch(path, digest, args, cwd, timeout, modules=None, runtime_files=None, c
         return result
 
 
-def build_and_run(root, folder, inputs, build, timeout):
+def build_and_run(root, folder, inputs, build, timeout, run_id):
     if os.name != "nt":
         raise ValueError("Process image verification requires Windows")
     path = root / inputs["argv"][0]
     modules = {}
     products = {}
     children = {}
+    if "trace" in inputs:
+        compiled_coverage.collector()  # Check availability before publishing any products.
     recipes = evidence.module_recipes(inputs)
     executables = evidence.child_recipes(inputs)
     for dest in [path, *(root / n for n in [*recipes, *executables])]:
@@ -280,7 +301,7 @@ def build_and_run(root, folder, inputs, build, timeout):
                 folder, inputs, [build[0], *child["sources"]], timeout, child=name, owner=child)
     output, record = compile_binary(folder, inputs, build, timeout)
     products[path] = output
-    if (modules or children or "tasks" in inputs) and compiler in evidence.MANAGED:
+    if "modules" in inputs and compiler in evidence.MANAGED:
         inspected = dict(modules)
         if compiler == "dotnet.exe":
             for exe, item in [(inputs["argv"][0], record), *children.items()]:
@@ -296,8 +317,20 @@ def build_and_run(root, folder, inputs, build, timeout):
         if inspected:
             inspect_assemblies(folder, probe, build[0], inspected, timeout, inputs.get("framework"))
     for name, expected in inputs["targets"].items():
-        if any(evidence.file_digest(evidence.document(base, name)) != expected for base in (root, folder)):
+        if (evidence.file_digest(evidence.document(root, name)) != expected
+                or evidence.file_digest(evidence.document(folder, name)) != boundary_coverage.staged_digest(inputs, name)):
             raise ValueError(f"Source changed during build: {name}")
+    builds = dict(build=record)
+    if "modules" in inputs:
+        builds["modules"] = modules
+    if children or "tasks" in inputs:
+        builds["child_builds"] = children
+    if "trace" in inputs:
+        for name, meta in compiled_coverage.products(inputs, builds):
+            pdb = Path(name).with_suffix(".pdb")
+            if root / pdb in products or (folder / pdb).resolve() != folder / pdb:
+                raise ValueError("Use distinct symbol paths for coverage")
+            products[root / pdb] = folder / pdb
     for dest, compiled in products.items():
         if dest.exists() and evidence.file_digest(dest) != evidence.file_digest(compiled):
             raise ValueError(f"Existing binary differs from fresh build: {dest.name}")
@@ -305,9 +338,7 @@ def build_and_run(root, folder, inputs, build, timeout):
         if not dest.exists():
             with compiled.open("rb") as source, dest.open("xb") as stream:
                 shutil.copyfileobj(source, stream)
-    return dict(build=record, **launch(path, record["sha256"], inputs["argv"][1:], root, timeout,
-                                      modules, record.get("runtime_files"), children, evidence.per_instance(inputs),
-                                      compiler if "tasks" in inputs else None, inputs))
+    return dict(build=record, **compiled_coverage.run(root, inputs, builds, timeout, run_id))
 
 
 def rerun(root, spec, inputs, previous, timeout):
@@ -317,8 +348,8 @@ def rerun(root, spec, inputs, previous, timeout):
         raise ValueError("Missing or stale build inputs")
     evidence.check_binary(root, spec, previous)
     build = previous["build"]
-    path = root / inputs["argv"][0]
-    return dict(id=uuid.uuid4().hex, inputs=inputs, build=build, reused_from=previous["id"],
-                **launch(path, build["sha256"], inputs["argv"][1:], root, timeout,
-                         previous.get("modules"), build.get("runtime_files"), previous.get("child_builds"),
-                         evidence.per_instance(inputs), spec["build"][0] if "tasks" in inputs else None, inputs))
+    run_id = uuid.uuid4().hex
+    if "trace" in inputs:
+        evidence.coverage.verify(previous)
+    return dict(id=run_id, inputs=inputs, build=build, reused_from=previous["id"],
+                **compiled_coverage.run(root, inputs, previous, timeout, run_id))

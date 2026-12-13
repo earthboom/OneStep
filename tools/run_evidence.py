@@ -12,7 +12,10 @@ import uuid
 
 import check_evidence as evidence
 import checkpoint_evidence as checkpoint
+import execution_coverage as coverage
+import boundary_coverage
 import task_evidence
+import mutation_evidence as mutation
 from work_evidence import WorkMismatch
 
 
@@ -32,25 +35,38 @@ def run_check(root, inputs, command, timeout, build=None):
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp).resolve()
         stage(root, folder, inputs)
+        run_id = uuid.uuid4().hex
         if build:
             from binary_evidence import build_and_run
-            record = build_and_run(root, folder, inputs, build, timeout)
+            boundary_coverage.stage(folder, inputs)
+            record = build_and_run(root, folder, inputs, build, timeout, run_id)
         else:
-            record = run_python(folder, command, timeout)
-        record.update(inputs=inputs, id=uuid.uuid4().hex)
+            record = run_python(folder, command, timeout, inputs, run_id)
+        record.update(inputs=inputs, id=run_id)
         for name, expected in inputs["targets"].items():
-            if evidence.file_digest(evidence.document(folder, name)) != expected:
+            if evidence.file_digest(evidence.document(folder, name)) != boundary_coverage.staged_digest(inputs, name):
                 raise ValueError(f"Check modified its input: {name}")
         return record
 
 
-def run_python(folder, command, timeout):
-    flags = ["-E", "-s", "-B", "-X", "utf8"]
+def run_python(folder, command, timeout, inputs, run_id):
+    flags = (["-I"] if "trace" in inputs else ["-E", "-s"]) + ["-B", "-X", "utf8"]
     record = dict(started=datetime.now(timezone.utc).isoformat(),
                   python=sys.version, interpreter_sha256=evidence.file_digest(Path(sys.executable)),
                   flags=flags)
-    proc = subprocess.run([sys.executable, *flags, str(folder / command[0]), *command[1:]],
-                          cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
+    argv = [str(folder / command[0]), *command[1:]]
+    with tempfile.TemporaryDirectory() as tmp:
+        if "trace" in inputs:
+            config, receipt = Path(tmp) / "config.json", Path(tmp) / "trace.json"
+            config.write_text(json.dumps(dict(id=run_id, binding=coverage.binding(inputs, run_id),
+                                              files=inputs["trace"]["files"])), encoding="utf8")
+            argv = [coverage.PROBE, config, receipt, *argv]
+        proc = subprocess.run([sys.executable, *flags, *argv],
+                              cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
+        if "trace" in inputs and proc.returncode == 0:
+            if not receipt.is_file():
+                raise ValueError("Missing execution trace")
+            record["trace"] = evidence.read(receipt)
     record.update(finished=datetime.now(timezone.utc).isoformat(), exit=proc.returncode,
                   stdout=proc.stdout.decode("utf-8-sig"), stderr=proc.stderr.decode("utf-8", "replace"))
     return record
@@ -84,6 +100,15 @@ def capture(args, command):
     if key not in specs or specs[key].get("run") != command:
         raise ValueError("Explicit script and arguments must match the selected run")
     spec = specs[key]
+    if args.mutate != spec.get("mutations") or (args.mutate and args.reuse_build):
+        raise ValueError("Supply --mutate with the exact declared production files and a fresh build")
+    if (args.strengthen is not None) != ("strengthen" in spec):
+        raise ValueError("Pair --strengthen NEW_TEST with a reviewed strengthen contract")
+    if args.strengthen is not None:
+        path = args.strengthen
+        if (path.exists() or path.is_symlink() or not path.parent.is_dir() or path.resolve() == args.out.resolve()
+                or path.suffix != Path(spec["strengthen"]["caller"]).suffix):
+            raise ValueError("Use a new separate --strengthen path with the caller extension")
     gap = evidence.policy.control_gap(spec)
     if gap:
         raise ValueError(gap)
@@ -162,6 +187,7 @@ def capture(args, command):
     try:
         if record["exit"] != 0:
             raise ValueError(f"Command exited with {record['exit']}")
+        coverage.verify(record)
         for name, child in record.get("children", {}).items():
             if child["exit"] != 0:
                 label = f"{child['exe']} PID {name}" if "exe" in child else name
@@ -173,7 +199,7 @@ def capture(args, command):
             raise ValueError("Unexpected stdout")
     except ValueError as exc:
         row.update(status="FAIL", reason=str(exc))
-    if ("modules" in spec or "children" in spec or "tasks" in spec) and row["status"] == "PASS":
+    if evidence.needs_modules(spec) and row["status"] == "PASS":
         try:
             evidence.check_module_calls(root, spec, record)
             if "tasks" in spec:
@@ -192,10 +218,36 @@ def capture(args, command):
             row.update(status="BLOCKED", reason=str(exc))
     if "tasks" in spec and (evidence.requirements(args.requirements, [key])[0] != specs or inputs() != before):
         raise ValueError("Requirements or targets changed during task evaluation")
+    trials = []
+    if args.mutate and row["status"] == "PASS":
+        trials = mutation.collect(root, spec, record, args.build, args.timeout, sys.modules[__name__])
+        if evidence.requirements(args.requirements, [key])[0] != specs or inputs() != before:
+            raise ValueError("Requirements or targets changed during mutation trials")
+        evidence.validate_execution(root, key, spec, before["parents"], row)
     raw = (json.dumps(results, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    generated = None
+    if any(t.get("witnesses") for t in trials):
+        survivors = [t for t in trials if "original" in t]
+        _, source = mutation.repair.generate(spec, survivors)
+        generated = record["mutation_testing"]["repair"]["sha256"]
+        if mutation.digest(source) != generated:
+            raise ValueError("Regression source changed before export")
+        checkpoint.publish(args.strengthen, source)
     checkpoint.publish(args.out, raw)
-    print(json.dumps(dict(check=key, status=row["status"], exit=record["exit"],
-                          run_id=record["id"], sha256=hashlib.sha256(raw).hexdigest())))
+    summary = dict(check=key, status=row["status"], exit=record["exit"],
+                   run_id=record["id"], sha256=hashlib.sha256(raw).hexdigest())
+    if "trace" in record:
+        hits = record["trace"]["hits"]
+        summary["execution_coverage"] = {
+            name: dict(observed=len(hits[name]), required=sum(1 for _ in coverage.locations(points)))
+            for name, points in coverage.measured(spec).items()
+        }
+    if generated:
+        summary["regression"] = dict(path=str(args.strengthen), sha256=generated)
+    if trials:
+        summary["mutation_testing"] = {state: sum(t["status"] == state for t in trials)
+                                       for state in ("killed", "survived", "inconclusive")}
+    print(json.dumps(summary))
     return int(row["status"] != "PASS")
 
 
@@ -204,6 +256,10 @@ def main():
     parser.add_argument("requirements", type=Path)
     parser.add_argument("id")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--strengthen", type=Path, metavar="NEW_TEST",
+                        help="Generate and confirm a separate regression test for surviving mutations")
+    parser.add_argument("--mutate", nargs="+", metavar="SOURCE",
+                        help="Replay the reviewed local test against declared production source mutations")
     binary = parser.add_mutually_exclusive_group()
     binary.add_argument("--build", nargs="+", metavar="FILE",
                         help="Absolute Windows compiler path and declared source files")

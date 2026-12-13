@@ -24,6 +24,9 @@ def compile_sdk(tool, output, sources, probe, framework, timeout, record, refere
         (project / "local").mkdir()
         for index, source in enumerate([*sources, probe]):
             shutil.copyfile(source, project / f"source{index}.cs")
+        if record.get("coverage"):
+            record["sdk_sources"] = {name: str(project / f"source{i}.cs")
+                                     for i, name in enumerate(record["recipe"][1:])}
         items = []
         for reference in references:
             lib = assembly_name(reference)
@@ -51,6 +54,8 @@ def compile_sdk(tool, output, sources, probe, framework, timeout, record, refere
                               capture_output=True, timeout=timeout)
         if not proc.returncode:
             files = [output]
+            if record.get("coverage"):
+                files.append(output.with_suffix(".pdb"))
             if executable:
                 files.extend(Path(n) for n in evidence.sdk_files(output))
             for dest in files:

@@ -1,0 +1,402 @@
+{
+  "benchmark": "0ff2d672b6b2e33274c5762bddcf7c9ea2e765b3f66cb3521e2b9d14003b6f8c",
+  "before_zip": "7b9a092baa45405c5c8820d8026ce06b2b73d62da8dd5d46278a0c02200b5dfd",
+  "before": [
+    {
+      "py": {
+        "weak": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cpp": {
+        "weak": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cs": {
+        "weak": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      }
+    },
+    {
+      "py": {
+        "weak": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cpp": {
+        "weak": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cs": {
+        "weak": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      }
+    },
+    {
+      "py": {
+        "weak": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cpp": {
+        "weak": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cs": {
+        "weak": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      }
+    }
+  ],
+  "date": "2026-12-14",
+  "package": "61852aad54c6e18559b77c82584764745a6bea6c2ed1b750592477c7df65fa41",
+  "suite": "536d3ebe2a3123f42e1df99473762325bb287fecbe634567fc16f14841081a33",
+  "method": "Windows CPython 3.12, MSVC and .NET Framework, extracted ZIPs. Each check executes n < 10 at 9,10,11. Weak prints the expected constant, strong prints actual results. All ordinary runs and coverage pass. Three fresh Git repositories per condition. Both versions replay < changed to <=. With strengthening, weak has complete price ranges, gap omits 10, strong already checks the actual result. The old ZIP runs the same callers without strengthening.",
+  "after": [
+    {
+      "py": {
+        "weak": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            10
+          ]
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cpp": {
+        "weak": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            10
+          ]
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cs": {
+        "weak": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            10
+          ]
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      }
+    },
+    {
+      "py": {
+        "weak": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            10
+          ]
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cpp": {
+        "weak": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            10
+          ]
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cs": {
+        "weak": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            10
+          ]
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      }
+    },
+    {
+      "py": {
+        "weak": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            10
+          ]
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cpp": {
+        "weak": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            10
+          ]
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cs": {
+        "weak": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            10
+          ]
+        },
+        "gap": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      }
+    }
+  ]
+}

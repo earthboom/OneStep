@@ -57,7 +57,7 @@ def select(spec, escalated=False, strict=False, signals=None):
         reasons.append("prerequisites")
     if spec.get("removed_targets"):
         reasons.append("removed targets")
-    reasons.extend(field for field in ("build", "modules", "children", "tasks") if field in spec)
+    reasons.extend(field for field in ("build", "modules", "children", "tasks", "mutations") if field in spec)
     if escalated:
         reasons.append("unresolved evidence")
     if reasons:
@@ -73,6 +73,19 @@ def select(spec, escalated=False, strict=False, signals=None):
 def checks(spec, gap):
     result = ["trusted execution" if "run" in spec else "current snapshot",
               spec.get("mode", "exact")]
+    if "run" in spec and "build" not in spec and any(e.get("points") for e in spec.get("_code", {}).values()):
+        result.append("changed Python execution points")
+    if "build" in spec and any(e.get("compiled_lines") for e in spec.get("_code", {}).values()):
+        result.append("changed compiled source lines")
+    if any(e.get("conditions") or any(p.get("conditions") for p in (e.get("points") or {}).values())
+           for e in spec.get("_code", {}).values()):
+        result.append("both decisions and adjacent integer boundaries")
+    if "mutations" in spec:
+        result.append("isolated mutation trials and stable controls")
+    if "strengthen" in spec:
+        result.append("replay survivors with independent generated regression cases")
+    if "boundary_cases" in spec:
+        result.append("independent boundary expectations for this check")
     if "when" in spec:
         result.append("applicability")
     if spec.get("depends_on"):

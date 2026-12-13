@@ -18,8 +18,16 @@ class EvidenceChecks(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         guide = (ROOT / "agents/references/checking-evidence.md").read_text(encoding="utf8")
-        self.specs, self.results = [json.loads(block) for block in
-                                    re.findall(r"```json\n(.*?)\n```", guide, re.S)]
+        parts = re.split(r"^## (.+)$", guide, flags=re.M)
+        sections = dict(zip(parts[1::2], parts[2::2]))
+
+        def example(title):
+            blocks = re.findall(r"```json\n(.*?)\n```", sections[title], re.S)
+            self.assertEqual(len(blocks), 1, title)
+            return json.loads(blocks[0])
+
+        self.specs = example("Before work")
+        self.results = example("After checking")
         for spec in self.specs.values():
             for path in spec["targets"]:
                 self.write(path, "v1")

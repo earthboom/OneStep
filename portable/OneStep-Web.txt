@@ -93,7 +93,7 @@ Apply the [agent rules](../../agents/vegabond-agent.md) once. Exclude `*.kr.md` 
 
 ## Choose the scope first
 
-Check for expansion first, even on short requests. Trace impact, permissions and reversibility from the request to commands and actual edits. Map staged, unstaged, new, renamed and deleted files to checks. Inspect added effects and removed safeguards. Distinguish instructions to act from examples, prohibitions and simulations. Expand on consequential or uncertain impact. Reassess as evidence changes.
+Check for expansion first, even on short requests. Trace impact, permissions and reversibility from the request to commands and actual edits. Map staged, unstaged, new, renamed and deleted files to checks. Inspect added effects and removed safeguards. For execution claims, match changed functions and paths to actual test runs. Distinguish instructions to act from examples, prohibitions and simulations. Expand on consequential or uncertain impact. Reassess as evidence changes.
 
 **Verification follows scope.** Mechanical gets direct comparison. Local and single pass get focused checks of outcome, plausible failure and preservation. Expanded adds dependencies, a distinguishing control or independent observation, and the integrated result. Escalate affected checks and consumers on new risk, conflict or failure. Keep required checks and reuse current evidence.
 
@@ -278,6 +278,139 @@ Use direct files without symlinks or cached bytecode. Runner exit 0 means the se
 The runner checks the explicit arguments against the declaration, stages the declared files in a clean directory, runs the staged script and compares inputs before and after. The record binds the check, workspace, definition, prerequisite versions, file hashes, interpreter, arguments, run ID, time, exit and output. Normal snapshots cannot create run evidence. Trusted audits require execution evidence for every PASS. Legacy file checks without `run` remain available separately.
 
 A matching digest protects the captured record against subsequent edits only if its source is trusted. Inspect what the script loads. External dependencies, absolute paths, services, cached answers, an untrusted runner or a check that invents output remain outside this guarantee. Record material environmental changes in `revision` and rerun.
+
+## Test whether the tests detect defects
+
+Use mutation testing for reviewed, repeatable local checks when reaching a changed line may still leave an incorrect result undetected. A test can call the right function with every boundary value and still print a constant answer. First establish the expected behavior independently. Keep the test entry and assertions outside the selected production files.
+
+Add `mutations` to an exact run in Git. For example, change only `if n < 8:` to `if n < 10:` in price.py. Have price(n) return 1 below the threshold and 0 otherwise. In test.py print the three results for 9, 10 and 11 without separators.
+
+```json
+{"prices":{"source":"Price rule","check":"Compare prices","expected":"100",
+ "targets":["price.py","test.py"],"run":["test.py"],"mutations":["price.py"]}}
+```
+
+    python tools/check_evidence.py prices.json --plan --require-mutations
+    python tools/run_evidence.py prices.json prices --out ../prices-run.json --mutate price.py -- test.py
+    python tools/check_evidence.py prices.json --results ../prices-run.json --trusted SHA256 --require-mutations --require-execution-coverage
+
+Inspect the plan before capture. Supply the matching ordered list after `--mutate`. Substitute the separately retained runner digest for SHA256. A declared plan is enforced during audit and prerequisite checks even without `--require-mutations`. That flag also rejects executable checks in scope that lack a plan. Checks without a declaration run once as usual.
+
+For MSVC C++, Framework C# and SDK C#, keep the normal explicit build and module arguments and add `--mutate price.cpp` or `--mutate Price.cs` before `--`. Select production translation units in the build or module recipes. Keep the caller separate. Use fresh products. Reuse of a previous build, task workflows and declared child processes are excluded. Each replay runs code with the user's privileges. Temporary copies do not isolate network, absolute paths or external state. Use only self-contained tests safe to repeat.
+
+The runner first verifies the ordinary test, then runs unmodified controls before and after testing one edit per fresh copy. The controls and mutants use the same caller, arguments, compiler or interpreter and expected output, without the line or boundary probes. A probe disagreement cannot kill a mutant. Review the full audit's `mutation_testing` field even when the ordinary test passes.
+
+- **killed** means a nonempty output mismatched the expectation twice with the same observed output, or a Python assertion in the unchanged entry script failed reproducibly.
+- **survived** means the mutant still passed. Add a distinguishing assertion or investigate equivalent behavior. Complementary passing checks may kill the same mutation on identical file versions.
+- **inconclusive** includes build errors, timeouts, crashes, invalid evidence and inconsistent repeats. Fix the setup or review the mutation. Survivors and unresolved trials block completion and dependent work.
+- The score is the percentage killed among killed and surviving mutations. It is null without a measured trial. Always inspect the inconclusive count.
+
+The planner uses changed lines relative to HEAD or a pinned base_commit. It selects comparisons, logical operators, returns, simple standalone calls and exception changes. Python uses syntax and token positions. Compiled selection uses a limited lexical scanner. Inspect generated sites for equivalent changes, macros, templates, test code and unsupported syntax. Split work above 32 mutations per check. An empty selection cannot pass. The result measures the selected mutations only.
+
+## Strengthen tests for surviving mutations
+
+Use this option for reviewed, repeatable, side-effect-free functions. For a single integer input and integer result, use ranges. For other signatures use [typed cases](#use-several-arguments-or-different-data-types). Add this field to the price check above, using the actual requirement and callable. Each inclusive triple gives the lowest input, highest input and expected return value.
+
+```json
+"strengthen": {
+  "source": "Price schedule section 2",
+  "caller": "test.py",
+  "function": "price.price",
+  "ranges": [[0, 9, 1], [10, 20, 0]]
+}
+```
+
+    python tools/check_evidence.py prices.json --plan --require-mutations
+    python tools/run_evidence.py prices.json prices --out ../checked.json --mutate price.py --strengthen ../regression.py -- test.py
+    python tools/check_evidence.py prices.json --results ../checked.json --trusted SHA256 --require-mutations --require-execution-coverage
+
+Pair the declaration with an unused output path of the same extension, preferably outside the change inventory. Keep the runner digest separately. The source label identifies the reviewed rule. The tool cannot establish its authority. Never derive the expectations from the implementation. Use one to eight sorted, disjoint ranges of signed 32-bit integers. Gaps stay unspecified.
+
+- Python uses a sibling production module and a separate .py entry script. Use module.function.
+- Windows MSVC uses a separate .cpp caller and a global function. Framework or SDK C# uses a separate .cs caller and a static Class.Method. Include both files in the normal build. Modules, child processes and task workflows are excluded.
+- After the ordinary mutation pass, only survivors receive extra trials. For each range the generator samples endpoints, adjacent values, midpoint, zero and recognized integer thresholds on surviving lines with their neighbors, where covered by the rule. It substitutes a new caller in fresh copies. The function must produce no extra stdout and must be safe across repeated calls.
+- Both unmodified controls must pass. A generated test kills a survivor only when both repetitions on that edit identify the same failing inputs. The test prints M: followed by one bit per case in order and exits 1 on any zero. Unexpected output, timeouts, crashes or inconsistent controls keep the affected result inconclusive. The original caller runs again after replay. Original execution coverage remains a separate gate.
+- Read original, reason and witnesses under mutation_testing.mutants[].checks. For example, changing < to <= above should fail at 10. Inspect execution.mutation_testing.repair for ordered cases, controls, repeated outcomes and the generated source digest. Audit reconstructs the tested caller from the pinned definition. It does not track later edits to the exported file.
+- Only confirmed detections produce a file. Review the exported test and its digest before integrating it alongside the production module or compiling it in place of the old entry point. Existing tests remain intact. Investigate remaining survivors and incomplete rules before rerunning. No generated file is needed if the original caller already killed every mutation.
+
+### Use several arguments or different data types
+
+For a function such as `price.price(n, member, fee, tag)`, replace the range rule with the following field. Use the same CLI commands with the matching test and production sources. This example expects eligibility only below 10 for a VIP member paying 1.5.
+
+```json
+"strengthen": {
+  "source": "Member prices",
+  "caller": "test.py",
+  "function": "price.price",
+  "parameters": ["int", "bool", "double", "string"],
+  "returns": "bool",
+  "cases": [
+    [[9, true, 1.5, "VIP"], true],
+    [[10, true, 1.5, "VIP"], false],
+    [[10, true, 1.5, "guest"], false]
+  ]
+}
+```
+
+Supply 1–8 positional parameters and 1–64 distinct input rows of the form `[arguments, expected]`. The generator uses every reviewed row in order for the survivors. It never infers missing combinations. A guest at 10 cannot establish the VIP outcome at 10. The witness for changing < to <= is the entire ordered argument list `[10, true, 1.5, "VIP"]`. Legacy range witnesses remain single integers.
+
+| Rule type | JSON values | Python | MSVC C++ | C# |
+| --- | --- | --- | --- | --- |
+| int | signed 32-bit integer | int | int | int |
+| bool | true or false | bool | bool | bool |
+| double | finite number with decimal point or exponent | float | double | double |
+| string | Unicode text up to 1024 code points | str | UTF-8 std::string | string |
+| T[] | up to 64 values of one scalar type | list | std::vector<T> | T[] |
+
+Use these types for both parameters and return values. Pass C++ arguments by value. For example, a string array uses `"string[]"` and a JSON value such as `["VIP", "guest"]`. Empty arrays are valid. Use exact numeric equality with no tolerance and compare array elements in order. Supply 1.0 for a double, 1 for an integer and true for a boolean. Reject null, nested arrays, repeated input rows and cases exceeding 64 KiB as ASCII JSON. Keep sensitive inputs out of the rule, exported source and evidence. Rerun capture when the rule or generator changes.
+
+## Verify changed decisions and integer boundaries
+
+For supported Git changes the existing plan and final audit automatically require both outcomes of the changed decision. With a direct comparison to an integer constant T, they also require T−1, T and T+1 at that comparison. For example, 1 and 20 exercise both sides of `n < 10` but leave 9, 10 and 11 untested. A nearby value in the command line, a printout or an unrelated comparison earns no credit. These coverage checks are separate from the expected business output.
+
+Use `--plan --require-execution-coverage` before capture. Inspect `execution_coverage.files[].conditions` for the scope, site, operator and derived outcomes. Test the original requirement independently. For example, this check uses a staged caller that prints the three prices for 9, 10 and 11. The requirement makes the threshold exclusive on line 2 of price.py.
+
+```json
+{"prices":{"source":"Discount starts at 10","check":"Below, at and above 10",
+ "targets":["price.py","test.py"],"run":["test.py"],"expected":"100 90 90",
+ "boundary_cases":[{"file":"price.py","line":2,"value":9,"outcome":true},
+                   {"file":"price.py","line":2,"value":10,"outcome":false},
+                   {"file":"price.py","line":2,"value":11,"outcome":false}]}}
+```
+
+Here the tested predicate is `if n < 10`. The optional `boundary_cases` array requires the specified condition results in **that check alone**. Copy `scope` and `site` from the plan to resolve ambiguity. A wrong comparison such as `<=` can fail this contract even when the output happens to match. Without the array the audit verifies reach and consistency with the implemented comparison. It cannot infer the intended business rule. Check trusted expected outputs or assertions for each case.
+
+Run the existing explicit capture and trusted audit commands. Separate passing check IDs can supply complementary evidence for the same file versions and scopes. Use all contributing IDs as prerequisites. An example missing point `boundary:2:10:10:false` means line 2, site offset 10, input 10 and expected false. Offsets are bytecode offsets in Python and source columns in compiled checks. The `observed` list identifies contributors. Missing points keep completion and downstream checks open. Correct the test or implementation, then recapture affected results. Old traces need fresh capture.
+
+- Python uses actual conditional jumps and plain integer bindings at supported direct comparisons. Booleans and floats cannot substitute for integer neighbors. Other locals and unrelated argument values are not saved.
+- Windows MSVC C++ and C# use **instrumented verification builds**. The runner changes only staged copies. It redirects simple single-line conditions to generated comparisons with distinct return lines for each outcome and neighbor. The coverage collector observes those lines in the verified image. Original and instrumented digests are bound separately. Keep this build separate from shipping binaries. Use fresh output names when the source or probes change.
+- The compiled subset includes plain signed `int` comparisons against decimal literals of up to nine digits, in either order, and simple Boolean flags. Use ordinary `if` or `while` statements or simple assignment and return ternaries. The scanner is lexical. Complex expressions, overloaded types, headers, macros, multiple statements, floating or dynamic thresholds and compiler transformations may be unsupported or ambiguous. Inspect `unmeasured` and `unmapped`. Strict mode blocks reported gaps. Review other conditions manually, including changes that the scanner cannot identify. This does not establish exhaustive path coverage or independent business correctness.
+
+## Verify changed Python execution
+
+An output match can hide a test that never called the changed function. For a Python `run` in Git, list both the test entry and its dependencies in `targets`. The existing plan derives execution points from the current Python sources against HEAD or the declared `base_commit`. Pin the pre-change commit to keep measuring after commit. Use the same Python interpreter and helper version for planning, capture and audit.
+
+    python tools/check_evidence.py run-spec.json --plan
+    python tools/run_evidence.py run-spec.json amount --out first.json -- replay.py 1200
+    python tools/check_evidence.py run-spec.json --results first.json --trusted SHA256 --require-execution-coverage
+
+The runner automatically traces supported changed Python targets in the staged interpreter. It compares observed code objects with compilation of the staged files, records function entries, executable lines and selected conditional jumps, and binds the trace to the run ID, arguments, input hashes, definitions, interpreter and probe. Keep each output and its runner digest separately. Store intermediate records outside Git or in ignored locations. A missing trace after successful process exit is an integrity error.
+
+Read `execution_coverage` separately from Git path `coverage`. For example, `["price@1", "call"]` requires entering the function defined at line 1. `["price@1", "line:3"]` requires reaching its third source line. Branch points identify the source line, bytecode offset and jump or fall-through edge. Importing a function does not count as calling it. A runner PASS describes its own execution and output. Check the full audit for completion.
+
+- Use separate check IDs and chain trusted records to exercise complementary paths. For each file the audit combines only validated passes with matching path, baseline content and current digest. The report lists the check IDs behind observed points and shows what is missing. An uncovered point blocks completion and dependent work. Exercise the missing path, then rerun affected consumers. For a dependent gate, list all necessary contributing checks among its prerequisites.
+- Unmeasured changes are reported separately. Use `--require-execution-coverage` on the plan, readiness query and final audit to reject them too. Saved proof alone cannot provide a runtime trace. See [compiled line coverage](#verify-changed-compiled-lines) for MSVC and C# support. Without Git, source comparisons are unavailable. Deletions can have no surviving executable point. Verify those behaviors through independent regression cases.
+- The Python probe runs inside the trusted test process. It does not instrument child processes. It observes main-thread code and supported new Python threads. Dynamic dispatch, generated code, other tracers, optimized-away instructions, ambiguous same-line constructs and interpreter differences limit coverage. The comparison uses syntax and line differences, not exhaustive control flow. Comments or formatting alone do not create Python execution obligations. Reaching an instruction cannot establish the correctness of an assertion or prove the absence of unreported behavior. Keep the normal outcome, contrast and side-effect checks.
+
+## Verify changed compiled lines
+
+For Git changes to C++ or C# targets, use the [Windows build recipe](#verify-a-compiled-windows-executable) below. Use an MSVC developer shell for `cl.exe`, .NET Framework `csc.exe`, or `dotnet.exe` with an installed target framework. A standalone SDK host can specify `"build":["dotnet.exe","main.cs"],"framework":"net11.0"` without declaring plugins. Use a trusted Visual Studio installation with Microsoft.CodeCoverage.Console.exe. For a custom installation set `ONESTEP_COVERAGE_CONSOLE` to its reviewed absolute path. The collector only runs during explicit capture. Do not run untrusted projects.
+
+1. List source files in both the appropriate build recipe and `targets`. Pin `base_commit` when comparing committed changes. Reserve clean, distinct output names including adjacent PDBs. Keep generated products in an ignored output directory and keep the trusted receipts outside Git. Never exclude changed sources to obtain a passing inventory.
+2. Run `python tools/check_evidence.py native.json --plan --require-execution-coverage` to inspect the candidate lines and owning images. Run the explicit build command below. The runner collects one execution of the normal image verifier and its process tree. It retains the symbol hashes, module identifiers, collector and report digests, mapped points and hits. Keep binaries and symbols for audit. Use `--reuse-build` for a fresh observation of the same inputs.
+3. Run `python tools/check_evidence.py native.json --results build.json --trusted SHA256 --require-execution-coverage` with the runner digest. In `execution_coverage.files`, `["math.dll","line:4"]` means source line 4 in that DLL. A passing output can still leave missing lines. A line needs full coverage of all its reported ranges in a passing run. Partial lines stay open. Unmapped candidates also stay open. Inspect the symbols, source shape and compiler settings before adding tests for these. Match a line only within the same source versions and image scopes.
+
+This measures changed lines in the collected process tree. It does not assign each line to a particular PID or prove every branch, assertion or production build. Repeated instances may contribute to the same line. Keep existing per-process and method checks. The line comparison skips simple comments, braces and some declarations. Macros, generated files, conditional compilation, multiline statements and same-line operations can give incomplete or conservative results. Changed headers are checked against each declared native image. Separate checks may be needed for different inclusion sets. Deletions and unsupported compilers require independent regression evidence. Use strict mode to block unmeasured changes. Missing tools, changed symbols or mismatched report identities prevent a successful measured run.
 
 ## Verify a compiled Windows executable
 
@@ -893,7 +1026,7 @@ Select verification per obligation. Expand for material consequences (release, a
 
 ### Before dependent work
 
-For an execution claim, identify the delivered revision and the artifact actually loaded. Check the command, inputs, build or runtime identity, exit status and observed output against this revision. Inspect paths for stale builds, alternate checkouts and cached results. A fresh timestamp or a new hash on old output does not establish execution. If provenance is uncertain, rerun the authorized check on the current artifact in a clean context or keep it unverified. For compiled work, connect the source and build recipe to the linked artifact, then check the actual process image against that artifact. A successful compile, launch command or matching output alone leaves that chain open. For required DLLs or plugins, match each build to the module loaded by the verified process and observe the required function during that run. For managed DLLs, match the CLR assembly name, module version ID and path to the build and verify the exact method signature. Loading alone leaves execution unverified. For descendants, check counts per actual parent. Verify ancestry, current build, execution checkpoint, module calls and exit separately for each instance, including repeated launches of the same image. For dynamic work, match assigned task IDs, types and inputs to the consuming process's start and completion records. Verify independent expectations per task even within one process. Check omissions and duplicates. For unreported work or external effects, [reconcile independent assignments](checking-evidence.md#verify-unreported-tasks-and-external-effects) with current-run commits and actual target changes. For writer attribution, [match the OS-identified client](checking-evidence.md#bind-received-results-to-windows-client-processes) to the verified process and retained destination. If delivery starts more work, [verify downstream processing](checking-evidence.md#verify-processing-after-delivery) against each durable consequence and reloaded final state. For [partial failure](checking-evidence.md#recover-missing-effects-without-repeating-completed-work), reconcile committed effects before retry, preserve completed work and recheck the whole outcome. For [interrupted verification](checking-evidence.md#resume-after-verifier-termination), preserve the trusted checkpoint and check committed work before resuming. Identify gaps in observer coverage. Use the [execution record](checking-evidence.md#record-a-current-run) for supported Python and Windows checks.
+For an execution claim, identify the delivered revision and the artifact actually loaded. Connect [Python execution points](checking-evidence.md#verify-changed-python-execution) and [compiled source lines](checking-evidence.md#verify-changed-compiled-lines) to the tests that reached them. For [changed decisions](checking-evidence.md#verify-changed-decisions-and-integer-boundaries), exercise both outcomes and values immediately below, at and above each supported integer threshold. Check outcomes independently. When a passing test could ignore a wrong result, use [mutation testing](checking-evidence.md#test-whether-the-tests-detect-defects) on repeatable local checks. For survivors, [generate and replay regression cases](checking-evidence.md#strengthen-tests-for-surviving-mutations) when an independent rule covers the inputs. Investigate unresolved trials before relying on the tests. Keep unmeasured paths explicit. Check the command, inputs, build or runtime identity, exit status and observed output against this revision. Inspect paths for stale builds, alternate checkouts and cached results. A fresh timestamp or a new hash on old output does not establish execution. If provenance is uncertain, rerun the authorized check on the current artifact in a clean context or keep it unverified. For compiled work, connect the source and build recipe to the linked artifact, then check the actual process image against that artifact. A successful compile, launch command or matching output alone leaves that chain open. For required DLLs or plugins, match each build to the module loaded by the verified process and observe the required function during that run. For managed DLLs, match the CLR assembly name, module version ID and path to the build and verify the exact method signature. Loading alone leaves execution unverified. For descendants, check counts per actual parent. Verify ancestry, current build, execution checkpoint, module calls and exit separately for each instance, including repeated launches of the same image. For dynamic work, match assigned task IDs, types and inputs to the consuming process's start and completion records. Verify independent expectations per task even within one process. Check omissions and duplicates. For unreported work or external effects, [reconcile independent assignments](checking-evidence.md#verify-unreported-tasks-and-external-effects) with current-run commits and actual target changes. For writer attribution, [match the OS-identified client](checking-evidence.md#bind-received-results-to-windows-client-processes) to the verified process and retained destination. If delivery starts more work, [verify downstream processing](checking-evidence.md#verify-processing-after-delivery) against each durable consequence and reloaded final state. For [partial failure](checking-evidence.md#recover-missing-effects-without-repeating-completed-work), reconcile committed effects before retry, preserve completed work and recheck the whole outcome. For [interrupted verification](checking-evidence.md#resume-after-verifier-termination), preserve the trusted checkpoint and check committed work before resuming. Identify gaps in observer coverage. Use the [execution record](checking-evidence.md#record-a-current-run) for supported Python and Windows checks.
 
 Before accepting a required check, trace its output to the current artifact and compare it with an independent expectation. Ask what would change if the behavior were broken. Inspect the check or use a safe contrasting input. For a consequential or suspect check, demonstrate the distinction with a known failure, a changed input with a different expected result, or an independent observation of the actual behavior.
 

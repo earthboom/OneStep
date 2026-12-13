@@ -9,7 +9,7 @@ Apply the [agent rules](../../agents/vegabond-agent.md) once. Exclude `*.kr.md` 
 
 ## Choose the scope first
 
-Check for expansion first, even on short requests. Trace impact, permissions and reversibility from the request to commands and actual edits. Map staged, unstaged, new, renamed and deleted files to checks. Inspect added effects and removed safeguards. Distinguish instructions to act from examples, prohibitions and simulations. Expand on consequential or uncertain impact. Reassess as evidence changes.
+Check for expansion first, even on short requests. Trace impact, permissions and reversibility from the request to commands and actual edits. Map staged, unstaged, new, renamed and deleted files to checks. Inspect added effects and removed safeguards. For execution claims, match changed functions and paths to actual test runs. Distinguish instructions to act from examples, prohibitions and simulations. Expand on consequential or uncertain impact. Reassess as evidence changes.
 
 **Verification follows scope.** Mechanical gets direct comparison. Local and single pass get focused checks of outcome, plausible failure and preservation. Expanded adds dependencies, a distinguishing control or independent observation, and the integrated result. Escalate affected checks and consumers on new risk, conflict or failure. Keep required checks and reuse current evidence.
 

@@ -9,7 +9,9 @@ from pathlib import Path
 import task_evidence
 import change_evidence
 import change_coverage
+import execution_coverage as coverage
 import work_evidence
+import mutation_evidence as mutation
 import verification_policy as policy
 
 
@@ -44,6 +46,10 @@ def requirements(path, selected=None, ancestors_only=False):
     if ancestors_only:
         needed.difference_update(selected)
     change_evidence.bind(path.resolve().parent, {key: specs[key] for key in order if key in needed})
+    for key in needed:
+        coverage.expectations(specs[key])
+        mutation.plan(specs[key])
+        mutation.repair.validate(specs[key])
     return specs, graph, order
 
 
@@ -103,14 +109,18 @@ def validate_build(spec):
             or Path(output) in map(Path, spec["targets"])):
         raise ValueError("Expected a separate relative .exe output")
     if build[0] == "dotnet.exe":
-        if (not (spec.get("modules") or spec.get("children") or spec.get("tasks"))
-                or not isinstance(spec.get("framework"), str)
+        if (not isinstance(spec.get("framework"), str)
                 or not re.fullmatch(r"net(?:[89]|[1-9][0-9]+)\.0", spec["framework"])):
-            raise ValueError("SDK checks need an installed framework and modules, children or tasks")
+            raise ValueError("SDK checks need an installed framework")
         if set(map(Path, sdk_files(output))) & set(map(Path, spec["targets"])):
             raise ValueError("SDK host files must be distinct from targets")
     elif "framework" in spec:
         raise ValueError("Use dotnet.exe to select a target framework")
+
+
+def needs_modules(spec):
+    return ("modules" in spec or "children" in spec or "tasks" in spec
+            or spec.get("build", [None])[0] == "dotnet.exe")
 
 
 def probe_path(compiler):
@@ -409,8 +419,11 @@ def check_binary(root, spec, record):
             or image.get("path") != str(path) or image.get("method") != "QueryFullProcessImageNameW"
             or type(image.get("pid")) is not int or image["pid"] <= 0):
         raise ValueError("Stale or inconsistent build, binary or process image")
-    if "modules" in spec or "children" in spec or "tasks" in spec:
+    if needs_modules(spec):
         check_module_builds(root, spec, record)
+    if "trace" in record["inputs"]:
+        import compiled_coverage
+        compiled_coverage.verify_symbols(root, record)
 
 
 def run_inputs(root, key, spec, versions):
@@ -423,13 +436,18 @@ def run_inputs(root, key, spec, versions):
     inputs = dict(format=1, check=key, workspace=fingerprint(str(root)), definition=fingerprint(spec),
                   parents={p: versions[p] for p in spec.get("depends_on", [])},
                   targets=targets, argv=spec["run"])
+    coverage.bind(inputs, spec)
+    if "mutations" in spec:
+        inputs["mutation_tool"] = file_digest(Path(mutation.__file__))
+        if "strengthen" in spec:
+            inputs["repair_tool"] = file_digest(Path(mutation.repair.__file__))
     if "tasks" in spec:
         inputs["tasks"] = spec["tasks"]
         if "processing" in spec["tasks"]:
             import processing_evidence
             inputs["processor_sha256"] = file_digest(processing_evidence.HOST)
             inputs["processor_python_sha256"] = file_digest(processing_evidence.INTERPRETER)
-    if "modules" in spec or "children" in spec or "tasks" in spec:
+    if needs_modules(spec):
         inputs["modules"] = spec.get("modules", {})
         if "children" in spec:
             inputs["children"] = spec["children"]
@@ -443,9 +461,11 @@ def validate_execution(root, key, spec, versions, row):
     record = row.get("execution")
     if not isinstance(record, dict) or record.get("inputs") != run_inputs(root, key, spec, versions):
         raise ValueError("Missing or stale execution inputs")
+    coverage.verify(record)
+    mutation.verify(spec, record)
     if "build" in spec:
         check_binary(root, spec, record)
-    if "modules" in spec or "children" in spec or "tasks" in spec:
+    if needs_modules(spec):
         check_module_calls(root, spec, record)
     if "tasks" in spec:
         task_evidence.verify(spec, record)
@@ -684,7 +704,8 @@ def upstream_action(routes):
     return routes[0]
 
 
-def audit(root, specs, graph, order, results, require_control=False, trusted=False):
+def audit(root, specs, graph, order, results, require_control=False, trusted=False, require_execution=False,
+          require_mutations=False):
     issues = {key: "Unknown check ID" for key in results.keys() - specs.keys()}
     reports = reported_origins(specs, graph, results)
     versions, actions = {}, {}
@@ -712,21 +733,35 @@ def audit(root, specs, graph, order, results, require_control=False, trusted=Fal
                 actions[key] = dict(route, waiting_for=waiting)
         if key in reports:
             actions[key]["reported_by"] = list(reports[key])
-    output = dict(complete=not issues, checks=len(specs), issues=issues)
+    execution, blocked = coverage.report(specs, order, results, issues, require_execution)
+    tests, gaps = mutation.report(specs, order, results, issues, require_mutations)
+    for key, reason in gaps.items():
+        blocked.setdefault(key, reason)
+    for key in order:
+        waiting = [p for p in graph[key] if p in blocked]
+        if waiting:
+            blocked[key] = "Unmet prerequisite: " + ", ".join(waiting)
+        if key in blocked and key not in issues:
+            issues[key] = blocked[key]
+            actions[key] = dict(action="recheck" if waiting else "extend_tests", return_to=7, waiting_for=waiting)
+    output = dict(complete=not issues, checks=len(specs), issues=issues, execution_coverage=execution)
+    if tests["status"] != "not-requested":
+        output["mutation_testing"] = tests
     if issues:
-        output.update(recovery=actions, recheck_order=list(actions),
+        output.update(recovery=actions, recheck_order=[k for k in order if k in actions],
                       unaffected=[k for k in order if k not in actions])
     return output
 
 
-def readiness(root, specs, graph, order, results, key, require_control=False, trusted=False):
+def readiness(root, specs, graph, order, results, key, require_control=False, trusted=False, require_execution=False,
+          require_mutations=False):
     """Check prerequisites for starting an applicable check, never the check itself."""
     needed = required_ids(graph, order, [key]) - {key}
     if results.keys() - specs.keys():
         raise ValueError(f"Unknown result IDs: {sorted(results.keys() - specs.keys())}")
     # Keep all diagnoses, including consumers that reopened a shared decision.
     ancestors = [parent for parent in order if parent in needed]
-    issues = audit(root, specs, graph, ancestors, results, require_control, trusted)["issues"]
+    issues = audit(root, specs, graph, ancestors, results, require_control, trusted, require_execution, require_mutations)["issues"]
     for parent in ancestors:
         if parent not in issues and results[parent]["status"] == "N/A":
             issues[parent] = "N/A cannot satisfy a required prerequisite"
@@ -736,6 +771,10 @@ def readiness(root, specs, graph, order, results, key, require_control=False, tr
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("requirements", type=Path)
+    parser.add_argument("--require-mutations", action="store_true",
+                        help="Require a mutation plan for each executable check in scope")
+    parser.add_argument("--require-execution-coverage", action="store_true",
+                        help="Also block unmeasured changes instead of reporting them separately")
     parser.add_argument("--all-changes", action="store_true",
                         help="Show every coverage path instead of the first 20 per list")
     parser.add_argument("--plan", action="store_true",
@@ -753,6 +792,10 @@ def main():
     mode.add_argument("--snapshot", nargs="*", metavar="ID",
                       help="Print fingerprints after checks, optionally for selected IDs only")
     args = parser.parse_args()
+    if args.require_mutations and args.snapshot is not None:
+        parser.error("--require-mutations needs --plan or --results")
+    if args.require_execution_coverage and args.snapshot is not None:
+        parser.error("--require-execution-coverage needs --plan or --results")
     if args.all_changes and (args.before or not (args.plan or args.results)):
         parser.error("--all-changes requires a full --plan or --results audit")
     if args.plan and (args.snapshot is not None or args.before):
@@ -772,7 +815,8 @@ def main():
         specs, graph, order = requirements(args.requirements, args.before or args.snapshot, bool(args.before))
         if args.results:
             results = read(args.results, args.trusted)
-            options = dict(require_control=args.require_control, trusted=args.trusted is not None)
+            options = dict(require_control=args.require_control, trusted=args.trusted is not None,
+                           require_execution=args.require_execution_coverage, require_mutations=args.require_mutations)
             if args.before:
                 output = readiness(root, specs, graph, order, results, args.before[0], **options)
             else:
@@ -799,6 +843,18 @@ def main():
                 if "run" not in spec:
                     validate_proof(spec)
             output = policy.plan(specs, order, args.require_control)
+            execution, blocked = coverage.report(specs, order, strict=args.require_execution_coverage)
+            output["execution_coverage"] = execution
+            tests, gaps = mutation.report(specs, order, strict=args.require_mutations)
+            if tests["status"] != "not-requested":
+                output["mutation_testing"] = tests
+            blocked.update(gaps)
+            for key, reason in blocked.items():
+                output["gaps"].setdefault(key, reason)
+                output["plan"][key].update(level="expanded", action="define-coverage")
+                output["plan"][key]["reasons"].append(reason)
+                output["level"] = "expanded"
+                output["guidance"].update(policy.GUIDANCE)
         else:
             output = fingerprints(root, specs, graph, order, args.snapshot or specs)
         if args.plan or (args.results and not args.before):
