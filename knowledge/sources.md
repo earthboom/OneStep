@@ -232,6 +232,14 @@ sources:
     project: null
     path: null
     sha256: null
+  SRC-RTR4-BOOK:
+    project: null
+    path: null
+    sha256: null
+  SRC-RTR4-STUDY-EVIDENCE:
+    project: null
+    path: null
+    sha256: null
 ---
 
 # Registered source history
@@ -475,3 +483,11 @@ Historical locator: `prototypes/SunoRestricted/verification-tests.txt`. This art
 ## SRC-SUNO-RESTRICTED-VERIFICATION-JSON
 
 Historical locator: `prototypes/SunoRestricted/verification.json`. This artifact is excluded from the published repository; its exact historical content is not independently verified here.
+
+## SRC-RTR4-BOOK
+
+Tomas Akenine-Möller, Eric Haines, Naty Hoffman, and contributors. *Real-Time Rendering*, fourth edition, CRC Press, 2018. The cited section, page, figure, or table in each entry is the locator for the claim. The registered edition identifies the historical source.
+
+## SRC-RTR4-STUDY-EVIDENCE
+
+Original chapter study notes, small exercises, and CPU-side examples from the Real-Time Rendering study project. Each referring entry specifies the example and its observed or proposed check. The registry preserves this history without binding to a project file. CPU results apply to the recorded model and inputs; device and renderer verification is indicated only where the entry records it.

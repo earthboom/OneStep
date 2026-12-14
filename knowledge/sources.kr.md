@@ -353,3 +353,12 @@
 과거 자료 표기 `prototypes/SunoRestricted/verification.json`. 이 자료는 공개 저장소에 포함되지 않으며 과거 내용의 동일성은 독립적으로 확인되지 않았습니다.
 
 내용 지문 · 미기록
+
+
+## SRC-RTR4-BOOK
+
+Tomas Akenine-Möller, Eric Haines, Naty Hoffman 외, 《Real-Time Rendering》 4판, CRC Press, 2018. 각 항목에 적힌 절·페이지·그림·표 번호에서 관련 설명을 찾을 수 있다. 이 등록은 당시 사용한 판본을 식별한다.
+
+## SRC-RTR4-STUDY-EVIDENCE
+
+Real-Time Rendering 학습 프로젝트의 장별 정리, 소규모 실습, CPU 예제에서 가져온 근거다. 각 항목에서 실습 이름과 확인한 범위 또는 제안한 확인 방법을 볼 수 있다. 지정된 파일 경로 없이 출처를 남긴다. CPU 예제의 관찰 결과는 기록된 모델과 입력에 적용된다. 장치나 렌더러에서 확인한 경우는 해당 항목에 명시한다.
