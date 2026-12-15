@@ -1,0 +1,26 @@
+{
+  "items": {
+    "1.1": {
+      "rule": "가입일수는 30 이상",
+      "check": "가입일수",
+      "outcomes": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "decision": "가입일수는 30 이상"
+    },
+    "1.2": {
+      "rule": "활성 회원만 허용",
+      "check": "활성 여부",
+      "outcomes": [
+        true,
+        false
+      ],
+      "decision": "비활성 회원 제외"
+    }
+  },
+  "basis": "b27058cb97a1cc4969afaf38fed3c6d478319f3750d8142d17a7411285a4294d"
+}

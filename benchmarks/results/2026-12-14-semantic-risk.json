@@ -1,0 +1,2877 @@
+{
+  "training": [
+    {
+      "wall_ms": 1592.46,
+      "semantic": {},
+      "exploration": {},
+      "weights": {
+        "alpha": 3,
+        "beta": 3,
+        "gamma": 3,
+        "end": 3
+      },
+      "passed": true,
+      "failed": {},
+      "waiting": {},
+      "executed": [
+        "alpha",
+        "beta",
+        "gamma",
+        "end"
+      ],
+      "trials": 13,
+      "mutations": 6,
+      "execution_ms": 1037.95,
+      "first_failure_ms": null
+    },
+    {
+      "wall_ms": 1153.19,
+      "semantic": {
+        "gamma": {
+          "source": "learning",
+          "changes": {
+            "gamma_rules.py": {
+              "mode": "ast",
+              "kinds": [
+                "boundary",
+                "result"
+              ]
+            }
+          },
+          "downstream": 1,
+          "policy_linked": false,
+          "similar_recovery": false,
+          "prior_weight": 5.625,
+          "base_weight": 3,
+          "credits": {
+            "change": 2.85,
+            "downstream": 0.3
+          },
+          "capped": false
+        },
+        "end": {
+          "source": "learning",
+          "changes": {
+            "gamma_rules.py": {
+              "mode": "ast",
+              "kinds": [
+                "boundary",
+                "result"
+              ]
+            }
+          },
+          "downstream": 0,
+          "policy_linked": false,
+          "similar_recovery": false,
+          "prior_weight": 5.625,
+          "base_weight": 3,
+          "credits": {
+            "change": 2.85
+          },
+          "capped": false
+        }
+      },
+      "exploration": {
+        "alpha": {
+          "base_weight": 3,
+          "signal": "observed",
+          "deferred": 0,
+          "history_bonus": 0.0,
+          "input_bonus": 0,
+          "delay_bonus": 0
+        },
+        "beta": {
+          "base_weight": 3,
+          "signal": "observed",
+          "deferred": 1,
+          "history_bonus": 0.0,
+          "input_bonus": 0,
+          "delay_bonus": 0
+        },
+        "gamma": {
+          "base_weight": 3,
+          "signal": "changed",
+          "deferred": 1,
+          "history_bonus": 0.0,
+          "input_bonus": 2.625,
+          "delay_bonus": 0
+        },
+        "end": {
+          "base_weight": 3,
+          "signal": "changed",
+          "deferred": 0,
+          "history_bonus": 0.0,
+          "input_bonus": 2.625,
+          "delay_bonus": 0
+        }
+      },
+      "weights": {
+        "alpha": 3.0,
+        "beta": 3.0,
+        "gamma": 6.15,
+        "end": 5.85
+      },
+      "passed": false,
+      "failed": {
+        "gamma": "baseline_failed"
+      },
+      "waiting": {
+        "end": [
+          "gamma"
+        ]
+      },
+      "executed": [
+        "gamma",
+        "alpha",
+        "beta"
+      ],
+      "trials": 9,
+      "mutations": 4,
+      "execution_ms": 761.25,
+      "first_failure_ms": 93.91
+    },
+    {
+      "wall_ms": 1410.56,
+      "semantic": {
+        "gamma": {
+          "source": "learning",
+          "changes": {
+            "gamma_rules.py": {
+              "mode": "ast",
+              "kinds": [
+                "added_boundary",
+                "boundary",
+                "condition",
+                "result"
+              ]
+            }
+          },
+          "downstream": 1,
+          "policy_linked": false,
+          "similar_recovery": false,
+          "prior_weight": 5.625,
+          "base_weight": 3,
+          "credits": {
+            "change": 2.85,
+            "downstream": 0.3
+          },
+          "capped": false
+        },
+        "end": {
+          "source": "learning",
+          "changes": {
+            "gamma_rules.py": {
+              "mode": "ast",
+              "kinds": [
+                "added_boundary",
+                "condition",
+                "result"
+              ]
+            }
+          },
+          "downstream": 0,
+          "policy_linked": false,
+          "similar_recovery": false,
+          "prior_weight": 5.625,
+          "base_weight": 3,
+          "credits": {
+            "change": 2.1
+          },
+          "capped": false
+        }
+      },
+      "exploration": {
+        "alpha": {
+          "base_weight": 3,
+          "signal": "observed",
+          "deferred": 1,
+          "history_bonus": 0.0,
+          "input_bonus": 0,
+          "delay_bonus": 0
+        },
+        "beta": {
+          "base_weight": 3,
+          "signal": "observed",
+          "deferred": 2,
+          "history_bonus": 0.0,
+          "input_bonus": 0,
+          "delay_bonus": 0
+        },
+        "gamma": {
+          "base_weight": 3,
+          "signal": "changed",
+          "deferred": 0,
+          "history_bonus": 0.0,
+          "input_bonus": 2.625,
+          "delay_bonus": 0
+        },
+        "end": {
+          "base_weight": 3,
+          "signal": "changed",
+          "deferred": 0,
+          "history_bonus": 0.0,
+          "input_bonus": 2.625,
+          "delay_bonus": 0
+        }
+      },
+      "weights": {
+        "alpha": 3.0,
+        "beta": 3.0,
+        "gamma": 6.15,
+        "end": 5.1
+      },
+      "passed": true,
+      "failed": {},
+      "waiting": {},
+      "executed": [
+        "gamma",
+        "alpha",
+        "beta",
+        "end"
+      ],
+      "trials": 13,
+      "mutations": 6,
+      "execution_ms": 1035.44,
+      "first_failure_ms": null
+    }
+  ],
+  "rows": [
+    {
+      "normal": {
+        "explore": {
+          "wall_ms": 1437.91,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 3.0
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1057.83,
+          "first_failure_ms": null
+        },
+        "semantic": {
+          "wall_ms": 1447.59,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 3.0
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1074.53,
+          "first_failure_ms": null
+        }
+      },
+      "recurring": {
+        "semantic": {
+          "wall_ms": 1145.2,
+          "semantic": {
+            "gamma": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": true,
+              "prior_weight": 5.9375,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3,
+                "similarity": 1.2,
+                "recovery": 0.5
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 7.85,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 773.02,
+          "first_failure_ms": 83.76
+        },
+        "explore": {
+          "wall_ms": 1099.13,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 5.9375,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 733.91,
+          "first_failure_ms": 81.92
+        }
+      },
+      "new": {
+        "explore": {
+          "wall_ms": 1122.22,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 5.625,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 751.38,
+          "first_failure_ms": 89.69
+        },
+        "semantic": {
+          "wall_ms": 1115.35,
+          "semantic": {
+            "alpha": {
+              "source": "learning",
+              "changes": {
+                "alpha_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "alpha_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 6.15,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 754.7,
+          "first_failure_ms": 85.38
+        }
+      },
+      "mixed": {
+        "semantic": {
+          "wall_ms": 1129.57,
+          "semantic": {
+            "beta": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 7.875,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.1,
+                "downstream": 0.3,
+                "delay": 0.75
+              },
+              "capped": false
+            },
+            "gamma": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": true,
+              "prior_weight": 5.9375,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3,
+                "similarity": 1.2,
+                "recovery": 0.5
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "result"
+                  ]
+                },
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 6.15,
+            "gamma": 7.85,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 754.8,
+          "first_failure_ms": 86.18
+        },
+        "explore": {
+          "wall_ms": 1124.65,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 7.875,
+            "gamma": 5.9375,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 748.11,
+          "first_failure_ms": 417.37
+        }
+      },
+      "reverse": {
+        "explore": {
+          "wall_ms": 1139.47,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 7.875,
+            "gamma": 5.9375,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "beta": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "beta"
+            ]
+          },
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 762.26,
+          "first_failure_ms": 88.28
+        },
+        "semantic": {
+          "wall_ms": 1134.44,
+          "semantic": {
+            "beta": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 7.875,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3,
+                "delay": 0.75
+              },
+              "capped": false
+            },
+            "gamma": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.9375,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.55,
+                "downstream": 0.3,
+                "recovery": 0.5
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                },
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 6.9,
+            "gamma": 6.35,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "beta": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "beta"
+            ]
+          },
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 761.65,
+          "first_failure_ms": 84.55
+        }
+      }
+    },
+    {
+      "normal": {
+        "semantic": {
+          "wall_ms": 1416.71,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 3.0
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1048.9,
+          "first_failure_ms": null
+        },
+        "explore": {
+          "wall_ms": 1429.41,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 3.0
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1055.87,
+          "first_failure_ms": null
+        }
+      },
+      "recurring": {
+        "explore": {
+          "wall_ms": 1117.34,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 5.9375,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 744.02,
+          "first_failure_ms": 84.64
+        },
+        "semantic": {
+          "wall_ms": 1109.99,
+          "semantic": {
+            "gamma": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": true,
+              "prior_weight": 5.9375,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3,
+                "similarity": 1.2,
+                "recovery": 0.5
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 7.85,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 744.42,
+          "first_failure_ms": 83.27
+        }
+      },
+      "new": {
+        "semantic": {
+          "wall_ms": 1113.04,
+          "semantic": {
+            "alpha": {
+              "source": "learning",
+              "changes": {
+                "alpha_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "alpha_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 6.15,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 738.84,
+          "first_failure_ms": 83.67
+        },
+        "explore": {
+          "wall_ms": 1124.67,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 5.625,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 760.66,
+          "first_failure_ms": 85.42
+        }
+      },
+      "mixed": {
+        "explore": {
+          "wall_ms": 1120.58,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 7.875,
+            "gamma": 5.9375,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 755.46,
+          "first_failure_ms": 424.32
+        },
+        "semantic": {
+          "wall_ms": 1156.91,
+          "semantic": {
+            "beta": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 7.875,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.1,
+                "downstream": 0.3,
+                "delay": 0.75
+              },
+              "capped": false
+            },
+            "gamma": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": true,
+              "prior_weight": 5.9375,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3,
+                "similarity": 1.2,
+                "recovery": 0.5
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "result"
+                  ]
+                },
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 6.15,
+            "gamma": 7.85,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 757.74,
+          "first_failure_ms": 89.72
+        }
+      },
+      "reverse": {
+        "semantic": {
+          "wall_ms": 1132.02,
+          "semantic": {
+            "beta": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 7.875,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3,
+                "delay": 0.75
+              },
+              "capped": false
+            },
+            "gamma": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.9375,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.55,
+                "downstream": 0.3,
+                "recovery": 0.5
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                },
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 6.9,
+            "gamma": 6.35,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "beta": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "beta"
+            ]
+          },
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 759.68,
+          "first_failure_ms": 83.67
+        },
+        "explore": {
+          "wall_ms": 1115.43,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 7.875,
+            "gamma": 5.9375,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "beta": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "beta"
+            ]
+          },
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 742.7,
+          "first_failure_ms": 85.05
+        }
+      }
+    },
+    {
+      "normal": {
+        "explore": {
+          "wall_ms": 1435.9,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 3.0
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1058.72,
+          "first_failure_ms": null
+        },
+        "semantic": {
+          "wall_ms": 1433.14,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 3.0
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1056.49,
+          "first_failure_ms": null
+        }
+      },
+      "recurring": {
+        "semantic": {
+          "wall_ms": 1135.9,
+          "semantic": {
+            "gamma": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": true,
+              "prior_weight": 5.9375,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3,
+                "similarity": 1.2,
+                "recovery": 0.5
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 7.85,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 756.63,
+          "first_failure_ms": 91.68
+        },
+        "explore": {
+          "wall_ms": 1215.12,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 5.25,
+            "gamma": 5.9375,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 799.1,
+          "first_failure_ms": 87.06
+        }
+      },
+      "new": {
+        "explore": {
+          "wall_ms": 1120.01,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 5.625,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 755.7,
+          "first_failure_ms": 81.91
+        },
+        "semantic": {
+          "wall_ms": 1181.43,
+          "semantic": {
+            "alpha": {
+              "source": "learning",
+              "changes": {
+                "alpha_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "alpha_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 6.15,
+            "beta": 5.25,
+            "gamma": 3.5,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 805.71,
+          "first_failure_ms": 91.81
+        }
+      },
+      "mixed": {
+        "semantic": {
+          "wall_ms": 1200.63,
+          "semantic": {
+            "beta": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 7.875,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.1,
+                "downstream": 0.3,
+                "delay": 0.75
+              },
+              "capped": false
+            },
+            "gamma": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": true,
+              "prior_weight": 5.9375,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3,
+                "similarity": 1.2,
+                "recovery": 0.5
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "result"
+                  ]
+                },
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 6.15,
+            "gamma": 7.85,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 817.06,
+          "first_failure_ms": 105.66
+        },
+        "explore": {
+          "wall_ms": 1137.23,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 7.875,
+            "gamma": 5.9375,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 752.66,
+          "first_failure_ms": 424.82
+        }
+      },
+      "reverse": {
+        "explore": {
+          "wall_ms": 1118.61,
+          "semantic": {},
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 7.875,
+            "gamma": 5.9375,
+            "end": 5.625
+          },
+          "passed": false,
+          "failed": {
+            "beta": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "beta"
+            ]
+          },
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 750.34,
+          "first_failure_ms": 86.99
+        },
+        "semantic": {
+          "wall_ms": 1127.26,
+          "semantic": {
+            "beta": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 7.875,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85,
+                "downstream": 0.3,
+                "delay": 0.75
+              },
+              "capped": false
+            },
+            "gamma": {
+              "source": "learning",
+              "changes": {
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 1,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.9375,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.55,
+                "downstream": 0.3,
+                "recovery": 0.5
+              },
+              "capped": false
+            },
+            "end": {
+              "source": "learning",
+              "changes": {
+                "beta_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "boundary",
+                    "result"
+                  ]
+                },
+                "gamma_rules.py": {
+                  "mode": "ast",
+                  "kinds": [
+                    "added_boundary",
+                    "condition",
+                    "removed_boundary",
+                    "result"
+                  ]
+                }
+              },
+              "downstream": 0,
+              "policy_linked": false,
+              "similar_recovery": false,
+              "prior_weight": 5.625,
+              "base_weight": 3,
+              "credits": {
+                "change": 2.85
+              },
+              "capped": false
+            }
+          },
+          "exploration": {
+            "alpha": {
+              "base_weight": 3,
+              "signal": "observed",
+              "deferred": 2,
+              "history_bonus": 0.0,
+              "input_bonus": 0,
+              "delay_bonus": 0
+            },
+            "beta": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 3,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 2.25
+            },
+            "gamma": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.5,
+              "input_bonus": 2.4375,
+              "delay_bonus": 0
+            },
+            "end": {
+              "base_weight": 3,
+              "signal": "changed",
+              "deferred": 0,
+              "history_bonus": 0.0,
+              "input_bonus": 2.625,
+              "delay_bonus": 0
+            }
+          },
+          "weights": {
+            "alpha": 3.0,
+            "beta": 6.9,
+            "gamma": 6.35,
+            "end": 5.85
+          },
+          "passed": false,
+          "failed": {
+            "beta": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "beta"
+            ]
+          },
+          "executed": [
+            "beta",
+            "gamma",
+            "alpha"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 762.17,
+          "first_failure_ms": 92.22
+        }
+      }
+    }
+  ],
+  "date": "2026-12-14",
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "win32",
+  "package": "eb1f9bb0f0de91afedda9800833c87e7b4049be2b60d951a06a0743c5e907edd",
+  "benchmark": "96b71aebeb5abda1808341c66b710ef06e4a43f8a278ed321e63593779b9f6a9",
+  "method": "Same extracted ZIP, single worker, forced full suite with three independent provider checks of equal declared cost and one shared descendant. Freeze the observations from pass, Gamma defect and recovery. Alternate previous --strategy explore and --strategy auto for three pairs in each scenario. Alpha has the new fault. Mixed edits change Beta and Gamma, reverse swaps the fault between the two. Times in ms from dispatch, wall_ms includes both commands. Synthetic Windows workload, no inference about billing or production performance."
+}

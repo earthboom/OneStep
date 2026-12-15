@@ -1,0 +1,174 @@
+{
+  "plan": "da6ac7ad34273064a9093769b3cad424d215a4d13f178f13e9f3bf639fe75e5c",
+  "fixture": {
+    "rows": [
+      [
+        [
+          1,
+          "A",
+          1,
+          "ready",
+          10,
+          8,
+          null,
+          0
+        ],
+        [
+          2,
+          "A",
+          2,
+          "ready",
+          10,
+          6,
+          0,
+          0
+        ],
+        [
+          3,
+          "A",
+          3,
+          "ready",
+          10,
+          5,
+          0,
+          0
+        ],
+        [
+          4,
+          "B",
+          4,
+          "ready",
+          10,
+          9,
+          null,
+          0
+        ],
+        [
+          5,
+          "B",
+          4,
+          "ready",
+          10,
+          3,
+          0,
+          0
+        ]
+      ]
+    ],
+    "want": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        4
+      ]
+    ]
+  },
+  "observations": [
+    {
+      "arm": "old",
+      "repeat": 1,
+      "query": "9a4e0d3a2ba8934ef5cdcdf2550acd7b4b6a2a922d61a319a791f31ceac91d61",
+      "actual": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "arm": "new",
+      "repeat": 1,
+      "query": "3af645d410201b376ccd9cb1a7f9e92d399fec56f305bdcd7febbf5c49000fce",
+      "actual": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "arm": "new",
+      "repeat": 2,
+      "query": "9716fd2012f4a8607756a1c0609855b030171ce0740da0bc0ce53804cd82ec54",
+      "actual": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "arm": "old",
+      "repeat": 2,
+      "query": "7f3d4f841092c25909afac7d357a280e1a1204b93c5565af2c0accb0e7f1eb1b",
+      "actual": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "arm": "old",
+      "repeat": 3,
+      "query": "ae3be880dd95ffc28471dd690705364379e118014f3d4e49ab8d4d3dd3304ece",
+      "actual": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "arm": "new",
+      "repeat": 3,
+      "query": "ad82ca7ea27050e32adf87bfffdc289bad80c3569098d0d831fec2b12835362d",
+      "actual": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "passed": false
+    }
+  ]
+}

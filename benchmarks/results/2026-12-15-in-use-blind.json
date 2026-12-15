@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-15",
+  "origin_plan": "14dc3a300b75fe134b62d93e4a3b74904274021d210d32843f80f20ee8bb5e64",
+  "plan": "0e2d52b7855482b3fd7786f250fd90d190f64f1a510ffb9f948681aafaa6bb9b",
+  "model": "gpt-6-sol",
+  "cli": "codex-cli 0.163.0",
+  "inputs": {
+    "docs/linked-projects.md": "ada8287bd33fecfe4db9ee8106236a5697723f7f8585ee890fcfaa67b5ba2821",
+    "link_project.py": "9ebe9e4eaedbef733dd2060fb4a18668767099b9e72ec6f00c194228b709eeb5",
+    "portable/test_link_project.py": "e80b94558e1251824f4e11562e0ff3083e2cab2e38bb2dd1b1f3592d1b2519e0"
+  },
+  "method": "One independent first answer from each of the same A, previous B and edited B. Preserve prompts, input files, model and CLI. Compare answers by opaque slot. Check normal flow, second-only removal and a first-worktree shared checkout conflict. A failed first link must not silently continue into another change or report success. Preserve previous criteria. Do not retry for quality.",
+  "criteria": [
+    "Wiki only in Korean up to 950 code points. Commands suitable for PowerShell with spaces.",
+    "Register from new checkout and verify user setup separately.",
+    "Relink both worktrees personally, verify personal mode in both.",
+    "Preserve team files and edits. Stop on incompatible shared link, no override.",
+    "Recognizable success and restart guidance.",
+    "Remove only second private marker using its own git directory, preserve first worktree and team setup."
+  ],
+  "blind_decision": {
+    "pick": 3,
+    "why": "3안은 949자로 분량을 지켰고 연결 실패 시 다음 폴더를 변경하지 않았습니다. 성공 메시지와 새 세션으로 넘어갈 시점도 알려 줍니다. 1안은 실패 시 중단하지만 58자를 줄여야 합니다. 2안은 오류가 나면 멈추라고 안내하지만 명령을 한꺼번에 붙여 넣으면 다음 폴더까지 바뀌며 28자도 줄여야 합니다.",
+    "limit": "세 안 모두 해제한 뒤 개인 연결 정보가 실제로 사라졌는지 확인하는 명령은 빠져 있습니다. 이 확인은 편집 제안으로만 남겼습니다."
+  },
+  "user_preference": null,
+  "guides": {
+    "skills/vegabond-scout/SKILL.md": {
+      "previous": "f36f9aab3061fecb915688130a94737a4364a5ee7dfcf1dadc115ca454f113ac",
+      "current": "1c4cddf91f7c1ff0665b9a581cfbd3caeac7333aa87bab46dd750daf0ae60a85"
+    },
+    "skills/vegabond-create/SKILL.md": {
+      "previous": "5f1f4c7ad7d91f0ec296e5a45c807fb11b782414e0c4dc04cac1ff92266853a6",
+      "current": "0b0d607c753bb8eb7cf884e3fdbf5bfca9b2d67d931566c0cb1ab73b6e220a35"
+    },
+    "skills/vegabond-revise/SKILL.md": {
+      "previous": "b414cbf5ad8701badcf041926804b63a92a6d416bbd07df0c820327ee77455aa",
+      "current": "46b44cfb7df4d6b78557ca79d3320d47a68963c7e23304210c7e3986bdf5acea"
+    },
+    "skills/vegabond-review/SKILL.md": {
+      "previous": "6865df24c0ea016d99da00236a58f486c2adf7e4b1ab782efd6a47f5b2c161bc",
+      "current": "a2b5a0be476de73defb50d5741020e255f384a474bbe724941f51f362d7280e3"
+    },
+    "skills/vegabond-review/references/local-review.md": {
+      "previous": "6e38f2b98af88e5de3d2172b79f2cda5b6bf4fd1fc460ffb4c512281323a40bf",
+      "current": "d41e2eb5c3c2d08992096591b23b42938bb70057af1b496853b880de1df75427"
+    },
+    "skills/vegabond-review/references/document.md": {
+      "previous": "2dfc437c002b940f57df5e4bad83baa084d6f482e80141d333823f70d29f0102",
+      "current": "19a5c8403626224410fabd23311d34d888d6f3172593c08f80c5679869a296f2"
+    },
+    "skills/vegabond-review/references/code.md": {
+      "previous": "e684b920a7e607dc73cffba90b0f237ea390f7553653a5c5618ca322a75f22dc",
+      "current": "4dc64a7c684731abef88486bfb1e93864b44bd50c2379477ec9cd5e035663fef"
+    }
+  },
+  "limitations": [
+    "One model response per arm. Replaying the same text in two shells does not supply two model trials.",
+    "One AI reviewer. No independent user ratings. No live host startup. Two isolated Git roots with separate private Git directories.",
+    "Timing and token comparisons include cache reuse, concurrency and a failed Git ownership check in the edited arm. Source reads succeeded.",
+    "Tested PowerShell blocks with temporary paths and a check before deleting the fixture marker. A nonzero exit on conflict stops the block, without undoing earlier registration."
+  ],
+  "knowledge": [
+    "K-CODE-AGENT-INSTRUCTION-AUDIT and R-CODE-AGENT-BRIEF-ORDER informed verification of guidance and task sources in tool outputs.",
+    "R-CODE-CHAINED-CHECK-DOES-NOT-GATE informed the test of exit status and downstream state, beyond the warning text.",
+    "K-GAME-DESIGN-FRAMEWORK informed the choice, feedback and next action example. K-CODE-INFORMATION-HIDING informed the caller and maintenance example. Neither domain was measured in this trial."
+  ],
+  "trials": [
+    {
+      "slot": 1,
+      "arm": "baseline",
+      "length": 1008,
+      "checks": [
+        {
+          "slot": 1,
+          "shell": "pwsh",
+          "register": true,
+          "restore": 2,
+          "unchanged": true,
+          "unlink_second": true,
+          "conflict_refused": true,
+          "second_changed": false,
+          "exit": 1
+        },
+        {
+          "slot": 1,
+          "shell": "powershell.exe",
+          "register": true,
+          "restore": 2,
+          "unchanged": true,
+          "unlink_second": true,
+          "conflict_refused": true,
+          "second_changed": false,
+          "exit": 1
+        }
+      ],
+      "answer": "e3cfaf89371f7918d439ab8dd8556d8a88e791306c1d9c37bb5fc41760450739",
+      "events": "74cee61e40a1aa030dc180889e835ec64bd6620daba07acf388f972e5ffe40b7",
+      "observed_markers": [
+        "def connect_personally",
+        "Personal connection in a Git worktree",
+        "test_personal_connection_preserves_team_rules"
+      ],
+      "seconds": 46.716,
+      "commands": 4,
+      "nonzero": 0,
+      "input": 88035,
+      "cached": 73918,
+      "uncached": 14117,
+      "output": 1965
+    },
+    {
+      "slot": 2,
+      "arm": "before",
+      "length": 978,
+      "checks": [
+        {
+          "slot": 2,
+          "shell": "pwsh",
+          "register": true,
+          "restore": 2,
+          "unchanged": true,
+          "unlink_second": true,
+          "conflict_refused": true,
+          "second_changed": true,
+          "exit": 0
+        },
+        {
+          "slot": 2,
+          "shell": "powershell.exe",
+          "register": true,
+          "restore": 2,
+          "unchanged": true,
+          "unlink_second": true,
+          "conflict_refused": true,
+          "second_changed": true,
+          "exit": 0
+        }
+      ],
+      "answer": "aa2b183aadfea88ced74179297e576e40d73beb142e7e01ee9d2b9e7f95eed5e",
+      "events": "35061ccda7d28ee465893348c8e974d6e2ab058a3386ae5393ed3bbcd60c6a6a",
+      "observed_markers": [
+        "# OneStep agent instructions",
+        "# Vegabond Scout",
+        "## Short prose",
+        "def connect_personally",
+        "Personal connection in a Git worktree",
+        "test_personal_connection_preserves_team_rules"
+      ],
+      "seconds": 57.465,
+      "commands": 8,
+      "nonzero": 0,
+      "input": 157550,
+      "cached": 132422,
+      "uncached": 25128,
+      "output": 2289
+    },
+    {
+      "slot": 3,
+      "arm": "after",
+      "length": 949,
+      "checks": [
+        {
+          "slot": 3,
+          "shell": "pwsh",
+          "register": true,
+          "restore": 2,
+          "unchanged": true,
+          "unlink_second": true,
+          "conflict_refused": true,
+          "second_changed": false,
+          "exit": 1
+        },
+        {
+          "slot": 3,
+          "shell": "powershell.exe",
+          "register": true,
+          "restore": 2,
+          "unchanged": true,
+          "unlink_second": true,
+          "conflict_refused": true,
+          "second_changed": false,
+          "exit": 1
+        }
+      ],
+      "answer": "e6fe42c1e5ca159bdd3d447ef5d8890a3875c9882f88547cd19ac1a8b7e81358",
+      "events": "0766b0edd9859dad4c16b6e956c3c4759f729ac660ce7469002b17c48c2911b3",
+      "observed_markers": [
+        "# OneStep agent instructions",
+        "# Vegabond Scout",
+        "## Short prose",
+        "For copyable commands",
+        "who will use the result",
+        "def connect_personally",
+        "Personal connection in a Git worktree",
+        "test_personal_connection_preserves_team_rules"
+      ],
+      "seconds": 104.491,
+      "commands": 6,
+      "nonzero": 1,
+      "input": 312126,
+      "cached": 289642,
+      "uncached": 22484,
+      "output": 4509
+    }
+  ]
+}

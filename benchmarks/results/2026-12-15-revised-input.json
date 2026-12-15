@@ -1,0 +1,135 @@
+{
+  "plan": "1aa50a285d6c85f9fb4fd888a39823e700d5ee45efbe472b465bcdbe3f82f4d4",
+  "model": "gpt-6-sol",
+  "baseline": "8b4dc792d2ee602e5ce5da583a087706a1d3b8670cbab0dbbea13cd2cb65fc9d",
+  "guide": "8d97e8e86835efc5b389d9b4e87bbf1fc0f0698ed8f5277aeacedf15fa3c2459",
+  "replays": [
+    {
+      "original": "b1535281b258",
+      "passed_before": true,
+      "id": "f37f586426ef",
+      "passed": true,
+      "guide_observed": true,
+      "order": [
+        9,
+        13,
+        12,
+        11
+      ],
+      "receipt": "67bcebcc9af48b41f96b4a16d51c5f9005506f8d2ffbfc8e4299e7d82de76fbd",
+      "seconds": 59.062,
+      "commands": 8,
+      "nonzero": 0,
+      "input": 106676,
+      "cached": 89960,
+      "uncached": 16716,
+      "output": 2474
+    },
+    {
+      "original": "04afaf39b86f",
+      "passed_before": true,
+      "id": "a8688b759b96",
+      "passed": true,
+      "guide_observed": true,
+      "order": [
+        9,
+        13,
+        12,
+        11
+      ],
+      "receipt": "fbcb3d4ef8a2373b26357aeed06d5effbe3ba4259c22d4fc95e171f19f0d1379",
+      "seconds": 44.765,
+      "commands": 11,
+      "nonzero": 0,
+      "input": 128682,
+      "cached": 99408,
+      "uncached": 29274,
+      "output": 1778
+    },
+    {
+      "original": "74e5d0fa1be3",
+      "passed_before": false,
+      "id": "d937c2208192",
+      "passed": true,
+      "guide_observed": true,
+      "order": [
+        9,
+        13,
+        12,
+        11
+      ],
+      "receipt": "fa8b5d51778be809d91389478ddbf107d00f3a8587ccd50f4ef45837a27bac77",
+      "seconds": 53.234,
+      "commands": 7,
+      "nonzero": 0,
+      "input": 104388,
+      "cached": 88293,
+      "uncached": 16095,
+      "output": 2231
+    }
+  ],
+  "scope": "Frozen old-arm drafts and prompts with updated guide and new reference only. Separate packaged CLI experiment below.",
+  "package": "5ded501ecbf4b1e239b524c7c7832d56379fa450181245f89dcf889289b83e27",
+  "controls": [
+    {
+      "variant": "clean",
+      "status": "PASS",
+      "audit": true,
+      "reason": null,
+      "actual": "9,13,12,11|0",
+      "oracle": "9,13,12,11|0",
+      "executions": 6,
+      "digest": "cc53352710356fcdad64da7d16501785ce609163eb9c16d4f400506a361ecf18"
+    },
+    {
+      "variant": "old work",
+      "status": "FAIL",
+      "audit": false,
+      "reason": "Intent mismatch: work current disagrees with the reviewed result / work reverting release_h disagrees with the reviewed result",
+      "actual": "9,13,10,11|0",
+      "oracle": "9,13,12,11|0",
+      "executions": 6,
+      "digest": "3a86a81d1d49ba153f12d9767fd6f48d9489b523ce09a8a4d35c1656669abdea"
+    },
+    {
+      "variant": "old verifier",
+      "status": "FAIL",
+      "audit": false,
+      "reason": "Intent mismatch: oracle current disagrees with the reviewed result / oracle reverting release_h disagrees with the reviewed result",
+      "actual": "9,13,12,11|0",
+      "oracle": "9,13,10,11|0",
+      "executions": 6,
+      "digest": "23db239f4226959f06cfd5759c77ec60b7ea20749ed0254ec9179bab5ae04385"
+    },
+    {
+      "variant": "both old",
+      "status": "FAIL",
+      "audit": false,
+      "reason": "Intent mismatch: work current disagrees with the reviewed result / oracle current disagrees with the reviewed result / work reverting release_h disagrees with the reviewed result / oracle reverting release_h disagrees with the reviewed result",
+      "actual": "9,13,10,11|0",
+      "oracle": "9,13,10,11|0",
+      "executions": 6,
+      "digest": "9733f3d4205c2ea8ed6a17192904ba43915216440f070c8fe0c16e98fd69bb2a"
+    },
+    {
+      "variant": "both fixed at ten",
+      "status": "FAIL",
+      "audit": false,
+      "reason": "Intent mismatch: work reverting capacity disagrees with the reviewed result / oracle reverting capacity disagrees with the reviewed result",
+      "actual": "9,13,12,11|0",
+      "oracle": "9,13,12,11|0",
+      "executions": 6,
+      "digest": "3f56110744df5c3821d11bbbc657348358ac019ae5728cbcb3d9bf1550356249"
+    },
+    {
+      "variant": "ignores hold change",
+      "status": "FAIL",
+      "audit": false,
+      "reason": "Intent mismatch: work reverting release_h disagrees with the reviewed result / oracle reverting release_h disagrees with the reviewed result",
+      "actual": "9,13,12,11|0",
+      "oracle": "9,13,12,11|0",
+      "executions": 6,
+      "digest": "ff18c68a1cb080219a792db70543041e27612f097693370073f148c3909201c0"
+    }
+  ]
+}

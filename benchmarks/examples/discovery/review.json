@@ -1,0 +1,26 @@
+{
+  "limit": {
+    "requirement_text": {
+      "path": "policy.txt",
+      "arguments": [
+        "수량"
+      ]
+    },
+    "strengthen": {
+      "parameters": [
+        "int"
+      ],
+      "returns": "bool"
+    },
+    "targets": [
+      "limits.py"
+    ]
+  },
+  "checkout": {
+    "review_targets": {
+      "tests": [
+        "checks.py"
+      ]
+    }
+  }
+}

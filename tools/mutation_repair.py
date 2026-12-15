@@ -1,49 +1,10 @@
 """Generate a standalone regression caller from reviewed ranges or typed cases."""
 import json
-import math
 from pathlib import Path
 import re
 
-
-SCALARS = {"bool": bool, "int": int, "double": float, "string": str}
-TYPES = set(SCALARS) | {name + "[]" for name in SCALARS}
-
-
-def valid_value(kind, value):
-    if kind.endswith("[]"):
-        return (type(value) is list and len(value) <= 64
-                and all(valid_value(kind[:-2], item) for item in value))
-    if type(value) is not SCALARS[kind]:
-        return False
-    if kind == "int":
-        return -(2**31) <= value < 2**31
-    if kind == "double":
-        return math.isfinite(value)
-    if kind == "string":
-        return len(value) <= 1024 and not re.search(r"[\ud800-\udfff]", value)
-    return True
-
-
-def validate_cases(rule):
-    parameters, result, cases = rule["parameters"], rule["returns"], rule["cases"]
-    if (not isinstance(parameters, list) or not 1 <= len(parameters) <= 8
-            or any(not isinstance(t, str) or t not in TYPES for t in [*parameters, result])):
-        raise ValueError("Use 1 to 8 parameters and a return type from int, bool, double, string or their [] forms")
-    if not isinstance(cases, list) or not 1 <= len(cases) <= 64:
-        raise ValueError("Provide 1 to 64 reviewed [arguments, expected] cases")
-    seen = []
-    for i, row in enumerate(cases, 1):
-        if (not isinstance(row, list) or len(row) != 2 or not isinstance(row[0], list)
-                or len(row[0]) != len(parameters)):
-            raise ValueError(f"Wrong argument count or structure in strengthen case {i}")
-        args, expected = row
-        if not all(valid_value(t, x) for t, x in zip(parameters, args)) or not valid_value(result, expected):
-            raise ValueError(f"Wrong type or out-of-range value in strengthen case {i}")
-        if args in seen:
-            raise ValueError(f"Repeated inputs in strengthen case {i}")
-        seen.append(args)
-    if len(json.dumps(cases)) > 65536:
-        raise ValueError("Split strengthen cases above 64 KiB of ASCII JSON")
+import requirement_cases
+from requirement_cases import valid_value, validate_cases
 
 
 def validate(spec):
@@ -53,7 +14,9 @@ def validate(spec):
     common = {"caller", "function", "source"}
     if (not spec.get("mutations") or "modules" in spec or spec.get("children")
             or not isinstance(rule, dict)
-            or set(rule) not in (common | {"ranges"}, common | {"parameters", "returns", "cases"})
+            or set(rule) not in (common | {"ranges"}, common | {"parameters", "returns", "cases"},
+                                 common | {"parameters", "returns", "decision"},
+                                 common | {"parameters", "returns", "decision", "cases"})
             or not all(isinstance(rule[k], str) and rule[k].strip() for k in ("source", "caller", "function"))):
         raise ValueError("strengthen needs mutations, a separate caller, function, source and ranges or typed cases")
     caller, fn = rule["caller"], rule["function"]
@@ -69,6 +32,9 @@ def validate(spec):
             or (not compiler and (caller != spec["run"][0] or
                 (Path(caller).parent / (fn.split(".")[0] + ".py")).as_posix() not in spec["mutations"]))):
         raise ValueError("Unsupported strengthen caller or function")
+    if "decision" in rule:
+        requirement_cases.plan(rule)
+        return
     if "cases" in rule:
         return validate_cases(rule)
     ranges = rule["ranges"]
@@ -177,7 +143,10 @@ def generate(spec, survivors):
         calls = [([x], y) for x, y in cases]
         parameters, result = ["int"], "int"
     else:
-        cases = calls = rule["cases"]
+        cases = rule.get("cases", [])
+        if "decision" in rule:
+            cases = cases + requirement_cases.plan(rule)["missing"]
+        calls = cases
         parameters, result = rule["parameters"], rule["returns"]
     ext = Path(rule["caller"]).suffix
     if ext == ".py":
@@ -208,7 +177,7 @@ def collect(spec, survivors, run, digest):
 
 def verify(spec, outcomes, data, validate_sample, digest):
     survivors = [s for s in outcomes if s["status"] == "survived"]
-    if not survivors or "strengthen" not in spec:
+    if "strengthen" not in spec or not survivors and "decision" not in spec["strengthen"]:
         if "repair" in data:
             raise ValueError("Unexpected regression trials")
         return
@@ -233,6 +202,9 @@ def verify(spec, outcomes, data, validate_sample, digest):
     rows = repair["trials"]
     if len(rows) != (len(survivors) if before == "match" else 0):
         raise ValueError("Incomplete regression trials")
+    if not survivors and (before != "match" or after != "match"):
+        for site in outcomes:
+            site.update(status="inconclusive", reason="regression_control_failed")
     for index, site in enumerate(survivors):
         site.update(original="survived", witnesses=[], status="inconclusive", reason="regression_control_failed")
         if before != "match":

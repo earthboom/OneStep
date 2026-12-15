@@ -1,0 +1,38 @@
+{
+  "member": {
+    "source": "user.txt",
+    "request": "가입일수는 30 이상. 활성 회원만 허용.",
+    "check": "가입일수 / 활성 여부",
+    "expected": "{\"1.1\": [false, true, true, true, true], \"1.2\": [true, false]}",
+    "run": [
+      "work.py",
+      "cases.json"
+    ],
+    "targets": [
+      "work.py",
+      "cases.json"
+    ],
+    "intent_review": {
+      "turns": [
+        "user.txt"
+      ],
+      "items": {
+        "1.1": {
+          "kind": "constraint",
+          "claim": "가입일수는 30 이상",
+          "check": "가입일수"
+        },
+        "1.2": {
+          "kind": "constraint",
+          "claim": "활성 회원만 허용",
+          "check": "활성 여부"
+        }
+      }
+    },
+    "stage_trace": {
+      "plan": "plan.json",
+      "design": "design.json",
+      "inputs": "cases.json"
+    }
+  }
+}

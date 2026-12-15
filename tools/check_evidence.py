@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from graphlib import TopologicalSorter
 from pathlib import Path
 
@@ -11,7 +12,13 @@ import change_evidence
 import change_coverage
 import execution_coverage as coverage
 import work_evidence
+import intent_change
+import intent_review
+import stage_trace
 import mutation_evidence as mutation
+import requirement_cases
+import requirement_text
+import requirement_readiness
 import verification_policy as policy
 
 
@@ -45,6 +52,11 @@ def requirements(path, selected=None, ancestors_only=False):
     needed = required_ids(graph, order, selected) if selected else set(specs)
     if ancestors_only:
         needed.difference_update(selected)
+    for key in order:
+        if key in needed or (ancestors_only and key in (selected or [])):
+            intent_review.bind(path.resolve().parent, specs[key], document)
+            stage_trace.bind(path.resolve().parent, specs[key], sys.modules[__name__])
+            requirement_text.bind(path.resolve().parent, specs[key], document)
     change_evidence.bind(path.resolve().parent, {key: specs[key] for key in order if key in needed})
     for key in needed:
         coverage.expectations(specs[key])
@@ -436,11 +448,25 @@ def run_inputs(root, key, spec, versions):
     inputs = dict(format=1, check=key, workspace=fingerprint(str(root)), definition=fingerprint(spec),
                   parents={p: versions[p] for p in spec.get("depends_on", [])},
                   targets=targets, argv=spec["run"])
+    if "_source_review" in spec:
+        review = spec["_source_review"]
+        for source in [review, *review.get("references", [])]:
+            if file_digest(document(root, source["path"])) != source["sha256"]:
+                raise ValueError("Requirement text changed during verification: " + source["path"])
+        inputs["source_review"] = review
+        inputs["source_tool"] = file_digest(Path(requirement_text.__file__))
+        inputs["readiness_tool"] = file_digest(Path(requirement_readiness.__file__))
+    if "_stage_trace" in spec:
+        inputs["stage_trace"] = stage_trace.binding(root, spec, targets, sys.modules[__name__])
+    if "intent_change" in spec:
+        inputs["intent_change"] = intent_change.bind(root, spec, targets, sys.modules[__name__])
     coverage.bind(inputs, spec)
+    stage_trace.attach(root, spec, inputs, sys.modules[__name__])
     if "mutations" in spec:
         inputs["mutation_tool"] = file_digest(Path(mutation.__file__))
         if "strengthen" in spec:
             inputs["repair_tool"] = file_digest(Path(mutation.repair.__file__))
+            inputs["case_tool"] = file_digest(Path(requirement_cases.__file__))
     if "tasks" in spec:
         inputs["tasks"] = spec["tasks"]
         if "processing" in spec["tasks"]:
@@ -461,6 +487,8 @@ def validate_execution(root, key, spec, versions, row):
     record = row.get("execution")
     if not isinstance(record, dict) or record.get("inputs") != run_inputs(root, key, spec, versions):
         raise ValueError("Missing or stale execution inputs")
+    intent_change.verify(spec, record, sys.modules[__name__])
+    stage_trace.verify(root, spec, record, sys.modules[__name__])
     coverage.verify(record)
     mutation.verify(spec, record)
     if "build" in spec:
@@ -622,6 +650,12 @@ def dependencies(specs):
                     or not text(spec.get("expected"))
                     or control["expected"].strip() == spec["expected"].strip()):
                 raise ValueError(f"{key}: control needs an exact check, case and distinct expected result")
+        if "intent_change" in spec:
+            intent_change.validate(spec)
+        if "_stage_trace" in spec:
+            raise ValueError("Stage trace is derived by the verifier")
+        if "_intent_review" in spec:
+            raise ValueError("Intent review is derived by the verifier")
         policy.validate(key, spec, specs)
         graph[key] = needs
     return graph
@@ -771,6 +805,18 @@ def readiness(root, specs, graph, order, results, key, require_control=False, tr
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("requirements", type=Path)
+    parser.add_argument("--require-derived", nargs=2, action="append", metavar=("ID", "CLAUSE"), default=[],
+                        help="Require automatic semantic probes from this source clause (repeatable)")
+    parser.add_argument("--require-semantics", nargs=2, action="append", metavar=("ID", "CLAUSE"), default=[],
+                        help="Require semantic replay for a specific stage obligation (repeatable)")
+    parser.add_argument("--require-stages", action="append", metavar="ID", default=[],
+                        help="Require plan, design and execution trace for this in-scope check ID")
+    parser.add_argument("--require-review", action="append", metavar="ID", default=[],
+                        help="Require intent clause review for this in-scope check ID (repeatable)")
+    parser.add_argument("--require-intent", action="append", metavar="ID", default=[],
+                        help="Require a reviewed change and reversal runs for this check ID (repeatable)")
+    parser.add_argument("--require-source", action="store_true",
+                        help="Require source text comparison for every executable check in scope")
     parser.add_argument("--require-mutations", action="store_true",
                         help="Require a mutation plan for each executable check in scope")
     parser.add_argument("--require-execution-coverage", action="store_true",
@@ -813,6 +859,27 @@ def main():
     try:
         root = args.requirements.resolve().parent
         specs, graph, order = requirements(args.requirements, args.before or args.snapshot, bool(args.before))
+        for key, clause in args.require_derived:
+            if clause not in specs.get(key, {}).get("_stage_trace", {}).get("derived", {}):
+                raise ValueError(f"Missing required derivation for {key} {clause}")
+        for key, clause in args.require_semantics:
+            if clause not in specs.get(key, {}).get("_stage_trace", {}).get("semantics", {}):
+                raise ValueError(f"Missing required semantics for {key} {clause}")
+        for key in args.require_stages:
+            if "_stage_trace" not in specs.get(key, {}):
+                raise ValueError("Missing required stage_trace for " + key)
+        for key in args.require_review:
+            if "_intent_review" not in specs.get(key, {}):
+                raise ValueError("Missing required intent_review for " + key)
+        for key in args.require_intent:
+            if "intent_change" not in specs.get(key, {}):
+                raise ValueError("Missing required intent_change for " + key)
+        if args.require_source:
+            scoped = required_ids(graph, order, args.before or args.snapshot) if args.before or args.snapshot else order
+            missing = [k for k in order if k in scoped and k not in (args.before or [])
+                       and "run" in specs[k] and "_source_review" not in specs[k]]
+            if missing:
+                raise ValueError(f"Missing requirement text for {missing}")
         if args.results:
             results = read(args.results, args.trusted)
             options = dict(require_control=args.require_control, trusted=args.trusted is not None,
@@ -823,6 +890,22 @@ def main():
                 output = audit(root, specs, graph, order, results, **options)
                 selection = policy.plan(specs, order, args.require_control, results, output)
                 output["level"] = selection["level"]
+                changed = {k: sorted(specs[k]["intent_change"]["changes"]) for k in order
+                           if "intent_change" in specs[k] and k not in output["issues"]}
+                if changed:
+                    output["verified_changes"] = changed
+                traced = {k: specs[k]["_stage_trace"]["ids"] for k in order
+                          if "_stage_trace" in specs[k] and k not in output["issues"]}
+                if traced:
+                    output["verified_stages"] = traced
+                    verified = {k: specs[k]["_stage_trace"]["semantics"] for k in traced
+                                if "semantics" in specs[k]["_stage_trace"] and results[k]["status"] == "PASS"}
+                    if verified:
+                        output["verified_semantics"] = verified
+                        derived = {k: {clause: counts[clause] for clause in specs[k]["_stage_trace"]["derived"]}
+                                   for k, counts in verified.items() if "derived" in specs[k]["_stage_trace"]}
+                        if derived:
+                            output["verified_derived"] = derived
                 if args.plan:
                     output.update(selection)
                 if args.show_work:
@@ -839,9 +922,11 @@ def main():
                                 processing_evidence.describe(results[key]["execution"], rows)
                             output["work"].setdefault(key, []).extend(rows)
         elif args.plan:
-            for spec in specs.values():
+            for key, spec in specs.items():
                 if "run" not in spec:
                     validate_proof(spec)
+                elif "intent_change" in spec:
+                    run_inputs(root, key, spec, {p: "pending" for p in graph[key]})
             output = policy.plan(specs, order, args.require_control)
             execution, blocked = coverage.report(specs, order, strict=args.require_execution_coverage)
             output["execution_coverage"] = execution
@@ -859,6 +944,9 @@ def main():
             output = fingerprints(root, specs, graph, order, args.snapshot or specs)
         if args.plan or (args.results and not args.before):
             change_coverage.apply(output, args.requirements, specs, args.results, args.all_changes)
+            if args.plan:
+                from verification_schedule import advisory
+                output["schedule"] = advisory(specs, order, output)
             if args.plan and output["coverage"]["status"] == "incomplete":
                 output["guidance"].update(policy.GUIDANCE)
     except (ValueError, OSError, RuntimeError) as exc:

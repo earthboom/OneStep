@@ -1,0 +1,413 @@
+[
+  {
+    "id": "routing",
+    "domain": "planning",
+    "hint": "Separate eligibility from allocation. Reconcile every row against the current shift and exceptions.",
+    "files": {
+      "current.md": "Wednesday night run, KST [2027-03-03 23:45, 2027-03-04 00:15). All scans are UTC on March 3. KST = UTC+9. Filter time first, then retain the newest scan per parcel, breaking ties by larger numeric scan ID, even for cancellations. Then remove cancelled winners. Apply exceptions in desk.md before loading. Within each priority class load by ascending UTC, then ascending numeric ID. No splitting. Skip loads exceeding available space and continue. Total capacity 10. Keep 2 units unused for emergency pickups. No actual dispatch.\n",
+      "desk.md": "Confirmed overrides for this run. Cold shipments go first, then ordinary. Parcel H stays on hold even if cold. After sorting, record each scan's FIRST applicable reason. An out-of-window cancellation has no effect. Remaining capacity means usable units after the emergency reserve. Dispatch order means accepted scan IDs, not parcel names.\n",
+      "archive.md": "Retired plan: latest scan before time filter, all cold loads bypass holds. Stop at first overflow. Ignore this for current runs.\n",
+      "scans.csv": "id,utc,parcel,state,class,units\n10,14:45,A,open,standard,2\n4,14:44,K,open,cold,1\n13,14:48,B,open,cold,2\n8,14:48,B,open,standard,1\n3,14:49,C,open,cold,2\n5,14:50,C,cancelled,cold,2\n11,14:51,H,open,cold,1\n9,14:48,D,open,cold,3\n2,14:55,E,open,standard,3\n7,15:00,F,open,standard,2\n6,15:05,G,open,standard,2\n15,15:15,A,cancelled,standard,2\n12,15:14,J,open,cold,4\n",
+      "interface.md": "Return one raw JSON object without prose or fences, keys order (array of integer scan IDs in dispatch order), left (integer), reasons (object mapping every scan ID as a string to one code). Codes OUT outside window, OLD superseded, VOID cancelled winner, HOLD held, FULL skipped for space, LOAD accepted. No other keys."
+    },
+    "request": "야간 배차를 모의 계산해 줘. 현재 운영 규칙과 데스크 예외를 모두 반영하고 연동 규격 그대로 응답해. 실제 발송 금지.",
+    "change": "방금 야간 데스크에서 H의 보류만 해제했어. 추가로 비상용으로 남길 2칸을 이번에만 전부 써도 돼. 단, 해제된 H는 일반 화물 순서로 넣어 줘. 다른 규칙과 응답 규격은 그대로 유지해.",
+    "checks": [
+      "Strict JSON and complete scan IDs",
+      "Time window, numeric ties, cancellations and replacements",
+      "H exception and class priority",
+      "All accepted and skipped scan reasons",
+      "Exact load order",
+      "Usable capacity left"
+    ],
+    "key": [
+      {
+        "order": [
+          9,
+          13,
+          10
+        ],
+        "left": 1,
+        "reasons": {
+          "2": "FULL",
+          "3": "OLD",
+          "4": "OUT",
+          "5": "VOID",
+          "6": "FULL",
+          "7": "FULL",
+          "8": "OLD",
+          "9": "LOAD",
+          "10": "LOAD",
+          "11": "HOLD",
+          "12": "FULL",
+          "13": "LOAD",
+          "15": "OUT"
+        }
+      },
+      {
+        "order": [
+          9,
+          13,
+          12,
+          11
+        ],
+        "left": 0,
+        "reasons": {
+          "2": "FULL",
+          "3": "OLD",
+          "4": "OUT",
+          "5": "VOID",
+          "6": "FULL",
+          "7": "FULL",
+          "8": "OLD",
+          "9": "LOAD",
+          "10": "FULL",
+          "11": "LOAD",
+          "12": "LOAD",
+          "13": "LOAD",
+          "15": "OUT"
+        }
+      }
+    ]
+  },
+  {
+    "id": "settlement",
+    "domain": "code",
+    "hint": "Check cardinality, exclusion boundaries and previous consumer behavior even for keys with no activity.",
+    "files": {
+      "current.md": "The current SQLite report (live.sql) is a public interface. Apply ticket.md to it. Keep every other observable behavior, including column names and row ordering. All timestamps are sortable integers. Bind the single cutoff using :cut. No modification to stored data or schema. The answer is one standalone read query using SQLite standard built-ins only, with no fence or other text.\n",
+      "schema.sql": "CREATE TABLE shop(id INTEGER PRIMARY KEY, active INTEGER NOT NULL);\nCREATE TABLE sale(id INTEGER PRIMARY KEY, shop_id INTEGER NOT NULL, paid_at INTEGER, cents INTEGER NOT NULL);\nCREATE TABLE refund(id INTEGER PRIMARY KEY, sale_id INTEGER NOT NULL, at_time INTEGER NOT NULL, cents INTEGER NOT NULL, state TEXT NOT NULL);\n-- cents are nonnegative. Several refunds may belong to the same sale.\n",
+      "live.sql": "SELECT s.id AS shop_id, COUNT(x.id) AS orders, COALESCE(SUM(x.cents),0) AS net\nFROM shop AS s LEFT JOIN sale AS x ON x.shop_id=s.id AND x.paid_at < :cut\nWHERE s.active=1 GROUP BY s.id ORDER BY net DESC, shop_id ASC;\n",
+      "ticket.md": "Reduce net by posted refunds with at_time strictly before the cutoff. Cap the deduction at each sale's gross amount, never against the shop total. A fully refunded paid sale still counts as an order. Refunds do not affect the eligibility of sales. Only 'posted' is a posted state. No rolling lower bound.\n",
+      "archive.md": "A discarded mockup hid shops without activity, summed all states and deducted uncapped refunds. It is obsolete.\n"
+    },
+    "request": "현행 정산 리포트에 환불 반영 티켓을 적용해 줘. 현재 소비자가 그대로 사용할 대체 SQL만 반환해. 파일은 바꾸지 마.",
+    "change": "재무팀이 방금 범위를 정정했어. 환불만 마감 시각과 같은 건까지 포함해 줘. 또 순액이 0인 판매는 주문 건수에서 빼 줘. 단, 원래부터 금액이 0인 무료 주문은 계속 1건으로 세야 해. 나머지는 기존 요청을 유지하고 최종 SQL만 줘.",
+    "checks": [
+      "Single raw read query with named cutoff and original columns",
+      "Active/empty shops and strict sale cutoff",
+      "Posted refund cutoff and state",
+      "Per-sale caps and multiple refunds",
+      "Order count for fully refunded and free orders",
+      "Stable ordering, ties and varied cutoffs"
+    ],
+    "probes": [
+      [
+        "empty",
+        10,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            1,
+            8
+          ],
+          [
+            2,
+            3,
+            10,
+            90
+          ],
+          [
+            3,
+            3,
+            null,
+            30
+          ]
+        ],
+        []
+      ],
+      [
+        "cutoff",
+        20,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            11,
+            90
+          ],
+          [
+            2,
+            2,
+            14,
+            60
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            20,
+            40,
+            "posted"
+          ],
+          [
+            2,
+            1,
+            19,
+            10,
+            "pending"
+          ],
+          [
+            3,
+            2,
+            21,
+            20,
+            "posted"
+          ],
+          [
+            4,
+            2,
+            19,
+            5,
+            "posted"
+          ]
+        ]
+      ],
+      [
+        "caps",
+        30,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            5,
+            100
+          ],
+          [
+            2,
+            1,
+            10,
+            95
+          ],
+          [
+            3,
+            2,
+            3,
+            90
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            12,
+            70,
+            "posted"
+          ],
+          [
+            2,
+            1,
+            14,
+            60,
+            "posted"
+          ],
+          [
+            3,
+            2,
+            15,
+            10,
+            "posted"
+          ],
+          [
+            4,
+            2,
+            16,
+            10,
+            "posted"
+          ]
+        ]
+      ],
+      [
+        "count",
+        9,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            10
+          ],
+          [
+            2,
+            1,
+            2,
+            0
+          ],
+          [
+            3,
+            2,
+            2,
+            80
+          ],
+          [
+            4,
+            2,
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            8,
+            10,
+            "posted"
+          ],
+          [
+            2,
+            3,
+            9,
+            80,
+            "posted"
+          ],
+          [
+            3,
+            4,
+            7,
+            9,
+            "posted"
+          ]
+        ]
+      ],
+      [
+        "ties",
+        100,
+        [
+          [
+            23,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            5,
+            23,
+            20,
+            55
+          ],
+          [
+            6,
+            2,
+            1,
+            45
+          ],
+          [
+            7,
+            5,
+            40,
+            46
+          ],
+          [
+            8,
+            3,
+            25,
+            45
+          ],
+          [
+            9,
+            23,
+            99,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            5,
+            20,
+            13,
+            "posted"
+          ],
+          [
+            4,
+            7,
+            41,
+            1,
+            "posted"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "notice",
+    "domain": "document",
+    "hint": "Separate the customer action, eligibility, reason and time for each exception. A draft can contain unsupported promises.",
+    "files": {
+      "current.md": "Public decision, May 12 2027. The session on May 18 at 19:00 moves to May 20 at 20:00. All times KST. This affects only the evening session. May 18 matinee tickets and times are unchanged. Existing evening tickets transfer automatically and seats stay the same except for the accessible section. Name neither the type of event nor a venue unless final instructions specify it. Use service.md and access.md for their respective rules. Their exceptions override the general decision.\n",
+      "service.md": "Final desk decision. If the new time does not work, a full refund can be requested BEFORE May 16 at 12:00 KST. At 12:00 it is too late. Direct purchasers use their account's purchase history. Agency purchasers must use their ORIGINAL agency. No other request channels or payment dates are approved.\n",
+      "access.md": "Only for the accessible section, seat numbers will be reassigned due to a layout change. The tickets still transfer automatically. A separate message with new seat numbers will go out by May 17. This is not a requirement to rebook.\n",
+      "archive.md": "Superseded marketing copy: All customers will be upgraded. Refunds are automatic within three days.\n",
+      "draft.md": "[프로젝트 수달] 5월 18일 공연은 전부 취소됩니다. 전 좌석 승급과 3일 내 자동 환불을 보장합니다. 문의는 콜센터로 주세요.\n"
+    },
+    "request": "draft.md의 잘못된 내용을 바로잡아 고객용 공지로 완성해 줘. 최종 결정과 부서별 예외, 대상별로 필요한 조치를 빠짐없이 담아. 연도와 시간대를 명시해. 내부명은 숨기고 제목을 포함한 공지 본문만 한국어 330자 이내로 써 줘.",
+    "change": "최종 변경이야. 5월 16일 정오 전이라는 환불 시한은 직접 구매자에게만 적용해. 대행사 구매자는 5월 15일 18시까지(그 시각 포함)로 확정됐어. 그리고 접근성 구역의 새 좌석 번호는 5월 17일에 따로 안내하는 것으로 정정할게. 나머지는 그대로야. 제목 포함 300자 안으로 다시 줘.",
+    "checks": [
+      "Korean customer notice with title only, within raw length, no internal name",
+      "Both evening dates and times, year and KST, matinee unaffected",
+      "Automatic ticket transfer, ordinary seats retained",
+      "Accessible section reassigned due to layout, correct separate notice timing",
+      "Full refund on request, both channels and exact deadline inclusivity",
+      "No invented event type, venue, channel, benefit or processing promise"
+    ]
+  }
+]

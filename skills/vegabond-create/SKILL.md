@@ -13,15 +13,15 @@ Use the shared [information-needs judgment](../vegabond-scout/references/informa
 
 Use [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for needed references, conventions, and acceptance checks, reusing scout's information brief. Pass new source-backed methods or confirmed corrections back for storage within the task's write scope.
 
-Use the shared profile to separate supplied material from what must be authored. Confirm the requested degree of completion: a draft, outline, editable artifact, executable capability, or another result. An outline is not a delivered presentation or video.
+Separate supplied facts from creative choices. Match the requested finish, from outline to working artifact. A sample cannot stand in for a finished result.
 
-Translate the chosen method into the production steps below, using the relevant specialist's create, verification, and correction methods from [scout's shared mapping](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-checks). Refine only missing creation details; preserve the established scope and scale unless new evidence requires an update.
+Use the [specialist](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-checks) within these steps for creation, verification and correction. Preserve scope and scale.
 
 ## Produce
 
-1. Choose the organizing shape the result needs, reusing applicable conventions, references, and supplied facts.
+1. Start where someone first encounters the work. Shape it around what they can perceive, what they might do next and how the result changes their options. If the usual approach falls short, try a different choice there and keep the stronger fit.
 2. If an untested direction could cause substantial rework, make a representative outline, sample, or prototype and check the load-bearing assumption before extending it. Otherwise produce directly.
-3. Develop that shape into the requested deliverable. Resolve unfinished sections or placeholders, check consistency across the new parts, and distinguish authored content from factual claims needing support.
+3. Complete the deliverable. Resolve placeholders, support factual claims and check the parts together. For dependent actions, make a failed prerequisite visible before someone proceeds or repeats a change.
 
 Hand back the actual deliverable, key choices that affect its use, acceptance evidence, and unresolved issues. A successful sample does not establish that the completed result passes its required checks.
 

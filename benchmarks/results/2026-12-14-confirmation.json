@@ -1,0 +1,90 @@
+{
+  "before_zip": "b7dd15c6a481cdae2f8aff3d52424260105c5984efca05647189d3b34c703dcb",
+  "before": [
+    {
+      "chain": "candidate",
+      "output": "candidate",
+      "unused": "candidate",
+      "ignored": "candidate",
+      "crash": "candidate",
+      "baseline": "candidate",
+      "mixed": "candidate",
+      "stale": "candidate",
+      "cpp": "candidate",
+      "csharp": "candidate"
+    },
+    {
+      "chain": "candidate",
+      "output": "candidate",
+      "unused": "candidate",
+      "ignored": "candidate",
+      "crash": "candidate",
+      "baseline": "candidate",
+      "mixed": "candidate",
+      "stale": "candidate",
+      "cpp": "candidate",
+      "csharp": "candidate"
+    },
+    {
+      "chain": "candidate",
+      "output": "candidate",
+      "unused": "candidate",
+      "ignored": "candidate",
+      "crash": "candidate",
+      "baseline": "candidate",
+      "mixed": "candidate",
+      "stale": "candidate",
+      "cpp": "candidate",
+      "csharp": "candidate"
+    }
+  ],
+  "pins": {
+    "benchmarks\\test_confirmation.py": "90f71786d28f204601412ed908b09888a5f1df17d6e98fd1b77d677a62c88ea5",
+    "C:\\Projects\\OneStep\\benchmarks\\examples\\confirmation\\checks.py": "f1f54bcdb7e5639993365dff8fc53196e6ce36fb39a6a8cef2fc9982433ee8d1",
+    "C:\\Projects\\OneStep\\benchmarks\\examples\\confirmation\\limits.py": "34c688ebceb04e50a9f29c27e12adc315fad33b8ce10ee8006afaafb553f5bd0",
+    "C:\\Projects\\OneStep\\benchmarks\\examples\\confirmation\\orders.py": "460fd66fad4f906d811f9fed965827ced89875fca8ffa65d3a15851f9259566f",
+    "C:\\Projects\\OneStep\\benchmarks\\examples\\confirmation\\policy.txt": "cd3b2e081b516b28d50f625d25f3c3096381d2860e56b1b6d0ff88db6b04a8a8",
+    "C:\\Projects\\OneStep\\benchmarks\\examples\\confirmation\\review.json": "4222455c11b5fc5000df7f9ca8ea4ed64907f233222bec165d30663b1f8d41fa"
+  },
+  "date": "2026-12-14",
+  "package": "6d73a9027a9883a1f3b1ec2f4e3e6db075ba37aeb4c71b584ca0707bbfd13d27",
+  "method": "Three repetitions per ZIP of ten synthetic cases. Previous ZIP only discovers candidates. The new ZIP runs fresh opt-in provider mutations with staged, trusted consumers. Confirmed cases require repeated detection and a successful original and restored control. Six negative scenarios require no promotion.",
+  "after": [
+    {
+      "chain": "confirmed",
+      "output": "confirmed",
+      "unused": "missing_or_mixed_call_path",
+      "ignored": "no_detected_change",
+      "crash": "invalid_mutation_run",
+      "baseline": "baseline_failed",
+      "mixed": "missing_or_mixed_call_path",
+      "stale": "stale",
+      "cpp": "confirmed",
+      "csharp": "confirmed"
+    },
+    {
+      "chain": "confirmed",
+      "output": "confirmed",
+      "unused": "missing_or_mixed_call_path",
+      "ignored": "no_detected_change",
+      "crash": "invalid_mutation_run",
+      "baseline": "baseline_failed",
+      "mixed": "missing_or_mixed_call_path",
+      "stale": "stale",
+      "cpp": "confirmed",
+      "csharp": "confirmed"
+    },
+    {
+      "chain": "confirmed",
+      "output": "confirmed",
+      "unused": "missing_or_mixed_call_path",
+      "ignored": "no_detected_change",
+      "crash": "invalid_mutation_run",
+      "baseline": "baseline_failed",
+      "mixed": "missing_or_mixed_call_path",
+      "stale": "stale",
+      "cpp": "confirmed",
+      "csharp": "confirmed"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import re
 import subprocess
 
 import code_risk
+import semantic_risk
 import execution_coverage
 import boundary_coverage
 
@@ -69,6 +70,12 @@ def compare(repo, commit, path, mutate=False):
     try:
         signals = list(code_risk.changes(path.suffix.lower(), old, new)) if old != new else []
         extra = {}
+        if old != new:
+            delta = semantic_risk.compare(semantic_risk.snapshot(path.name, old) if before else None,
+                                          semantic_risk.snapshot(path.name, new) if after else None)
+            if delta:
+                delta.pop("sites")
+                extra["semantic"] = delta
         if old != new and path.suffix.lower() in {".py", ".pyw"}:
             extra["points"] = execution_coverage.points(old, new)
         if old != new and path.suffix.lower() in code_risk.COMPILED:

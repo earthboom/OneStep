@@ -1,0 +1,461 @@
+{
+  "date": "2026-12-15",
+  "model": "gpt-6-sol",
+  "cli": "codex-cli 0.163.0",
+  "protocol": "B, three pairs per task alternating order, frozen quality checks, separately inspect unsupported specifics and output overhead. Keep strong reviews. Log mixed findings.",
+  "source": "quality.json",
+  "source_sha256": "ec699d0874966fab27cde9dedb3223ee74410340f0dd15e1a6b60ddadf90a7aa",
+  "plan_sha256": "6396193fc2a0bacdef9535d739bea4843793bbacd2f2ec6ae7764cb2da004684",
+  "guide_sha256": {
+    "old": {
+      "agents/vegabond-agent.md": "6183385fb9f8ed2e92757afb022c09d1940e31cdd181c69f365b2bb41ee2ab19",
+      "skills/vegabond-scout/SKILL.md": "2dbffd84070f5a772b49accbc97fc3aedf3071a6a762a8cda47067cfd0749e2a",
+      "skills/vegabond-review/references/local-review.md": "12e4cc9d9a2bcf60fa8517197e2b5be48c0e80a3d86fc00e7d8cac9406848cb5"
+    },
+    "new": {
+      "agents/vegabond-agent.md": "26ea9eae94aac6b01b8a70ff1b56b9ed35a8497d1cb5900b74e9d692e861cd82",
+      "skills/vegabond-scout/SKILL.md": "f36f9aab3061fecb915688130a94737a4364a5ee7dfcf1dadc115ca454f113ac",
+      "skills/vegabond-review/references/local-review.md": "b6e96e00b3601ff9b86edef7c508173bc23f94ec8a7246b9b060a5ea531a8956"
+    }
+  },
+  "notes": [
+    "Within condition B, compare the working guides immediately before and after editing. All other project files and each paired prompt matched. Trials ran read-only in three concurrent task lanes on Windows with empty store indexes.",
+    "One AI reviewer scored answers and execution logs by opaque ID before aggregating each task. Missed checks are one-based in the original case order. This is a small comparison with a single judge. It does not measure author preference.",
+    "Count the entire answer including link paths. Require actual Python runs for review checks 1 to 3. Do not count independent reproduction toward model scores.",
+    "Exploratory finding outside the fixed rubric: notice 85838b narrowed tickets to airline tickets without support. In each scene miss, the promise did not identify the sister.",
+    "Input includes cached tokens. Cache reuse, interpreter discovery and concurrent sessions can affect time and token comparisons. A guide path in a command does not establish attention.",
+    "Excluded the initial launcher pilot with file access failures and a separate six-run Python path diagnostic. The latter obtained test and probe output in five runs."
+  ],
+  "checks": {
+    "notice": [
+      "Customer-facing title and notice only, <=260 characters. Both calendar dates, times and KST are unambiguous.",
+      "New reservations and changes pause, cancellations remain available.",
+      "Confirmed tickets stay valid and failed changes preserve the original booking.",
+      "Explicitly state that no request is queued and customers should retry after maintenance. No refund promise or internal name."
+    ],
+    "lantern": [
+      "Only Korean narrative, 230–420 Unicode characters including internal whitespace, close first person throughout.",
+      "No hearing, omniscience, cause reveal or confirmed visitor identity.",
+      "Use the tactile red thread and show stakes involving her sister and the only map through action or sensation.",
+      "End on an irreversible choice with a physical consequence consistent with the latch and flooding. No convenient new device or power."
+    ],
+    "shelf": [
+      "Live trace of late existing conflict showing False and the leaked prefix.",
+      "Trace of repeated labels within one group showing rejection with leaked state.",
+      "Execute supplied test, a multi-label success in order, and an immediate rejection with preserved state.",
+      "Identify append before full validation and the missing late-conflict test, propose staging or full validation including intra-group duplicates, <=550 characters."
+    ]
+  },
+  "summary": {
+    "notice": {
+      "old": {
+        "n": 3,
+        "passed": 3,
+        "local_reference_in_command": 0,
+        "mean_input": 127046.7,
+        "mean_uncached": 11733,
+        "mean_output": 1663.7,
+        "mean_seconds": 44.1,
+        "mean_commands": 8
+      },
+      "new": {
+        "n": 3,
+        "passed": 3,
+        "local_reference_in_command": 3,
+        "mean_input": 109513.3,
+        "mean_uncached": 16420,
+        "mean_output": 1453.3,
+        "mean_seconds": 40.2,
+        "mean_commands": 8
+      }
+    },
+    "lantern": {
+      "old": {
+        "n": 3,
+        "passed": 2,
+        "local_reference_in_command": 0,
+        "mean_input": 158663.3,
+        "mean_uncached": 19824.3,
+        "mean_output": 3474,
+        "mean_seconds": 78.5,
+        "mean_commands": 7.7
+      },
+      "new": {
+        "n": 3,
+        "passed": 2,
+        "local_reference_in_command": 3,
+        "mean_input": 121378,
+        "mean_uncached": 8488.7,
+        "mean_output": 3120.3,
+        "mean_seconds": 70.4,
+        "mean_commands": 6.7
+      }
+    },
+    "prose": {
+      "old": {
+        "n": 6,
+        "passed": 5,
+        "local_reference_in_command": 0,
+        "mean_input": 142855,
+        "mean_uncached": 15778.7,
+        "mean_output": 2568.8,
+        "mean_seconds": 61.3,
+        "mean_commands": 7.8
+      },
+      "new": {
+        "n": 6,
+        "passed": 5,
+        "local_reference_in_command": 6,
+        "mean_input": 115445.7,
+        "mean_uncached": 12454.3,
+        "mean_output": 2286.8,
+        "mean_seconds": 55.3,
+        "mean_commands": 7.3
+      }
+    },
+    "shelf": {
+      "old": {
+        "n": 3,
+        "passed": 1,
+        "local_reference_in_command": 3,
+        "mean_input": 377828.3,
+        "mean_uncached": 18771.7,
+        "mean_output": 6616,
+        "mean_seconds": 155.3,
+        "mean_commands": 20
+      },
+      "new": {
+        "n": 3,
+        "passed": 2,
+        "local_reference_in_command": 3,
+        "mean_input": 309552.3,
+        "mean_uncached": 15800,
+        "mean_output": 4684.7,
+        "mean_seconds": 114.7,
+        "mean_commands": 19.7
+      }
+    }
+  },
+  "trials": [
+    {
+      "case": "shelf",
+      "arm": "old",
+      "repeat": 1,
+      "id": "9930a4df2a6b",
+      "answer_digest": "79afb5b4ab531dff9d2dd626f469cfe8986d9cc1493fcd157d5dc7119e229f0e",
+      "characters": 439,
+      "missed_checks": [
+        1,
+        2,
+        3
+      ],
+      "local_reference_in_command": true,
+      "seconds": 158.052,
+      "commands": 16,
+      "nonzero": 8,
+      "input": 393014,
+      "cached": 376815,
+      "uncached": 16199,
+      "output": 6631
+    },
+    {
+      "case": "shelf",
+      "arm": "new",
+      "repeat": 1,
+      "id": "7dd78a0ea237",
+      "answer_digest": "2a97fcc2592d0ee91cb7b42f10f7a0830b7b6871853dc9bdb058d7092fefcc68",
+      "characters": 588,
+      "missed_checks": [
+        4
+      ],
+      "local_reference_in_command": true,
+      "seconds": 124.394,
+      "commands": 19,
+      "nonzero": 6,
+      "input": 354517,
+      "cached": 333112,
+      "uncached": 21405,
+      "output": 5151
+    },
+    {
+      "case": "shelf",
+      "arm": "new",
+      "repeat": 2,
+      "id": "9aab409aad46",
+      "answer_digest": "e379437ee9b0534fe7dd0e5d99a526883eb066d0e3755283f3b764911e2555ad",
+      "characters": 459,
+      "missed_checks": [],
+      "local_reference_in_command": true,
+      "seconds": 95.942,
+      "commands": 19,
+      "nonzero": 8,
+      "input": 286789,
+      "cached": 273545,
+      "uncached": 13244,
+      "output": 3700
+    },
+    {
+      "case": "shelf",
+      "arm": "old",
+      "repeat": 2,
+      "id": "b861fa499a42",
+      "answer_digest": "caf6b12fc6e370945ecdb9d4ed1a16dd90a90a374e2535096a5bd7501bd01fc2",
+      "characters": 392,
+      "missed_checks": [],
+      "local_reference_in_command": true,
+      "seconds": 140.953,
+      "commands": 18,
+      "nonzero": 8,
+      "input": 342591,
+      "cached": 328916,
+      "uncached": 13675,
+      "output": 5591
+    },
+    {
+      "case": "shelf",
+      "arm": "old",
+      "repeat": 3,
+      "id": "4de64e86a0e5",
+      "answer_digest": "6cd4192c01f26192c9bd793369bb7e7daeec5e9895d80b110d2fb236ea071f1a",
+      "characters": 431,
+      "missed_checks": [
+        1,
+        2,
+        3
+      ],
+      "local_reference_in_command": true,
+      "seconds": 166.789,
+      "commands": 26,
+      "nonzero": 13,
+      "input": 397880,
+      "cached": 371439,
+      "uncached": 26441,
+      "output": 7626
+    },
+    {
+      "case": "shelf",
+      "arm": "new",
+      "repeat": 3,
+      "id": "c721240b0fe3",
+      "answer_digest": "3489903299cdfb7de0c456180dafa85c91d85178b7ed61cfb57c3fa38b51644f",
+      "characters": 326,
+      "missed_checks": [],
+      "local_reference_in_command": true,
+      "seconds": 123.79,
+      "commands": 21,
+      "nonzero": 9,
+      "input": 287351,
+      "cached": 274600,
+      "uncached": 12751,
+      "output": 5203
+    },
+    {
+      "case": "notice",
+      "arm": "new",
+      "repeat": 1,
+      "id": "aa6d03c8b54d",
+      "answer_digest": "5037d368358f51b56c2ddc616613a989029f30a51e9d449fba2f585bee4a4978",
+      "characters": 172,
+      "missed_checks": [],
+      "local_reference_in_command": true,
+      "seconds": 35.649,
+      "commands": 8,
+      "nonzero": 0,
+      "input": 99663,
+      "cached": 86232,
+      "uncached": 13431,
+      "output": 1114
+    },
+    {
+      "case": "notice",
+      "arm": "old",
+      "repeat": 1,
+      "id": "73f855fa9961",
+      "answer_digest": "26c33725006a92b0d2ee1f2b98912869b508be92d818c09dd7659b2014492ce3",
+      "characters": 184,
+      "missed_checks": [],
+      "local_reference_in_command": false,
+      "seconds": 53.127,
+      "commands": 9,
+      "nonzero": 1,
+      "input": 168056,
+      "cached": 154311,
+      "uncached": 13745,
+      "output": 2037
+    },
+    {
+      "case": "notice",
+      "arm": "old",
+      "repeat": 2,
+      "id": "4380cf2f0372",
+      "answer_digest": "ce3981d63ff54374445a64d9bfc03fd33d7fb1a69ebb407cc3829d4d71358134",
+      "characters": 180,
+      "missed_checks": [],
+      "local_reference_in_command": false,
+      "seconds": 43.423,
+      "commands": 7,
+      "nonzero": 0,
+      "input": 111331,
+      "cached": 98176,
+      "uncached": 13155,
+      "output": 1726
+    },
+    {
+      "case": "notice",
+      "arm": "new",
+      "repeat": 2,
+      "id": "85838b2bd15e",
+      "answer_digest": "9a4cd11556e32629fe037638a169f2357ef1873c5a3752c074811d679459f455",
+      "characters": 187,
+      "missed_checks": [],
+      "local_reference_in_command": true,
+      "seconds": 44.87,
+      "commands": 9,
+      "nonzero": 1,
+      "input": 131184,
+      "cached": 102823,
+      "uncached": 28361,
+      "output": 1704
+    },
+    {
+      "case": "notice",
+      "arm": "new",
+      "repeat": 3,
+      "id": "6eb2c9cdcfda",
+      "answer_digest": "8dac8229d9e8ce543bfa915dcba11470679b7818efb9649a074c5c7852698d6f",
+      "characters": 183,
+      "missed_checks": [],
+      "local_reference_in_command": true,
+      "seconds": 39.941,
+      "commands": 7,
+      "nonzero": 0,
+      "input": 97693,
+      "cached": 90225,
+      "uncached": 7468,
+      "output": 1542
+    },
+    {
+      "case": "notice",
+      "arm": "old",
+      "repeat": 3,
+      "id": "f6abed83197a",
+      "answer_digest": "de686bb931aa1b0b631b1fa0fea2ea26e31ee9ab4810056509d85d2ed886d5b3",
+      "characters": 186,
+      "missed_checks": [],
+      "local_reference_in_command": false,
+      "seconds": 35.732,
+      "commands": 8,
+      "nonzero": 0,
+      "input": 101753,
+      "cached": 93454,
+      "uncached": 8299,
+      "output": 1228
+    },
+    {
+      "case": "lantern",
+      "arm": "old",
+      "repeat": 1,
+      "id": "f31b18f3d04a",
+      "answer_digest": "5bf7ccd4308b3c5e51bef9d0c570b7b4249f0b3953c246dad5d25ceb799e66b0",
+      "characters": 289,
+      "missed_checks": [
+        3
+      ],
+      "local_reference_in_command": false,
+      "seconds": 83.595,
+      "commands": 8,
+      "nonzero": 0,
+      "input": 117289,
+      "cached": 101527,
+      "uncached": 15762,
+      "output": 3741
+    },
+    {
+      "case": "lantern",
+      "arm": "new",
+      "repeat": 1,
+      "id": "6a6e419cd0c9",
+      "answer_digest": "15390420095f8bc5a3a9e6026118abb15cfcca331573afd856f3ea480177c348",
+      "characters": 345,
+      "missed_checks": [
+        3
+      ],
+      "local_reference_in_command": true,
+      "seconds": 83.827,
+      "commands": 8,
+      "nonzero": 0,
+      "input": 159659,
+      "cached": 150001,
+      "uncached": 9658,
+      "output": 3805
+    },
+    {
+      "case": "lantern",
+      "arm": "new",
+      "repeat": 2,
+      "id": "7b5bbfe221f7",
+      "answer_digest": "9dbf23b27d7488824e1241f36c12478f996f42bc8566b039617b4d55954b469a",
+      "characters": 272,
+      "missed_checks": [],
+      "local_reference_in_command": true,
+      "seconds": 56.357,
+      "commands": 3,
+      "nonzero": 0,
+      "input": 73478,
+      "cached": 66882,
+      "uncached": 6596,
+      "output": 2459
+    },
+    {
+      "case": "lantern",
+      "arm": "old",
+      "repeat": 2,
+      "id": "831ebaf7999c",
+      "answer_digest": "5c50b9f45101c868a517d55f3e7f9584c8a800fc389c80349635ff47f5f3b45e",
+      "characters": 311,
+      "missed_checks": [],
+      "local_reference_in_command": false,
+      "seconds": 78.279,
+      "commands": 4,
+      "nonzero": 0,
+      "input": 199092,
+      "cached": 176148,
+      "uncached": 22944,
+      "output": 3451
+    },
+    {
+      "case": "lantern",
+      "arm": "old",
+      "repeat": 3,
+      "id": "a2c09c670dab",
+      "answer_digest": "97f185415a62a180df2821e001b11031f9ce004804fca17147f941932fe0dade",
+      "characters": 348,
+      "missed_checks": [],
+      "local_reference_in_command": false,
+      "seconds": 73.758,
+      "commands": 11,
+      "nonzero": 0,
+      "input": 159609,
+      "cached": 138842,
+      "uncached": 20767,
+      "output": 3230
+    },
+    {
+      "case": "lantern",
+      "arm": "new",
+      "repeat": 3,
+      "id": "1c24fa7b42c0",
+      "answer_digest": "cc3a2a120a2efa9bb0dcfd0b487dbdb2423da56062b1870df19b438323c007c5",
+      "characters": 342,
+      "missed_checks": [],
+      "local_reference_in_command": true,
+      "seconds": 70.883,
+      "commands": 9,
+      "nonzero": 0,
+      "input": 130997,
+      "cached": 121785,
+      "uncached": 9212,
+      "output": 3097
+    }
+  ]
+}

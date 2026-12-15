@@ -21,10 +21,12 @@ def python_test(instructions, index):
     if compare.opname != "COMPARE_OP" or compare.argval not in OPS:
         return
     op = compare.argval
-    if left.opname == "LOAD_CONST":
+    constant_loads = ("LOAD_CONST", "LOAD_SMALL_INT")
+    if left.opname in constant_loads:
         left, right, op = right, left, REVERSE[op]
-    if (left.opname not in ("LOAD_FAST", "LOAD_FAST_CHECK", "LOAD_DEREF", "LOAD_NAME", "LOAD_GLOBAL")
-            or right.opname != "LOAD_CONST" or type(right.argval) is not int):
+    if (left.opname not in ("LOAD_FAST", "LOAD_FAST_BORROW", "LOAD_FAST_CHECK", "LOAD_DEREF",
+                            "LOAD_NAME", "LOAD_GLOBAL")
+            or right.opname not in constant_loads or type(right.argval) is not int):
         return
     return comparison(left.argval, op, right.argval)
 

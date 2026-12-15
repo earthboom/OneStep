@@ -61,7 +61,10 @@ def points(old, new):
             line = None
             instructions = list(dis.get_instructions(code))
             for index, op in enumerate(instructions):
-                if op.starts_line is not None:
+                # Python 3.13+ uses starts_line as a flag and exposes the number separately.
+                if hasattr(op, "line_number"):
+                    line = op.line_number
+                elif op.starts_line is not None:
                     line = op.starts_line
                 if (line in changed and line in conditions and "JUMP" in op.opname
                         and "IF" in op.opname and isinstance(op.argval, int)):

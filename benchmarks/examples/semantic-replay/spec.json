@@ -1,0 +1,46 @@
+{
+  "dispatch": {
+    "check": "긴급 우선",
+    "expected": "{\"1.1\": [[3, 1], [6, 4]]}",
+    "intent_review": {
+      "items": {
+        "1.1": {
+          "check": "긴급 우선",
+          "claim": "노선별로 긴급 우선, 점수 높은 순, id 작은 순이며 긴급 미기록은 일반과 같고 같은 소유자는 첫 건만 남긴 뒤 두 건까지 선정",
+          "kind": "constraint"
+        }
+      },
+      "turns": [
+        "user.txt"
+      ]
+    },
+    "request": "노선별로 긴급 우선, 점수 높은 순, id 작은 순이며 긴급 미기록은 일반과 같고 같은 소유자는 첫 건만 남긴 뒤 두 건까지 선정.",
+    "run": [
+      "work.py",
+      "cases.json"
+    ],
+    "source": "user.txt",
+    "stage_trace": {
+      "design": "design.json",
+      "inputs": "cases.json",
+      "plan": "plan.json",
+      "semantics": {
+        "1.1": {
+          "derive": true,
+          "columns": {
+            "노선": 1,
+            "긴급": 6,
+            "점수": 5,
+            "id": 0,
+            "소유자": 2
+          }
+        }
+      }
+    },
+    "targets": [
+      "work.py",
+      "cases.json",
+      "dispatch.sql"
+    ]
+  }
+}

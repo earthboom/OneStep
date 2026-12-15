@@ -13,15 +13,15 @@ Apply the shared [information-needs judgment](../vegabond-scout/references/infor
 
 Use [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for relevant prior failures, preserved contracts, and correction checks, reusing scout's information brief. Return confirmed findings and before/after evidence for authorized record updates.
 
-Use the shared profile and original context to distinguish defect repair from intentional improvement and identify affected dependencies. Apply the relevant specialist's revise, verification, and correction methods within the steps below, using [scout's shared mapping](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-checks). Refine only missing revision details rather than repeating the shared assessment.
+Use the [specialist](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-checks) within these steps for revision, verification and correction. Reuse the assessment and trace affected dependencies.
 
 Distinguish analysis-only feedback from an authorized edit. If only findings are requested, return them without rewriting the source. Keep the established scope and scale; surface new dependencies when discovered.
 
 ## Revise
 
-1. Establish the current-to-target gap and a meaningful comparison. Preserve access to the original state through existing history or a non-destructive comparison method where needed.
-2. For a defect, reproduce it and trace its cause before repair. For editorial improvement, tie edits to the requested criteria. Make the smallest coherent change; keep unrelated polish outside scope.
-3. Compare before and after for the intended improvement and preserved constraints. Inspect affected dependents or surrounding content, and explain any necessary departure from what was intended to remain intact.
+1. Identify what already works and the point where the result falls short in use. Keep the original available for comparison through history or a safe copy when needed.
+2. Reproduce defects and trace the cause before repair. Follow the affected person to the first point where the result misleads or leaves them stuck. Fix the cause there, such as a cue arriving after the player must choose. Keep unrelated polish out.
+3. Replay that moment in context before and after. Can the person act on what they now know? If interrupted, what persists and where can they resume? Preserve strengths, decline optional changes without clear benefit, check affected dependencies and explain necessary departures from constraints.
 
 Hand back the revised artifact or authorized findings, the meaningful changes, comparison evidence, and unresolved issues. A changed result is not by itself evidence of improvement.
 

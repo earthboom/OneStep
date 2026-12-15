@@ -1,0 +1,720 @@
+{
+  "before_zip": "e2c5badd620b0e960dba91d6ccaf5d87689279409e24ed3fe47966ef5d623edd",
+  "scripts": {
+    "test_requirement_cases": "0e787d6c4d2b637dedb31dbd18d053daac79251f36d6e225f4cbbeeddbc9c0b0",
+    "test_typed_mutation": "3b4ff7e29d14d7a248d523508425d03f003271c62d32dd361fe8191eb35d90f6",
+    "test_compiled_coverage": "ae14551635c2402f311e17db05371a745703adb6f2e609306626869a77f3f871"
+  },
+  "before": [
+    {
+      "py": {
+        "missing": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cpp": {
+        "missing": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cs": {
+        "missing": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      }
+    },
+    {
+      "py": {
+        "missing": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cpp": {
+        "missing": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cs": {
+        "missing": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      }
+    },
+    {
+      "py": {
+        "missing": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cpp": {
+        "missing": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      },
+      "cs": {
+        "missing": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": []
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": []
+        }
+      }
+    }
+  ],
+  "date": "2026-12-14",
+  "package": "42f9f7757a548998e84181ba5abc23effe068d4bcebecb202714d6fa7bfbc3d1",
+  "method": "CPython 3.12, MSVC, Framework C#. Three fresh Git repos per combination on each extracted ZIP. Mutation < to <= at 10. Missing and excluded start with VIP cases at 9 and 11 and guest at 10. The new decision excludes VIP nonmembers, plus VIP at 10 for excluded. Strong already checks all three VIP answers. All callers reach 9, 10, 11. Old ZIP uses explicit examples only.",
+  "after": [
+    {
+      "py": {
+        "missing": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            [
+              10,
+              true,
+              1.5,
+              "VIP"
+            ]
+          ],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": [],
+          "generation": {
+            "added": 17,
+            "controls": "passed",
+            "excluded": 8,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 20
+          }
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": [],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        }
+      },
+      "cpp": {
+        "missing": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            [
+              10,
+              true,
+              1.5,
+              "VIP"
+            ]
+          ],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": [],
+          "generation": {
+            "added": 17,
+            "controls": "passed",
+            "excluded": 8,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 20
+          }
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": [],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        }
+      },
+      "cs": {
+        "missing": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            [
+              10,
+              true,
+              1.5,
+              "VIP"
+            ]
+          ],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": [],
+          "generation": {
+            "added": 17,
+            "controls": "passed",
+            "excluded": 8,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 20
+          }
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": [],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        }
+      }
+    },
+    {
+      "py": {
+        "missing": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            [
+              10,
+              true,
+              1.5,
+              "VIP"
+            ]
+          ],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": [],
+          "generation": {
+            "added": 17,
+            "controls": "passed",
+            "excluded": 8,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 20
+          }
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": [],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        }
+      },
+      "cpp": {
+        "missing": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            [
+              10,
+              true,
+              1.5,
+              "VIP"
+            ]
+          ],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": [],
+          "generation": {
+            "added": 17,
+            "controls": "passed",
+            "excluded": 8,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 20
+          }
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": [],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        }
+      },
+      "cs": {
+        "missing": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            [
+              10,
+              true,
+              1.5,
+              "VIP"
+            ]
+          ],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": [],
+          "generation": {
+            "added": 17,
+            "controls": "passed",
+            "excluded": 8,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 20
+          }
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": [],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        }
+      }
+    },
+    {
+      "py": {
+        "missing": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            [
+              10,
+              true,
+              1.5,
+              "VIP"
+            ]
+          ],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": [],
+          "generation": {
+            "added": 17,
+            "controls": "passed",
+            "excluded": 8,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 20
+          }
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": [],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        }
+      },
+      "cpp": {
+        "missing": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            [
+              10,
+              true,
+              1.5,
+              "VIP"
+            ]
+          ],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": [],
+          "generation": {
+            "added": 17,
+            "controls": "passed",
+            "excluded": 8,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 20
+          }
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": [],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        }
+      },
+      "cs": {
+        "missing": {
+          "complete": true,
+          "generated": true,
+          "status": "killed",
+          "witnesses": [
+            [
+              10,
+              true,
+              1.5,
+              "VIP"
+            ]
+          ],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        },
+        "excluded": {
+          "complete": false,
+          "generated": false,
+          "status": "survived",
+          "witnesses": [],
+          "generation": {
+            "added": 17,
+            "controls": "passed",
+            "excluded": 8,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 20
+          }
+        },
+        "strong": {
+          "complete": true,
+          "generated": false,
+          "status": "killed",
+          "witnesses": [],
+          "generation": {
+            "added": 18,
+            "controls": "passed",
+            "excluded": 7,
+            "existing": 3,
+            "rule_hits": [
+              3
+            ],
+            "total": 21
+          }
+        }
+      }
+    }
+  ]
+}

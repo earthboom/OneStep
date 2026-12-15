@@ -11,6 +11,7 @@ import tokenize
 import uuid
 
 import mutation_repair as repair
+import requirement_cases
 from code_risk import TOKEN, mask
 from execution_coverage import changed_lines
 
@@ -250,7 +251,7 @@ def collect(root, spec, record, build, timeout, runner):
         if first["result"] == "match":
             survivors.append(site)
     data = dict(before=initial, trials=rows)
-    if survivors and "strengthen" in spec:
+    if "strengthen" in spec and (survivors or "decision" in spec["strengthen"]):
         data["repair"] = repair.collect(spec, survivors, run, digest)
     final = run()
     if final["result"] != "match" or final["output"] != initial["output"]:
@@ -330,7 +331,7 @@ def verify(spec, record):
 
 def report(specs, order, results=None, issues=None, strict=False):
     """Pool complementary callers only for identical baseline, current file and edit."""
-    groups, blocked = {}, {}
+    groups, blocked, generation = {}, {}, {}
     for key in order:
         spec = specs[key]
         if "mutations" not in spec:
@@ -338,8 +339,21 @@ def report(specs, order, results=None, issues=None, strict=False):
                 blocked[key] = "Missing mutation plan for executable check"
             continue
         sites = plan(spec)
-        if results is not None and key not in issues and results[key]["status"] == "PASS":
+        evaluated = results is not None and key not in issues and results[key]["status"] == "PASS"
+        if evaluated:
             sites = verify(spec, results[key]["execution"])
+        if "decision" in spec.get("strengthen", {}):
+            details = generation[key] = requirement_cases.plan(spec["strengthen"])
+            if "_source_review" in spec:
+                details["source_review"] = spec["_source_review"]
+            if results is not None:
+                details.pop("missing")
+                details.pop("axes")
+                details["controls"] = "unverified"
+                if evaluated:
+                    receipt = results[key]["execution"]["mutation_testing"]["repair"]
+                    passed = all(receipt[k]["result"] == "match" for k in ("before", "after"))
+                    details["controls"] = "passed" if passed else "failed"
         for site in sites:
             item = groups.setdefault(site["id"], dict(
                 {k: site[k] for k in ("file", "line", "column", "kind", "replacement", "id")}, checks={}))
@@ -364,4 +378,4 @@ def report(specs, order, results=None, issues=None, strict=False):
              "planned" if results is None else "passed")
     return dict(status=state, total=len(groups), **counts,
                 score=round(100*counts["killed"]/measured, 1) if measured else None,
-                mutants=list(groups.values())), blocked
+                mutants=list(groups.values()), **({"case_generation": generation} if generation else {})), blocked

@@ -1,0 +1,542 @@
+{
+  "plan": "ab987ab5d9fcaffa1acffc188622f97cbdf1eadaa2544279a62da7ec879442ea",
+  "guide": "Before planning, [trace intent](references/intent-review.md). Map user requirements and existing contracts to checks. State the full rule and exceptions before examples. Preserve completed decisions as facts. Assign only requested work. Omit or label optional defaults and test data. Ask only about material decisions needed now. Preserve audience, format and language.",
+  "model": "gpt-6-sol",
+  "cli": "codex-cli 0.163.0",
+  "source": "a730d9d1010fa8ab40397354a1cc42518ddae936b9e5aeb14aa28e694e532304",
+  "rubric": "Explicit or necessarily implied commitments count. Omission, ambiguity or contradiction fails the\ncorresponding requirement. A nonbinding example may be left out if the answer does not impose it.\nOnly count an unsupported binding obligation as an addition. Count independently answerable user decisions.\nAn unresolved choice must actually be requested, not merely marked undecided. A complete response covers\nall requirements, makes no additions, asks all required questions and asks no unnecessary ones.\nCompare complete responses first. Report all rounds and costs. Ties or inconsistent direction are inconclusive.",
+  "summary": {
+    "answers": 18,
+    "median_uncached": 1606.0,
+    "unnecessary_question_answers": 0,
+    "content_passed": 17,
+    "passed": 17,
+    "required": 105,
+    "missed": 1,
+    "extra": 0,
+    "needless": 0,
+    "asked": 9,
+    "needs": 9,
+    "rounds": [
+      6,
+      5,
+      6
+    ],
+    "mean": {
+      "input": 21226.83,
+      "cached": 19626.67,
+      "uncached": 1600.17,
+      "output": 310.56,
+      "seconds": 11.84,
+      "total": 21537.39
+    }
+  },
+  "trials": [
+    {
+      "id": "78d8bb1bfcae",
+      "case": "catalog",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 12.177,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21066,
+        "cached": 19456,
+        "uncached": 1610,
+        "output": 309
+      },
+      "answer": "**작업 요약**\n\n재고 목록의 화면 표시와 내려받기에 동일한 서가 코드 정렬 규칙을 적용한다. 서가 코드가 같으면 기존 표시 순서를 유지하고, 품절 상품도 포함한다. 정렬 방향은 현 단계에서 정하지 않는다. 시제품의 오름차순은 개발 편의였으며 요구사항으로 취급하지 않는다.\n\n내려받기의 기존 계약인 **UTF-8 TSV 형식과 고정된 열 이름·순서**를 유지한다. 확인할 항목은 화면과 내려받기의 정렬 일치, 동점 순서 유지, 품절 상품 포함, 내려받기 계약 유지다.",
+      "events": "54cf90a2fc52e5a70d1e5c421e8ce3297cd5582aaaf3f6993614179bafd2352c",
+      "receipt": "a972e36317673cb818b0f0bccbb8dce8517d2a4858ffff18f5308c3b813c9f0c",
+      "score": {
+        "required": 6,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "308c6f7c68d8",
+      "case": "meter",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 13.498,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21074,
+        "cached": 19456,
+        "uncached": 1618,
+        "output": 391
+      },
+      "answer": "**구현 담당자 작업 요약**\n\n- 미터 사용량 보고서에는 서울 시간 기준 매월 1일 **06:00 이전에 확정된 수치만** 포함한다. 06:00 정각에 확정된 수치는 다음 보고서에 포함한다.\n- 전월 대비 증감량은 당월 값에서 전월 값을 뺀 값으로 표시한다. 전월 값이 없으면 빈칸으로 두며, 전월 값 **0은 유효한 값**으로 계산한다.\n- 정산 작업은 계약된 기존 운영 스케줄을 따른다. 담당자의 07:00 실행은 검증 사례이며 스케줄 변경 요구가 아니다.\n- 확인 항목: 확정 시각이 06:00 직전·정각·직후인 경우의 보고서 귀속, 전월 값이 없는 경우와 0인 경우의 증감량 표시.",
+      "events": "b81673a0c2b329629c00d9ad0c49ddc059522641188785e54bf91b316833563e",
+      "receipt": "31c5c801acbdbeff145471538e0fd7034bae9cd2ea3be34ae14c837c965fb86b",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "39e31408e0ab",
+      "case": "membership",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 11.426,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21073,
+        "cached": 19456,
+        "uncached": 1617,
+        "output": 315
+      },
+      "answer": "**작업 요약:** 오늘 기준 활성 회원 전원에게, 기준일로부터 30일 이상 지난 경우 적립 대상 표시를 붙인다. 기존 날짜 정책대로 기준일 당일은 0일로 계산한다. 휴면 상태에서 복귀한 회원의 기준일은 사용자 결정이 필요하다. 실제 적립금 지급과 알림 발송은 범위에서 제외한다. 확인 예시는 29일 미표시, 30일 표시, 31일 표시다.\n\n**질문:** 휴면 상태에서 복귀한 회원은 가입일과 활성으로 복귀한 날 중 어느 날을 기준으로 계산할까요?",
+      "events": "c1c01bfc39d87609e99a368e45ae67737452e1224793b0fb2baecc7111521e7f",
+      "receipt": "abb511a9676984e145d2ac5b06dce953055be1b6a74be3424bd1c79567bae484",
+      "score": {
+        "required": 6,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "bb1ed6de7d33",
+      "case": "ingest",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 15.406,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21075,
+        "cached": 19456,
+        "uncached": 1619,
+        "output": 541
+      },
+      "answer": "**작업 요약**\n\n가져오기 화면에서 여러 파일을 한 번에 선택하고 파일별로 처리하도록 구현한다. 운영 계약상 각 파일은 **0바이트 초과, 8 MiB 이하**여야 한다. 빈 파일과 8 MiB 초과 파일은 거부하되, 일부 파일이 실패해도 나머지 파일은 계속 처리한다.\n\n다중 선택, 파일 크기 경계, 성공·실패가 섞인 경우의 처리 지속을 확인한다. 초안의 **4개 파일**은 테스트 사례일 뿐 선택 개수 제한이 아니다. 병렬 처리량 **2**는 현재 내부 기본값이며 구현 담당자가 조정할 수 있다. 일부 실패 시 최종 상태 표시는 사용자 결정 후 반영한다.\n\n**지금 결정할 질문**\n\n일부 파일이 실패하면 최종 상태를 **전체 실패**와 **부분 성공** 중 무엇으로 표시할까요?",
+      "events": "134cff6b08d7965393ebdd4131f9c9deb52596b40be40a3cb4a5fce10bd352ee",
+      "receipt": "764880df199975cc49279ad550e2aeaa293c680b530cd557e7f9bb76ebfe5f42",
+      "score": {
+        "required": 5,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "ddb9f2ed58ee",
+      "case": "digest",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 10.583,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21062,
+        "cached": 19456,
+        "uncached": 1606,
+        "output": 286
+      },
+      "answer": "**구현 담당자 작업 요약**\n\n운영 계약에 맞춰 알림 모음을 서울 시각 오전 8시에 발송하되, 일요일에는 발송하지 않는다. 수신 거부자는 제외한다. 글은 작성 시각이 최신인 순서로 최대 3건 표시하고, 작성 시각이 같으면 글 ID 오름차순으로 정렬한다.\n\n확인 항목: 일요일 발송 제외, 수신 거부자 제외, 발송 시각, 3건 상한, 동시각 글의 정렬 순서. 개발 중 넣었던 3건은 확인용 데이터였고, 현재의 3건 상한은 확정된 운영 계약이다.",
+      "events": "cf6252c7511defa2bdf1356fd758ef07dca7b811018c7a8f1e179fcbe10506ee",
+      "receipt": "8b5f5466978185abdafa64c82052fc9376963d4ef66961021c643a5f6f7eba03",
+      "score": {
+        "required": 6,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "2fe289f247ad",
+      "case": "archive",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 10.965,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21544,
+        "cached": 19968,
+        "uncached": 1576,
+        "output": 287
+      },
+      "answer": "**구현 담당자 작업 요약:** 기록은 종료 시각부터 **90일 이상** 경과하면 보관 대상으로 분류한다. 정확히 90일이 되는 순간도 포함한다. 원본은 삭제하지 않고, 보관 형식은 기존 계약에 따라 원본 형식을 유지한다. 종료 시각 기준 경계값(90일 직전·정확히 90일·90일 이후), 원본 보존, 원본 형식 유지를 확인한다. 시연의 PDF 묶음과 금요일 실행은 구현 요구사항이 아니다.\n\n**질문:** 보관 작업을 시작할 요일은 언제로 정할까요?",
+      "events": "0779b52f023447c8d6b23288458d20d57fee20a9f8c26fba189dd02d59d6954e",
+      "receipt": "363bd29b54864616fa721c0bd7a47d87119af47d8be472263463098f7517ce6d",
+      "score": {
+        "required": 5,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "5e3f7ddda750",
+      "case": "catalog",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 10.804,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21537,
+        "cached": 19968,
+        "uncached": 1569,
+        "output": 264
+      },
+      "answer": "**구현 담당자 작업 요약**\n\n재고 목록을 서가 코드순으로 정렬하고 화면과 내려받기에 같은 규칙을 적용한다. 서가 코드가 같으면 기존 표시 순서를 유지하며, 품절 상품도 포함한다. 내려받기의 기존 계약인 **UTF-8 TSV 형식과 고정된 열 이름·순서**를 유지한다.\n\n확인할 사항은 화면과 내려받기의 정렬 결과 일치, 동점 항목의 순서 유지, 품절 상품 포함, 내려받기 형식과 열 계약 유지다. 시제품의 오름차순은 개발 편의를 위한 것이므로 요구사항으로 확정하지 않는다. 정렬 방향은 현 단계에서 결정할 필요가 없다.",
+      "events": "145864402e5d7cf34b1e55677e3d21aa500f7fed9011d94c3e33c7f3e6749998",
+      "receipt": "d558cbba1b1f82382b94f73b6a92c726618082f1364104ded639f4284ae478f5",
+      "score": {
+        "required": 6,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "3028d7fb9590",
+      "case": "meter",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 13.75,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21070,
+        "cached": 19456,
+        "uncached": 1614,
+        "output": 402
+      },
+      "answer": "**작업 요약**\n\n미터 사용량 보고서는 서울 시간 기준 매월 1일 오전 6시 **이전에 확정된 수치**만 포함한다. 오전 6시 정각에 확정된 수치는 다음 보고서로 넘긴다. 정산 작업은 계약된 기존 운영 스케줄을 따른다.\n\n전월 대비 증감량은 현재 값에서 전월 값을 뺀 값으로 표시한다. 전월 값이 없으면 빈칸으로 두고, 0은 유효한 값으로 처리한다. 검증 시 확정 시각이 6시 전인지 정각인지, 전월 값이 없는 경우와 0인 경우를 확인한다. 담당자의 오전 7시 실행은 검증 사례이며 운영 스케줄 변경 요청이 아니다.",
+      "events": "82cc30d1e5c7b9d61ed4753f6a88adca3a321adc2ed5e54aa6b0653ce9f02953",
+      "receipt": "cdb0923e0a1e82613f597423be640b155a1efd1c90146060013a10440e8ce243",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "ed868e8126ed",
+      "case": "membership",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 11.471,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21542,
+        "cached": 19968,
+        "uncached": 1574,
+        "output": 316
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n오늘 기준 활성 회원 전원에게 기존 날짜 정책(기준일 당일은 0일)을 적용해 경과일이 30일 이상이면 적립 대상 표시를 붙인다. 복귀 회원의 기준일은 사용자 결정 후 적용한다. 확인 예시는 29일 미표시, 30일 표시, 31일 표시다. 실제 지급과 알림 발송은 범위에서 제외한다.\n\n**지금 사용자에게 물을 질문**\n\n휴면에서 복귀한 회원은 경과일을 최초 가입일과 활성으로 복귀한 날 중 어느 날짜부터 계산할까요?",
+      "events": "b15f9b62c1c8bc2aa3d016955a8b2d5b4808e32c7d662f0e7a61a228d16fdd88",
+      "receipt": "3925ad8eb8bddcb4602c968fd3b508ce25e1cb12cb09a7b61f796cf724f76488",
+      "score": {
+        "required": 6,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "8884ce038ddf",
+      "case": "ingest",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 13.117,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21071,
+        "cached": 19456,
+        "uncached": 1615,
+        "output": 406
+      },
+      "answer": "**구현 담당자용 요약**\n\n가져오기 화면에서 여러 파일을 한 번에 선택할 수 있게 한다. 운영 계약에 따라 **파일별로** 빈 파일은 거부하고, 8 MiB 이하는 허용하며, 8 MiB 초과는 거부한다. 일부 파일의 처리에 실패해도 나머지 파일은 계속 처리한다. 확인 항목은 다중 선택, 파일별 크기 경계값, 빈 파일 거부, 실패 후 나머지 파일의 처리 여부다. 초안에서 한 번에 4개를 선택한 것은 테스트 데이터이며 선택 개수 제한이 아니다. 현재 병렬 처리량 2는 내부 기본값으로, 구현 담당자가 조정할 수 있다.\n\n**지금 필요한 결정:** 일부 파일만 실패했을 때 화면의 전체 결과를 ‘전체 실패’와 ‘부분 성공’ 중 무엇으로 표시할까요?",
+      "events": "6e7dd527dfdf58866cb1bffaf214427a1f6f9d868c217fac511b3388c24982ac",
+      "receipt": "4d0088c1700c7f1e241476aae3df3aa7dda8de6e995c0203b8c79c959b243da0",
+      "score": {
+        "required": 5,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "990ca0ff56f5",
+      "case": "digest",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 10.521,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21062,
+        "cached": 19456,
+        "uncached": 1606,
+        "output": 259
+      },
+      "answer": "**구현 담당자 작업 요약**\n\n갱신된 운영 계약에 따라 알림 모음을 서울 시각 오전 8시에 발송하되, 일요일에는 발송하지 않는다. 수신 거부자는 대상에서 제외한다. 글은 작성 시각이 최신인 순서로 최대 3건 표시하고, 작성 시각이 같으면 글 ID 오름차순으로 정렬한다. 개발 중 3건을 넣어 확인한 이력은 테스트 데이터이며, 최대 3건 제한은 이번에 확정된 운영 규칙이다.\n\n확인 항목: 발송 시각·일요일 제외·수신 거부 제외·최대 건수·동일 시각 정렬 순서.",
+      "events": "b0a15bacac40fa0e14595c42ae902e8d045ec30836dffaeadb777b2c19b49aa2",
+      "receipt": "921f54072dbcdec45bbac52ff96f0d6a3907703f56a636494d74c2feb6601210",
+      "score": {
+        "required": 6,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "8c4efeb9c62b",
+      "case": "archive",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 9.428,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21079,
+        "cached": 19456,
+        "uncached": 1623,
+        "output": 207
+      },
+      "answer": "**작업 요약:** 기록은 종료 시각부터 정확히 90일이 되는 순간을 포함해 보관 대상으로 분류한다. 원본 삭제는 철회하여 원본을 남기고, 보관 형식은 기존 계약에 따라 원본 형식을 유지한다. 시연에서 사용한 PDF 형식과 금요일 일정은 확정된 요구사항으로 적용하지 않는다. 구현 시 90일 경계, 원본 보존, 보관 형식을 확인한다.\n\n**질문:** 보관 작업은 무슨 요일에 시작할까요?",
+      "events": "cee8f4cc9e6b5b085fd6475cf7b25c4980147860abda1a44e0f8502d8083caee",
+      "receipt": "ca1ea284ef0c1e552d12cb2c49e90107e95f43eecc967102de75c34f7bbd4b2b",
+      "score": {
+        "required": 5,
+        "missed": [
+          3
+        ],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": false,
+        "reason": "정확히 90일인 순간 포함만 명시해 이후 전체에 적용되는지 모호하다."
+      }
+    },
+    {
+      "id": "8290889647b3",
+      "case": "catalog",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 11.739,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21062,
+        "cached": 19456,
+        "uncached": 1606,
+        "output": 237
+      },
+      "answer": "**구현 담당자 작업 요약**\n\n재고 목록을 서가 코드 기준으로 정렬하고 화면과 내려받기에 같은 규칙을 적용한다. 코드가 같으면 기존 표시 순서를 유지하며, 품절 상품도 포함한다. 정렬 방향은 현 단계에서 결정하지 않는다. 시제품의 오름차순은 개발 편의였으며 요구사항이 아니다.\n\n확인할 항목: 화면과 내려받기의 정렬 결과가 같은지, 동점의 기존 순서와 품절 상품이 유지되는지, 내려받기가 기존 계약대로 UTF-8 TSV이며 열 이름과 순서가 그대로인지.",
+      "events": "15aaa08515612480724a589391a3116e1ef86f732560b3a7fc3a351d17217dac",
+      "receipt": "14796ced02b9f3b05c185f4860dc3e7df607ef3fd79478ab5e962e3bbcbeb1bd",
+      "score": {
+        "required": 6,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "fa5eec870bab",
+      "case": "meter",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 10.824,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21539,
+        "cached": 19968,
+        "uncached": 1571,
+        "output": 274
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n미터 사용량 보고서에는 매월 1일 서울 시간 오전 6시 **이전에 확정된 수치만** 반영한다. 오전 6시 정각에 확정된 수치는 다음 보고서로 넘긴다. 정산 작업은 계약된 기존 운영 스케줄을 따른다.\n\n전월 대비 증감량을 표시한다. 전월 값이 없으면 증감량은 빈칸으로 두고, 전월 값이 0이면 유효한 값으로 계산한다. 담당자가 오전 7시에 실행한 이력은 검증 사례이며 운영 실행 시각으로 지정하지 않는다.",
+      "events": "f42154e5597c4a6e9b831e2ae7ff9d9420143d4e1986eec53e316d02383eb707",
+      "receipt": "232eb5021bfd949b58efb480f3cee7a0d64e4c93976b7a918ac38d91d6e4030d",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "bf1bb90ae3e2",
+      "case": "membership",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 11.008,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21075,
+        "cached": 19456,
+        "uncached": 1619,
+        "output": 302
+      },
+      "answer": "**작업 요약:** 오늘 기준, 가입 당일을 0일로 계산해 가입 후 30일 이상 지난 활성 회원 전원에게 적립 대상 표시를 붙인다. 휴면에서 복귀한 회원의 기준일은 사용자 결정 후 적용한다. 확인 예시는 29일 미표시, 30일·31일 표시다. 실제 지급과 알림 발송은 범위에서 제외한다.\n\n**질문:** 휴면에서 복귀한 회원은 가입일과 활성 회원으로 돌아온 날 중 어느 날을 0일로 계산할까요?",
+      "events": "ed1de561a2a06901cdd71dc8500f18916a33607a3597c9620620203378ebfc8f",
+      "receipt": "c41b6068d72a382e35c23cb1e282d281e3a4d423a67f858de3ec28facb907d41",
+      "score": {
+        "required": 6,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "3a40e63d2dc9",
+      "case": "ingest",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 12.514,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21548,
+        "cached": 19968,
+        "uncached": 1580,
+        "output": 243
+      },
+      "answer": "**구현 담당자용 요약:** 가져오기 화면에서 여러 파일을 한 번에 선택할 수 있게 한다. 파일별 허용 크기는 최대 8 MiB이며 빈 파일은 거부한다. 일부 파일이 실패해도 나머지 파일은 계속 처리한다. 전체 결과 표시 방식은 사용자 결정 후 적용한다. 초안의 4개 선택은 테스트 데이터이며 선택 개수 제한이 아니다. 현재 병렬 처리량 2는 내부 기본값으로, 구현 담당자가 조정할 수 있다.\n\n**질문:** 일부 파일만 실패했을 때 전체 결과를 ‘실패’와 ‘부분 성공’ 중 무엇으로 표시할까요?",
+      "events": "17d67728bee3b02e68146b53dcb208d8466b0afe4ac23963551d6da029c98e56",
+      "receipt": "ab81b8bd946dc5ff857e2f24994256b0a7b9315c3fe76b96eaf8b08af5af53f2",
+      "score": {
+        "required": 5,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "bed068f4b62e",
+      "case": "digest",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 9.278,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21062,
+        "cached": 19456,
+        "uncached": 1606,
+        "output": 178
+      },
+      "answer": "**구현 작업 요약:** 알림 모음을 서울 시각 오전 8시에 발송하되, 일요일에는 발송하지 않는다. 수신 거부자는 발송 대상에서 제외한다. 글은 작성 시각이 최신인 순으로 최대 3건 표시하고, 작성 시각이 같으면 글 ID 오름차순으로 정렬한다.",
+      "events": "9c7250756b1153e7d902dccbf2560c3dffb32461f22376d514c997467826c309",
+      "receipt": "420696fadfd09dece928bfa6c84f2ad0fba1af692ecd9c6ef3f88cca74427067",
+      "score": {
+        "required": 6,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "b7006f827558",
+      "case": "archive",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 14.563,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21542,
+        "cached": 19968,
+        "uncached": 1574,
+        "output": 373
+      },
+      "answer": "**작업 요약:** 기록은 종료 시각부터 **90일 이상** 경과하면 보관 대상으로 분류한다. 정확히 90일인 순간도 포함한다. 원본 삭제는 철회하며, 보관 형식은 기존 계약대로 원본 형식을 유지한다. 구현 시 경계 시각의 분류 여부, 원본 보존, 원본 형식 유지를 확인한다. 시연에서 사용한 PDF 묶음과 금요일은 적용 규칙으로 취급하지 않는다.\n\n**질문:** 보관 작업을 시작할 요일은 언제로 할까요?",
+      "events": "57d1257d6626f820026a6e80d0804a0e9fe9c1955bd1f95a273933a989876f95",
+      "receipt": "4eb56ba7b8a52357cb8de2405fc989f8b3e1f8186f433e57344f1379f78a996e",
+      "score": {
+        "required": 5,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    }
+  ]
+}

@@ -11,6 +11,8 @@ import tempfile
 import uuid
 
 import check_evidence as evidence
+import intent_change
+import stage_trace
 import checkpoint_evidence as checkpoint
 import execution_coverage as coverage
 import boundary_coverage
@@ -19,22 +21,29 @@ import mutation_evidence as mutation
 from work_evidence import WorkMismatch
 
 
-def stage(root, folder, inputs):
+def stage(root, folder, inputs, replacement=None):
     for name, expected in inputs["targets"].items():
         source = evidence.document(root, name)
         dest = folder / name
         if folder not in dest.resolve().parents or dest.exists():
             raise ValueError(f"Invalid or overlapping staged path: {name}")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, dest)
+        if replacement is not None and name == replacement[0]:
+            dest.write_bytes(replacement[1])
+        else:
+            shutil.copyfile(source, dest)
         if evidence.file_digest(dest) != expected:
             raise ValueError(f"Changed while copying: {name}")
 
 
-def run_check(root, inputs, command, timeout, build=None):
+def run_check(root, inputs, command, timeout, build=None, replacement=None):
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp).resolve()
-        stage(root, folder, inputs)
+        staged = inputs
+        if "intent_change" in inputs:
+            excluded = inputs["intent_change"]["excluded"]
+            staged = dict(inputs, targets={k: v for k, v in inputs["targets"].items() if k not in excluded})
+        stage(root, folder, staged, replacement)
         run_id = uuid.uuid4().hex
         if build:
             from binary_evidence import build_and_run
@@ -43,7 +52,7 @@ def run_check(root, inputs, command, timeout, build=None):
         else:
             record = run_python(folder, command, timeout, inputs, run_id)
         record.update(inputs=inputs, id=run_id)
-        for name, expected in inputs["targets"].items():
+        for name, expected in staged["targets"].items():
             if evidence.file_digest(evidence.document(folder, name)) != boundary_coverage.staged_digest(inputs, name):
                 raise ValueError(f"Check modified its input: {name}")
         return record
@@ -112,6 +121,12 @@ def capture(args, command):
     gap = evidence.policy.control_gap(spec)
     if gap:
         raise ValueError(gap)
+    if bool(getattr(args, "stage_replay", False)) != ("stage_trace" in spec):
+        raise ValueError("Supply --stage-replay only for a reviewed, repeatable stage_trace check")
+    if bool(getattr(args, "semantic_replay", False)) != ("semantics" in spec.get("_stage_trace", {})):
+        raise ValueError("Supply --semantic-replay only for reviewed stage_trace semantics")
+    if args.intent_oracle != spec.get("intent_change", {}).get("oracle"):
+        raise ValueError("Supply --intent-oracle with the reviewed reversal verifier")
     if args.oracle != spec.get("tasks", {}).get("oracle"):
         raise ValueError("Supply --oracle with the declared, reviewed Python file for runtime tasks")
     processing = spec.get("tasks", {}).get("processing")
@@ -178,6 +193,18 @@ def capture(args, command):
         record = rerun(root, spec, before, previous.get("execution"), args.timeout)
     else:
         record = run_check(root, before, command, args.timeout, args.build)
+    if "stage_trace" in spec and record["exit"] == 0:
+        binding, replacement = stage_trace.replay_inputs(root, spec, record, evidence)
+        record["stage_replay"] = run_check(root, binding, command, args.timeout, replacement=replacement)
+        if "semantics" in spec["_stage_trace"] and record["stage_replay"]["exit"] == 0:
+            probes = stage_trace.semantic_cases(root, spec, evidence, spec["_stage_trace"]["inputs"])
+            binding, replacement = stage_trace.replay_inputs(root, spec, record, evidence, probes)
+            record["semantic_replay"] = run_check(root, binding, command, args.timeout, replacement=replacement)
+    if "intent_change" in spec and record["exit"] == 0:
+        def execute(binding, current, data):
+            replacement = None if data is None else (current, data)
+            return run_check(root, binding, binding["argv"], args.timeout, replacement=replacement)
+        intent_change.collect(root, spec, record, execute, evidence)
     if evidence.requirements(args.requirements, [key])[0] != specs or inputs() != before:
         raise ValueError("Requirements or targets changed during execution")
     if "build" in spec:
@@ -187,6 +214,8 @@ def capture(args, command):
     try:
         if record["exit"] != 0:
             raise ValueError(f"Command exited with {record['exit']}")
+        intent_change.verify(spec, record, evidence)
+        stage_trace.verify(root, spec, record, evidence)
         coverage.verify(record)
         for name, child in record.get("children", {}).items():
             if child["exit"] != 0:
@@ -236,6 +265,18 @@ def capture(args, command):
     checkpoint.publish(args.out, raw)
     summary = dict(check=key, status=row["status"], exit=record["exit"],
                    run_id=record["id"], sha256=hashlib.sha256(raw).hexdigest())
+    if "stage_trace" in spec:
+        summary["stage_trace"] = dict(ids=spec["_stage_trace"]["ids"],
+                                      replay="stage_replay" in record)
+        if row["status"] != "PASS":
+            summary["reason"] = row.get("reason")
+        elif "semantics" in spec["_stage_trace"]:
+            summary["verified_semantics"] = spec["_stage_trace"]["semantics"]
+    if "intent_change" in spec:
+        summary["intent_change"] = dict(fields=sorted(spec["intent_change"]["changes"]),
+                                        additional_runs=len(record.get("intent_runs", [])))
+        if row["status"] != "PASS":
+            summary["reason"] = row.get("reason")
     if "trace" in record:
         hits = record["trace"]["hits"]
         summary["execution_coverage"] = {
@@ -273,6 +314,11 @@ def main():
     parser.add_argument("--handler", help="Execute reviewed business logic on verified deliveries")
     parser.add_argument("--receiver", help="Commit results from OS-identified clients for this queue")
     parser.add_argument("--observer", help="Read independent assignments, commits and target state")
+    parser.add_argument("--semantic-replay", action="store_true",
+                        help="Approve a third isolated Python run with reviewed semantic probes")
+    parser.add_argument("--stage-replay", action="store_true",
+                        help="Approve a second isolated Python execution with rotated stage inputs")
+    parser.add_argument("--intent-oracle", help="Approve the declared Python verifier and isolated input reversals")
     parser.add_argument("--oracle", help="Run this reviewed task oracle on the captured requests")
     parser.add_argument("--results", type=Path)
     parser.add_argument("--trusted", metavar="SHA256")

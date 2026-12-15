@@ -93,6 +93,10 @@ def assess(requirements, specs, results=None):
         for target in (targets if isinstance(targets, list) else []) + spec.get("removed_targets", []):
             if isinstance(target, str) and not Path(target).anchor and ".." not in Path(target).parts:
                 owners.setdefault(path_key(repo, root / target), set()).add(base)
+        if "_source_review" in spec:
+            review = spec["_source_review"]
+            for source in [review, *review.get("references", [])]:
+                artifacts.add(path_key(repo, root / source["path"]))
         proof = spec.get("proof")
         if isinstance(proof, str) and not Path(proof).anchor and ".." not in Path(proof).parts:
             artifacts.add(path_key(repo, root / proof))

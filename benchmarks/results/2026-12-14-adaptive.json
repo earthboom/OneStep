@@ -1,0 +1,563 @@
+{
+  "training": [
+    {
+      "wall_ms": 2399.14,
+      "weights": {
+        "alpha": 3,
+        "beta": 3,
+        "gamma": 3,
+        "end": 3
+      },
+      "passed": true,
+      "failed": {},
+      "waiting": {},
+      "executed": [
+        "alpha",
+        "beta",
+        "gamma",
+        "end"
+      ],
+      "trials": 13,
+      "mutations": 6,
+      "execution_ms": 1485.98,
+      "first_failure_ms": null
+    },
+    {
+      "wall_ms": 1389.97,
+      "weights": {
+        "alpha": 3.0,
+        "beta": 3.0,
+        "gamma": 3.0,
+        "end": 3.0
+      },
+      "passed": false,
+      "failed": {
+        "gamma": "baseline_failed"
+      },
+      "waiting": {
+        "end": [
+          "gamma"
+        ]
+      },
+      "executed": [
+        "alpha",
+        "beta",
+        "gamma"
+      ],
+      "trials": 9,
+      "mutations": 4,
+      "execution_ms": 915.67,
+      "first_failure_ms": 915.57
+    },
+    {
+      "wall_ms": 1697.41,
+      "weights": {
+        "alpha": 3.0,
+        "beta": 3.0,
+        "gamma": 3.0,
+        "end": 3.0
+      },
+      "passed": true,
+      "failed": {},
+      "waiting": {},
+      "executed": [
+        "alpha",
+        "beta",
+        "gamma",
+        "end"
+      ],
+      "trials": 13,
+      "mutations": 6,
+      "execution_ms": 1273.05,
+      "first_failure_ms": null
+    }
+  ],
+  "rows": [
+    {
+      "normal": {
+        "static": {
+          "wall_ms": 1679.05,
+          "weights": {
+            "alpha": 3,
+            "beta": 3,
+            "gamma": 3,
+            "end": 3
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1269.09,
+          "first_failure_ms": null
+        },
+        "adaptive": {
+          "wall_ms": 1686.26,
+          "weights": {
+            "alpha": 3.0,
+            "beta": 3.0,
+            "gamma": 4.0,
+            "end": 3.0
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "gamma",
+            "alpha",
+            "beta",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1258.7,
+          "first_failure_ms": null
+        }
+      },
+      "recurring": {
+        "adaptive": {
+          "wall_ms": 1345.74,
+          "weights": {
+            "alpha": 3.0,
+            "beta": 3.0,
+            "gamma": 4.0,
+            "end": 3.0
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "alpha",
+            "beta"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 884.36,
+          "first_failure_ms": 94.92
+        },
+        "static": {
+          "wall_ms": 1361.9,
+          "weights": {
+            "alpha": 3,
+            "beta": 3,
+            "gamma": 3,
+            "end": 3
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 923.58,
+          "first_failure_ms": 923.47
+        }
+      },
+      "new": {
+        "static": {
+          "wall_ms": 1387.76,
+          "weights": {
+            "alpha": 3,
+            "beta": 3,
+            "gamma": 3,
+            "end": 3
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 951.39,
+          "first_failure_ms": 120.09
+        },
+        "adaptive": {
+          "wall_ms": 1324.96,
+          "weights": {
+            "alpha": 3.0,
+            "beta": 3.0,
+            "gamma": 4.0,
+            "end": 3.0
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "alpha",
+            "beta"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 909.4,
+          "first_failure_ms": 511.31
+        }
+      }
+    },
+    {
+      "normal": {
+        "adaptive": {
+          "wall_ms": 1722.9,
+          "weights": {
+            "alpha": 3.0,
+            "beta": 3.0,
+            "gamma": 4.0,
+            "end": 3.0
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "gamma",
+            "alpha",
+            "beta",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1290.56,
+          "first_failure_ms": null
+        },
+        "static": {
+          "wall_ms": 1693.46,
+          "weights": {
+            "alpha": 3,
+            "beta": 3,
+            "gamma": 3,
+            "end": 3
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1269.4,
+          "first_failure_ms": null
+        }
+      },
+      "recurring": {
+        "static": {
+          "wall_ms": 1367.49,
+          "weights": {
+            "alpha": 3,
+            "beta": 3,
+            "gamma": 3,
+            "end": 3
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 913.92,
+          "first_failure_ms": 913.81
+        },
+        "adaptive": {
+          "wall_ms": 1386.66,
+          "weights": {
+            "alpha": 3.0,
+            "beta": 3.0,
+            "gamma": 4.0,
+            "end": 3.0
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "alpha",
+            "beta"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 954.05,
+          "first_failure_ms": 147.11
+        }
+      },
+      "new": {
+        "adaptive": {
+          "wall_ms": 1381.56,
+          "weights": {
+            "alpha": 3.0,
+            "beta": 3.0,
+            "gamma": 4.0,
+            "end": 3.0
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "alpha",
+            "beta"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 934.19,
+          "first_failure_ms": 531.29
+        },
+        "static": {
+          "wall_ms": 1364.2,
+          "weights": {
+            "alpha": 3,
+            "beta": 3,
+            "gamma": 3,
+            "end": 3
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 966.06,
+          "first_failure_ms": 104.83
+        }
+      }
+    },
+    {
+      "normal": {
+        "static": {
+          "wall_ms": 1824.42,
+          "weights": {
+            "alpha": 3,
+            "beta": 3,
+            "gamma": 3,
+            "end": 3
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1400.68,
+          "first_failure_ms": null
+        },
+        "adaptive": {
+          "wall_ms": 1726.35,
+          "weights": {
+            "alpha": 3.0,
+            "beta": 3.0,
+            "gamma": 4.0,
+            "end": 3.0
+          },
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "gamma",
+            "alpha",
+            "beta",
+            "end"
+          ],
+          "trials": 13,
+          "mutations": 6,
+          "execution_ms": 1287.67,
+          "first_failure_ms": null
+        }
+      },
+      "recurring": {
+        "adaptive": {
+          "wall_ms": 1485.65,
+          "weights": {
+            "alpha": 3.0,
+            "beta": 3.0,
+            "gamma": 4.0,
+            "end": 3.0
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "alpha",
+            "beta"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 989.67,
+          "first_failure_ms": 106.06
+        },
+        "static": {
+          "wall_ms": 1446.36,
+          "weights": {
+            "alpha": 3,
+            "beta": 3,
+            "gamma": 3,
+            "end": 3
+          },
+          "passed": false,
+          "failed": {
+            "gamma": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "gamma"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 1020.01,
+          "first_failure_ms": 1019.81
+        }
+      },
+      "new": {
+        "static": {
+          "wall_ms": 1473.03,
+          "weights": {
+            "alpha": 3,
+            "beta": 3,
+            "gamma": 3,
+            "end": 3
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 943.8,
+          "first_failure_ms": 126.7
+        },
+        "adaptive": {
+          "wall_ms": 1411.06,
+          "weights": {
+            "alpha": 3.0,
+            "beta": 3.0,
+            "gamma": 4.0,
+            "end": 3.0
+          },
+          "passed": false,
+          "failed": {
+            "alpha": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "alpha"
+            ]
+          },
+          "executed": [
+            "gamma",
+            "alpha",
+            "beta"
+          ],
+          "trials": 9,
+          "mutations": 4,
+          "execution_ms": 974.6,
+          "first_failure_ms": 557.85
+        }
+      }
+    }
+  ],
+  "date": "2026-12-14",
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "win32",
+  "package": "bca0a5c2e5c19ac08ad8b2ad724689aa8dec67df3e2e85f5fe28b558676e4fc3",
+  "benchmark": "665e63e53fa6ad51630140c0ae2725d62cdeefb8f2328a4ad5c7a4bff8b947f4",
+  "method": "Windows CPython, identical ZIP, fixed equal declared costs for three independent dependency checks plus a shared descendant. Train once on pass, gamma boundary regression and restoration. Freeze learning for all comparisons. Alternating static and learned full serial runs for a passing suite, new gamma regression and new alpha regression, three repeats. Times from dispatch exclude planning, wall_ms includes CLI planning and execution. Synthetic workload, no production or token estimates."
+}

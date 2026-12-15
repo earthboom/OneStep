@@ -1,0 +1,119 @@
+{
+  "prices": {
+    "source": "Price rule",
+    "check": "Compare prices",
+    "expected": "100",
+    "targets": [
+      "price.py",
+      "test.py"
+    ],
+    "run": [
+      "test.py"
+    ],
+    "mutations": [
+      "price.py"
+    ],
+    "strengthen": {
+      "source": "Member prices",
+      "caller": "test.py",
+      "function": "price.price",
+      "parameters": [
+        "int",
+        "bool",
+        "double",
+        "string"
+      ],
+      "returns": "bool",
+      "cases": [
+        [
+          [
+            9,
+            true,
+            1.5,
+            "VIP"
+          ],
+          true
+        ],
+        [
+          [
+            10,
+            true,
+            1.5,
+            "guest"
+          ],
+          false
+        ],
+        [
+          [
+            11,
+            true,
+            1.5,
+            "VIP"
+          ],
+          false
+        ]
+      ],
+      "decision": {
+        "domains": [
+          {
+            "min": 0,
+            "max": 20
+          },
+          [
+            false,
+            true
+          ],
+          [
+            1.5
+          ],
+          [
+            "guest",
+            "VIP"
+          ]
+        ],
+        "exclude": [
+          [
+            [
+              1,
+              "==",
+              false
+            ],
+            [
+              3,
+              "==",
+              "VIP"
+            ]
+          ]
+        ],
+        "rules": [
+          {
+            "when": [
+              [
+                0,
+                "<",
+                10
+              ],
+              [
+                1,
+                "==",
+                true
+              ],
+              [
+                2,
+                "==",
+                1.5
+              ],
+              [
+                3,
+                "==",
+                "VIP"
+              ]
+            ],
+            "expected": true
+          }
+        ],
+        "otherwise": false
+      }
+    }
+  }
+}

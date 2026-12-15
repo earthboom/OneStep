@@ -1,0 +1,39 @@
+{
+  "dispatch": {
+    "source": "Night desk. Emergency reserve was two of ten. H was held.",
+    "request": "Release both reserved units. Release H in the ordinary queue. Keep the relative priority and skip oversized loads.",
+    "check": "Load IDs and remaining usable units in dispatch order",
+    "expected": "9,13,12,11|0",
+    "targets": [
+      "dispatch.py",
+      "current.json",
+      "previous.json",
+      "latest.txt",
+      "verify.py"
+    ],
+    "run": [
+      "dispatch.py",
+      "current.json"
+    ],
+    "intent_change": {
+      "latest": "latest.txt",
+      "previous": "previous.json",
+      "current": "current.json",
+      "oracle": "verify.py",
+      "changes": {
+        "capacity": {
+          "quote": "Release both reserved units",
+          "before": 8,
+          "after": 10,
+          "reverted": "9,13,10,11|0"
+        },
+        "release_h": {
+          "quote": "Release H in the ordinary queue",
+          "before": false,
+          "after": true,
+          "reverted": "9,13,12|1"
+        }
+      }
+    }
+  }
+}

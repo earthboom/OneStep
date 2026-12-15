@@ -1,18 +1,25 @@
 # Local review
 
-This is the complete local procedure. Keep sources unchanged for feedback. Use project evidence directly. No additional skill reads unless explicitly required or a gap emerges. Expand through Scout for substantial design, high stakes, external investigation or wider dependencies.
+Read any skills the user explicitly named and apply their relevant sections here. Otherwise use this guide alone. Preserve sources for feedback. Expand through Scout for gaps, substantial design, high stakes, external investigation or wider dependencies.
 
 ## Evidence before judgment
 
-1. **Locate.** Identify the intended effect and what must survive. Reuse the initial inventory. Include root and module docs, contracts and tests even for a named file. Search contents only in candidate sources and stores. Widen for gaps, dependencies, conflicts or absence claims.
-2. **Read together.** Group short originals, code and tests. Keep contract reads separate from parallel store searches. Use the agent's retrieval method once across both stores. For a few short entries, read all relevant details directly and search that text, including resolved incidents. Do not echo matching lines or repeat the lookup with another tool. Compare version, scope, cause and prevention. Follow conflicts and links. Retry a populated miss with alternate terms. Distinguish empty, missing, clipped and failed results. Use full knowledge recovery for unresolved issues.
-3. **Verify.** Test the strongest plausible counterexample. Reuse complete evidence. Repeat reads only for gaps or changes. State checks, applicable IDs, consequential exclusions and limits concisely. Respect fixed formats.
+1. Start with the source and the effect the user wants. Identify what must survive. Reuse the inventory. For code include root and module docs, contracts and tests even for a named file.
+2. Apply the agent's knowledge checkpoint once across both stores. Group short originals. Keep searches separate from contract reads. Check version, scope, cause and prevention. Retry misses with alternate terms and recover unresolved gaps. Reuse valid evidence.
+3. Produce or assess the result. Test a plausible failure and preserved behavior. Correct defects, recheck affected parts and honor the format.
+
+## Short prose
+
+Write from the source. Reread without the brief. Resolve consequential guesses while preserving voice and intentional ambiguity. Check facts and length. Return only the requested copy.
+
+- **Practical writing.** Lead with what changes. Keep timing, exceptions and consequences near the action. Preserve source categories. Drop unsupported qualifiers and promises.
+- **Instructions.** Follow the steps as a newcomer. For copyable commands, trace the whole block through an early failure. Make the block itself stop before further changes unless independent progress is intended. Check native exit codes in shells that keep running. Show how to recognize success and resume safely.
+- **Narrative.** Follow [authorized sources](../../../agents/references/fiction-sources.md) and relevant craft rules. Continue the preceding beat in the author's voice. Let a particular gesture or detail show why the choice costs this character something. If a relationship drives the choice, make it clear who matters and why. Keep intended secrets. Check canon, viewpoint and who knows what. Consult only the needed craft section. Reopen structural decisions through Scout.
 
 ## Specialist checks
 
 - **Code.** Complete [code review checks](#code-review-checks) below.
-- **Narrative.** Follow fiction source and craft rules. Check approved canon, voice, viewpoint, reveal timing, what each participant and reader can infer, and examples in context.
-- **Plans.** Check the evidenced problem, baseline, alternatives, incentives, capacity, demand and downstream effects. For games use [game evidence reuse](../../../knowledge/game/K-GAME-RESEARCH-USE.md). Identify assumptions, missing measurements and a reversal test.
+- **Plans.** Check need, baseline, alternatives, incentives, capacity, demand and downstream effects. For games follow a choice through feedback to the next move using [game evidence reuse](../../../knowledge/game/K-GAME-RESEARCH-USE.md). Identify assumptions, missing measurements and a reversal test.
 - **Quantitative claims.** Recalculate with original inputs, units, population, period and assumptions. Check comparability, causation and proposed wording.
 
 ## Code review checks
@@ -34,4 +41,4 @@ This is the complete local procedure. Keep sources unchanged for feedback. Use p
 
 ## Self-contained function changes only
 
-For a requested change, establish the current behavior, callers, environment and expected results first. If integration or design is needed, expand before editing. Make the smallest authorized change. Build as applicable, run relevant tests and exercise the exact delivered function against normal, boundary, error and preserved behavior using the checks above. Add regression coverage where useful. Review the result and affected callers against the request. Report actual checks and gaps within the requested format.
+For a requested change, establish the current behavior, callers, environment and expected results first. If integration or design is needed, expand before editing. Make the smallest authorized change. Keep the rule easy to locate and change in one place where practical. Build as applicable, run relevant tests and exercise the exact delivered function against normal, boundary, error and preserved behavior using the checks above. Add regression coverage where useful. Review the result and affected callers against the request. Report actual checks and gaps within the requested format.

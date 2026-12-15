@@ -1,0 +1,44 @@
+{
+  "quantity": {
+    "requirement_text": {
+      "path": "quantity-review.txt",
+      "arguments": [
+        "수량"
+      ],
+      "resolution": {
+        "review_id": "2020009b771327f54e4c27c4ce8f115ed5146bb6c27ac509f9c2475ecfd52bf5",
+        "changes": [
+          {
+            "issue": "fec838717c6b4646",
+            "replace": [
+              2,
+              1
+            ],
+            "basis": "예시 정책 1항. 허용 상한은 10 미만이다.",
+            "text": "수량이 10 미만이면 허용한다."
+          },
+          {
+            "issue": "067fcdf1f704d2f7",
+            "basis": "예시 정책 2항. 수량 15도 거부한다.",
+            "text": "수량이 15이면 거부한다."
+          },
+          {
+            "issue": "64263f1d4711974b",
+            "replace": [
+              5,
+              1
+            ],
+            "basis": "예시 정책 3항. 별도 허용 예외는 수량 12에만 적용한다.",
+            "text": "단, 수량이 12이면 허용한다."
+          }
+        ]
+      }
+    },
+    "strengthen": {
+      "parameters": [
+        "int"
+      ],
+      "returns": "bool"
+    }
+  }
+}

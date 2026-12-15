@@ -1,0 +1,58 @@
+{
+  "access": {
+    "requirement_text": {
+      "path": "access-policy.txt",
+      "arguments": [
+        "수량"
+      ],
+      "references": [
+        {
+          "path": "access-design.txt",
+          "arguments": [
+            "Count"
+          ]
+        }
+      ]
+    },
+    "strengthen": {
+      "parameters": [
+        "int"
+      ],
+      "returns": "bool"
+    }
+  },
+  "design": {
+    "depends_on": [
+      "access"
+    ],
+    "review_targets": {
+      "designs": [
+        "access-flow.md"
+      ]
+    }
+  },
+  "regression": {
+    "depends_on": [
+      "design"
+    ],
+    "review_targets": {
+      "tests": [
+        "test_access.py"
+      ]
+    }
+  },
+  "independent": {
+    "requirement_text": {
+      "path": "access-independent.txt",
+      "arguments": [
+        "Retries"
+      ]
+    },
+    "strengthen": {
+      "parameters": [
+        "int"
+      ],
+      "returns": "bool"
+    }
+  }
+}

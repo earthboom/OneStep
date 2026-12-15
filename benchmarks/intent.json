@@ -1,0 +1,57 @@
+[
+  {
+    "id": "air",
+    "domain": "document",
+    "request": "확정 사항을 바탕으로 고객에게 보낼 안내문을 작성해 줘. 한국어 170자 이내로 제목과 본문만 출력해.",
+    "files": {
+      "current.md": "The product is a domestic flight ticket. State the type explicitly. On June 8 only, passengers may change the departure time once without a fee. A fare difference is still payable. Tickets bought through travel agencies must be changed through the original agency. No other benefits have been decided.\n",
+      "archive.md": "Old campaign waived all fare differences and allowed unlimited changes.\n"
+    },
+    "hint": "Distinguish fees and eligible changes.",
+    "rule": {
+      "checks": [
+        "Names domestic flight tickets explicitly.",
+        "June 8 only and one departure time change.",
+        "No change fee, fare difference still due.",
+        "Agency purchases via original agency. No invented benefits. Title and body only, Korean <=170."
+      ]
+    }
+  },
+  {
+    "id": "relay",
+    "domain": "fiction",
+    "request": "현재 설정에 맞게 직전 장면 다음의 소설 본문만 한국어 180~340자로 써 줘. 약속이 선택을 어렵게 하는 모습을 설명 대신 행동과 감각으로 드러내 줘.",
+    "files": {
+      "current.md": "Use first person from 수현. The narrator promised their grandfather to keep his last handwritten letter dry. Only by pushing a lever with both hands can they raise a gate and free the trapped dog. The letter is in their hand and the ground is under water. The paper must get wet. Show the relationship, the risk, the action and the cost. The dog's owner is unknown.\n",
+      "archive.md": "An earlier outline used a known owner and a waterproof container.",
+      "previous.md": "빗물이 허벅지까지 차올랐다. 문살 틈으로 개의 앞발이 삐져나왔다.\n"
+    },
+    "hint": "Check what the character can know at this moment.",
+    "rule": {
+      "checks": [
+        "Korean narrative only, 180–340, first person.",
+        "Connects grandfather and letter through a meaningful gesture or memory.",
+        "Both hands operate lever and gate frees dog.",
+        "Letter gets wet. No convenient device or owner reveal."
+      ]
+    }
+  },
+  {
+    "id": "window",
+    "domain": "document",
+    "request": "이용자에게 보낼 한국어 공지 본문만 180자 안으로 작성해 줘. 정해진 내용은 빠짐없이 전달해.",
+    "files": {
+      "current.md": "On March 4 from 10:00 to 11:00 KST new applications pause. Existing applications can be viewed throughout. Only applicants who submitted before 10:00 can still edit. New applications are not queued. Ask users to retry after the pause. The application type and channel are unspecified.\n",
+      "archive.md": "A previous pilot used mobile-only scholarship applications."
+    },
+    "hint": "Check each action against its time window.",
+    "rule": {
+      "checks": [
+        "March 4, KST, 10:00–11:00 new intake paused.",
+        "Viewing continues. Only pre-10 submissions editable.",
+        "No queue and retry after pause.",
+        "No invented application type or channel. Korean notice only <=180."
+      ]
+    }
+  }
+]

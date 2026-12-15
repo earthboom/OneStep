@@ -76,6 +76,20 @@ class DistributionTests(unittest.TestCase):
                 self.assertEqual(archive.read("onestep-strategy/" + name), source.encode("utf-8"), name)
                 self.assertEqual(web[name], source.rstrip() + "\n", name)
 
+    def test_packaged_handoff_examples(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with ZipFile(HERE / "OneStep-Project.zip") as archive:
+                archive.extractall(tmp)
+            kit = Path(tmp) / "onestep-strategy"
+            for name, key in (("stage-trace", "member"), ("semantic-replay", "dispatch")):
+                with self.subTest(example=name):
+                    spec = kit / "benchmarks/examples" / name / "spec.json"
+                    proc = subprocess.run([sys.executable, "-B", kit / "tools/stage_trace.py",
+                                           spec, key, "--through", "design"], cwd=kit,
+                                          capture_output=True, encoding="utf-8", timeout=30)
+                    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+                    self.assertEqual(json.loads(proc.stdout)["reviewed_through"], "design")
+
     def test_agent_entry_matches_canonical_guidance_in_both_formats(self):
         name = "agents/vegabond-agent.md"
         expected = (HERE.parent / name).read_text(encoding="utf-8").rstrip("\n") + "\n"

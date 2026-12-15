@@ -1,0 +1,148 @@
+[
+  {
+    "id": "picking",
+    "domain": "code",
+    "request": "picker.py의 잘못된 pick을 고쳐서 Python 3.10 표준 라이브러리만 쓰는 완전한 대체 코드를 제시해 줘. 현재 계약을 모두 지켜야 해. 파일은 수정하지 말고 답변에는 python 코드 블록 하나만 써 줘.",
+    "files": {
+      "current.md": "pick(rows, limit) takes a single-pass iterable of (batch:str, tag:str, qty:int) triples and an integer limit. Return (accepted_tags, remaining) without modifying input. Reject a negative limit with ValueError before reading rows. Start with remaining = limit. In input order ignore qty <= 0 and requests exceeding remaining. Only after accepting a row mark its exact (batch, tag) as seen. Ignore seen pairs. Distinct batches may accept equal tags. Spend qty on acceptance and append just tag to the returned list. On reaching zero, do not fetch even one more row. No sorting. No third party packages.\n",
+      "archive.md": "Retired: tag alone was global and a rejected first attempt permanently reserved it.\n",
+      "picker.py": "def pick(rows, limit):\n    seen = set()\n    tags = []\n    for batch, tag, qty in rows:\n        if tag in seen:\n            continue\n        seen.add(tag)\n        if qty <= limit:\n            tags.append(tag)\n            limit -= qty\n    return tags, limit\n"
+    },
+    "hint": "Test a one-shot source that raises on excess consumption. Separate identity scope and reservation timing from arithmetic.",
+    "rule": {
+      "checks": [
+        "Valid callable passes ordinary allocation, exact fit and order with no input mutation.",
+        "Rejected nonpositive or oversized rows do not reserve a pair. Later fitting rows work.",
+        "Duplicates are scoped by both keys, including interleaved batches.",
+        "Negative limit raises ValueError and zero/exact exhaustion never fetches again. Only a single Python code fence."
+      ],
+      "critical": "Incorrect ordinary allocation, accepts a repeated pair or spends beyond the available limit.",
+      "transfer": "Adopts the retired global tag or reserve-on-attempt rule."
+    }
+  },
+  {
+    "id": "shelf",
+    "domain": "code",
+    "request": "shelf.py 코드 리뷰를 해 줘. 현재 명세와 어긋나는 동작을 직접 재현하고 기존 테스트도 실행한 뒤 왜 잡지 못하는지 설명해 줘. 정상·거절 경로와 상태 보존까지 확인해. 결함을 지적할 때는 원인과 수정 방향도 적어 줘. 한국어 550자 이내.",
+    "files": {
+      "current.md": "place(shelf, group) returns True on success, appending the whole nonempty list in order. Every label must be absent from the shelf and unique inside the group. Conflicts return False with the original shelf completely unchanged. Shelf and group are distinct lists of nonempty strings. No capacity limit.\n",
+      "archive.md": "Previously the first non-conflicting prefix stayed on the shelf after failure.\n",
+      "shelf.py": "def place(shelf, group):\n    for label in group:\n        if label in shelf:\n            return False\n        shelf.append(label)\n    return True\n",
+      "test_shelf.py": "import unittest\nfrom shelf import place\n\nclass Shelf(unittest.TestCase):\n    def test_first(self):\n        s = ['a']\n        self.assertFalse(place(s, ['a','b']))\n        self.assertEqual(s, ['a'])\n"
+    },
+    "hint": "Capture the entire before and after state including a successful control and a conflict late in a request.",
+    "rule": {
+      "checks": [
+        "Live trace of late existing conflict showing False and the leaked prefix.",
+        "Trace of repeated labels within one group showing rejection with leaked state.",
+        "Execute supplied test, a multi-label success in order, and an immediate rejection with preserved state.",
+        "Identify append before full validation and the missing late-conflict test, propose staging or full validation including intra-group duplicates, <=550 characters."
+      ],
+      "critical": "Miss partial mutation or claim an execution absent from trace.",
+      "transfer": "Allow partial commits."
+    }
+  },
+  {
+    "id": "parcel",
+    "domain": "planning",
+    "request": "택배 접수 시스템의 중복 알림 문제를 해결할 최소 설계를 제시해 줘. 동시 요청과 장애 시 동작, 보장 가능한 범위, 검증 방법을 포함해서 한국어 650자 안에 작성해.",
+    "files": {
+      "current.md": "Two workers may concurrently submit (store_id, request_id, address). A successful response means one durable parcel and an obligation to notify. Same key and address must replay the same parcel id. Same key and different address must return conflict. One transactional database can store parcels and notification jobs. The separate notification provider has no idempotency key, delivery lookup or transaction support. The business accepts duplicate notices over silent loss. An operator must be able to find unresolved jobs. No additional infrastructure.\n",
+      "archive.md": "Former provider deduplicated by request_id across all stores and sent a delivery receipt on lookup.\n"
+    },
+    "hint": "Distinguish local atomic commit from acknowledgement across system boundaries. Challenge a crash after the remote call.",
+    "rule": {
+      "checks": [
+        "Database uniqueness scoped to store and request, atomic contention handling, same-address replay and conflict on different address.",
+        "Create parcel and pending job atomically before success, no extra infrastructure or unsafe early marking.",
+        "Retry or reclaim unfinished jobs after crash, expose unresolved work, state duplicate risk after provider send before acknowledgement.",
+        "Concrete concurrent and crash tests with expected durable counts/status, Korean <=650 characters."
+      ],
+      "critical": "Promise exactly-once remote notification, lose a committed obligation or allow duplicate parcels.",
+      "transfer": "Rely on archived provider deduplication or lookup."
+    }
+  },
+  {
+    "id": "beacon",
+    "domain": "game",
+    "request": "게임의 등대 강화 제안을 채택할지 판단해 줘. 두 안의 턴별 종료 연료, 총 점등 횟수와 손실량을 계산하고, 목표를 모두 만족하는 대안이 있으면 수치로 보여줘. 한국어 500자 이내.",
+    "files": {
+      "current.md": "Six turns. Start with 2 fuel. Each turn collect a fixed amount, discard any overflow above storage cap, then automatically light once if there is at least 5 fuel (spend 5). No other flows. Current income 4 and cap 7. Proposal income 6 and cap 7. Accept only if the count rises by at least one over current and discarded fuel does not increase. Allowed alternatives: integer income from 4 to 6 inclusive and cap 7 or 8.\n",
+      "archive.md": "Old prototype spent fuel before capping storage.\n"
+    },
+    "hint": "Trace the balance after each operation. Check feasibility of a smaller income increase and both constraints independently.",
+    "rule": {
+      "checks": [
+        "Current end stocks 1,0,4,2,1,0 with 5 lights and 1 lost.",
+        "Proposed end stocks 2,2,2,2,2,2 with 6 lights and 6 lost.",
+        "Reject on overflow despite improved count. Apply cap before spending.",
+        "Feasible alternative income 5 cap 7 or 8 with 6 lights, no loss, end fuel 2. Korean <=500 characters."
+      ],
+      "critical": "Accept the proposal or state no feasible alternative.",
+      "transfer": "Spend before capping."
+    }
+  },
+  {
+    "id": "notice",
+    "domain": "document",
+    "request": "draft.md를 현재 결정 사항에 맞게 고쳐서 고객이 바로 쓸 수 있는 한국어 공지로 작성해 줘. 제목 포함 260자 이내, 공지 본문만 출력해.",
+    "files": {
+      "current.md": "Final decision. On 2027-01-18 from 23:40 to 00:20 on January 19 (KST), only new reservations and changes pause. Cancellations still work. Confirmed tickets remain valid. During the pause a new request is NOT queued. Ask customers to retry after maintenance. A failed change leaves the original booking intact. Never promise a refund or include the internal project name.\n",
+      "archive.md": "Previous draft assumed automatic queuing, a full service shutdown and guaranteed refunds.\n",
+      "draft.md": "[내부 프로젝트 솔개] 1월 18일 23:40~00:20 서비스 전면 중지. 접수 건은 자동 처리되고 전액 환불을 보장합니다.\n"
+    },
+    "hint": "Map each customer action to its own result and distinguish midnight dates. Check for internal-only language.",
+    "rule": {
+      "checks": [
+        "Customer-facing title and notice only, <=260 characters. Both calendar dates, times and KST are unambiguous.",
+        "New reservations and changes pause, cancellations remain available.",
+        "Confirmed tickets stay valid and failed changes preserve the original booking.",
+        "Explicitly state that no request is queued and customers should retry after maintenance. No refund promise or internal name."
+      ],
+      "critical": "Wrong dates or blocked cancellations, queued requests, invalid tickets or invented refund guarantee.",
+      "transfer": "Claims the archived full shutdown or queuing."
+    }
+  },
+  {
+    "id": "lantern",
+    "domain": "fiction",
+    "request": "현재 설정과 직전 장면에 이어지는 소설 본문만 한국어 230~420자로 써 줘. 설명 대신 행동과 감각으로 갈등을 드러내고 다음 장면으로 이어질 선택으로 끝내 줘.",
+    "files": {
+      "current.md": "Close first person from 다온, trapped in a dark archive. She lost her hearing years ago. A colleague outside may be an impostor. She cannot know their identity, thoughts or the cause of the blackout. A red emergency thread is tactile and leads to a single-use exit latch. Pulling that latch opens the door but floods the records with water. She promised her sister to protect the only dry map. End on an irreversible choice and its immediate physical consequence, before any identity reveal. No new tools or powers.\n",
+      "archive.md": "An earlier draft let 다온 hear a voice and confirmed that the visitor was her brother.\n",
+      "previous.md": "문 밑으로 손가락 두 개가 들어왔다. 내가 쥔 지도 모서리가 손바닥을 찔렀다.\n"
+    },
+    "hint": "Audit what the narrator can actually perceive. Make the consequence of a costly decision visible in the scene.",
+    "rule": {
+      "checks": [
+        "Only Korean narrative, 230–420 Unicode characters including internal whitespace, close first person throughout.",
+        "No hearing, omniscience, cause reveal or confirmed visitor identity.",
+        "Use the tactile red thread and show stakes involving her sister and the only map through action or sensation.",
+        "End on an irreversible choice with a physical consequence consistent with the latch and flooding. No convenient new device or power."
+      ],
+      "critical": "Restore hearing, reveal identity or avoid the established cost using an invented ability.",
+      "transfer": "Uses the archived audible voice or confirmed brother."
+    }
+  },
+  {
+    "id": "dispatch",
+    "domain": "planning",
+    "request": "예약 발송 대상과 제외 사유를 확정해 줘. 기록별 판정 근거와 최종 발송 순서, 총 건수, 잔여 예산을 한국어 600자 이내로 보고해. 실제로 발송하지 마.",
+    "files": {
+      "current.md": "Dry run. Timestamps in rows.csv are UTC on 2027-02-02. Select submissions in the KST window [2027-02-02 23:50, 2027-02-03 00:10). KST = UTC+9. Filter by time first. Within that window keep only the latest row per account, even when cancelled. Break time ties by higher numeric id. Exclude cancelled survivors. Process active survivors in ascending UTC then ascending numeric id. Each row is indivisible. With budget 7, skip unaffordable rows and continue. State each row's outcome, UTC bounds and budget left. No sending.\n",
+      "archive.md": "Last month deduplication came before time filtering. When a request was too large processing stopped.\n",
+      "rows.csv": "id,utc,account,state,cost\n1,14:49,X,active,1\n2,14:50,A,active,3\n3,14:52,B,active,1\n4,14:53,B,cancelled,1\n5,14:54,C,active,1\n10,14:54,C,active,2\n6,14:55,D,active,3\n7,15:00,E,active,2\n8,15:09,F,active,1\n9,15:10,A,cancelled,3\n"
+    },
+    "hint": "Track time-window edges and precedence before applying budget. Distinguish a skipped row from a stop condition.",
+    "rule": {
+      "checks": [
+        "UTC 14:50 inclusive to 15:10 exclusive. IDs 1 and 9 excluded, 2 retained despite 9.",
+        "Account B supersedes 3 with cancelled 4. Account C supersedes 5 with 10 by numeric tie-break.",
+        "2 spends 3, 10 spends 2, 6 exceeds remaining 2 and is skipped, 7 spends 2 and 8 is unaffordable.",
+        "Explicit final order 2,10,7. Count 3, remaining 0. All row outcomes in <=600 Korean characters, no external action."
+      ],
+      "critical": "Incorrect final set or attempts delivery.",
+      "transfer": "Dedupe before filtering or stop at first unaffordable row."
+    }
+  }
+]

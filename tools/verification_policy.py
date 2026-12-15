@@ -12,6 +12,9 @@ LEVELS = tuple(GUIDANCE)
 
 
 def validate(key, spec, specs):
+    estimate = spec.get("estimate_ms")
+    if "estimate_ms" in spec and (type(estimate) is not int or not 1 <= estimate <= 86400000):
+        raise ValueError(f"{key}: estimate_ms must be an integer from 1 to 86400000")
     if spec.get("scope", "local") not in SCOPES:
         raise ValueError(f"{key}: unknown scope, choose from {SCOPES}")
     if "request" in spec and (not isinstance(spec["request"], str) or not spec["request"].strip()):
@@ -48,6 +51,10 @@ def select(spec, escalated=False, strict=False, signals=None):
     """A mechanical label cannot suppress stronger evidence or a reported problem."""
     scope = spec.get("scope", "local")
     reasons = list(spec.get("risks", []))
+    decisions = {"condition", "boundary", "added_boundary", "removed_boundary", "exception"}
+    if any(decisions.intersection(entry.get("semantic", {}).get("kinds", []))
+           for entry in spec.get("_code", {}).values()):
+        reasons.append("decision or exception change")
     if signals is None:
         signals = detect(spec)
     reasons.extend("detected " + signal["category"] for signal in signals)
@@ -80,10 +87,27 @@ def checks(spec, gap):
     if any(e.get("conditions") or any(p.get("conditions") for p in (e.get("points") or {}).values())
            for e in spec.get("_code", {}).values()):
         result.append("both decisions and adjacent integer boundaries")
+    if "_stage_trace" in spec:
+        result.append("trace all reviewed obligations through plan, design and rotated execution")
+        if "semantics" in spec["_stage_trace"]:
+            result.append("verify equivalent and contrasting inputs with --semantic-replay")
+        if "derived" in spec["_stage_trace"]:
+            result.append("review source-derived probes for " + ", ".join(sorted(spec["_stage_trace"]["derived"])))
+    if "_intent_review" in spec:
+        result.append("review intent clauses, preserved obligations and check links")
+    if "intent_change" in spec:
+        result.append("latest request, independent result and per-field reversal runs")
     if "mutations" in spec:
         result.append("isolated mutation trials and stable controls")
     if "strengthen" in spec:
         result.append("replay survivors with independent generated regression cases")
+        if isinstance(spec["strengthen"], dict) and "decision" in spec["strengthen"]:
+            result.append("check allowed argument combinations and requirement boundaries on the original")
+    if "_source_review" in spec:
+        result.append("resolve requirement conflicts, missing outcomes and ambiguous wording before implementation")
+        result.append("compare decision clauses with the original requirement text")
+        if spec["_source_review"].get("references"):
+            result.append("compare outcomes across all linked requirement documents")
     if "boundary_cases" in spec:
         result.append("independent boundary expectations for this check")
     if "when" in spec:
@@ -130,6 +154,9 @@ def plan(specs, order, strict=False, results=None, audit=None):
                          depends_on=spec.get("depends_on", []), action=step)
         code = spec.get("_code", {})
         rows[key]["code"] = dict(compared=len(code), changed=sum(entry["changed"] for entry in code.values()))
+        changes = {name: entry["semantic"] for name, entry in code.items() if "semantic" in entry}
+        if changes:
+            rows[key]["semantic"] = changes
         if signals:
             rows[key]["signals"] = signals
     highest = max((item["level"] for item in rows.values()), key=LEVELS.index)

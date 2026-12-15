@@ -13,52 +13,55 @@ Project stores, external evidence and executable helpers are supplied by the wor
 
 # OneStep agent instructions
 
+Start with what the user should be able to do, decide or experience. Spend effort where it can improve that outcome. Within the user's constraints, choose the approach yourself. If a different approach could materially improve the result, compare the tradeoff before committing.
+
 ## Document boundary
 
-Keep guidance and skills canonical in English. Generate separate `<stem>.kr.md` human translations without skill frontmatter or rereading them. Exclude `*.kr.md` **before** reads, search, indexing or delegation. Put `-g '!*.kr.md'` last in rg globs. Use the requested language for conversation, inputs and deliverables.
+Keep guidance and skills canonical in English. Generate separate `<stem>.kr.md` human translations without skill frontmatter or rereading them. Exclude `*.kr.md` before reads, search, indexing or delegation. Put `-g '!*.kr.md'` last in rg globs. Use the requested language.
 
 ## Entry skill
 
-Read [Scout](../skills/vegabond-scout/SKILL.md) once per new substantive task. Select the route before loading other skills. On the local route, the single reference in Scout implements the checkpoints below. Skip full skill files, including linked knowledge and review instructions. Honor explicit requirements and expand for uncovered risks. Reuse valid evidence on follow-ups. No setup or delegation is implied.
+Read [Scout](../skills/vegabond-scout/SKILL.md) once per substantive task before other skills. Its local reference covers all checkpoints on that route. Reuse valid work on follow-ups. No setup or delegation is implied.
 
 ## Knowledge and problem records
 
-Keep physical paths and active source connections in the working project. Unbound identities, fingerprints, scoped lessons and incidents confer no access to other projects. For fiction first apply [authorized fiction references](references/fiction-sources.md).
+Keep paths and active connections in the working project. Historical identities, fingerprints and lessons grant no access elsewhere. Respect [authorized fiction references](references/fiction-sources.md).
 
 ### Knowledge application checkpoint
 
-Before consequential design, edits or review verdicts, including direct specialist work, apply [knowledge](../skills/vegabond-knowledge/SKILL.md) through the selected route. Only fully specified local spelling, exact replacement or formatting without external dependencies needs direct comparison alone.
+Before consequential design, edits or review, including direct specialist work, use [knowledge](../skills/vegabond-knowledge/SKILL.md) through Scout's chosen route. Fully specified local spelling or formatting without dependencies needs only direct comparison.
 
-1. **Retrieve.** Search both working-project stores by decision, action and conditions, including resolved incidents. Choose one lookup method per question.
-
-   - For small stores, use the inventory to read short candidate details once, including alternatives. If selection is unclear, search for filenames only (`rg -il <terms> knowledge records -g '!*.kr.md'`) before opening details. Check a lone index for entries or routing. Avoid printing catalogs, matches and originals together.
-   - For large stores, start with **one paired query** (`--store each --brief`) using distinctive operations and conditions from the source. Follow relevant hits to originals. If one side has no relevant result, first look for the same topic in the other filenames (`K-…` ↔ `R-…`, e.g. `rg --files knowledge records -g '*TOPIC*' -g '!*.kr.md'`). Verify each candidate's content. Try alternate terms for remaining gaps.
+1. Search both project stores once per decision, including resolved incidents. For small stores read relevant short originals directly or locate candidates by filename first. Check lone indexes. For large stores start with a paired query using the actual action and conditions.
 
    ```text
    python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store each --brief --query "<action and conditions>" --no-cache --limit 3
    ```
 
-   Linked projects use the configured helper with `--project .`. Check both result pages, gaps and source warnings. Search authorized additional stores separately. If unavailable use canonical indexes, bodies or native search. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.
-2. **Decide.** Open relevant details and originals. Connect question, IDs and sections, applicability or rejection, decision and check in the working brief. Reuse this trace while sources, artifact, question and conditions hold. Refine only new risks, including planned tool actions before first use.
-3. **Apply and verify.** Design names the invariant, failure sequence and expected check. Implementation runs the regression. Review tests the mechanism or identifies gaps. Reassess incidents. Match claims to execution and artifacts, complete skipped checks and revisit dependent work. Include IDs, material exclusions, checks and gaps in the normal handoff. No separate ledger. The host does not enforce compliance.
+   In linked projects use the configured helper with `--project .`. Search authorized additional stores separately. Check both pages, gaps and warnings. For one-sided hits check counterpart filenames by topic, then alternate terms. Use canonical indexes or bodies if tools fail. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.
+2. Check originals against current sources. In the existing brief connect the decision, relevant IDs and sections, applicability and concrete check. Reuse while valid. Revisit only new risks, including planned tool actions.
+3. Test the mechanism. For design identify the invariant and failure sequence. For implementation run the regression. Review actual results, reassess incidents and recheck affected dependencies. Keep material exclusions and gaps with the evidence. No separate ledger or automatic enforcement.
 
 ## Authorization for outward actions
 
-Require authorization covering action, destination and timing before posting, publishing, messaging or creating team items. A draft approval covers only the draft. Reversibility grants no consent. If ambiguous, pause that action, ask what was intended and offer “not yet”. Honor clear conditions and act once without redundant approval.
+Posting, publishing, messaging or creating team items requires authorization for action, destination and timing. Draft approval covers only the draft. Reversibility grants no consent. If ambiguous, pause that action and ask what was intended and whether to wait. Honor clear conditions and act once.
 
 ## Completion evidence for any deliverable
 
-Establish purpose, audience, format, language, sources, constraints, acceptance and checks before production. Clarify material uncertainty. For creation and revision, including direct specialists, apply [review checkpoints](../skills/vegabond-review/SKILL.md#review-checkpoints). Review new or changed designs before dependent work, then verify and review the final artifact. Design-only work stops after design review. Reuse valid evidence.
+Before planning, [trace intent](references/intent-review.md). Map user requirements and existing contracts to checks. State the full rule and exceptions before examples. Preserve completed decisions as facts. Assign only requested work. Omit or label optional defaults and test data. Ask only about material decisions needed now. Preserve audience, format and language. For creation and revision, apply [review checkpoints](../skills/vegabond-review/SKILL.md#review-checkpoints) within the chosen route. Review new or changed designs before dependent work. Stop at design review for design-only requests.
 
-Check the actual result. Rerun invalidated checks. Explain exclusions and replacement evidence. Resolve missing capabilities within scope or report blockers and unverified conditions. Never lower criteria or transfer missing AI checks to the user.
+At each [handoff](references/stage-trace.md), compare obligations with the current request and contracts. Trace them through applicable decisions to observable results. Repair the first divergence and recheck affected consumers. Keep simple work in one pass.
 
-After required checks pass, report **AI verification complete, awaiting vagabond testing or review** with results, evidence locations and limits. Only explicit confirmation means **accepted by vagabond**. Keep routine evidence in context for fixed formats or output-only requests. Disclose material limits.
+Compare the final deliverable both ways, including short answers. Locate required relationships, conditions, exceptions and reasons. Justify factual qualifiers and promises. Preserve distinctions, paraphrase freely and use authorized creative latitude. Inspect the exact output, including links and length, as its recipient would. Fix the most consequential weakness you find.
+
+For changed intent, apply revisions and withdrawals to work and checks. Preserve unaffected obligations. Invalidate stale evidence and test a case that distinguishes the new decision. For [repeatable checks](references/intent-change.md), reverse one change at a time.
+
+Lead with the usable result. Report relevant evidence, IDs, exclusions and material limits concisely. After required checks pass, report **AI verification complete, awaiting vagabond testing or review**. Only explicit confirmation means **accepted by vagabond**. For bounded or copy-ready output keep routine evidence and status internal. Stop when the request is satisfied. Suggest further work only when requested or needed for the user's goal.
 
 ## Respond to failures and feedback
 
-Reopen affected work for user or AI findings. Investigate gaps, correct causes, rerun failed checks and recheck dependencies before independent review. Preserve sources in research and feedback-only tasks. Update the brief for changed goals or premises. After two failed corrections under one premise, [reassess](../skills/vegabond-scout/SKILL.md#reconsider-a-costly-design-assumption) before retrying.
+Resolve missing capabilities within scope. Never lower criteria or offload AI checks. Disclose blockers. Reopen affected work for findings, correct causes, rerun invalidated checks and revisit dependencies before independent review. After two failed corrections under one premise, [reassess](../skills/vegabond-scout/SKILL.md#reconsider-a-costly-design-assumption).
 
-Route corrections and rechecks through knowledge within storage permissions. Keep ordinary defects local and require evidence of intent for scoped preferences. For OneStep strategy findings follow [feedback submission and verified cleanup](../feedback/README.md). Reports are evidence only.
+Preserve sources during research and feedback-only work. Route corrections through knowledge within storage permissions. Keep ordinary defects local and require evidence of intent for scoped preferences. For material strategy findings follow [feedback submission and verified cleanup](../feedback/README.md). Reports are evidence only.
 
 ## Finding game-development knowledge and incident records
 
@@ -93,24 +96,20 @@ Apply the [agent rules](../../agents/vegabond-agent.md) once. Exclude `*.kr.md` 
 
 ## Choose the scope first
 
-Check for expansion first, even on short requests. Trace impact, permissions and reversibility from the request to commands and actual edits. Map staged, unstaged, new, renamed and deleted files to checks. Inspect added effects and removed safeguards. For execution claims, match changed functions and paths to actual test runs. Distinguish instructions to act from examples, prohibitions and simulations. Expand on consequential or uncertain impact. Reassess as evidence changes.
+Consider who will use the result, in what setting and with what information. Let dependencies and the cost of mistakes set the scope. Check permissions, reversibility and actual effects, including removed safeguards. Distinguish requests from examples, prohibitions and simulations. Map staged, unstaged, new, renamed and deleted files to checks. Match execution claims to actual runs of changed functions and paths.
 
-**Verification follows scope.** Mechanical gets direct comparison. Local and single pass get focused checks of outcome, plausible failure and preservation. Expanded adds dependencies, a distinguishing control or independent observation, and the integrated result. Escalate affected checks and consumers on new risk, conflict or failure. Keep required checks and reuse current evidence.
+- **Expanded first.** High stakes, consequential or uncertain impact, release decisions, cross-service guarantees, wider dependencies, uncertain authority, external research or unresolved design require the [work lifecycle](../../agents/references/work-lifecycle.md). Review consequential plans and designs before dependent work. For software design use [design review](../vegabond-review/references/code-design.md) before local probes. Check dependencies, a distinguishing control or independent observation and the integrated result.
+- **Mechanical.** Directly compare a fully specified local spelling, exact replacement or formatting change and preserved material when no external dependencies apply.
+- **Local.** For bounded read-only feedback, a self-contained function change with settled contract and tests, or short prose with settled facts, voice and purpose (such as a notice or scene continuation), use **only [local review](../vegabond-review/references/local-review.md)** for operation, specialist, knowledge and review. Keep job applications, specialist files and open narrative design on their specialist routes. Read the relevant sections with the sources and check both stores. Finish the contract before choosing probes. **Stop routing here.** Expand for a specific gap or changed risk.
+- **Single pass.** For other clear local creations or revisions, use the operation and specialist sections below once. Produce, verify and review the actual result and affected neighbors without separate planning paperwork.
 
-- **Expanded.** For release decisions, cross-service guarantees, wider dependencies, high stakes, uncertain authority, external research or unresolved design, follow the [work lifecycle](../../agents/references/work-lifecycle.md) with the relevant steps below. Review consequential plans and designs before dependent work. For software design judgments use [design review](../vegabond-review/references/code-design.md) before local probes. Keep valid work when expanding.
-- **Mechanical.** For fully specified local spelling, exact replacement or formatting without external dependencies, directly compare the requested change and preserved material.
-- **Local.** For bounded read-only feedback or a self-contained function change with a settled contract and local tests, **only [local review](../vegabond-review/references/local-review.md)** supplies the operation, specialist, knowledge and review instructions. Do not preload separate skills. Use discovered filenames to read this guide, short sources, governing docs, tests and both store searches together. Include root and nearby docs even for a named file. Finish reading the contract before choosing probe inputs. **Stop routing here.** Load another method only for a specific gap. Reassess if dependencies grow.
-- **Single pass.** For other clear local creations or revisions with known acceptance and no consequential design choice, use the relevant operation and specialist sections below once. Combine evidence gathering, make the change, then verify and review the result and affected neighbors. No separate plan or repeated setup.
-
-**Bound the output on every route.** Start with relevant filenames. Search by symbol in candidate sources. Widen for missing owners, callers, conflicts or absence claims. Batch short reads (PowerShell `Get-Content -LiteralPath path1,path2`). Run searches separately in parallel. Never append a search to a contract read. Inspect failures and truncation.
+On every route, start with relevant filenames. Read the smallest sections that answer the open question. Batch short originals. Keep store searches separate from contract reads. Inspect failures and truncation. Widen for conflicts, dependencies, absence claims or new risks. Keep required checks and reuse valid evidence.
 
 ## Frame and classify
 
-The remaining sections are for single-pass and expanded work.
+For single-pass and expanded work, keep one brief connecting requirements and preservation constraints to the intended effect, decisions, result and checks. State material assumptions. Apply outward-action authorization separately.
 
-Keep one brief. Link each requirement and preservation constraint to its check up front, then to the delivered change and observed evidence. State material assumptions. Ask only for necessary decisions. Apply outward-action authorization separately.
-
-Choose by outcome. [Create](../vegabond-create/SKILL.md) new work, [revise](../vegabond-revise/SKILL.md) existing work or [research](../vegabond-research/SKILL.md) answers and feedback without edits. Use [learn](../vegabond-learn/SKILL.md) for teaching or practice.
+[Create](../vegabond-create/SKILL.md) new work, [revise](../vegabond-revise/SKILL.md) existing work, [research](../vegabond-research/SKILL.md) answers and feedback without edits, or [learn](../vegabond-learn/SKILL.md) for teaching or practice.
 
 ### Route analysis requests
 
@@ -120,21 +119,21 @@ When the user identifies a target and only asks to analyze it, start with a boun
 
 ### Find evidence for the decision
 
-Use [information needs](references/information-needs.md) and the [knowledge checkpoint](../../agents/vegabond-agent.md#knowledge-application-checkpoint). Start with the current owner, version and exceptions. Search both stores for risks, using alternate terms on misses. Test distinguishing behavior at the normal entry point. Reuse verified answers. For pilot transfer test reversal conditions at the receiving site. For games follow [game evidence reuse](../../knowledge/game/K-GAME-RESEARCH-USE.md), including the technique guide after a symptom miss.
+Use [information needs](references/information-needs.md) and the [knowledge checkpoint](../../agents/vegabond-agent.md#knowledge-application-checkpoint). Confirm current authority, version and exceptions. Check distinguishing behavior at the normal entry point. For pilot transfer test reversal conditions at the receiving site. For games follow [game evidence reuse](../../knowledge/game/K-GAME-RESEARCH-USE.md), including the technique guide after a symptom miss.
 
 ### Reconsider a costly design assumption
 
-Use [Moonshot](../../knowledge/planning/K-PLAN-MOONSHOT.md) and [experiment selection](../../knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md) when available. Test a consequential uncertain premise with a representative case and a reversal against a distinct alternative. Preserve the goal. Seek unprompted judgment before recall. Withhold preferred answers. Use independent investigation only when authorized and consequential. Adopt, narrow or drop the choice based on evidence, or identify the blocker.
+Use [Moonshot](../../knowledge/planning/K-PLAN-MOONSHOT.md) and [experiment selection](../../knowledge/planning/K-PLAN-EXPERIMENT-DECISION.md) when available. Test a representative case and a reversal against a distinct alternative. Seek unprompted judgment before recall. Use independent investigation only when authorized and consequential. Adopt, narrow or drop the approach on evidence, or identify the blocker.
 
 ## Connect steps to skills and checks
 
-Select only applicable methods. Verify actual tools, paths and uncertain capabilities early. Cover gaps with direct tools and disclose limitations.
+Choose only relevant sections. Verify uncertain capabilities early and disclose gaps.
 
-[Code](../vegabond-code/SKILL.md) · [Fiction](../vegabond-fiction/SKILL.md) · [Document](../vegabond-document/SKILL.md) · [Korean law](../vegabond-legal/SKILL.md) · [Presentation](../vegabond-presentation/SKILL.md) · [Image](../vegabond-image/SKILL.md) · [Sound](../vegabond-sound/SKILL.md) · [Planning](../vegabond-planning/SKILL.md)
+[Code](../vegabond-code/SKILL.md) · [Fiction](../vegabond-fiction/SKILL.md) · [Job applications](../vegabond-document/SKILL.md) · [Korean law](../vegabond-legal/SKILL.md) · [Presentation](../vegabond-presentation/SKILL.md) · [Image](../vegabond-image/SKILL.md) · [Sound](../vegabond-sound/SKILL.md) · [Planning](../vegabond-planning/SKILL.md)
 
 ## Execute and hand back
 
-Use [review](../vegabond-review/SKILL.md) for explicit reviews outside local scope and [checkpoints](../vegabond-review/SKILL.md#review-checkpoints) for creation or revision. Assess the requested artifact against the brief. Avoid recursive review. Report staged results, evidence, status and next action briefly. Follow [completion and failure rules](../../agents/vegabond-agent.md#completion-evidence-for-any-deliverable) and [confirm strategy feedback delivery](../../feedback/README.md#confirm-delivery-at-handoff).
+Use [review](../vegabond-review/SKILL.md) for explicit reviews outside local scope and [checkpoints](../vegabond-review/SKILL.md#review-checkpoints) for creation or revision. Follow [completion and failure rules](../../agents/vegabond-agent.md#completion-evidence-for-any-deliverable) and [confirm strategy feedback delivery](../../feedback/README.md#confirm-delivery-at-handoff).
 
 ===== agents/references/checking-evidence.md =====
 
@@ -369,6 +368,290 @@ Supply 1–8 positional parameters and 1–64 distinct input rows of the form `[
 | T[] | up to 64 values of one scalar type | list | std::vector<T> | T[] |
 
 Use these types for both parameters and return values. Pass C++ arguments by value. For example, a string array uses `"string[]"` and a JSON value such as `["VIP", "guest"]`. Empty arrays are valid. Use exact numeric equality with no tolerance and compare array elements in order. Supply 1.0 for a double, 1 for an integer and true for a boolean. Reject null, nested arrays, repeated input rows and cases exceeding 64 KiB as ASCII JSON. Keep sensitive inputs out of the rule, exported source and evidence. Rerun capture when the rule or generator changes.
+
+### Generate missing combinations from requirements
+
+Use a reviewed decision table when a requirement defines the result across many combinations. Translate the requirement into explicit domains, conditions, exceptions and expected values. Check the translation against the source. Never fill a missing answer with the observed output. The tool reads structured JSON, so any ambiguity in the original prose needs resolution first.
+
+For the member example above, use this field. The three existing rows omit a VIP at 10. The first argument ranges from 0 to 20. A VIP must be a member.
+
+```json
+"strengthen": {
+  "source": "Member prices",
+  "caller": "test.py",
+  "function": "price.price",
+  "parameters": ["int", "bool", "double", "string"],
+  "returns": "bool",
+  "cases": [
+    [[9, true, 1.5, "VIP"], true],
+    [[10, true, 1.5, "guest"], false],
+    [[11, true, 1.5, "VIP"], false]
+  ],
+  "decision": {
+    "domains": [{"min": 0, "max": 20}, [false, true], [1.5], ["guest", "VIP"]],
+    "exclude": [[[1, "==", false], [3, "==", "VIP"]]],
+    "rules": [
+      {"when": [[0, "<", 10], [1, "==", true], [2, "==", 1.5], [3, "==", "VIP"]], "expected": true}
+    ],
+    "otherwise": false
+  }
+}
+```
+
+    python tools/requirement_cases.py prices.json prices
+
+This read-only preview needs only the named check's strengthen field. It runs no project code and needs no Git changes. Inspect axes, existing, excluded, rule_hits and missing. Missing means absent from the declared cases. The preview cannot infer which calls in a test actually checked their answers. Omitting cases starts with zero known examples. The same preview appears under mutation_testing.case_generation in the regular --plan output.
+
+- Give one domain per argument. A list enumerates exact choices, including whole arrays. Numeric min and max are inclusive. Sample endpoints, literal thresholds from rules and exclusions and the nearest value on either side within bounds. Integers use one step and doubles use adjacent representable values. Keep existing input values within the interval.
+- A comparison uses a zero-based index, operator and literal. Use == or != for all types and <, <=, > or >= for numbers. Compare two arguments of the same type with a reference such as `[0, "<=", {"arg": 1}]`. Numeric references also sample the other argument's fixed boundaries or choices. Values outside the sampled grid remain unverified.
+- All comparisons in a group must hold. Any matching exclude group removes an impossible combination. For an invalid input that should produce a particular result, keep it in scope and define a rule. Matching rules must agree. Only an explicit otherwise supplies a fallback. Planning rejects missing or contradictory answers, unreachable rules and excluded or inconsistent examples.
+- Use 1–32 rules, up to 32 exclusions and 1–16 comparisons per group. Split the table above 4096 candidate combinations or 64 allowed cases. No partial grid is accepted. In the example, 7 × 2 × 1 × 2 gives 28 candidates. Seven are excluded, three were supplied and 18 are generated, including the missing VIP case.
+- Use the same --mutate and --strengthen commands as above for trusted replay. With a decision table, both original controls run the full allowed grid even if the original caller already killed all mutants. A failed control blocks completion. Only surviving edits receive extra mutation attempts. The full audit summarizes generation and controls. Inspect execution.mutation_testing.repair.cases for the exact rows. As before, only confirmed new detections export a separate test.
+
+### Learn from prior checks
+
+Use this optional mode with the [local scheduler](#schedule-checks-by-risk-and-cost). A fresh history can start from any reviewed execution. Keep the printed learning_sha256 independently. For example, after planning and reviewing a local suite, replace PLAN with its ID.
+
+    python tools/selective_recheck.py review.json --execute PLAN --out pass1.json --learning-out history1.json
+    python tools/selective_recheck.py review.json --learning history1.json --learning-sha256 PIN
+    python tools/selective_recheck.py review.json --learning history1.json --learning-sha256 PIN --execute NEXT_PLAN --out pass2.json --learning-out history2.json
+
+Keep all other planning options identical for execution. Each output needs a fresh path. A stable failed execution exits 1 and can still publish history. A pass file and sha256 are available only on success. Never use learning files as pass evidence. Continue a single lineage by carrying forward the latest history and its own pin even after a failure. Add --baseline and --trusted separately for selective reuse. A stale plan or changed inputs stop publication. Replan without learning to reset or compare. The general read-only audit keeps its own policy.
+
+- Inspect schedule.tasks for base_weight, adjusted weight, recoveries, revisions, pending, cost_samples and predicted ms. A passing original check provides a timing even when an independent check fails. The median of the last five successful timings takes precedence over baseline and default estimates. An explicit estimate_ms still wins. A reused check or blocked descendant adds no observation. With --learning-out, cost_mae_ms gives the mean absolute prediction error across successful fresh checks, or null if none passed.
+- The runner marks an original output mismatch or test assertion as a candidate. A successful run of the same test on changed staged code resolves it as an observed recovery. Only the latest pending revision is retained per check. A retry passing on identical code clears the candidate. Mutant kills, missing coverage, timeouts and runtime errors cannot create recoveries. A recovery describes observed behavior. Review the underlying defect separately before attributing cause.
+- History is local to the current execution context. An incompatible context, invalid history or mismatched digest stops planning. A changed test script, declared test file, expected value, requirement contract, file list or linked prerequisite contract starts a fresh series for affected checks. Keep tests separate from implementation. For standalone compiled checks identify test sources in review_targets.tests, otherwise all build sources are treated as fixed when no consumer is known.
+- For --strategy history, each check retains at most 20 distinct revisions in observation order. Give them weights 1 through n, newest highest. Multiply the policy weight by 1 + 2 × (sum of recovery weights) / (sum of all weights + 2n). With no samples keep the original weight. This bounds the increase below threefold and leaves mandatory controls, coverage, budget and gating rules intact. Compare first_failure_ms on recurring and unfamiliar faults. Reordering can delay a new failure.
+
+### Assess changed behavior and downstream impact
+
+For Git targets, `python tools/check_evidence.py review.json --plan` reports semantic changes against HEAD or the pinned base_commit. Detected decision, boundary and exception changes raise the review level even under a spelling label. Other structural signals inform priority without independently escalating review. Inspect plan entries for semantic and impact alongside existing signals, coverage and gaps. Resolve gaps first. A read-only plan cannot establish correctness.
+
+For local replay, use --strategy auto with a [pinned successful baseline](#selectively-recheck-verified-dependencies) or [learning history](#learn-from-prior-checks). A comparable baseline takes precedence over the latest compatible original observation. Without a reference the current risk policy still applies. A tool revision requires new learning. Compare --strategy explore with the same pins to isolate the previous input and deferral heuristic.
+
+- Inspect schedule.tasks[ID].semantic. Python AST fingerprints distinguish a changed comparison on the same operand, added or removed comparisons, conditions, exception handling, interfaces, calls, calculations and results. Layout means the parsed structure matched. Other edits can be unresolved. Token signals for C++, C#, JavaScript, TypeScript and SQL are approximate and file-wide. Neither matching syntax nor a refactor proves equal behavior. Existing test selection, execution requirements, access checks, controls and dependency gates remain in force.
+- The plan counts unique downstream checks through declared and discovered paths and marks links to reviewed requirement policies. These indicate potential impact. They cannot identify all business-critical behavior. Declare known risks explicitly. Historical similarity requires a recovered original failure at a matching Python file, scope and change category. Comparison matches additionally require the same left operand. The history keeps structural hashes, up to 128 site identifiers per candidate and the existing bounded observation window. No raw source text is required for future comparison. Overlap alone cannot diagnose a cause.
+- In automatic mode the strongest structural signal replaces generic input credit for comparable changes. Relative to base weight, a changed comparison adds 95%, an added comparison 70% and a removed one 85%. Up to three distinct downstream checks add 10% each and a linked requirement adds 15% for non-layout changes. A matching recovery adds 40%. Retain the bounded recovery contribution and at most 25% wait credit. The total cap remains 2.75 times base. Review these assumptions with simultaneous edits and reverse which module fails before inferring a benefit.
+
+### Explore new risks
+
+With [pinned learning](#learn-from-prior-checks), the local runner uses --strategy auto by default. It adds [structural change analysis](#assess-changed-behavior-and-downstream-impact) to the exploration policy below. It balances observed recoveries against new inputs and repeated deferral. Use --strategy history with the same pin for the previous recovery-only ranking or omit learning for the static policy. The strategy and pin are bound to the reviewed plan. Carry forward the learning output even after a failed run. Start a new history when the runner version changes.
+
+Read `schedule.tasks[ID].exploration` for the input signal, consecutive deferrals and separate contributions to the weight. The following defaults are policy choices. They only order selected checks.
+
+- The recovery bonus uses the history-only increase times n/(n+3) for n distinct observed revisions, capped at 50% of the base weight.
+- A missing compatible record (cold), different staged inputs including prerequisite paths (changed), or a previously unobserved revision (unseen) earns an input bonus of 75% + 25%/(1+n) of the base. An unchanged pending failure gets no novelty bonus. An observed input needs no new credit.
+- A check earns at most one deferral per execution if it was ready with its resources free when other checks filled the worker slots. A check started at its first opportunity resets its counter. Blocked and reused checks supply no sample. After three consecutive deferrals the longest-deferred selected check per base risk tier receives up to 75% extra, breaking ties by descending ID. Total weight cannot exceed 2.75 times base. Priority still depends on cost and prerequisites. There is no fixed bound on wait time.
+- Inspect first_failure_ms on individual and simultaneous changes. An unrelated edit can bring a healthy check forward. Compare the same complete workload and verify failed, waiting, trials and mutations before interpreting timing. No predicted risk can authorize reuse or remove a control.
+
+### Schedule checks by risk and cost
+
+Use `python tools/check_evidence.py review.json --plan` for a read-only serial recommendation. Inspect schedule.priority and the existing actions. Correct gaps and incomplete change coverage before scheduling. Resolve held recovery steps separately. Reused and inapplicable checks stay out of the queue. Set a positive integer estimate_ms on a check for an end-to-end estimate up to one day. Advisory defaults of 5 ms for snapshots, 80 ms for runs and 300 ms for builds are rough starting points. Supply measured costs for expensive workflows. Planning never satisfies a check.
+
+The [selective runner](#selectively-recheck-verified-dependencies) schedules and executes eligible local checks automatically after review. For example, review these options and repeat them with the returned plan ID.
+
+    python tools/selective_recheck.py review.json --jobs 2 --budget-ms 1500
+    python tools/selective_recheck.py review.json --jobs 2 --budget-ms 1500 --execute PLAN --out first.json
+
+- The planner uses scope, risks, request, source, check, paths, commands and recognized operations in staged code. It also compares access guards with pinned evidence. Review unrecognized operations and declare missing risks. Source risks propagate to the first executable consumers. High-risk consumers and required controls run fresh even on a cache hit. Their dependents follow. A missing distinguishing control stops planning. Provide a control with case and a distinct expected value and return exact JSON such as `{"primary":"allow","control":"deny"}` from the test. For consumers undergoing dependency mutations, use risk_check naming a directly declared controlled prerequisite. Review that the test actually exercises both cases.
+- A declared estimate overrides the median of up to five pinned successful durations for compatible commands, context and edge count. Otherwise the runner budgets 80 ms per Python trial or 300 ms per build trial, allowing four trials per dependency and any extra consumer run. Inspect tasks, source, reasons, work_ms (serial total), timeline and estimate_ms (elapsed). The soft budget minimizes predicted overrun first. It never removes checks. Compare over_budget_ms with actual execution_ms, timings_ms and first_failure_ms. Execution timing excludes the initial scan and publication.
+- The weights express priority. They do not estimate failure probabilities. High risk uses 12, expanded checks 3 and other checks 1. With --jobs 1 and up to 12 selected checks, the planner minimizes the sum of weight times predicted completion over valid serial orders. Otherwise it compares risk per time, critical path, risk first, shortest first and declared priority using weighted completion plus elapsed time times total weight. This is a heuristic. Use --strategy declared --jobs 1 for comparison.
+- --jobs accepts 1 through 8 and defaults to 2. Only independent ready checks may overlap. List shared exclusive resources by identical name, for example `"resources":["fixture-db"]`. Builds share the compiler resource automatically. Use one worker when isolation is uncertain. A worker finishes before dependents start, independent checks continue after failure and all workers finish before the input recheck. Actual starts can differ from forecasts. Changed plans require fresh review.
+
+### Selectively recheck verified dependencies
+
+Use tools/selective_recheck.py for deterministic, trusted local checks with no external effects. It reviews all requirements and scans for new references on every invocation. It supports the source-only definitions and standalone exact tests in the [confirmation example](#confirm-a-dependency-with-live-execution), with optional declared dependencies. Use direct relative paths with forward slashes. Every executable check needs run and expected. List any extra input files in targets. Review-only tests, conditional checks, mutation plans, specialized coverage, task processing and external evidence require their original workflows. A selective report covers this local suite only.
+
+Start with a plan. Inspect its commands, files, proposed confirmations, removals and reasons. No project code runs during planning. A plan ID authorizes nothing by itself. After reviewing the scope and execution permission, repeat the same options with --execute and a new output path. Keep the SHA-256 returned on success separately from the evidence. For example, in PowerShell with the confirmation example beside review.json, run these commands in separate steps. Replace the uppercase values with the prior outputs.
+
+    python tools/selective_recheck.py review.json
+    python tools/selective_recheck.py review.json --execute PLAN --out first.json
+    python tools/selective_recheck.py review.json --baseline first.json --trusted SHA256
+    python tools/selective_recheck.py review.json --baseline first.json --trusted SHA256 --execute NEXT_PLAN --out second.json
+
+- A cold run confirms supported dependency candidates with live mutations. The runner checks originals and only counts a restored control as the consumer test when its staged inputs match exactly. Otherwise the full consumer runs separately. Temporary directories protect source files from mutation edits. They are not security sandboxes.
+- Reuse requires a successful selective result, an independently retained digest, matching checks, input bytes, declared and verified paths, and compatible runtime and tooling. The report labels reuse separately and preserves original trials. A changed check invalidates descendants along previous and current paths. Run prerequisites first. Failures block their descendants, leave independent results visible and prevent publication. Confirmed edges are only saved after successful verification.
+- Supply --context with a stable revision of external fixtures, packages and configuration that the file scan cannot see. For direct Windows builds also supply --compiler with the absolute cl.exe or csc.exe path, repeating the option for both if needed. A context identifying the SDK and libraries is required for builds. The environment fingerprint ignores CODEX_TOOL_CALL_ID. Never rely on reuse for tests depending on this ID, time, networks or untracked state.
+- --full forces a fresh run. A missing pin, an old source-only baseline, changed environment, unowned scanned file or revised dismissal policy expands to the full suite. A wrong pin, stale plan, unsupported check, unresolved discovery or inconsistent source stops the run. Resolve the cause before proceeding. Inspect retired_links and removed checks against the governing policy.
+- Exit 0 for planning indicates a plan only. For execution require passed true, a new evidence file and its digest. Exit 1 indicates failed verification. Exit 2 indicates an invalid request or unmet condition. Compare executed, reused, trials, mutations, builds and elapsed_ms against --full on the same revision. The builds field counts completed image checks. Measure process wall time separately when including startup.
+
+### Confirm a dependency with live execution
+
+Start with --discover alone. This never runs project code. For a pending dependency, inspect its provider, consumer, whole file path, source and test command. Use only authorized, trusted, repeatable checks with no external effects. Temporary copies isolate edits but cannot contain a program's side effects. Confirm only the exact ID you reviewed. The ID covers the definitions, reviewed sources and cited files. A changed ID needs fresh review.
+
+For a minimal example use these two files. In limits.py put
+
+```python
+def allowed(count):
+    return count < 10
+```
+
+In checks.py put
+
+```python
+from limits import allowed
+assert allowed(9)
+assert not allowed(10)
+print("ok")
+```
+
+Use policy.txt from the cross-document example below and save this review.json beside it.
+
+```json
+{
+  "limit": {
+    "requirement_text": {"path": "policy.txt", "arguments": ["수량"]},
+    "strengthen": {"parameters": ["int"], "returns": "bool"},
+    "targets": ["limits.py"]
+  },
+  "checkout": {"run": ["checks.py"], "expected": "ok"}
+}
+```
+
+    python tools/requirement_impact.py review.json --discover
+    python tools/requirement_impact.py review.json --discover --confirm CANDIDATE_ID --save checked.json
+
+Replace CANDIDATE_ID with the full dependency ID from the first report. The second command runs the consumer. Repeat --confirm for up to eight reviewed edges. Inputs are limited to the cited path. Use a standalone, unconditional test with exact nonempty stdout. Do not supply a build for Python. Use --compiler with the absolute cl.exe or csc.exe path for a direct quoted header or C# type dependency on Windows. Declare the consumer's targets, build and run. For example use build ["cl.exe", "caller.cpp"] for a header included in caller.cpp, or ["csc.exe", "Limit.cs", "Caller.cs"] for two managed sources, with run ["check.exe"]. Each build and observed process image is checked. Compiled evidence establishes a source effect in this isolated program. It cannot locate a particular runtime call within it.
+
+- Start from a matching original. Try single comparison, logical or return edits in the provider, up to the mutation planner's 32-site limit. Require repeated identical output mismatches or a repeated Python caller assertion, then a matching restored control. Each trial has a ten-second process timeout. Python must reach that line through the cited file chain without mixed paths. A crash, missed path, unstable control or undetected change cannot confirm the link.
+- Inspect discovery.confirmations for the chain, hashes, tested sites, trial outcomes and receipt. Confirmed edges enter dependencies and impact analysis for this invocation. Only matching intermediate file hints are cleared. Other candidates and unresolved scope still prevent saving a baseline. The source manifest remains unchanged.
+- A saved baseline retains the reviewed graph and successful trials. Use --baseline checked.json with fresh --discover --confirm IDs to recheck. Old observations are historical, never credentials for a new run. The checksum detects accidental changes, not malicious forgery. Promote enduring links to the project manifest after reviewing intent. The test demonstrates one observed dependency, without proving business intent or replacing the normal execution audit.
+
+### Discover undeclared requirements and dependencies
+
+Run discovery before accepting the review scope, after changes and before saving a new baseline. Use a bounded project directory with the manifest at its root. Keep other projects outside this directory. In the access example below, place a copy of policy.txt named amendment.txt beside it, changing only 10 to 11 in the copy.
+
+    python tools/requirement_impact.py access.json --discover
+
+The check should report a possible disagreement at 10. The example design and test names are placeholders. Provide the actual files when testing inventory coverage. Run with --baseline accepted.json to see the change report alongside the discovery report. The ordinary impact lists describe declared dependencies only. Also inspect discovery.review_checks and any unassigned material before concluding that work is unaffected.
+
+- Inspect candidates by ID, path, line, rule, witness or chain of references. A requirement can agree, disagree or match only part of a supported document. Verify the argument mapping and scope. An unassigned rule or obligation needs source review. An implementation hint matches a Python parameter, comparison operator and typed literal. Verify the containing function and its callers.
+- Trace an input or consumer to its owner. For a dependency proposal, check reads from depends_on through the cited files. A cycle flag considers pending proposals together with declared edges. Resolve the direction before adding an edge. A static reference cannot establish runtime use. Confirmed links belong in requirement_text.references, targets, review_targets or depends_on. Correct discrepancies at their source. Recheck the resulting graph and run the relevant tests.
+- For a false positive, record a nonempty explanation under its full candidate ID in a separate JSON object. Pass the file with --dismissals decisions.json. Inspect dismissed entries and remove obsolete decisions. Changing the declaration, reviewed policy or cited file invalidates a decision. The tool cannot authenticate its rationale. Dismissal does not clear source errors, inventory gaps or actual conflicts between registered documents.
+- Exit 1 and ready false hold the discovery review for candidates, stale dismissals, reported gaps or blocked checks. No baseline is saved in that state. Exit 2 indicates invalid input. Exit 0 is limited to the checks performed. Discovery alone never edits declarations or runs scanned files. See [live confirmation](#confirm-a-dependency-with-live-execution) for explicit execution.
+
+Scope includes UTF-8 .md and .txt rules and selected Korean and English obligation phrases, relative Markdown links, Python imports rooted at the manifest or package relative imports, quoted C/C++ includes and simple unique C# type names. It skips hidden entries, human translations, knowledge and record stores, and common dependency and build directories. It reports links it cannot safely traverse, decoding and Python syntax errors and bounded scan failures. Limits include 1,000 files, 256 KiB per file, a 16 MiB inventory budget, 512 policy comparisons and 512 candidates. Split excessive inventories while checking references across the split separately. Dynamic calls, aliases outside supported import forms, unresolved external references, generated files and implicit business relationships need separate review. A clean scan cannot prove absence of a hidden dependency.
+
+### Compare requirement documents and trace changes
+
+Link complete specifications of the same decision under one check ID. Each document must stand on its own using the [supported sentences](#verify-a-decision-table-against-natural-language). Match argument positions, types, units and meaning before comparison. The first document supplies the table for implementation. Each of up to seven references has its own path, names and optional local resolution. Documents can use different languages. No file wins a conflict by being first or newer.
+
+For example, place these files beside access.json. In policy.txt use
+
+```text
+수량은 0부터 20까지다.
+수량이 10 미만이면 허용한다.
+그 외에는 거부한다.
+```
+
+In design.txt use
+
+```text
+Count ranges from 0 to 20.
+If Count is at least 10, return false.
+Otherwise, return true.
+```
+
+In access.json use
+
+```json
+{
+  "access": {
+    "requirement_text": {
+      "path": "policy.txt", "arguments": ["수량"],
+      "references": [{"path": "design.txt", "arguments": ["Count"]}]
+    },
+    "strengthen": {"parameters": ["int"], "returns": "bool"}
+  },
+  "design": {"depends_on": ["access"], "review_targets": {"designs": ["access-flow.md"]}},
+  "regression": {"depends_on": ["design"], "review_targets": {"tests": ["test_access.py"]}}
+}
+```
+
+    python tools/requirement_impact.py access.json --save accepted.json
+    python tools/requirement_impact.py access.json --baseline accepted.json
+
+Run the first command on the reviewed revision before editing. Keep the new file in trusted storage outside the change set. It contains decisions and paths. The checksum detects accidental damage. It does not authenticate an author. Run the second command after each change. Without either option the tool checks current agreement only. It does not execute project code.
+
+- Each valid document is compared to a common valid document using their combined boundaries and ordering relations. Check both input spaces including exclusions, exceptions and defaults. Stop above 65,536 distinct representative inputs per comparison. One witness per disagreeing clause pair identifies both sources and outcomes. For example, changing only "at least 10" to "at least 11" causes a conflict at 10. Resolve against governing policy, record the basis in the authoritative revision and review both documents again. A single-document resolution cannot waive disagreement.
+- Exit 1 holds a faulty check and its dependents. Other checks can still be inspected. Exit 2 signals an invalid graph, baseline or invocation. Exit 0 establishes agreement within the declared scope. It does not complete a recheck. Changing both thresholds to 11 restores agreement but still changes the result at 10.
+- Inspect impact.direct for added, changed or removed checks and documents, including edits with unchanged decisions. Inspect impact.affected for dependency paths and artifact names in each revision. Review removed obligations too. Follow impact.recheck in prerequisite order, compare the table and rerun affected tests. An unknown policy difference requires review. Do not replace the accepted baseline until review is complete.
+- Declare consumers with depends_on. Optional review_targets lists design and test identifiers. Existing targets, run and proof fields are also reported. These are planning links. They do not attest to execution or discover undeclared dependencies. For actual evidence, bind the same requirement_text to the executable check. Planning, capture and audit check document agreement and bind every source digest.
+- Inventory other specifications, partial amendments, units and implicit assumptions separately. The tool cannot infer which unrelated files express the same policy. Use the original documents to review unsupported prose and confirm the scope manually.
+
+### Check requirements before implementation
+
+Use this check before creating a decision table, Git change or executable. In a JSON file keyed by check ID, give each entry a `requirement_text` with a relative UTF-8 path and positional argument names, and a `strengthen` with parameters and returns. Use the [supported sentences](#verify-a-decision-table-against-natural-language). No test, compiler or project code runs in this step.
+
+For example, put the following three sentences on separate lines in quantity.txt.
+
+```text
+Quantity ranges from 0 to 20.
+If Quantity is at most 10, return true.
+If Quantity is at least 10, return false.
+```
+
+Save the following as review.json beside that text.
+
+```json
+{"quantity":{
+  "requirement_text":{"path":"quantity.txt","arguments":["Quantity"]},
+  "strengthen":{"parameters":["int"],"returns":"bool"}
+}}
+```
+
+    python tools/requirement_readiness.py review.json quantity
+
+Both rules apply at 10. Inspect the issue ID, question, locations, inputs and outcomes. Exit 1 blocks the affected check and its dependents. Exit 2 signals an invalid declaration, inaccessible source or stale resolution. Inspect prerequisites with depends_on. Select one or more IDs or omit them to review the full file.
+
+- Resolve contradictions at the same priority. Exclusions define impossible inputs. Exceptions take precedence over ordinary rules. An allowed input with no answer is incomplete. Check missing domains, unreachable clauses, imprecise language and unsupported wording separately. Findings marked provisional use only the readable portion of the source.
+- Confirm the intended result from an authoritative source or ask the responsible person, for example whether quantity 10 qualifies. Record the basis. If the original must remain unchanged, put a resolution object under requirement_text. Copy the current review_id and the issue id from the original diagnosis. For example, if the policy establishes a strict upper limit, use the following shape.
+
+```json
+{"review_id":"<review_id>","changes":[
+  {"issue":"<id>","replace":[2,1],"basis":"Example policy section 2 excludes quantity 10",
+   "text":"If Quantity is less than 10, return true."}
+]}
+```
+
+- Replace only a cited sentence, using its one-based line and column. Omit replace to append a missing requirement for an incomplete issue. Use one change per location. The tool requires a basis but cannot authenticate it. Keep each change tied to the original review. To inspect the original again use --original. Keep earlier decisions when adding further edits. If a new issue needs a different revision, update the authoritative specification and review that revision.
+- Rerun without --original. It applies changes in memory and repeats the full check. Only exit 0 and ready true clear the source check for the selected scope. Inspect the effective decision and source references. A different source digest, argument mapping or type signature invalidates old resolutions. Use the same binding for table comparison and capture. Evidence binds the source, effective text, resolution, tool and reviewed check. Changing the basis also requires a fresh run.
+- For supported scalar comparisons the checker uses every listed choice and numeric boundary. Between boundaries it keeps enough distinct ordered representatives for all linked arguments, including ties. It stops above 65,536 representative combinations. Split large requirements without losing cross-argument constraints. The later 64-case execution limit is separate. Readiness establishes consistency within the declared inputs. It cannot find an omitted real-world policy, verify the owner's intent or replace execution checks.
+
+### Verify a decision table against natural language
+
+Read the original requirement before drafting the table. Keep a dedicated UTF-8 .txt or .md file beside the check. Preserve the wording, including negative conditions, exceptions and defaults. For a supported passage, add the following field to the check alongside `strengthen`. Bind the names to the real positional parameters in order. Keep the typed signature in `strengthen`. A source label alone does not enable this comparison.
+
+```json
+"requirement_text": {"path": "member-policy.txt", "arguments": ["Quantity", "Member", "Fee", "Tier"]}
+```
+
+For example, use this text with the member check above.
+
+```text
+Quantity ranges from 0 to 20.
+Member is true or false.
+Fee is 1.5.
+Tier is "guest" or "VIP".
+Exclude when Member is false and Tier is "VIP".
+If Quantity is less than 10 and Member is true and Fee is 1.5 and Tier is "VIP", return true.
+Except when Quantity is 5, return false.
+Otherwise, return false.
+```
+
+    python tools/requirement_text.py prices.json prices --extract
+    python tools/requirement_text.py prices.json prices
+    python tools/requirement_cases.py prices.json prices
+    python tools/check_evidence.py prices.json --plan --require-source
+
+1. The first command drafts a decision from the text and typed argument mapping. It ignores any candidate table or examples and writes nothing. Inspect each source sentence, line and column. Resolve ambiguity with the requirement owner before using a draft. Preserve the original and record any authorized clarification.
+2. Compare the reviewed table with the original using the second command. In this example the earlier table lacks `"exceptions": [{"when": [[0, "==", 5]], "expected": false}]`. A VIP member at 5 distinguishes the results. Add this section to decision if the source establishes it. A matched comparison exits 0. A blocked comparison exits 1 with issues, source excerpts and a distinguishing input when available. Invalid files or bindings can exit 2.
+3. Only a matched table can proceed to case generation and trusted replay when requirement_text is present. All allowed rows run through the ordinary decision checks. Inspect source_review in case_generation for the path, digest and sentence line associated with each table row. The audit recomputes the comparison and checks the original file and tool hashes. Recapture after edits. An untracked source used as evidence is itemized. Include tracked requirement changes in targets.
+4. Use --require-source on --plan and the final --results audit to reject executable checks without this binding. A --before check applies it to the prerequisites. Existing checks without this field retain their prior behavior by default.
+
+**Meaning.** Exclude removes impossible inputs. A matching exception overrides ordinary rules and still requires an observed result. Conflicting results at the winning level block the plan. Otherwise applies only when neither level matches. Compare complete clauses including domains, operators, argument positions, expected values and multiplicity. Reordering clauses, choices or conjuncts is fine. A dropped predicate still blocks when the samples happen to agree. An equivalent rewrite with a different structure needs review.
+
+**Language limits.** The deterministic reader accepts short Korean or English declarative sentences with explicit subjects and typed scalar values. Use exact argument names, double-quoted strings, integers, decimal doubles and true/false. Use ranges from ... to ... or is ... or ... for domains. Start rules with If, Except when, Exclude when or Otherwise. Comparisons include is, is not, is less than, is at most, is greater than and is at least. Use a conjunction or separate alternatives, splitting mixed AND/OR into complete sentences. Separate sentences by newlines or periods followed by whitespace. Unsupported wording, absent domains, ambiguous clauses or missing answers block verification. Never drop a sentence to make the comparison pass. Formatting, units, arbitrary prose, arrays and implicit context may require a separate reviewed specification. The tool cannot verify the authority of a source, its completeness outside the provided file, or the intended argument mapping.
 
 ## Verify changed decisions and integer boundaries
 
@@ -1011,6 +1294,213 @@ For a fiction request that spans an entire novel, route through [whole-novel des
 
 The fiction paths are available in a full OneStep checkout. In the game-only portable library, use a connected checkout or the working project's available fiction sources.
 
+===== agents/references/intent-change.md =====
+
+# Check changed intent against work and verification
+
+On a follow-up, compare the current request with the previous decision. For each addition, replacement or withdrawal, trace the exact condition to the calculation or behavior, the verification input, the expectation and any dependent decision. Preserve unaffected constraints. Stop using a result as soon as one of its premises changes. A successful rerun with the old inputs still answers the old question.
+
+For small or output-only tasks keep this in the working brief. Calculate an independent observable from the latest request before inspecting the answer. Check a nearby unchanged case too. For a notice inspect both the new deadline and who still has the old deadline. For a capacity change reconcile the sum of selected loads with the newly available units. If only the total agrees, check the actual selections and reasons. For an unresolved conflict, return to the [affected decision](work-lifecycle.md) and hold its consumers.
+
+## Optional executable check
+
+Use this for **trusted deterministic Python** checks whose meaningful inputs can be expressed as a JSON object. It extends the [existing evidence runner](checking-evidence.md#record-a-current-run). The [reduced dispatch fixture](../../benchmarks/examples/revised-dispatch/spec.json) includes a separate verifier that enumerates feasible load selections. The runner only executes explicitly approved scripts. Temporary directories do not provide a sandbox. Never replay a real external effect.
+
+1. Save the latest instruction verbatim in a UTF-8 text file and mirror it in `request`. Store reviewed previous and current JSON objects. Include all three, the production entry point, its dependencies and the independent oracle in `targets`. Declare `run` as the entry point followed by the current JSON path.
+2. Set `intent_change` to the paths `latest`, `previous`, `current`, `oracle` and a `changes` object. Each changed top-level key needs a literal `quote` from the request, typed `before` and `after` values, and a separately derived exact stdout string `reverted` for reversing only that change. Omit `before` on addition and `after` on removal. JSON null is a value. Group inseparable changes under one key. Use a distinguishing fixture when the output would otherwise stay the same. Preserve the ordinary exact `expected` for the current case.
+3. For the latest input and each reversal, the production entry and verifier must independently reach the reviewed output. Each runs in its own clean directory. Production receives no verifier, previous JSON or request file. The self-contained verifier sees only its own script and the tested JSON. If an ordinary `control` is also required, keep the existing production JSON format and print just the expected primary string in the oracle. All existing risk obligations remain. Put builds, mutations and external processing in separate linked checks.
+
+From the checkout root, choose a new local output path and use the digest printed by the runner, retained outside the record.
+
+```powershell
+$spec = "benchmarks/examples/revised-dispatch/spec.json"
+python -B tools/check_evidence.py $spec --plan --require-intent dispatch
+python -B tools/run_evidence.py $spec dispatch --intent-oracle verify.py --out run.json -- dispatch.py current.json
+python -B tools/check_evidence.py $spec --require-intent dispatch --results run.json --trusted SHA256
+```
+
+Repeat `--require-intent ID` for each required check to prevent dropping its declaration. A plan validates inputs without executing. Only a complete trusted audit can support handoff. `verified_changes` lists passing fields. A failed receipt identifies work or oracle and the current case or reversed field. Inspect the request, mapping and actual input before fixing either side. Keep the failure and use a new output for the rerun. Dependent runs must be refreshed.
+
+The checker detects drift in recorded sources, declared inputs, scripts, controls and execution bindings. It cannot discover a user message never supplied to the review, establish that a quote means the mapped value, prove algorithmic independence or attest to an untrusted environment. Review these boundaries directly. For other runtimes use the same comparison with native evidence.
+
+===== agents/references/intent-review.md =====
+
+# Review user intent before planning
+
+Start from the user's words. In the existing brief, pair each outcome, preservation request, prohibition and limit with an observable check. Keep preservation inferred from an existing contract separate. Test the interpretation in both directions. Which phrase did the plan drop? Which promise did the plan add? Update only the affected obligations when the user revises the request.
+
+For “improve speed without increasing memory”, compare the same workload on the same baseline and check speed and memory separately. An extra 20% target needs a source. If two plausible readings would accept different results, find one distinguishing case and consult the owning contract or run a local check. Ask only for an unresolved choice that changes the result, scope or authorization. Keep routine decisions local.
+
+## Keep implementation choices out of acceptance
+
+Use the existing brief. For each qualifier, try another value that still satisfies the request and the applicable contract. If it works, leave that qualifier open or label its purpose. Do this again for the check and the handoff. Keep the general rule even when the examples are correct.
+
+| Source | What belongs in the brief | Distinguishing check |
+|---|---|---|
+| User request | Preserve the full population, limits, exceptions and prohibitions. | “Before the cutoff” includes earlier eligible rows as well as the last one. Test both and exclude equality. |
+| Existing contract | Verify the governing text and keep established obligations. Record a decision already made as a fact. | An eligibility cutoff does not schedule a job. Run at another permitted time. A contract already updated needs no new update task. |
+| Implementation default | Omit an optional choice or name it as local and adjustable. | A sort key alone leaves direction unspecified. Preserve an explicit tie-break direction when one is supplied. |
+| Test example | Give the rule first. Keep sample values in the test. | For age ≥30 days include day 30 and a later day beyond the examples. A three-row fixture sets no maximum unless a later instruction says so. |
+
+Never turn a reversible choice into a user decision just to fill a blank. Resolve any material conflict with the governing source first. Ask when the unresolved decision changes what can be delivered now.
+
+### Optional mechanical checks
+
+Inside `intent_review`, the sentence prefixes `Example:`, `Test example:`, `예시:`, `테스트 예시:` and `검증 예시:` introduce sample context. Use `Implementation default:` or `구현 기본값:` for an adjustable default. Keep each on its own sentence. Copy the extracted `claim` and `kind` (`example` or `default`) only. They remain visible but never supply an active requirement, field change or check. An explicit later requirement gets its own active clause. For contract obligations use an exact quote in `assumptions`. A fragment of labelled context cannot serve as that quote.
+
+The reviewer checks acceptance text and linked excerpts for selected Korean and English sort directions, percentages, immediate-only boundaries and execution times. Keep illustrative values in test inputs outside the acceptance text. A match is lexical. Implicit examples, negation, time zones, subject identity and general scope still need review against the original. Do not infer a user's intent from the absence of a warning.
+
+## Optional check for a bounded request
+
+Use one check ID for related short turns in Korean or English. No tool or additional file is required for ordinary work. Use local, authorized request excerpts only. Save each turn as a distinct UTF-8 text file next to the specification. Keep earlier turns and inferred sources outside runtime targets unless another check explicitly needs them.
+
+For example, save the exact text of `request` below as `request.txt` and this object as `spec.json`. The review checks the plan before any proof exists.
+
+```json
+{
+  "speed": {
+    "source": "request.txt",
+    "request": "기존 기능은 유지하면서 처리 속도를 개선해 줘. 단, 메모리 사용량은 늘어나면 안 돼.",
+    "check": "same outputs / lower elapsed time / no increase in peak memory",
+    "expected": "pass",
+    "targets": ["work.py"],
+    "proof": "observed.txt",
+    "intent_review": {
+      "turns": ["request.txt"],
+      "items": {
+        "1.1": {"kind": "preserve", "claim": "기존 기능은 유지하면서", "check": "same outputs"},
+        "1.2": {"kind": "goal", "claim": "처리 속도를 개선해 줘", "check": "lower elapsed time"},
+        "1.3": {"kind": "prohibit", "claim": "단, 메모리 사용량은 늘어나면 안 돼", "check": "no increase in peak memory"}
+      }
+    }
+  }
+}
+```
+
+```text
+python tools/intent_review.py spec.json speed --extract
+python tools/intent_review.py spec.json speed
+python tools/check_evidence.py spec.json --plan --require-review speed
+```
+
+1. Start with `intent_review.turns` in order. Extraction ignores the proposed items. Inspect each turn.clause ID, path, line, literal claim and category. Use the last turn for `request`. The splitter reuses the requirement sentence reader and recognizes selected connectors. Check compound sentences manually.
+2. Map every ID exactly once. Copy the extracted claim and category. For `review`, choose goal, preserve, prohibit or constraint. Link each active item and each withdrawal to a literal excerpt of the check. Verify separately that it tests the right behavior. A bound such as `capacity == 10` can also be compared with a scalar check and the same named changed field.
+3. On revision add a turn, retain old items and link the new item with `"replaces": "1.2"` or, for an explicit withdrawal, `"kind": "withdraw", "withdraws": "1.3"`. Reference a related active clause in an earlier turn with a shared topic word. Retired items can omit their old check. Check that unrelated obligations stay active. With [intent_change](intent-change.md), list each changed key once under `fields` on the latest clause and use its full claim as the change quote. Keep the independent replay checks.
+4. For inferred preservation, add an optional `assumptions` array beside `items`. Each entry needs a separate contract `path`, literal `quote` and linked `check`. It cannot substitute for a user clause.
+5. Resolve issues before dependent work. Inspect advisories locally. The review CLI exits 0 for a draft or match, 1 for mismatches and 2 for invalid inputs. Use `--require-review ID` at planning and audit to catch removal. Turn and contract digests participate in evidence reuse.
+
+## Limits
+
+This is a trace check. It cannot authenticate a transcript, recover missing turns, prove an arbitrary paraphrase, decide whether two topic words identify the same obligation, or prove check adequacy. Only simple bare scalar limits on the same metric are intersected. Selected approximate thresholds need precision. For unsupported wording, quoted examples, multiple independent changes within one clause or complex logic, review against the original manually and use [the decision table tool](../../tools/requirement_text.py) where applicable. A match alone proves no runtime behavior.
+
+===== agents/references/stage-trace.md =====
+
+# Preserve requirements across handoffs
+
+Use the [existing brief](work-lifecycle.md) in any domain. Keep the same ID for each independently testable obligation. Compare each stage directly with the current user request and governing contracts. Check in reverse for added work, arbitrary defaults and lost exceptions. For a small task a single sentence can carry this trace.
+
+| Decision | Evidence before continuing | If it diverges |
+|---|---|---|
+| Requirements | Current clauses, preserved contracts, withdrawals and independent expectations | Clarify the affected acceptance condition at step 2. |
+| Plan | Every ID has an intended outcome and scope. Include a case beyond the examples. | Repair the plan at 3 and review at 4. |
+| Design | Each ID has a mechanism, owner and the same observable outcomes. Walk through the distinguishing case. | Repair at 5 and review at 6. |
+| Implementation | Follow the real caller to the mechanism. Observe outputs on the reviewed inputs, including an unaffected case. | Diagnose first. Return to 7 for a confirmed implementation error, or to the earlier faulty decision. |
+| Final review | Recheck the actual deliverable, exceptions and dependent results against the source. | Hold stale consumers. Rerun affected checks in dependency order, then repeat integration review. |
+
+For example, “30 days or more” still includes day 365. A plan listing only days 30 and 31 loses the rule. A design using >30 loses the boundary. An implementation limited to the examples fails on day 32. Passing a later step cannot clear an earlier mismatch. A changed request reopens its agreements even when IDs stay unchanged.
+
+## Optional executable example
+
+The [membership fixture](../../benchmarks/examples/stage-trace/spec.json) measures two individual predicates. It leaves their combined effect for a separate integration check. Use a standalone copy so the surrounding repository's unrelated changes are not part of this example. Run each command only after the preceding one passes. For real work keep the project's Git checks enabled.
+
+```powershell
+$dir = Join-Path ([IO.Path]::GetTempPath()) ("stage-" + [guid]::NewGuid().ToString("N"))
+Copy-Item benchmarks/examples/stage-trace $dir -Recurse
+$spec = Join-Path $dir spec.json
+python -B tools/stage_trace.py $spec member --through requirements
+python -B tools/stage_trace.py $spec member --through plan
+python -B tools/stage_trace.py $spec member --through design
+python -B tools/check_evidence.py $spec --plan --require-stages member
+$out = Join-Path $dir result.json
+python -B tools/run_evidence.py $spec member --out $out --stage-replay -- work.py cases.json
+$pin = Read-Host "Runner SHA256"
+python -B tools/check_evidence.py $spec --results $out --trusted $pin --require-stages member
+```
+
+### Define the decisions
+
+1. Use [intent review](intent-review.md) and a deterministic Python check. Set `stage_trace` to three different relative paths named `inputs`, `plan` and `design`. The run takes the inputs path as its only argument. Declare the entry, runtime sources and inputs as targets. Keep the user text, contracts and planning files outside runtime targets.
+2. Key each input array by active clause ID, explicit withdrawal ID or `contract.1`, `contract.2` in assumption order. Exclude superseded clauses, marked defaults and examples. Supply at least two different inputs and distinct expected results per ID. Use the canonical JSON string from Python `json.dumps(expected_by_id, sort_keys=True)` for `expected` and the same serialization for actual stdout. Independently derive expectations before implementation. Simple scalar comparisons require Boolean results at the boundary and on both sides. Integer thresholds also require adjacent inputs and one farther input on the extending side.
+3. Each step up to design can be checked before later files exist. Review the emitted IDs. Put the reviewed requirements digest in the plan's `basis`. Its `items` repeat each exact `rule`, linked `check` excerpt and typed `outcomes`, with a `decision` describing the plan. In the design use the verified plan digest as `basis`, give the implementation decision and add a `handler` such as `work.py:age` per ID. Scalar decisions use a matching comparison. Check general prose independently. A basis mismatch after a file, tool or line-ending change requires review before replacing the digest. Never automatically refresh it.
+4. The stage command reads files only. It returns a stage and return step on failure. `--require-stages ID` detects a removed trace at planning and audit. Retain the trusted run digest separately. A changed plan invalidates the design. A changed design or implementation invalidates prior execution evidence and its dependent passes. Independent checks can run separately.
+5. Use `--stage-replay` only for reviewed, repeatable local code without external effects. A fresh Python process rotates each input list one position and must produce the same rotation of the independent predictions. Both runs must reach every declared function in the staged files. Keep existing control and coverage requirements. A declared control uses the normal primary/control wrapper in both runs with an unchanged control. Keep builds, mutations and intent change reversals in separate linked checks.
+
+### Derive cases from a requirement
+
+Use [derive_semantics.py](../../tools/derive_semantics.py) for a supported rule. One binding sentence produces a **draft** with synthetic anchor inputs, predictions and pairs. No implementation runs. Example inputs, field encodings and the chosen test values do not add requirements. Review them against the actual input domain.
+
+```powershell
+python -B tools/derive_semantics.py "가입일수는 30 이상."
+python -B tools/derive_semantics.py "나이는 18 이상이고 점수는 80 이상일 때만 허용한다."
+python -B tools/derive_semantics.py "If age is at least 18 or points is greater than 70, return true, otherwise return false."
+```
+
+For a verified run, put `{"derive": true}` in place of the manual group list for each selected ID under `stage_trace.semantics`. Keep other IDs manual if needed. Supply the reviewed anchor inputs and predictions as usual. For positional data supply the field mapping too. The [dispatch spec](../../benchmarks/examples/semantic-replay/spec.json) uses this mapping.
+
+```json
+{"1.1": {"derive": true, "columns": {"노선": 1, "긴급": 6, "점수": 5, "id": 0, "소유자": 2}}}
+```
+
+At requirements review, compare `derived` and `probes` with the current source and check that each field refers to the right value. Derivation uses the exact reviewed clause or contract quote. It recomputes anchor predictions independently of the program. A mismatch, unsupported clause or absence of a distinguishing pair blocks this ID at step 2. A changed mapping or generated probe invalidates the plan. Require `--require-derived CHECK CLAUSE` at planning and audit to reject removal or substitution with manual probes. A successful audit reports counts in `verified_derived`, a subset of `verified_semantics`.
+
+| Supported shape | Meaning and limits |
+|---|---|
+| `days is at least 30`, `점수는 80 미만`, `days <= 30` | One named integer inequality. Generate fresh values on both sides of the boundary. |
+| Explicit Boolean decisions like the examples above | Up to eight integer fields, one inequality per field. Use AND or OR within one clause. Each field needs an anchor where it can affect the result. |
+| `상태가 "활성" 또는 "체험"이면 허용하고 그 외에는 거부한다` or `If state is "active" or "trial", return true, otherwise return false` | Two quoted strings with an explicit fallback. Keep one accepted label unused. Check that a synthetic negative string is valid input. |
+| [Korean priority rule](../../benchmarks/examples/semantic-replay/user.txt) | One eligible route per case, known owners, distinct integer IDs and integer scores. The flag uses 1 for priority and 0 for ordinary. The source must explicitly equate a missing flag with ordinary. Derive a priority reversal after owner selection, using the stated sort directions and limit. |
+
+These are bounded sentence patterns. Do not discard exceptions to make a sentence fit. Resolve material ambiguity against the owner, or use reviewed manual pairs for other rules. The standalone draft does not resolve revisions across turns. The integrated path uses intent review and the current obligation IDs.
+
+### Check the meaning of a rule in execution
+
+For a behavior with plausible competing readings, choose an observable result and change **one** input in two ways. First preserve the result, then force a specific different result. Derive both predictions from the current request and governing contracts before looking at the implementation. If the source leaves a material distinction open, resolve it before asserting either meaning. Keep the original case and check the actual consumer. A change of field type or ordering can matter even when the summaries agree.
+
+In the [dispatch example](../../benchmarks/examples/semantic-replay/spec.json), the request explicitly gives a missing urgent flag the same priority as 0. Case 1 returns IDs [3, 1]. Changing the first job's flag from 0 to NULL must keep [3, 1]. Changing it to 1 must produce [1, 3]. Case 2 makes the first two jobs share an owner so the same mistake changes the winner **before** the route limit. These are new inputs for a narrow regression, not a new estimate of model quality.
+
+For manual probes, map a selected ID under `stage_trace.semantics` to a list of groups like this one.
+
+```json
+{"case": 1, "path": [0, 6], "same": null, "contrast": 1, "expected": [1, 3]}
+```
+
+- `case` is the one-based position in that ID's original inputs. `path` uses literal object keys and zero-based array indexes within the case. Use `[]` for a scalar case. Only a scalar leaf may change.
+- `same` inherits the reviewed output. `contrast` requires the exact different output in `expected`, including order and JSON types. Both inputs must be new for this ID. The checker also verifies supported scalar bounds against the source. General rules require independent review of the paths, substitutions and predictions.
+- Inspect the generated `probes` at requirements review, before accepting the plan basis. Changing a group reopens planning. Use `--require-semantics CHECK CLAUSE` once per required pair at planning and audit to detect removal. It implies a stage trace. A plan alone cannot pass an execution check.
+- After reviewing the code and inputs, add `--semantic-replay` to `--stage-replay` for one additional process. It receives the original inputs with the variations appended, without predictions. The audit regenerates the probes, checks the bound execution and compares all results, including unaffected obligations. `verified_semantics` counts extra inputs per ID. On mismatch, review the anchor, changed value, expected and observed results. Repair the earliest divergence and rerun affected checks.
+
+For a standalone copy, follow the same order and stop on any failure. A changed digest requires source review even in examples.
+
+```powershell
+$dir = Join-Path ([IO.Path]::GetTempPath()) ("semantic-" + [guid]::NewGuid().ToString("N"))
+Copy-Item benchmarks/examples/semantic-replay $dir -Recurse
+$spec = Join-Path $dir spec.json
+python -B tools/stage_trace.py $spec dispatch --through requirements
+python -B tools/stage_trace.py $spec dispatch --through plan
+python -B tools/stage_trace.py $spec dispatch --through design
+python -B tools/check_evidence.py $spec --plan --require-derived dispatch 1.1
+$out = Join-Path $dir result.json
+python -B tools/run_evidence.py $spec dispatch --out $out --stage-replay --semantic-replay -- work.py cases.json
+$pin = Read-Host "Runner SHA256"
+python -B tools/check_evidence.py $spec --results $out --trusted $pin --require-derived dispatch 1.1
+```
+
+[Regression tests](../../tools/test_semantic_replay.py) replay six reviewed model queries. The query sorting by `(urgent = 1) DESC` put NULL behind 0 and passed both original and rotated cases. The extra inputs reject it while preserving the other five queries. This checks the reviewed finite inputs through a Python entry point. It does not infer unrestricted natural-language semantics or establish SQL coverage for every input.
+
+### Limits
+
+The checker verifies the supplied structured decisions, supported comparisons, hashes, actual function calls and observed outputs. It cannot authenticate the supplied request, prove review chronology, understand arbitrary prose or prove that a particular call caused an answer. A script can call a function but discard its value. Review the caller and add independent controls for significant claims. No automated gate runs outside these commands.
+
 ===== agents/references/work-lifecycle.md =====
 
 # Work lifecycle
@@ -1030,9 +1520,23 @@ At each review, follow the IDs forward to find omissions and back to detect unsu
 
 Select verification per obligation. Expand for material consequences (release, access, data loss), uncertain impact or integration. On failure revisit the affected decision and consumers, preserving independent evidence. For saved checks, [review automatic signals](checking-evidence.md#detect-undeclared-risks) against the request and [actual code changes](checking-evidence.md#compare-code-changes). [Reconcile changed paths](checking-evidence.md#account-for-changed-files) before execution and at handoff. Record uncovered risks before execution.
 
+### Resolve requirement defects before implementation
+
+For multiple sources, inventory the documents that govern the same decision and map corresponding inputs, units and consumers. [Compare linked documents and trace changes](checking-evidence.md#compare-requirement-documents-and-trace-changes) against the last reviewed revision. Check old and new dependency paths, including removed obligations. Resolve disagreements before implementation. Revisit affected designs and rerun affected tests even when all documents now agree.
+
+Before relying on declared links, [discover missing requirements and dependencies](checking-evidence.md#discover-undeclared-requirements-and-dependencies) in the project scope. Review unassigned obligations, source references, candidate cycles and coverage gaps. Confirm or explain each candidate against the original. Update accepted links and repeat the check before saving a baseline. Keep inferred links separate from evidence of execution.
+
+For a reviewed static dependency with an authorized repeatable test, [confirm its effect with live execution](checking-evidence.md#confirm-a-dependency-with-live-execution). Require a passing original, repeated detection of a provider change and a passing restored control. Trace the confirmed consumers in the impact review. Keep ambiguous paths pending and rerun after changes.
+
+For trusted deterministic local suites, [plan selective rechecks](checking-evidence.md#selectively-recheck-verified-dependencies) from the last independently pinned successful evidence. Inspect the selected checks, proposed mutations and retired paths before execution. Recheck both old and new consumers, retain independent passing observations only while their inputs hold, and expand or stop on uncertainty. Keep specialized and external verification obligations in their own workflows. Use [risk and cost scheduling](checking-evidence.md#schedule-checks-by-risk-and-cost) to order ready checks. Review estimates and resource conflicts. Preserve high-risk controls and prerequisites even over budget. For repeated local runs, [learn from prior checks](checking-evidence.md#learn-from-prior-checks) with separately pinned observations. Keep learning separate from pass evidence. Inspect [new risks and deferred checks](checking-evidence.md#explore-new-risks) without reducing coverage or mandatory controls. [Assess changed behavior and downstream impact](checking-evidence.md#assess-changed-behavior-and-downstream-impact) when a comparison is available. Matching syntax never waives verification.
+
+Before committing to a design or writing dependent code, compare obligations on the same input. Identify the actor, inputs, units, valid range, boundary inclusivity, expected result, exceptions and precedence. Look for contradictory answers, allowed inputs with no answer and terms with two plausible tests. Try one ordinary case and one that separates interpretations. For supported text, run the [requirements-only check](checking-evidence.md#check-requirements-before-implementation) before building the decision table. For other prose, do the same review against the source and record the limits.
+
+Hold only the affected requirement and its dependents. Quote the conflicting sentences and show a distinguishing input if possible. Resolve from the controlling source or an established decision. If a consequential choice remains, ask its owner a focused question with the alternatives and their effects. Never infer policy from current output. Preserve the original, decision basis and corrected wording. Recheck all affected cases, prior obligations and dependents before proceeding. Reopen the review when the source or applicable decision changes.
+
 ### Before dependent work
 
-For an execution claim, identify the delivered revision and the artifact actually loaded. Connect [Python execution points](checking-evidence.md#verify-changed-python-execution) and [compiled source lines](checking-evidence.md#verify-changed-compiled-lines) to the tests that reached them. For [changed decisions](checking-evidence.md#verify-changed-decisions-and-integer-boundaries), exercise both outcomes and values immediately below, at and above each supported integer threshold. Check outcomes independently. When a passing test could ignore a wrong result, use [mutation testing](checking-evidence.md#test-whether-the-tests-detect-defects) on repeatable local checks. For survivors, [generate and replay regression cases](checking-evidence.md#strengthen-tests-for-surviving-mutations) when an independent rule covers the inputs. Investigate unresolved trials before relying on the tests. Keep unmeasured paths explicit. Check the command, inputs, build or runtime identity, exit status and observed output against this revision. Inspect paths for stale builds, alternate checkouts and cached results. A fresh timestamp or a new hash on old output does not establish execution. If provenance is uncertain, rerun the authorized check on the current artifact in a clean context or keep it unverified. For compiled work, connect the source and build recipe to the linked artifact, then check the actual process image against that artifact. A successful compile, launch command or matching output alone leaves that chain open. For required DLLs or plugins, match each build to the module loaded by the verified process and observe the required function during that run. For managed DLLs, match the CLR assembly name, module version ID and path to the build and verify the exact method signature. Loading alone leaves execution unverified. For descendants, check counts per actual parent. Verify ancestry, current build, execution checkpoint, module calls and exit separately for each instance, including repeated launches of the same image. For dynamic work, match assigned task IDs, types and inputs to the consuming process's start and completion records. Verify independent expectations per task even within one process. Check omissions and duplicates. For unreported work or external effects, [reconcile independent assignments](checking-evidence.md#verify-unreported-tasks-and-external-effects) with current-run commits and actual target changes. For writer attribution, [match the OS-identified client](checking-evidence.md#bind-received-results-to-windows-client-processes) to the verified process and retained destination. If delivery starts more work, [verify downstream processing](checking-evidence.md#verify-processing-after-delivery) against each durable consequence and reloaded final state. For [partial failure](checking-evidence.md#recover-missing-effects-without-repeating-completed-work), reconcile committed effects before retry, preserve completed work and recheck the whole outcome. For [interrupted verification](checking-evidence.md#resume-after-verifier-termination), preserve the trusted checkpoint and check committed work before resuming. Identify gaps in observer coverage. Use the [execution record](checking-evidence.md#record-a-current-run) for supported Python and Windows checks.
+For an execution claim, identify the delivered revision and the artifact actually loaded. Connect [Python execution points](checking-evidence.md#verify-changed-python-execution) and [compiled source lines](checking-evidence.md#verify-changed-compiled-lines) to the tests that reached them. For [changed decisions](checking-evidence.md#verify-changed-decisions-and-integer-boundaries), exercise both outcomes and values immediately below, at and above each supported integer threshold. Check outcomes independently. When a passing test could ignore a wrong result, use [mutation testing](checking-evidence.md#test-whether-the-tests-detect-defects) on repeatable local checks. When converting prose into rules, [check every decision clause against the original](checking-evidence.md#verify-a-decision-table-against-natural-language) before generating cases. Preserve exceptions, exclusions and exact boundaries. For requirements with explicit conditions and constraints, [preview missing input combinations](checking-evidence.md#generate-missing-combinations-from-requirements) and verify their expected outcomes. For survivors, [generate and replay regression cases](checking-evidence.md#strengthen-tests-for-surviving-mutations) when an independent rule covers the inputs. Investigate unresolved trials before relying on the tests. Keep unmeasured paths explicit. Check the command, inputs, build or runtime identity, exit status and observed output against this revision. Inspect paths for stale builds, alternate checkouts and cached results. A fresh timestamp or a new hash on old output does not establish execution. If provenance is uncertain, rerun the authorized check on the current artifact in a clean context or keep it unverified. For compiled work, connect the source and build recipe to the linked artifact, then check the actual process image against that artifact. A successful compile, launch command or matching output alone leaves that chain open. For required DLLs or plugins, match each build to the module loaded by the verified process and observe the required function during that run. For managed DLLs, match the CLR assembly name, module version ID and path to the build and verify the exact method signature. Loading alone leaves execution unverified. For descendants, check counts per actual parent. Verify ancestry, current build, execution checkpoint, module calls and exit separately for each instance, including repeated launches of the same image. For dynamic work, match assigned task IDs, types and inputs to the consuming process's start and completion records. Verify independent expectations per task even within one process. Check omissions and duplicates. For unreported work or external effects, [reconcile independent assignments](checking-evidence.md#verify-unreported-tasks-and-external-effects) with current-run commits and actual target changes. For writer attribution, [match the OS-identified client](checking-evidence.md#bind-received-results-to-windows-client-processes) to the verified process and retained destination. If delivery starts more work, [verify downstream processing](checking-evidence.md#verify-processing-after-delivery) against each durable consequence and reloaded final state. For [partial failure](checking-evidence.md#recover-missing-effects-without-repeating-completed-work), reconcile committed effects before retry, preserve completed work and recheck the whole outcome. For [interrupted verification](checking-evidence.md#resume-after-verifier-termination), preserve the trusted checkpoint and check committed work before resuming. Identify gaps in observer coverage. Use the [execution record](checking-evidence.md#record-a-current-run) for supported Python and Windows checks.
 
 Before accepting a required check, trace its output to the current artifact and compare it with an independent expectation. Ask what would change if the behavior were broken. Inspect the check or use a safe contrasting input. For a consequential or suspect check, demonstrate the distinction with a known failure, a changed input with a different expected result, or an independent observation of the actual behavior.
 
@@ -1219,15 +1723,15 @@ Use the shared [information-needs judgment](../vegabond-scout/references/informa
 
 Use [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for needed references, conventions, and acceptance checks, reusing scout's information brief. Pass new source-backed methods or confirmed corrections back for storage within the task's write scope.
 
-Use the shared profile to separate supplied material from what must be authored. Confirm the requested degree of completion: a draft, outline, editable artifact, executable capability, or another result. An outline is not a delivered presentation or video.
+Separate supplied facts from creative choices. Match the requested finish, from outline to working artifact. A sample cannot stand in for a finished result.
 
-Translate the chosen method into the production steps below, using the relevant specialist's create, verification, and correction methods from [scout's shared mapping](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-checks). Refine only missing creation details; preserve the established scope and scale unless new evidence requires an update.
+Use the [specialist](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-checks) within these steps for creation, verification and correction. Preserve scope and scale.
 
 ## Produce
 
-1. Choose the organizing shape the result needs, reusing applicable conventions, references, and supplied facts.
+1. Start where someone first encounters the work. Shape it around what they can perceive, what they might do next and how the result changes their options. If the usual approach falls short, try a different choice there and keep the stronger fit.
 2. If an untested direction could cause substantial rework, make a representative outline, sample, or prototype and check the load-bearing assumption before extending it. Otherwise produce directly.
-3. Develop that shape into the requested deliverable. Resolve unfinished sections or placeholders, check consistency across the new parts, and distinguish authored content from factual claims needing support.
+3. Complete the deliverable. Resolve placeholders, support factual claims and check the parts together. For dependent actions, make a failed prerequisite visible before someone proceeds or repeats a change.
 
 Hand back the actual deliverable, key choices that affect its use, acceptance evidence, and unresolved issues. A successful sample does not establish that the completed result passes its required checks.
 
@@ -1835,8 +2339,9 @@ An outline cannot establish prose quality; a design cannot establish working sof
 Use this skill as the assessment step in the active operation, including direct specialist invocation. Review the user's artifact, not every internal note or the review report recursively. The default flow is **design when needed -> design review -> production -> artifact verification and review -> handoff**.
 
 - **Before dependent production:** When work creates or changes a design that downstream work relies on, review its consequential premises, requirements, mechanisms or narrative choices before proceeding. Use code-design or fiction-design criteria for those designs; for other media, assess the relevant plan/brief using that domain's criteria and only evidence available at this stage. Do not require a finished image, recording or manuscript to assess a design. Reuse an unchanged design's valid review; a clear local change needs no artificial design artifact or design checkpoint.
-- **Before handoff:** Review the actual final artifact of every creation or revision against the user's requirements and intended use, including preserved behavior or voice. Use the specialist's tests, direct reading, visual inspection or listening as appropriate. Matching the design is insufficient if the design itself violates the request. For design-only work, the design review also serves as the final artifact review; do not repeat it or start production. For a small change, assess the changed part and affected context in the existing response.
-- **Reuse evidence:** Carry the same brief, consulted knowledge/problem IDs, applicability decisions, review findings and performed checks between stages. Reuse checks only while artifact revision, coverage, environment and governing requirements remain applicable. Perform missing checks and repeat those invalidated by edits; do not run a second full checklist or retrieval cycle merely because the stage changed. Existing domain review procedures supply detail inside this pass, not a competing review loop. A planned check is not performed evidence.
+- **Before handoff:** Check the actual deliverable against the request, including preserved behavior or voice. Use specialist tests, reading, viewing or listening. For small changes include affected context. A design-only review ends at the design.
+- **In that same review**, follow a consequential moment using only what the recipient knows then. Can a reader anticipate the stakes before a reveal? Can a player use feedback on the next move? Can a caller recover without guessing what changed? Pick the relevant perspective. When edits are authorized, fix the most consequential weakness and check the result in context. Stop where only preference remains.
+- **Reuse evidence:** Carry the brief, consulted IDs, applicability, findings and completed checks forward. Reuse while revision, coverage, environment and requirements still apply. Integrate domain checks here. Run missing or invalidated checks. Plans alone supply no execution evidence.
 - **Resolve at the cause:** Correct an implementation or expression defect in that artifact. Return a failed premise or structural decision to design and propagate the correction to affected production and checks. A requirement-violating finding or unavailable prerequisite blocks its dependent step, not unrelated work. A bounded partial deliverable can be handed back with defects and unverified conditions disclosed, but cannot be called fully ready. Optional preferences do not block completion or trigger repeated polishing.
 - **Continue within authorization:** These are AI work checkpoints, not routine user approval gates. Proceed after applicable conditions pass; ask only for a consequential user decision or genuinely missing authorization. Repeated self-review is not independent validation. Use a separate reviewer only when it adds meaningful confidence and delegation is available and authorized; never substitute AI agreement for the required artifact evidence. Follow the common failure rule when repeated corrections fail the same check rather than looping without a new diagnosis.
 
@@ -1896,15 +2401,15 @@ Apply the shared [information-needs judgment](../vegabond-scout/references/infor
 
 Use [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for relevant prior failures, preserved contracts, and correction checks, reusing scout's information brief. Return confirmed findings and before/after evidence for authorized record updates.
 
-Use the shared profile and original context to distinguish defect repair from intentional improvement and identify affected dependencies. Apply the relevant specialist's revise, verification, and correction methods within the steps below, using [scout's shared mapping](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-checks). Refine only missing revision details rather than repeating the shared assessment.
+Use the [specialist](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-checks) within these steps for revision, verification and correction. Reuse the assessment and trace affected dependencies.
 
 Distinguish analysis-only feedback from an authorized edit. If only findings are requested, return them without rewriting the source. Keep the established scope and scale; surface new dependencies when discovered.
 
 ## Revise
 
-1. Establish the current-to-target gap and a meaningful comparison. Preserve access to the original state through existing history or a non-destructive comparison method where needed.
-2. For a defect, reproduce it and trace its cause before repair. For editorial improvement, tie edits to the requested criteria. Make the smallest coherent change; keep unrelated polish outside scope.
-3. Compare before and after for the intended improvement and preserved constraints. Inspect affected dependents or surrounding content, and explain any necessary departure from what was intended to remain intact.
+1. Identify what already works and the point where the result falls short in use. Keep the original available for comparison through history or a safe copy when needed.
+2. Reproduce defects and trace the cause before repair. Follow the affected person to the first point where the result misleads or leaves them stuck. Fix the cause there, such as a cue arriving after the player must choose. Keep unrelated polish out.
+3. Replay that moment in context before and after. Can the person act on what they now know? If interrupted, what persists and where can they resume? Preserve strengths, decline optional changes without clear benefit, check affected dependencies and explain necessary departures from constraints.
 
 Hand back the revised artifact or authorized findings, the meaningful changes, comparison evidence, and unresolved issues. A changed result is not by itself evidence of improvement.
 
@@ -3583,7 +4088,7 @@ Report the specific invariant or decision affected, counterexample or source evi
 
 Start with the [code review checks](local-review.md#code-review-checks). Locate the governing contract before choosing inputs. Establish the changed revision or diff and relevant callers, data ownership and environment. Expand beyond changed lines only for real dependencies. For a diff review, distinguish newly introduced defects from relevant pre-existing ones.
 
-- Trace inputs, state transitions, outputs, errors and cleanup. Challenge boundary values, repeated operations, partial failures and concurrency only where reachable in this code.
+- Follow the caller through inputs, state changes, outputs, errors and cleanup. After partial failure, can the caller distinguish committed work from work safe to retry? Check boundaries, repeats and concurrency where reachable. For maintenance, see which callers must know a detail meant to stay private.
 - Check compatibility, security boundaries, resource lifetime and performance against actual use. Describe a concrete trigger and consequence; a disliked pattern or imagined workload alone is not a defect.
 - Reconcile contract promises with evidence before answering. Missing tests alone do not establish a defect. Do not run unfamiliar code with external side effects merely to complete a review.
 
@@ -3597,7 +4102,7 @@ Findings should name the affected path/lines or symbol, trigger, expected versus
 
 Assess nonfiction against its audience, purpose, genre and requested medium. This domain covers general documents; the existing document production specialist is specifically for job applications.
 
-- Check that the reader can locate the main point, understand the reasoning, and take the intended action. Match detail and terminology to their context.
+- Follow the reader from their starting knowledge to the decision or action. Keep the reasoning, terms and level of detail usable for that audience. For instructions, walk through the actual sequence. If a prerequisite fails, can the reader tell what changed, what must stop and where to resume? Check what a pasted block would actually do.
 - Trace consequential claims, quotations, numbers and recommendations to supplied evidence. Distinguish unsupported claims from demonstrated falsehoods. Reconcile dates, units, totals, references and repeated statements.
 - Check omissions and ambiguity where they change interpretation or action. Preserve the author's meaning and voice; optional stylistic preferences are not factual defects.
 - Inspect the actual final file or rendered pages when layout, tables, pagination, accessibility or export fidelity matters. Source text alone supports only a content review. Apply actual submission limits and their counting convention when known.
@@ -3649,19 +4154,26 @@ Use applicable sections of [style and visual review](../../vegabond-image/refere
 
 # Local review
 
-This is the complete local procedure. Keep sources unchanged for feedback. Use project evidence directly. No additional skill reads unless explicitly required or a gap emerges. Expand through Scout for substantial design, high stakes, external investigation or wider dependencies.
+Read any skills the user explicitly named and apply their relevant sections here. Otherwise use this guide alone. Preserve sources for feedback. Expand through Scout for gaps, substantial design, high stakes, external investigation or wider dependencies.
 
 ## Evidence before judgment
 
-1. **Locate.** Identify the intended effect and what must survive. Reuse the initial inventory. Include root and module docs, contracts and tests even for a named file. Search contents only in candidate sources and stores. Widen for gaps, dependencies, conflicts or absence claims.
-2. **Read together.** Group short originals, code and tests. Keep contract reads separate from parallel store searches. Use the agent's retrieval method once across both stores. For a few short entries, read all relevant details directly and search that text, including resolved incidents. Do not echo matching lines or repeat the lookup with another tool. Compare version, scope, cause and prevention. Follow conflicts and links. Retry a populated miss with alternate terms. Distinguish empty, missing, clipped and failed results. Use full knowledge recovery for unresolved issues.
-3. **Verify.** Test the strongest plausible counterexample. Reuse complete evidence. Repeat reads only for gaps or changes. State checks, applicable IDs, consequential exclusions and limits concisely. Respect fixed formats.
+1. Start with the source and the effect the user wants. Identify what must survive. Reuse the inventory. For code include root and module docs, contracts and tests even for a named file.
+2. Apply the agent's knowledge checkpoint once across both stores. Group short originals. Keep searches separate from contract reads. Check version, scope, cause and prevention. Retry misses with alternate terms and recover unresolved gaps. Reuse valid evidence.
+3. Produce or assess the result. Test a plausible failure and preserved behavior. Correct defects, recheck affected parts and honor the format.
+
+## Short prose
+
+Write from the source. Reread without the brief. Resolve consequential guesses while preserving voice and intentional ambiguity. Check facts and length. Return only the requested copy.
+
+- **Practical writing.** Lead with what changes. Keep timing, exceptions and consequences near the action. Preserve source categories. Drop unsupported qualifiers and promises.
+- **Instructions.** Follow the steps as a newcomer. For copyable commands, trace the whole block through an early failure. Make the block itself stop before further changes unless independent progress is intended. Check native exit codes in shells that keep running. Show how to recognize success and resume safely.
+- **Narrative.** Follow [authorized sources](../../../agents/references/fiction-sources.md) and relevant craft rules. Continue the preceding beat in the author's voice. Let a particular gesture or detail show why the choice costs this character something. If a relationship drives the choice, make it clear who matters and why. Keep intended secrets. Check canon, viewpoint and who knows what. Consult only the needed craft section. Reopen structural decisions through Scout.
 
 ## Specialist checks
 
 - **Code.** Complete [code review checks](#code-review-checks) below.
-- **Narrative.** Follow fiction source and craft rules. Check approved canon, voice, viewpoint, reveal timing, what each participant and reader can infer, and examples in context.
-- **Plans.** Check the evidenced problem, baseline, alternatives, incentives, capacity, demand and downstream effects. For games use [game evidence reuse](../../../knowledge/game/K-GAME-RESEARCH-USE.md). Identify assumptions, missing measurements and a reversal test.
+- **Plans.** Check need, baseline, alternatives, incentives, capacity, demand and downstream effects. For games follow a choice through feedback to the next move using [game evidence reuse](../../../knowledge/game/K-GAME-RESEARCH-USE.md). Identify assumptions, missing measurements and a reversal test.
 - **Quantitative claims.** Recalculate with original inputs, units, population, period and assumptions. Check comparability, causation and proposed wording.
 
 ## Code review checks
@@ -3683,7 +4195,7 @@ This is the complete local procedure. Keep sources unchanged for feedback. Use p
 
 ## Self-contained function changes only
 
-For a requested change, establish the current behavior, callers, environment and expected results first. If integration or design is needed, expand before editing. Make the smallest authorized change. Build as applicable, run relevant tests and exercise the exact delivered function against normal, boundary, error and preserved behavior using the checks above. Add regression coverage where useful. Review the result and affected callers against the request. Report actual checks and gaps within the requested format.
+For a requested change, establish the current behavior, callers, environment and expected results first. If integration or design is needed, expand before editing. Make the smallest authorized change. Keep the rule easy to locate and change in one place where practical. Build as applicable, run relevant tests and exercise the exact delivered function against normal, boundary, error and preserved behavior using the checks above. Add regression coverage where useful. Review the result and affected callers against the request. Report actual checks and gaps within the requested format.
 
 ===== skills/vegabond-review/references/planning.md =====
 

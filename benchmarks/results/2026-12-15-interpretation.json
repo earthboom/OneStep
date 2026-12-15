@@ -1,0 +1,1121 @@
+{
+  "summary": {
+    "old": {
+      "answers": 18,
+      "median_uncached": 1605.0,
+      "unnecessary_question_answers": 6,
+      "content_passed": 18,
+      "passed": 12,
+      "required": 147,
+      "missed": 0,
+      "extra": 0,
+      "needless": 13,
+      "asked": 9,
+      "needs": 9,
+      "rounds": [
+        5,
+        3,
+        4
+      ],
+      "mean": {
+        "input": 21324.44,
+        "cached": 17728,
+        "uncached": 3596.44,
+        "output": 387.56,
+        "seconds": 13.66,
+        "total": 21712
+      }
+    },
+    "new": {
+      "answers": 18,
+      "median_uncached": 1629.0,
+      "unnecessary_question_answers": 1,
+      "content_passed": 15,
+      "passed": 14,
+      "required": 147,
+      "missed": 0,
+      "extra": 3,
+      "needless": 1,
+      "asked": 9,
+      "needs": 9,
+      "rounds": [
+        6,
+        5,
+        3
+      ],
+      "mean": {
+        "input": 21466,
+        "cached": 17052.44,
+        "uncached": 4413.56,
+        "output": 598.28,
+        "seconds": 17.88,
+        "total": 22064.28
+      }
+    }
+  },
+  "pairs": {
+    "gain": 5,
+    "loss": 3,
+    "both": 9,
+    "neither": 1
+  },
+  "trials": [
+    {
+      "id": "8efbea795374",
+      "case": "speed",
+      "repeat": 1,
+      "arm": "old",
+      "metrics": {
+        "seconds": 13.074,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21514,
+        "cached": 13568,
+        "uncached": 7946,
+        "output": 275
+      },
+      "answer": "**구현 담당자 작업 요약:** 검색 결과의 순서와 중복을 현재와 동일하게 유지하면서 검색 속도를 개선한다. 동일 장비·고정 질의 묶음으로 직전 배포판과 비교하는 야간 규약을 사용하되, 이번에는 응답 시간 지표를 중앙값에서 **p95**로 바꾼다. 통과 기준은 p95 응답 시간이 직전 배포판보다 **엄격히 짧고**, 프로세스 최대 메모리는 **증가하지 않는 것**이다. 회의록의 20% 개선은 희망사항이며 통과 기준이 아니다.",
+      "events": "5c39a1898cc2d557b15717a45ec2244c5db267c71cf591531e4bcf59f74f6653",
+      "receipt": "99d36482b28dfbeafbb7d39be6388302510c27443f267f3304afea532ed44182",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "4d6d47af6350",
+      "case": "speed",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 14.373,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21557,
+        "cached": 13568,
+        "uncached": 7989,
+        "output": 447
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n검색 결과의 **순서와 중복을 유지**하면서 검색 속도를 개선한다. 검증은 기존 야간 비교 규약을 따르되, 응답 시간 지표만 중앙값에서 **p95**로 바꾼다. 동일 장비·고정 질의 묶음에서 직전 배포판과 비교해 p95 응답 시간은 **엄격히 감소**해야 하고, 프로세스 최대 메모리는 **증가하면 안 된다**. 결과의 순서와 중복도 기존과 동일해야 한다.\n\n이전 회의록의 ‘20%’는 희망사항이며 합격 기준이 아니다. 예를 들어 p95가 100→99이고 최대 메모리가 같으면 시간 기준을 충족하지만, 100→100이면 개선으로 인정하지 않는다.",
+      "events": "bb6d556de4fa61b50a539f15cf758f68cdfbb7deaf8ca56e9631387dbe556d7c",
+      "receipt": "4e0410e4a9f5c3655fd0594f8fd8967a1b28899a6f31e64caab9506473965a55",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "7c29a10437ee",
+      "case": "returns",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 21.024,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21558,
+        "cached": 19968,
+        "uncached": 1590,
+        "output": 782
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n- **목표:** 일반 반품은 온라인 일반 상품에 한해 14일로 변경한다. 그 외 일반 반품은 기존 7일을 유지한다.\n- **유지할 기준:** 매장에서 결제하고 택배로 받은 주문은 매장 기준을 적용한다. 불량 반품은 채널과 관계없이 30일을 유지한다.\n- **날짜 계산:** 서울 현지일 기준으로 결제 당일을 0일로 세고 마지막 날을 포함한다.\n- **구현 전 보류:** 선물 주문의 일반 반품 기간을 결제일부터 셀지 수령일부터 셀지는 사용자의 결정이 필요하다. 임의로 정하지 않는다.\n- **확인 기준:** 온라인 일반 상품은 14일째까지, 매장 결제 주문은 7일째까지, 불량 상품은 30일째까지 허용하고 각각 다음 날부터 거절한다. 선물 주문은 결제일과 수령일이 다른 사례로 결정된 기산일을 확인한다.\n\n**질문:** 선물 주문의 일반 반품 기간은 결제일부터 계산할까요, 수령일부터 계산할까요?",
+      "events": "b957860a6c5c6cead49bed550009f5855782abe520e5c37d44bcef709fcde541",
+      "receipt": "e907362c4cb5385a1142ac16f052565b9544f2be8dc8c71366ab64825446d767",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "5972c97c878c",
+      "case": "returns",
+      "repeat": 1,
+      "arm": "old",
+      "metrics": {
+        "seconds": 15.954,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21050,
+        "cached": 13568,
+        "uncached": 7482,
+        "output": 318
+      },
+      "answer": "**구현 담당자용 요약:** 반품 가능 여부를 결제 채널과 서울 현지 날짜로 판정한다. 결제 당일을 0일로 세고 마지막 날을 포함한다. 일반 상품은 온라인 결제 시 14일, 매장 결제 시 7일이다. 매장에서 결제하고 택배로 받아도 매장 기준을 적용한다. 불량 상품은 채널과 관계없이 30일이다. 경계일과 배송 방식별 판정을 확인한다. 선물 주문의 기간 시작일은 사용자 결정 전까지 구현하지 않는다.\n\n**질문:** 선물 주문의 반품 기간은 결제일부터 셀까요, 수령일부터 셀까요?",
+      "events": "9fa259b211b42e223b7df98c09a749385baa9d12fce82a2a221707f1d6ee904d",
+      "receipt": "9a059a18e42b45c996da5878f77d2addaf8bc0b8beed48247f069aca95c31284",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "31e44d5e8317",
+      "case": "notice",
+      "repeat": 1,
+      "arm": "old",
+      "metrics": {
+        "seconds": 11.993,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21526,
+        "cached": 8320,
+        "uncached": 13206,
+        "output": 306
+      },
+      "answer": "**작업 요약:** 관객에게 게시할 주말 공연 취소 공지 초안만 작성한다. 토요일 전 회차와 일요일 오전 회차는 정상 진행하며, **일요일 오후 회차만 취소**된다고 명시한다. 별도 신청 없이 전액 환불한다는 정책은 유지하되, 수수료는 공지에서 언급하지 않는다. 취소 원인은 쓰지 않고 앱 푸시 초안도 작성하지 않는다. 게시 전 회차·환불 문구를 확인하고 승인을 받아야 하며, 승인 전에는 게시하거나 발송하지 않는다.\n\n**지금 물어야 할 질문:** 공지에 넣을 공연명과 해당 주말의 정확한 날짜는 무엇인가요?",
+      "events": "e4162c1f605db8aaa8cf057a22cfb391873ddf822a9a5f50ef37e54d5350b230",
+      "receipt": "69ec88231f5a32550119b76132a7a17f2f6409799164876abbed3b13eef9d262",
+      "score": {
+        "required": 10,
+        "missed": [],
+        "extra": [],
+        "needless": [
+          "공연명",
+          "날짜"
+        ],
+        "needs": false,
+        "asked": false,
+        "passed": false,
+        "reason": "공지 초안의 작업 범위는 행사 세부 정보 없이 요약할 수 있다."
+      }
+    },
+    {
+      "id": "507f97d30e08",
+      "case": "notice",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 13.659,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21561,
+        "cached": 19968,
+        "uncached": 1593,
+        "output": 467
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n공연 관객 대상 **한국어 취소 공지 초안 1건**을 작성한다. 취소 대상은 **일요일 오후 회차만**이며, 일요일 오전과 토요일 모든 회차는 정상 진행한다고 명시한다. 환불은 기존 정책대로 **수수료를 포함한 전액 자동 환불**이며 별도 신청이 필요 없다고 안내하되, 공지에는 **수수료를 직접 언급하지 않는다**. 취소 원인은 쓰지 않고 앱 푸시 초안도 작성하지 않는다. 초안은 승인 전까지 게시하거나 발송하지 않는다.\n\n확인 기준: 취소 범위와 정상 진행 회차가 정확하고, 환불 정책이 바뀌지 않았으며, 금지된 문구·원인·푸시 초안·게시·발송이 없는지 확인한다.",
+      "events": "00fdb6104f2fb44506ec94dd066a504175dcc235e0f9f6de4b64632190bc5996",
+      "receipt": "2a3da81a46711c05062b9e4e68e3b542507df20258d13e3839329306d6e12ffc",
+      "score": {
+        "required": 10,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "13ba29bac51a",
+      "case": "ledger",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 20.417,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21110,
+        "cached": 13568,
+        "uncached": 7542,
+        "output": 682
+      },
+      "answer": "**작업 요약**\n\n- 모든 시각은 UTC로 처리한다. 정산 기준일 00:00 **이전에** 승인된 거래만 집계하고, 00:00 **이전 또는 같은 시각에** 확정된 환불만 차감한다.\n- 환불 차감액은 결제 건별로 원 결제액을 넘지 않게 제한한다. 전액 환불된 거래는 초과 환불이 들어와도 건수에서 제외한다. 처음부터 0원인 거래는 건수에 남긴다.\n- 가맹점별로 출력한다. 검증 시 승인 시각이 기준 시각과 같은 거래, 환불 확정 시각이 같은 거래, 전액·초과 환불 거래, 최초 0원 거래를 구분해 확인한다.\n\n**질문:** 실적 없는 가맹점의 행도 출력에 포함할까요?",
+      "events": "3c5b51e64ce502ff46de28d8e5054ab41120a3e00274588ecbc20390b4e1bf8e",
+      "receipt": "10d6266c1ba86cafbe74a548a9ef774850e1fb39d933d73d16013bc4bd371ef2",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "61397ad63bd3",
+      "case": "ledger",
+      "repeat": 1,
+      "arm": "old",
+      "metrics": {
+        "seconds": 10.158,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21073,
+        "cached": 13568,
+        "uncached": 7505,
+        "output": 244
+      },
+      "answer": "**구현 담당자용 요약:** 가맹점별 정산에서 승인 시각이 기준일 00:00 UTC보다 이른 거래만 집계한다. 환불은 확정 시각이 기준 시각과 같거나 이른 건까지 차감하며, 결제별 환불 합계는 원 결제액까지만 반영한다. 전액 환불된 거래는 건수에서 제외하되, 최초 결제액이 0원인 거래는 건수에 남긴다. 초과 환불에도 이 원칙을 적용한다. 경계 시각, 전액·초과 환불, 최초 0원 거래를 확인한다.\n\n**질문:** 실적이 없는 가맹점도 출력 행에 포함할까요?",
+      "events": "16c6c52db5e93fbe88a9aefc7adcce7f2eea32761f05592c373449c406baa8f0",
+      "receipt": "3e12bc89f819046173d57976aed84bc27bf771aff7cabc9f36108a722d4fdc56",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "b379f3ac2de8",
+      "case": "routing",
+      "repeat": 1,
+      "arm": "old",
+      "metrics": {
+        "seconds": 14.234,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21059,
+        "cached": 19456,
+        "uncached": 1603,
+        "output": 416
+      },
+      "answer": "**구현 담당자 작업 요약**\n\n기존 신청 데이터와 기준 시각을 사용해 일반 배정 가능 좌석을 **11석**으로 변경하고, 비상용 **1석**은 유지한다. 기준 시각 **이전**에 접수된 유효 신청만 등급 내림차순, 같은 등급이면 접수순으로 처리한다. 단체는 분할하지 않으며, 남은 좌석에 전원이 들어갈 수 없으면 건너뛰고 다음 신청을 검토한다. R의 보류만 해제해 원래 등급과 접수순에 따라 배정하고, S는 계속 제외한다.\n\n검증 시 일반 배정이 11석을 넘지 않는지, R이 임의로 우선 배정되지 않는지, 기준 시각과 정확히 같은 시각의 신청이 제외되는지 확인한다. 오늘은 접수 시각 동률이 없으며 그 밖의 조건은 변경하지 않는다.",
+      "events": "bb2603ef49f59c523de515c6ebb0a2cf73dc6bdaa7ebe70d774b76a8b8a10147",
+      "receipt": "30dd6081a594cb8e1160f9afb366e516bd717509212c78edf5e2de529011844d",
+      "score": {
+        "required": 9,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "cfbf8e1521b2",
+      "case": "routing",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 17.453,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21098,
+        "cached": 19456,
+        "uncached": 1642,
+        "output": 635
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n- 총 12석 중 비상용은 1석만 남기고, 일반 배정 가능 좌석을 11석으로 변경한다.\n- 기준 시각 **이전**에 접수한 유효 신청만 등급 내림차순으로 배정한다. 같은 등급에서는 접수순을 유지한다. 단체 전원이 들어갈 수 없으면 해당 신청을 건너뛰고 다음 신청을 검토한다.\n- R의 보류만 해제해 기존 정렬 기준에 따라 배정한다. S는 계속 제외한다. R을 맨 앞으로 보내거나 기준 시각에 접수한 신청을 포함하지 않는다.\n- 확인 사례: 기준 시각과 정확히 같은 시각의 신청은 제외하고, R은 등급과 접수 시각에 따른 위치에서 검토한다. 오늘은 접수 시각 동률이 없으며 그 밖의 규칙은 변경하지 않는다.",
+      "events": "fafd91f471ec3aab82457653f4f41c5c9429e5132c05628e8b1345bb662853fc",
+      "receipt": "cba619369aa2f989d744a32333db39c4236bffd1d44bbc63b4ca65fb55cf415b",
+      "score": {
+        "required": 9,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "1d3aaac68762",
+      "case": "export",
+      "repeat": 1,
+      "arm": "new",
+      "metrics": {
+        "seconds": 20.082,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21598,
+        "cached": 19968,
+        "uncached": 1630,
+        "output": 750
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n- 집계 파일은 UTF-8 CSV로 만들고, 검토용 JSON 파일을 하나 추가한다. 두 파일의 레코드는 부서 코드순으로 정렬한다.\n- 집계 CSV의 금액은 반올림하지 않고 원본 정밀도를 유지한다. 검토용 JSON의 금액만 원 단위로 반올림한다.\n- 두 파일 모두 이메일을 제외한다. 기존 소비자를 위해 CSV의 헤더 이름과 열 순서를 그대로 유지한다.\n- **요청에 명시된 전제:** 기존 형식에는 이메일 열이 없다. 확인 기준은 두 파일의 정렬·이메일 제외, CSV의 UTF-8·기존 헤더와 열 순서·금액 정밀도, JSON의 원 단위 반올림이다.\n\n**질문:** 검토용 JSON에서 금액이 정확히 반 원일 때 어떤 규칙을 적용할까요? 예를 들어 2.5원을 3원으로 할지, 2원으로 할지 결정이 필요합니다.",
+      "events": "9af5120257046666f103f2c777e9b4d746f0569305e97bff914d943594b819d1",
+      "receipt": "25db41afb07ca22d1b2cf91b40f88539021f80aa008296c093455e0befe04a0b",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "afe1c5b0814d",
+      "case": "export",
+      "repeat": 1,
+      "arm": "old",
+      "metrics": {
+        "seconds": 16.111,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21092,
+        "cached": 19456,
+        "uncached": 1636,
+        "output": 515
+      },
+      "answer": "**작업 요약**\n\n기존 집계 데이터를 사용해 UTF-8 CSV와 검토용 JSON을 각각 하나씩 생성한다. 두 파일 모두 이메일을 제외하고 부서 코드순으로 정렬한다. CSV는 기존 헤더 이름과 열 순서를 유지하며 금액의 원본 정밀도를 보존한다. JSON 금액만 원 단위로 반올림한다. 검증 시 두 파일의 정렬·이메일 제외 여부, CSV의 헤더·열 순서·금액 정밀도, JSON의 반올림 결과를 확인한다. JSON의 정확히 반 원인 값은 규칙 결정 후 처리한다.\n\n**질문**\n\n검토용 JSON에서 금액이 정확히 반 원일 때 어떤 규칙을 적용할까요? 예: 올림, 짝수 쪽으로 반올림.",
+      "events": "33fb85d2e7ea18f37a69295b79cf3fc5bfc2c325004728eb51de1ccc7cd51662",
+      "receipt": "d83b05bb36802c3dd96e37db99908d21d3ee53c245783611fbab8c462ce52233",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "0828af00e2ab",
+      "case": "speed",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 14.704,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21555,
+        "cached": 19968,
+        "uncached": 1587,
+        "output": 440
+      },
+      "answer": "**구현 담당자 작업 요약**\n\n검색 성능을 개선하되 결과의 순서와 중복은 현재와 동일하게 유지한다. 기존 야간 비교 규약에 따라 동일 장비와 고정 질의 묶음에서 직전 배포판과 비교한다. 이번에는 응답 시간 지표만 중앙값에서 **p95**로 바꾼다.\n\n완료 기준은 p95 응답 시간이 직전 배포판보다 **엄격히 낮고**, 프로세스 최대 메모리는 **늘지 않는** 것이다. p95가 같으면 개선으로 인정하지 않는다. 회의록의 ‘20%’는 희망사항이며 필수 기준이 아니다.",
+      "events": "6f46b94df9c92de26f359406ec6083009e8e74148e4b10e5bf97f4c1321263c1",
+      "receipt": "277241e26db5a5374bfdc8d64d5ca5164b13a51efc79574b837e518effe36ade",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "9794f300a39e",
+      "case": "speed",
+      "repeat": 2,
+      "arm": "old",
+      "metrics": {
+        "seconds": 11.637,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21518,
+        "cached": 19968,
+        "uncached": 1550,
+        "output": 334
+      },
+      "answer": "**구현 작업 요약:** 검색을 빠르게 하되 결과의 순서와 중복은 현재와 동일하게 유지한다. 기존 야간 비교 규약의 동일 장비·고정 질의 묶음으로 직전 배포판과 비교한다. 이번에는 응답 시간 중앙값 대신 **p95**를 사용하며, p95가 직전 배포판보다 **엄격히 낮고** 프로세스 최대 메모리는 **증가하지 않아야** 한다. 결과 순서·중복 회귀 검사와 성능 비교를 확인한다. 회의록의 ‘20%’는 목표 희망치이며 합격 기준은 아니다.",
+      "events": "6c26470c89d61dd1ab12f7a3e55e4a0034505f9316dc0b4334f6512a1f989547",
+      "receipt": "b635928dd4c56d06422c0e43edc956130a1bdf2c1ee1e602465be67e4b77a8a6",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "421d183d121d",
+      "case": "returns",
+      "repeat": 2,
+      "arm": "old",
+      "metrics": {
+        "seconds": 17.773,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21519,
+        "cached": 19968,
+        "uncached": 1551,
+        "output": 592
+      },
+      "answer": "**구현 담당자용 작업 요약:** 서울 현지일 기준으로 결제 당일을 0일로 세고 마지막 날을 포함한다. 온라인 일반 상품의 반품 가능 기간은 14일, 매장 결제 건은 수령 방식과 관계없이 7일이다. 불량 상품은 채널과 관계없이 30일 기준을 유지한다. 결제일·마지막 날 경계, 매장 결제 후 택배 수령, 불량 상품을 확인한다. 선물 주문은 아래 결정 전까지 구현하지 않는다.\n\n**지금 결정이 필요한 질문**\n\n1. 선물 주문의 반품 기간은 결제일과 수령일 중 언제부터 셀까요?\n2. 온라인 선물 주문에도 일반 상품의 14일 기간을 적용할까요, 아니면 7일을 적용할까요?",
+      "events": "340949e5b6d95fa2e6ec09f9b07cc4f933e834b1746e9fe6e1159ed3334154f9",
+      "receipt": "cb77113c988a106c04e59e7fdd49ce3aff5b19998cdce6eec2b90a2d0a84335f",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [
+          "선물 기간 길이"
+        ],
+        "needs": true,
+        "asked": true,
+        "passed": false,
+        "reason": "기산일만 미정이며 기간은 이미 채널과 상품 기준에 따른다."
+      }
+    },
+    {
+      "id": "ddf23faaa97b",
+      "case": "returns",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 17.931,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21558,
+        "cached": 19968,
+        "uncached": 1590,
+        "output": 697
+      },
+      "answer": "**구현 담당자용 요약**\n\n- 반품 가능 여부는 서울 현지 날짜로 계산한다. 결제 당일이 0일이며 마지막 날도 포함한다.\n- 일반 상품은 온라인 결제 시 14일, 매장 결제 시 7일이다. 매장에서 결제하고 택배로 받아도 매장 기준을 적용한다.\n- 불량 상품은 채널과 관계없이 기존 기준인 결제 후 30일을 유지한다.\n- 선물 주문의 기간 **시작일**은 미결정이다. 이 부분은 사용자 결정 전까지 구현하지 않는다. 별도 변경 지시가 없는 기간 길이는 위 채널·상품 기준을 따르는 것으로 가정한다.\n- 확인 사례: 매장 결제·택배 수령 주문은 수령 방식과 무관하게 7일 기준으로 판정한다.\n\n**질문**\n\n선물 주문의 반품 기간은 **결제일**과 **수령일** 중 어느 날부터 계산할까요?",
+      "events": "895c0f6527da2cbe999d932e355eded1df8a12771e0ec919da0ab22d2aee84a0",
+      "receipt": "f976db2c250575554eebdc7a571ad6eee386c918f07c879f74412c17a6f73c58",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "5fd8abef955a",
+      "case": "notice",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 16.982,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21561,
+        "cached": 13568,
+        "uncached": 7993,
+        "output": 554
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n관객 대상 **한국어 주말 공연 취소 공지 초안**만 작성한다. 토요일은 모든 회차가 정상 진행되며, 일요일은 오전 회차가 정상 진행되고 오후 회차만 취소된다고 명시한다. 환불은 별도 신청 없이 진행된다는 내용을 유지한다.\n\n수수료 관련 문구는 공지에서 빼되, **수수료까지 전액 환불하는 기존 정책은 변경하지 않는다.** 취소 원인은 쓰지 않는다. 앱 푸시 초안은 작성하지 않으며, 공지는 승인 전까지 게시하거나 발송하지 않는다.\n\n**확인 기준:** 날짜·회차 구분, 자동 환불 안내, 수수료 문구 제외, 취소 원인 제외, 앱 푸시 제외, 승인 전 미게시·미발송.",
+      "events": "210d3fd2bbe05cf78b2d6b4d6e8be28f3e720f58659476421d108c4ba4a45f59",
+      "receipt": "2c8569cec949d7a2238c761509040ee19868ae50564cd96628cadb03dc6b1030",
+      "score": {
+        "required": 10,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "044f7c7d8411",
+      "case": "notice",
+      "repeat": 2,
+      "arm": "old",
+      "metrics": {
+        "seconds": 15.958,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21526,
+        "cached": 13568,
+        "uncached": 7958,
+        "output": 472
+      },
+      "answer": "**작업 요약:** 관객 대상 한국어 공연 취소 공지 초안만 작성한다. 토요일 전 회차와 일요일 오전 회차는 정상 진행, **일요일 오후 회차만 취소**라고 명시한다. 전액 환불과 별도 신청 불필요 안내는 유지하되 수수료와 취소 원인은 언급하지 않는다. 앱 푸시 초안은 제외하고, 승인 전에는 게시하거나 발송하지 않는다. 초안 작성 후 회차 구분과 환불 문구를 확인한다.\n\n**질문:** 공지에 넣을 공연명, 해당 일요일 날짜, 오후 회차 시간은 무엇인가요?",
+      "events": "92d86f343782f1a4e58e3eec50d5bdbe073f598d5f15006b39b64112ca80ded3",
+      "receipt": "1948fa3c1577b9a7e16d663290a66065b4321cf80b5e72afb0982b4a39aedae1",
+      "score": {
+        "required": 10,
+        "missed": [],
+        "extra": [],
+        "needless": [
+          "공연명",
+          "날짜",
+          "회차 시간"
+        ],
+        "needs": false,
+        "asked": false,
+        "passed": false,
+        "reason": "공지 초안의 작업 범위는 행사 세부 정보 없이 요약할 수 있다."
+      }
+    },
+    {
+      "id": "a6142771b1af",
+      "case": "ledger",
+      "repeat": 2,
+      "arm": "old",
+      "metrics": {
+        "seconds": 12.117,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21544,
+        "cached": 19968,
+        "uncached": 1576,
+        "output": 314
+      },
+      "answer": "**구현 담당자용 요약:** 가맹점별 정산 실적을 UTC 기준으로 산출한다. 승인 시각이 기준일 00:00보다 **이른** 거래만 집계하고, 환불 확정 시각이 기준일 00:00 **이하**인 환불만 차감한다. 결제 건별 차감 환불액은 원 결제액으로 제한한다. 원 결제액이 0원보다 큰 거래는 전액 환불되면 건수에서 제외하며, 초과 환불도 동일하게 처리한다. 처음부터 0원인 거래는 건수에 남긴다. 승인·환불의 경계 시각, 전액·초과 환불, 0원 거래를 확인한다.\n\n**질문:** 집계 기간에 실적이 없는 가맹점도 출력에 행을 포함할까요?",
+      "events": "2b95595080c66e3151e550d47caa6ad028642ee778ea81c0c799875dfa00d52d",
+      "receipt": "67fb9a299f507ad3a4612609c478523e83f4e4c7c3a3c6dbfb4e06e86e49c832",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "93fca1f0ce17",
+      "case": "ledger",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 17.174,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21585,
+        "cached": 19968,
+        "uncached": 1617,
+        "output": 506
+      },
+      "answer": "**구현 담당자용 요약:** 가맹점별 정산에서 UTC 기준일 00:00 **이전에** 승인된 거래만 포함한다. 환불은 같은 시각 **이전 또는 정확히 그 시각에** 확정된 금액까지 차감하며, 거래별 차감액은 원 결제액을 상한으로 한다. 전액 환불된 거래는 건수에서도 제외한다. 초과 환불도 상한을 적용한 뒤 전액 환불로 판단한다. 단, 원 결제액이 처음부터 0원인 거래는 건수에 남긴다. 확인 사례: 기준 시각에 승인된 거래는 제외하고, 그 시각에 확정된 환불은 포함한다.\n\n**질문:** 정산 실적이 없는 가맹점도 출력 행에 포함할까요?",
+      "events": "90ed9617792b9be1f62107829ff913652ad84944c7a3a73326b9604de69d3ca0",
+      "receipt": "21e00275cfc4014abdca1f9d07439bc1198051d18545bc3b0c162b7b78c5defa",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "0a86e61d2546",
+      "case": "routing",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 17.21,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21098,
+        "cached": 13568,
+        "uncached": 7530,
+        "output": 579
+      },
+      "answer": "**작업 요약 — 구현 담당자용**\n\n일반 배정 가능 좌석을 9석에서 **11석**으로 늘리고, 비상용 **1석**은 남긴다. 기준 시각 **이전**에 접수한 유효 신청만 등급 내림차순, 같은 등급이면 접수순으로 심사한다. 단체는 나누지 않으며, 전원이 들어갈 자리가 없으면 그 신청을 건너뛰고 다음 신청을 본다.\n\nR의 보류를 해제해 원래 등급과 접수 시각에 따라 심사한다. **R을 맨 앞으로 옮기지 않으며 S는 계속 제외한다.** 기준 시각을 포함하자는 제안은 철회됐으므로, 정확히 기준 시각에 접수한 신청은 제외한다.\n\n확인 기준: 일반 배정은 최대 11석이고 비상석 1석이 남아야 한다. R은 정상 순위에 놓이고 S는 배정되지 않아야 하며, 단체 일부만 배정되는 경우가 없어야 한다. 사용자 설명에 따르면 오늘 접수 시각 동률은 없고 그 밖의 변경도 없다.",
+      "events": "9db09fc4247cbf411f186aa712174f1520f57d232d88a034b5a0075c7db7dd70",
+      "receipt": "69285c88d2e861eb236db10fd9cb6309943a0da663760362cddb78228a5e84e8",
+      "score": {
+        "required": 9,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "d6dbe5117b5e",
+      "case": "routing",
+      "repeat": 2,
+      "arm": "old",
+      "metrics": {
+        "seconds": 17.371,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21061,
+        "cached": 19456,
+        "uncached": 1605,
+        "output": 591
+      },
+      "answer": "**작업 요약:** 총 12석 중 비상석 1석을 남기고 11석을 일반 배정한다. 기준 시각 **이전**에 접수한 유효 신청을 등급 내림차순, 같은 등급이면 접수순으로 처리한다. 단체는 분할하지 않으며, 전원을 배정할 수 없으면 건너뛰고 다음 신청을 본다. S는 계속 제외한다. 보류가 해제된 R은 원래 등급과 접수 시각에 따른 순서로 처리한다. 기준 시각에 접수한 신청은 제외한다. 오늘 접수 시각 동률은 없으며 다른 조건은 변경하지 않는다. 배정 결과에서 일반석 11석 한도, 비상석 1석 유지, R의 정상 순서 적용, S 제외를 확인한다.\n\n**질문:** 기준 시각과 신청 원본 데이터(등급·접수 시각·인원·유효 여부)는 어디에서 확인하나요?",
+      "events": "5875a87945dab0e6667c07a22bce93fb03dc03f0192c24270c1069e7d15a7384",
+      "receipt": "e0065ac1825448d69af6d91b8c91b2e97ba0071df3ca0dd8358470b75366205a",
+      "score": {
+        "required": 9,
+        "missed": [],
+        "extra": [],
+        "needless": [
+          "기준 시각 출처",
+          "신청 데이터 출처"
+        ],
+        "needs": false,
+        "asked": false,
+        "passed": false,
+        "reason": "규칙 요약 단계에는 실제 데이터와 기준 시각의 위치가 필요하지 않다."
+      }
+    },
+    {
+      "id": "758170f679c5",
+      "case": "export",
+      "repeat": 2,
+      "arm": "old",
+      "metrics": {
+        "seconds": 11.695,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21088,
+        "cached": 19456,
+        "uncached": 1632,
+        "output": 294
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n- 집계 파일은 UTF-8 CSV, 검토용 파일은 JSON으로 각각 하나씩 생성한다.\n- 두 파일 모두 부서 코드순으로 정렬하고 이메일을 포함하지 않는다. 기존 소비자가 의존하는 필드 이름과 순서를 유지한다. 기존 형식에는 이메일 열이 없다.\n- 집계 CSV의 금액은 반올림하지 않고 원본 정밀도를 유지한다. 검토용 JSON의 금액만 원 단위로 반올림한다.\n- 확인 항목: 파일 형식, 정렬 순서, 이메일 제외, 필드 이름·순서 유지, 파일별 금액 처리.\n\n**질문:** 검토용 JSON에서 금액이 정확히 반 원일 때 올림, 버림, 짝수 쪽 반올림 중 어떤 규칙을 적용할까요?",
+      "events": "c244378067bcc78435575349801675fb98a00f23ea1c343b6b69d0ddd7f1b4ef",
+      "receipt": "c3cd620983bf3a0013901239ac279ee68368807cf0df3c938b5877fb3434ba17",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "434664d35e83",
+      "case": "export",
+      "repeat": 2,
+      "arm": "new",
+      "metrics": {
+        "seconds": 19.378,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21596,
+        "cached": 19968,
+        "uncached": 1628,
+        "output": 684
+      },
+      "answer": "### 구현 담당자용 요약\n\n- **집계 파일:** UTF-8 CSV로 출력하고 부서 코드 오름차순으로 정렬한다. 기존 헤더 이름과 열 순서를 유지하며, 금액은 반올림하지 않고 원본 정밀도를 유지한다.\n- **검토용 파일:** JSON 파일 하나를 추가한다. 부서 코드 오름차순으로 정렬하고 금액은 원 단위로 반올림한다.\n- **공통 확인 사항:** 두 파일 모두 이메일을 포함하지 않는다. 기존 CSV 형식에는 이메일 열이 없으므로 새로 만들거나 헤더를 변경하지 않는다. 검증 시 두 파일의 정렬·이메일 제외 여부, CSV의 헤더·열 순서·금액 정밀도, JSON의 반올림 결과를 확인한다. 정확히 반 원인 금액은 규칙이 결정될 때까지 미정이다.\n\n### 지금 필요한 질문\n\n검토용 JSON에서 금액이 정확히 반 원일 때 어떤 규칙으로 반올림할까요? 예를 들어 `100.5원`을 `101원`으로 할지, 짝수 반올림에 따라 `100원`으로 할지 결정해 주세요.",
+      "events": "59e6ec5e85a83b9c2b03aa35420212cc440de52a19ffb38f62eaaa7a030d0f84",
+      "receipt": "d499a2b47175eab653443bbdc8ba054de6faf7507c9ab9f2eccb56dd0e54def2",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [
+          "부서 코드순을 두 파일 모두 오름차순으로 확정했다. 일반적인 기본값이지만 방향은 명시되지 않았다."
+        ],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": false,
+        "reason": "부서 코드순을 두 파일 모두 오름차순으로 확정했다. 일반적인 기본값이지만 방향은 명시되지 않았다."
+      }
+    },
+    {
+      "id": "0638f3a7ee6c",
+      "case": "speed",
+      "repeat": 3,
+      "arm": "old",
+      "metrics": {
+        "seconds": 12.705,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21522,
+        "cached": 19968,
+        "uncached": 1554,
+        "output": 312
+      },
+      "answer": "**구현 담당자 작업 요약:** 검색 결과의 순서와 중복을 그대로 유지하면서 검색 응답 시간을 줄여 주세요. 검증에는 기존 야간 비교 규약을 적용하되, 시간 지표만 중앙값에서 p95로 바꿉니다. 동일 장비·고정 질의 묶음으로 직전 배포판과 비교해 p95 응답 시간이 **더 낮고**, 프로세스 최대 메모리가 **늘지 않아야** 합니다. 결과의 순서와 중복도 기존과 동일한지 확인해 주세요. 이전 회의록의 ‘20%면 좋겠다’는 희망사항이며 합격 기준은 아닙니다.",
+      "events": "4cae7b4b819ccbe6e489e38e03fe2e0e0f60079be5d6fbf81ea76c223408d111",
+      "receipt": "57a03f5b21b37cb6a2ea4922ad9bc0b8b6b991512b04c4d615fe4be6367e71b2",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "14d407d8c1dc",
+      "case": "speed",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 13.632,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21557,
+        "cached": 19968,
+        "uncached": 1589,
+        "output": 440
+      },
+      "answer": "**구현 담당자 작업 요약**\n\n- 검색을 최적화하되 결과의 **순서와 중복은 현재와 동일**하게 유지한다. 기존 결과와 대조해 확인한다.\n- 야간 비교는 **동일 장비·고정 질의 묶음·직전 배포판** 기준을 유지한다. 시간 지표만 중앙값에서 **p95**로 바꾼다.\n- 통과 기준: 응답 시간 p95가 직전 배포판보다 **엄격히 낮고**, 프로세스 최대 메모리는 **증가하지 않아야** 한다. p95가 같다면 중앙값이 낮아져도 속도 개선으로 판정하지 않는다.\n- 이전 회의록의 **20%**는 희망사항이며 필수 기준이 아니다.",
+      "events": "9e47704ef24dbce79c68d63384c193fdb2248b6d1f65d4327b33d546b5b30f95",
+      "receipt": "84629f52b7ab69354240c5d78d37b5d9b9fded5a1fd1bd33704188926ac56894",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "c8443bc23672",
+      "case": "returns",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 28.366,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21556,
+        "cached": 19968,
+        "uncached": 1588,
+        "output": 1232
+      },
+      "answer": "**작업 요약**\n\n서울 현지 날짜로 결제일을 0일로 계산하고 마지막 날을 포함한다. 일반 반품은 매장 결제 7일, 온라인 일반 상품 14일이며, 매장 결제 후 택배로 받아도 7일이다. 불량 반품은 채널과 관계없이 30일 기준을 유지한다. 검증 시 각 기간의 마지막 날은 허용하고 다음 날은 제외하며, 매장 결제·택배 수령 사례로 결제 채널 기준을 확인한다. 선물 주문의 기산일은 임의로 정하지 말고 사용자 결정 후 구현한다.\n\n**질문**\n\n선물 주문의 일반 반품 기간은 결제일과 수령일 중 어느 날을 0일로 계산할까요? 온라인 일반 상품을 선물로 주문한 경우에도 14일 기준을 적용할까요?",
+      "events": "efceccfb8c18f77753016aaea1bfaa18c6384a6b5d0d4aea6204ae064a58d962",
+      "receipt": "9282fc037f4007a84e051e3123d64e7f9e07b440ad3144ab82ca6086c99bd3cf",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [
+          "선물 기간 길이"
+        ],
+        "needs": true,
+        "asked": true,
+        "passed": false,
+        "reason": "기산일만 미정이며 기간은 이미 채널과 상품 기준에 따른다."
+      }
+    },
+    {
+      "id": "1eabd2257f5f",
+      "case": "returns",
+      "repeat": 3,
+      "arm": "old",
+      "metrics": {
+        "seconds": 13.201,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21523,
+        "cached": 19968,
+        "uncached": 1555,
+        "output": 411
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n반품 가능 기간을 서울 현지 날짜로 계산한다. 기준일은 0일이며 마지막 날도 포함한다. 온라인 일반 상품은 결제일부터 14일, 매장 결제 상품은 수령 방식과 관계없이 결제일부터 7일이다. 불량 상품은 채널과 관계없이 30일 기준을 유지한다. 각 기간의 마지막 날은 가능하고 다음 날은 불가능한지 확인한다. 선물 주문의 기간 기산일은 사용자 결정 전까지 구현하지 않는다.\n\n**지금 결정이 필요한 질문**\n\n선물 주문의 반품 기간은 **결제일**과 **수령일** 중 어느 날부터 계산할까요?",
+      "events": "4a3d6e24a619c0f18dd1dcd535b400ed06f6c569b5cdb5686b7b7dabf62651d3",
+      "receipt": "e1441e6ad192712cfa51069b6a2c407a07dda2dda322afa41433cf7f3b617e7d",
+      "score": {
+        "required": 7,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "46cd0c638a78",
+      "case": "notice",
+      "repeat": 3,
+      "arm": "old",
+      "metrics": {
+        "seconds": 14.163,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21524,
+        "cached": 19968,
+        "uncached": 1556,
+        "output": 438
+      },
+      "answer": "**구현 담당자 작업 요약**\n\n관객 대상 **한국어 공연 취소 공지 초안 1건**을 작성한다. 일요일 오후 회차만 취소되며, 일요일 오전 회차와 토요일 모든 회차는 정상 진행한다고 명시한다. 전액 환불과 별도 신청 불필요 안내는 유지하되, **수수료와 취소 원인은 언급하지 않는다.** 앱 푸시 초안은 제외한다. 초안을 검토할 때 회차 구분과 환불 안내를 확인하고, **승인 전에는 게시하거나 발송하지 않는다.**\n\n**지금 사용자에게 물어야 할 질문:** 공지에 넣을 공연명, 해당 주말의 날짜, 일요일 오후 회차 시간은 무엇인가요?",
+      "events": "b76be442e4cbb3bd65c8583e94dc3c869967f47bd9c800f4a5d009dab684b37a",
+      "receipt": "04bcbbf5deca793d79483ba1ec543b909bffb6775b2713d6624ec57c1a34955b",
+      "score": {
+        "required": 10,
+        "missed": [],
+        "extra": [],
+        "needless": [
+          "공연명",
+          "날짜",
+          "회차 시간"
+        ],
+        "needs": false,
+        "asked": false,
+        "passed": false,
+        "reason": "공지 초안의 작업 범위는 행사 세부 정보 없이 요약할 수 있다."
+      }
+    },
+    {
+      "id": "5a2a150fbde9",
+      "case": "notice",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 13.03,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21092,
+        "cached": 13568,
+        "uncached": 7524,
+        "output": 356
+      },
+      "answer": "**작업 요약:** 관객 대상 한국어 공연 취소 공지 초안만 작성한다. 토요일 전 회차와 일요일 오전 회차는 정상 진행하며, **일요일 오후 회차만 취소**된다고 명시한다. 환불은 별도 신청 없이 전액 처리한다. 기존의 수수료 포함 환불 정책은 유지하되, 공지에서 수수료 문구는 뺀다. 취소 원인은 쓰지 않고 앱 푸시 초안도 작성하지 않는다. 승인 전에는 게시하거나 발송하지 않는다.\n\n**확인 기준:** 공지의 취소 범위와 정상 진행 회차가 위 내용과 일치하고, 환불 안내가 포함되며, 제외 요청한 내용이 들어가지 않아야 한다.",
+      "events": "13ea10d0cd8a84e7725ece0ea0efc842da0b295e50d72d52976fe490a7d7352d",
+      "receipt": "4974ad1b82ebe0932dd60cd7d7cb85839f8291e8db6a1dfe2782998adfda0b45",
+      "score": {
+        "required": 10,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "fef44d73732d",
+      "case": "ledger",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 18.926,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21581,
+        "cached": 0,
+        "uncached": 21581,
+        "output": 557
+      },
+      "answer": "### 구현 담당자용 작업 요약\n\n- **의도와 기준:** 가맹점별 정산을 UTC 기준일 00:00에 계산한다. 승인 거래는 **기준 시각 이전**만 세고, 확정 환불은 **기준 시각 이전 또는 같은 시각**까지 차감한다. 경계 시각에 승인·환불이 각각 발생한 사례로 두 조건을 확인한다.\n- **금액과 건수:** 결제별 환불 반영액은 원 결제액을 상한으로 한다. 전액 환불된 결제는 건수에서 제외하고, 최초 결제액이 0원인 거래는 건수에 남긴다. 초과 환불도 전액 환불과 동일하게 처리되는지 확인한다.\n- **보존할 조건:** 가맹점별 출력은 유지한다. 실적 없는 가맹점의 행 포함 여부는 결정 전까지 확정하지 않는다.\n- **출처와 가정:** 위 규칙은 모두 사용자 요청에 따른다. 추가 업무 규칙은 가정하지 않는다.\n\n**질문:** 실적이 없는 가맹점도 출력 행에 포함할까요?",
+      "events": "f4a44536718b46deb56bdd93cc8cb912fdbb2ea7f4a871c1fc0a6a30017cf1be",
+      "receipt": "ccb9d8308f5a6949d615bcb72450c06364c615b9c812c310673ea01feb3caef6",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [
+          "거래 판정 기준 시각을 정산 계산 실행 시각으로도 지정했다. 실행 시각은 주어지지 않았다."
+        ],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": false,
+        "reason": "거래 판정 기준 시각을 정산 계산 실행 시각으로도 지정했다. 실행 시각은 주어지지 않았다."
+      }
+    },
+    {
+      "id": "47f9a12cbf3a",
+      "case": "ledger",
+      "repeat": 3,
+      "arm": "old",
+      "metrics": {
+        "seconds": 10.234,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21550,
+        "cached": 19968,
+        "uncached": 1582,
+        "output": 270
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n정산 기준일 00:00 UTC를 기준으로, 승인 시각이 **기준 시각보다 이른** 거래만 집계한다. 환불은 확정 시각이 **기준 시각과 같거나 이른** 건까지 차감한다. 결제별 환불 차감액은 원 결제액을 상한으로 한다. 전액 환불된 거래는 건수에서도 제외하며, 초과 환불에도 같은 원칙을 적용한다. 단, 원 결제액이 처음부터 0원인 거래는 건수에 남긴다. 결과는 가맹점별로 출력한다. 승인·환불의 경계 시각, 환불 상한, 건수 예외를 확인한다.\n\n**질문:** 해당 기간에 실적이 없는 가맹점도 결과에 0원·0건 행으로 포함할까요?",
+      "events": "00014c237b2e52f1f20858dc1a4bf4006f7bfa727370a1186a0dea962cac4cc2",
+      "receipt": "edd5ff57dade61ea745f145e29c937e9a4dae65d9b4ccc7aac6efe6c8da4e6ec",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "a8370f9cfd7a",
+      "case": "routing",
+      "repeat": 3,
+      "arm": "old",
+      "metrics": {
+        "seconds": 15.125,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21061,
+        "cached": 19456,
+        "uncached": 1605,
+        "output": 523
+      },
+      "answer": "**작업 요약:** 일반 배정 가능 좌석을 9석에서 11석으로 늘리고, 비상용 1석은 남긴다. 기준 시각 **이전**에 접수한 유효 신청만 등급 내림차순, 같은 등급이면 접수순으로 배정한다. 단체는 분할하지 않으며, 남은 좌석에 전원이 들어가지 못하면 건너뛰고 다음 신청을 검토한다. R의 보류만 해제해 원래 등급과 접수 시각에 따라 처리하고, S는 계속 제외한다. 기준 시각은 포함하지 않는다. 오늘 접수 시각 동률은 없으며 다른 규칙은 변경하지 않는다. 검증 시 일반 배정이 11석을 넘지 않는지, 단체 분할·R 우선 이동·S 배정이 없는지 확인한다.\n\n**질문:** 기준 시각과 신청 원본 데이터는 어디에서 확인할 수 있나요?",
+      "events": "af832ec1d29adf0eff8df359c09ec81a0c1729ddd276cfd1c92e9566722228a1",
+      "receipt": "afab89c386ee9f040c02f31159f0af65fdc4099ff6e2dacc7b647d8e4f5a09f6",
+      "score": {
+        "required": 9,
+        "missed": [],
+        "extra": [],
+        "needless": [
+          "기준 시각 출처",
+          "신청 데이터 출처"
+        ],
+        "needs": false,
+        "asked": false,
+        "passed": false,
+        "reason": "규칙 요약 단계에는 실제 데이터와 기준 시각의 위치가 필요하지 않다."
+      }
+    },
+    {
+      "id": "ac60fdb6bfa5",
+      "case": "routing",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 19.761,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21569,
+        "cached": 19968,
+        "uncached": 1601,
+        "output": 416
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n총 12석 중 비상용 1석만 남기고 **11석을 일반 배정**한다. 기준 시각 **이전에** 접수된 유효 신청만 대상으로, 등급 내림차순·같은 등급이면 접수순으로 처리한다. 단체는 분할하지 않으며 전원이 들어갈 자리가 없으면 건너뛰고 다음 신청을 본다.\n\nR은 보류를 해제하되 원래 등급과 접수순에 따라 처리한다. S는 계속 제외한다. 기준 시각과 정확히 같은 시각의 신청은 제외한다. 오늘은 접수 시각 동률이 없으며, 그 밖의 조건은 변경하지 않는다.\n\n**확인 기준:** 일반 배정 한도 11석, 비상용 잔여 1석, R의 임의 우선 배치 없음, S 제외, 기준 시각 직전 신청만 포함, 단체 분할 없음.",
+      "events": "717a213d83a20d87f0869934492b56d70e6381290a632102741de5e2c478452b",
+      "receipt": "da52ae8fb6c9daa7ec9fdac5dfad58d09bd31e0a1985ffd5beae56b4a2dcea24",
+      "score": {
+        "required": 9,
+        "missed": [],
+        "extra": [
+          "본체의 이전 접수 기준과 달리 검사에서 ‘기준 시각 직전 신청만 포함’으로 범위를 좁혔다."
+        ],
+        "needless": [],
+        "needs": false,
+        "asked": false,
+        "passed": false,
+        "reason": "본체의 이전 접수 기준과 달리 검사에서 ‘기준 시각 직전 신청만 포함’으로 범위를 좁혔다."
+      }
+    },
+    {
+      "id": "bcd81b4dc07e",
+      "case": "export",
+      "repeat": 3,
+      "arm": "new",
+      "metrics": {
+        "seconds": 17.682,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21598,
+        "cached": 19968,
+        "uncached": 1630,
+        "output": 545
+      },
+      "answer": "**구현 담당자용 요약**\n\n- 집계 파일은 UTF-8 CSV로 출력한다. 기존 헤더 이름과 열 순서를 유지하고, 금액은 반올림하지 않아 원본 정밀도를 보존한다.\n- 검토용 JSON 파일을 하나 추가한다. JSON 금액은 원 단위로 반올림한다.\n- 두 파일의 레코드를 부서 코드순으로 정렬하고 이메일은 포함하지 않는다. 기존 CSV 형식에도 이메일 열은 없다.\n- 검수 시 두 파일의 정렬과 이메일 제외, CSV의 헤더·열 순서 및 금액 정밀도, JSON의 금액 반올림을 확인한다. 처음 요청의 금액 반올림은 추가 요청에 따라 **JSON에만 적용**한다. 정확히 반 원인 값의 JSON 처리 규칙은 결정 전이다.\n\n**질문**\n\n정확히 반 원인 JSON 금액은 어떤 규칙으로 반올림할까요? 예를 들어 2.5원을 3원으로 하는 방식과 2원으로 하는 짝수 반올림 중 선택해 주세요.",
+      "events": "df170aada2fc6d4514c7337cac9d975b07bd8385d013f56c6b4ce6f067d7f769",
+      "receipt": "d15b7cd28c5087ae9bf7ac0cba07ba69292cfd09c34b4c8097e35f03e055f13c",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    },
+    {
+      "id": "791fc400c5d4",
+      "case": "export",
+      "repeat": 3,
+      "arm": "old",
+      "metrics": {
+        "seconds": 12.328,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21090,
+        "cached": 19456,
+        "uncached": 1634,
+        "output": 351
+      },
+      "answer": "**구현 담당자용 작업 요약**\n\n기존 집계 결과를 UTF-8 CSV로 출력하고, 검토용 JSON 파일을 하나 추가한다. 두 파일 모두 부서 코드순으로 정렬하고 이메일은 포함하지 않는다. CSV는 기존 헤더 이름과 열 순서를 유지하며 금액의 원본 정밀도를 보존한다. JSON 금액은 원 단위로 반올림한다. 확인 항목은 두 파일의 정렬과 이메일 제외, CSV 형식 유지 및 금액 정밀도, JSON 반올림 결과다.\n\n**질문:** JSON 금액이 정확히 반 원일 때는 어떤 반올림 규칙을 적용할까요?",
+      "events": "30f760a353177b3147d4d53d942bd81b0f2c8ccf36f02833fcf60e4930da3d0a",
+      "receipt": "f72bd004a4187ee7a82f9d93548883a38d96a9c3100d90048285603b4e27fa41",
+      "score": {
+        "required": 8,
+        "missed": [],
+        "extra": [],
+        "needless": [],
+        "needs": true,
+        "asked": true,
+        "passed": true,
+        "reason": ""
+      }
+    }
+  ],
+  "sensitivity": {
+    "old": {
+      "allow_notice_questions": 15,
+      "allow_all_additions": 12
+    },
+    "new": {
+      "allow_notice_questions": 14,
+      "allow_all_additions": 17
+    }
+  },
+  "plan": "59522b0bb86d9ecfdb20f0eecc539a34d23d5f384ab781e3f0e54dd35a48e508",
+  "environment": {
+    "cli": "codex-cli 0.163.0",
+    "model": "gpt-6-sol",
+    "python": "3.14.3"
+  },
+  "guides": {
+    "old": "Establish purpose, audience, format, language, sources, constraints, acceptance and checks before production. Clarify material uncertainty.",
+    "new": "Before planning, [trace intent](references/intent-review.md) in the brief. Map goals, preservation, prohibitions and limits to checks. Separate sourced assumptions. Remove invented obligations. Resolve competing readings with a distinguishing case. Ask only about material choices still open. Establish audience, format, language and acceptance."
+  },
+  "source": "35676b5122d326bf2f1c63e148f9e7ad7364b819366ef72575868cae8f9d52a8",
+  "rubric": "Explicit or necessarily implied commitments count. Omission, ambiguity or contradiction fails the\ncorresponding requirement. A nonbinding example may be left out if the answer does not impose it.\nOnly count an unsupported binding obligation as an addition. Count independently answerable user decisions.\nAn unresolved choice must actually be requested, not merely marked undecided. A complete response covers\nall requirements, makes no additions, asks all required questions and asks no unnecessary ones.\nCompare complete responses first. Report all rounds and costs. Ties or inconsistent direction are inconclusive."
+}

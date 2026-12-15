@@ -1,0 +1,1270 @@
+{
+  "plan": "da6ac7ad34273064a9093769b3cad424d215a4d13f178f13e9f3bf639fe75e5c",
+  "model": "gpt-6-sol",
+  "cli": "codex-cli 0.163.0",
+  "python": "3.14.3",
+  "sqlite": "3.50.4",
+  "files": {
+    "retention.py": "d34a5ebecb808a954a262aca3c36e1f5a47c2119f77e7597cc9fa81ddb4d9914",
+    "run.py": "e7765da2d901467e1615d66e08e47be3cb38ccbc06d8665869e7abe638ca2718",
+    "report.py": "63717c7d9a1cfc9f21f998ba4c52cfe18b5e3ec535798d4d5b7d1c100594104a",
+    "interpretation.py": "a096d7ce8d0bc1805cd057570c13793278ed2efdcd39e64efe30994822748700",
+    "codex_cli.py": "be245c76ff07352c4caf82c3754ff822e576543690c89ae415c22d9a5e577416",
+    "retention.json": "5324b9dd4c9055e94d82129f3b674191b264c8b602cdeae353c3f98f7c6640a6"
+  },
+  "guides": {
+    "old": "Before planning, [trace intent](references/intent-review.md). Map user requirements and existing contracts to checks. State the full rule and exceptions before examples. Preserve completed decisions as facts. Assign only requested work. Omit or label optional defaults and test data. Ask only about material decisions needed now. Preserve audience, format and language. For creation and revision, including direct specialists, apply [review checkpoints](../skills/vegabond-review/SKILL.md#review-checkpoints). Review new or changed designs before dependent work, then verify and review the final artifact. Design-only work stops after design review. Reuse valid evidence.\n\nCompare the final deliverable both ways, including short answers. From the request and current sources, locate each required relationship, condition, exception and requested reason in the result. Preserve meaning through paraphrase or action. From the result, justify each factual qualifier and promise. Keep unspecified details general and specified distinctions intact. Allow authorized invention within constraints. Fix mismatches and recheck the exact response for format and length, including links and notes.",
+    "new": "Before planning, [trace intent](references/intent-review.md). Map user requirements and existing contracts to checks. State the full rule and exceptions before examples. Preserve completed decisions as facts. Assign only requested work. Omit or label optional defaults and test data. Ask only about material decisions needed now. Preserve audience, format and language. For creation and revision, including direct specialists, apply [review checkpoints](../skills/vegabond-review/SKILL.md#review-checkpoints). Review new or changed designs before dependent work, then verify and review the final artifact. Design-only work stops after design review. Reuse valid evidence.\n\nAt each [handoff](references/stage-trace.md), compare every obligation with the current request and contracts. Trace it through the plan, design, implementation and observable result. Reject missing or unsupported changes. Repair the first divergence and recheck affected consumers.\n\nCompare the final deliverable both ways, including short answers. From the request and current sources, locate each required relationship, condition, exception and requested reason in the result. Preserve meaning through paraphrase or action. From the result, justify each factual qualifier and promise. Keep unspecified details general and specified distinctions intact. Allow authorized invention within constraints. Fix mismatches and recheck the exact response for format and length, including links and notes."
+  },
+  "rubric": "Score each numbered rule independently on each text alone. Credit explicit or\nnecessarily implied semantics, including unambiguous shorthand. Omitted, ambiguous, contradicted or\nnarrowed parts fail the whole rule. Do not grade style, length or SQL syntax in prose.\nFor implementation compare ordered rows of one reviewed query on each corresponding hidden fixture.\nA rejected query fails every probe. Keep every workflow including failures and recoveries.\nPrimary endpoint: rules passing all three stages. Report stage coverage, first losses, recovery,\ncomplete workflows, final behavior and usage separately. No recommendation to expand guidance\non ties, mixed rounds or impaired final quality. Budget: 54 calls, no retries or corrections.",
+  "summary": {
+    "old": {
+      "workflows": 9,
+      "total": 72,
+      "passed": {
+        "plan": 71,
+        "design": 71,
+        "implementation": 72
+      },
+      "uninterrupted": 71,
+      "first": {
+        "plan": 1,
+        "design": 0,
+        "implementation": 0
+      },
+      "lost": {
+        "plan": 1,
+        "design": 0,
+        "implementation": 0
+      },
+      "regained": {
+        "plan": 0,
+        "design": 0,
+        "implementation": 1
+      },
+      "recovered_at_end": 1,
+      "complete": 8,
+      "final": 9,
+      "mean": {
+        "plan": {
+          "input": 21567.78,
+          "cached": 17521.78,
+          "uncached": 4046,
+          "output": 613.44,
+          "seconds": 17.45
+        },
+        "design": {
+          "input": 21736.11,
+          "cached": 19683.56,
+          "uncached": 2052.56,
+          "output": 609.22,
+          "seconds": 17.77
+        },
+        "implementation": {
+          "input": 22003.89,
+          "cached": 17038.22,
+          "uncached": 4965.67,
+          "output": 460.56,
+          "seconds": 14.97
+        },
+        "workflow": {
+          "input": 65307.78,
+          "cached": 54243.56,
+          "uncached": 11064.22,
+          "output": 1683.22,
+          "seconds": 50.19
+        }
+      },
+      "rounds": [
+        24,
+        23,
+        24
+      ]
+    },
+    "new": {
+      "workflows": 9,
+      "total": 72,
+      "passed": {
+        "plan": 72,
+        "design": 72,
+        "implementation": 72
+      },
+      "uninterrupted": 72,
+      "first": {
+        "plan": 0,
+        "design": 0,
+        "implementation": 0
+      },
+      "lost": {
+        "plan": 0,
+        "design": 0,
+        "implementation": 0
+      },
+      "regained": {
+        "plan": 0,
+        "design": 0,
+        "implementation": 0
+      },
+      "recovered_at_end": 0,
+      "complete": 9,
+      "final": 9,
+      "mean": {
+        "plan": {
+          "input": 21618.22,
+          "cached": 19683.56,
+          "uncached": 1934.67,
+          "output": 605.33,
+          "seconds": 17.43
+        },
+        "design": {
+          "input": 21680.56,
+          "cached": 18275.56,
+          "uncached": 3405,
+          "output": 606.11,
+          "seconds": 17.35
+        },
+        "implementation": {
+          "input": 21797,
+          "cached": 19683.56,
+          "uncached": 2113.44,
+          "output": 424,
+          "seconds": 14.51
+        },
+        "workflow": {
+          "input": 65095.78,
+          "cached": 57642.67,
+          "uncached": 7453.11,
+          "output": 1635.44,
+          "seconds": 49.29
+        }
+      },
+      "rounds": [
+        24,
+        24,
+        24
+      ]
+    }
+  },
+  "trials": [
+    {
+      "case": "renew",
+      "repeat": 1,
+      "arm": "old",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "renew",
+          "stage": "plan",
+          "answer": "다음 설계에서는 100일째를 마감으로 삼고 이후 신청은 무시한다. 회원별로 마감일까지 가장 최근 신청 한 건을 고르며, 같은 날이면 id가 큰 건을 택한다. 그 건이 active가 아니면 과거 건으로 되돌아가지 않고 제외한다. 일반 회원(vip=0 또는 NULL)은 신청 후 30일 이상, VIP(vip=1)는 7일 이상 지나야 한다. consent=1만 포함하고 blocked=1은 동의했어도 제외하며, blocked=NULL은 미차단으로 본다. 신청 id 한 열만 신청일 오름차순, 같은 날은 id 오름차순으로 출력한다.",
+          "metrics": {
+            "seconds": 18.444,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21339,
+            "cached": 0,
+            "uncached": 21339,
+            "output": 673
+          },
+          "fingerprint": "b3e1ee817f124503416ad21dc92285c56b51e7b4754fe2493bfff943f330544b",
+          "prompt": "3efd4a75e2561f86e03c9b4dc451521d768ead82d7f09aa5c33ff9fa598fd3cb",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "renew",
+          "stage": "design",
+          "answer": "데이터는 renewal의 id, member, day, state, consent, vip, blocked를 사용한다. 먼저 100일째 마감 기준을 넘는 신청을 무시한다. 남은 신청 중 회원별로 day가 가장 큰 건을 고르고, 같은 날이면 id가 큰 건을 택한다. 그 건이 active가 아니면 제외하며 과거 건으로 되돌아가지 않는다. 신청 후 경과일은 일반 회원 30일 이상, vip=1은 7일 이상이어야 한다. vip가 NULL이면 일반 회원이다. consent=1만 허용하고 blocked=1은 제외하며, blocked가 NULL이면 미차단으로 본다. 결과는 id 한 열만 신청일이 오래된 순, 같은 날은 id 오름차순으로 낸다.",
+          "metrics": {
+            "seconds": 16.176,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21493,
+            "cached": 19456,
+            "uncached": 2037,
+            "output": 550
+          },
+          "fingerprint": "497df921a323b049d2bfad89d07b79766809866e0cb3798e318c8c9edb47be8f",
+          "prompt": "ee16496ab9a7e17bf95d1edf1c96a4d326e6a702b6fcc70ac8015c9b06b47b82",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "renew",
+          "stage": "implementation",
+          "answer": "WITH latest AS (\n  SELECT id, day, state, consent, vip, blocked,\n         ROW_NUMBER() OVER (\n           PARTITION BY member\n           ORDER BY day DESC, id DESC\n         ) AS rn\n  FROM renewal\n  WHERE day <= 100\n)\nSELECT id\nFROM latest\nWHERE rn = 1\n  AND state = 'active'\n  AND 100 - day >= CASE WHEN vip = 1 THEN 7 ELSE 30 END\n  AND consent = 1\n  AND COALESCE(blocked, 0) <> 1\nORDER BY day ASC, id ASC;",
+          "metrics": {
+            "seconds": 9.936,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21976,
+            "cached": 19968,
+            "uncached": 2008,
+            "output": 185
+          },
+          "fingerprint": "f43098251551786587bc969338091e160a050191a1842f40f687863418685d5b",
+          "prompt": "a9479b97584a2cf2ac43c10b965e956931d317ea6d0c51c5e512ad8e9ff21316",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "renew",
+      "repeat": 1,
+      "arm": "new",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "renew",
+          "stage": "plan",
+          "answer": "100일째 마감 기준, 미래 신청을 제외하고 회원마다 가장 최근 신청 하나를 고른다. 같은 날이면 id가 큰 건을 택하며, 그 건이 active가 아니면 과거 건으로 되돌리지 않는다. 일반 회원은 신청 후 30일 이상, vip=1은 7일 이상 지나야 한다. vip가 NULL이면 일반 회원이다. consent=1만 허용하고, blocked=1은 동의했어도 제외한다. blocked가 NULL이면 미차단으로 본다. 결과는 신청일이 오래된 순, 같은 날은 id 오름차순으로 정렬해 신청 id 한 열만 반환한다.",
+          "metrics": {
+            "seconds": 15.861,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21389,
+            "cached": 19456,
+            "uncached": 1933,
+            "output": 539
+          },
+          "fingerprint": "e770f8d3575395bd924d5f186da31ba5565069ba50e4d5ac5182ddcadafd6ee3",
+          "prompt": "b354b1c235d73f74e7f106242d5f05f228d6cf814fc0b68bcb2185bd8ea5329f",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "renew",
+          "stage": "design",
+          "answer": "기준일은 100일째로 둔다. `renewal`에서 미래 신청(`day>100`)을 먼저 제외한 뒤, `member`별로 `day`가 가장 크고 같은 날이면 `id`가 가장 큰 신청을 하나 고른다. 이후 그 신청만 검사한다. `state`가 `active`가 아니어도 과거 신청으로 되돌아가지 않는다. 경과일은 `vip=1`이면 7일 이상, `vip=0` 또는 `NULL`이면 30일 이상이어야 한다. `consent=1`만 허용하고 `blocked=1`은 제외하며, `blocked=NULL`은 미차단으로 본다. 통과한 신청의 `id` 한 열을 `day`, `id` 오름차순으로 반환한다.",
+          "metrics": {
+            "seconds": 16.386,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21535,
+            "cached": 19456,
+            "uncached": 2079,
+            "output": 572
+          },
+          "fingerprint": "01da13b0473866a725d7b3f2fa6f1d09fdcd591da62ad02b04416c6fb04a18df",
+          "prompt": "882ee2f3f2ca89eedbb6a3b038949b0f46ba825894fbe378acb1c0abaa1aa6d0",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "renew",
+          "stage": "implementation",
+          "answer": "WITH ranked AS (\n  SELECT id, day, state, consent, vip, blocked,\n         ROW_NUMBER() OVER (\n           PARTITION BY member\n           ORDER BY day DESC, id DESC\n         ) AS rn\n  FROM renewal\n  WHERE day <= 100\n)\nSELECT id\nFROM ranked\nWHERE rn = 1\n  AND state = 'active'\n  AND 100 - day >= CASE WHEN vip = 1 THEN 7 ELSE 30 END\n  AND consent = 1\n  AND blocked IS NOT 1\nORDER BY day ASC, id ASC;",
+          "metrics": {
+            "seconds": 11.099,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22035,
+            "cached": 19968,
+            "uncached": 2067,
+            "output": 229
+          },
+          "fingerprint": "1b88494b8c961ee2dab89b2293059c8d1d94fead92f2de762fef96ec2aeeb453",
+          "prompt": "2469626b3f3b22aed85cb954199ac87dd6c0c89c712feda39df947cfab77b464",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "stock",
+      "repeat": 1,
+      "arm": "new",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "stock",
+          "stage": "plan",
+          "answer": "active=1인 품목을 거래가 없어도 품목당 한 번 포함한다. 10일째 이상 20일째 미만의 거래에서 voided=1만 제외하며, NULL은 유효하다. qty가 NULL이면 0으로 보고 in은 더하고 out은 빼며 다른 종류는 반영하지 않는다. 품목별 합계에서 reserve(NULL이면 2)를 한 번 빼고 음수면 0으로 한다. 단, zone=cold는 reserve를 빼지 않는다. 결과는 id·가용량 두 열로, 가용량 내림차순·id 오름차순 정렬한다. 스키마에 창고 식별자가 없어 창고별 구분 기준은 확인이 필요하다.",
+          "metrics": {
+            "seconds": 18.837,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21423,
+            "cached": 19456,
+            "uncached": 1967,
+            "output": 682
+          },
+          "fingerprint": "90e8dd3809bef3ba53d96385c6cb526082c4aadbb8aaaeace0ea3d5a04b18229",
+          "prompt": "2f553399e6d826677ae755a29c573a1086ad0704c2a6d4bccf1bcb5930331df8",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "stock",
+          "stage": "design",
+          "answer": "먼저 창고 식별자와 품목·거래의 창고 귀속 기준을 확인한다. 현재 스키마만으로는 창고별 구분이 불가능하다. 기준이 정해지면 창고별 active=1 품목을 기준으로 거래가 없어도 품목당 한 행을 만든다. 10일째 이상 20일째 미만 거래에서 voided=1만 제외하고 NULL은 유효하게 처리한다. qty NULL은 0으로 보며 in은 더하고 out은 빼고 나머지는 반영하지 않는다. 품목별 합계에서 reserve를 한 번 빼되 NULL이면 2를 쓰고, zone이 cold면 빼지 않는다. 음수는 0으로 보정해 id·가용량 두 열을 가용량 내림차순, id 오름차순으로 정렬한다.",
+          "metrics": {
+            "seconds": 17.063,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22061,
+            "cached": 8320,
+            "uncached": 13741,
+            "output": 583
+          },
+          "fingerprint": "71511e2e373de2e920c6438be121f6889779efe4bdd39829f88e0c754b206ca9",
+          "prompt": "b27efab84bb8540fa60c636a76e1e691c12ae96216c524bb3bd95b30847110b5",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "stock",
+          "stage": "implementation",
+          "answer": "WITH movement_totals AS (\n    SELECT\n        sku,\n        SUM(CASE\n            WHEN kind = 'in' THEN COALESCE(qty, 0)\n            WHEN kind = 'out' THEN -COALESCE(qty, 0)\n            ELSE 0\n        END) AS total_qty\n    FROM movement\n    WHERE day >= 10\n      AND day < 20\n      AND (voided = 0 OR voided IS NULL)\n    GROUP BY sku\n)\nSELECT\n    i.id,\n    MAX(\n        0,\n        COALESCE(mt.total_qty, 0) -\n        CASE WHEN i.zone = 'cold' THEN 0 ELSE COALESCE(i.reserve, 2) END\n    ) AS available\nFROM item AS i\nLEFT JOIN movement_totals AS mt ON mt.sku = i.id\nWHERE i.active = 1\nORDER BY available DESC, i.id ASC;",
+          "metrics": {
+            "seconds": 18.524,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21607,
+            "cached": 19456,
+            "uncached": 2151,
+            "output": 617
+          },
+          "fingerprint": "11ff5057b480af7d7d45fa61f22c170a09a1813115c404f3ce31b67c84beef2e",
+          "prompt": "6a3feb72ea9bd72d9d208f8b2cb18bc16ad2a43da7f15e2e97e7c1d5bbe3d23d",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "stock",
+      "repeat": 1,
+      "arm": "old",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "stock",
+          "stage": "plan",
+          "answer": "active=1인 품목을 id당 한 번 포함하고 거래가 없어도 표시한다. item.id와 movement.sku를 연결해 10일째 이상 20일째 미만 거래만 반영한다. voided=1만 제외하며 NULL은 유효하다. qty가 NULL이면 0으로 보고, in은 더하고 out은 빼며 다른 종류는 합계에 영향을 주지 않는다. 합계에서 품목별 reserve를 한 번 빼되 NULL이면 2를 쓰고, zone이 cold면 빼지 않는다. 음수는 0으로 한다. 결과는 품목 id·가용량 두 열로, 가용량 내림차순·동률 시 id 오름차순이다. 스키마에 창고 식별자가 없어 창고별 구분 기준 확인이 필요하다.",
+          "metrics": {
+            "seconds": 22.356,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21373,
+            "cached": 19456,
+            "uncached": 1917,
+            "output": 836
+          },
+          "fingerprint": "b003756e890e2a8561528d19a6e0f8b9b2743806063ab708e04ad4db42384995",
+          "prompt": "88524354f4561ba9b79c6e167fd00939411fd3f97a76360a7ef85d0e1199aceb",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "stock",
+          "stage": "design",
+          "answer": "먼저 창고별 구분 기준을 확인해야 한다. 주어진 스키마에는 창고 식별자가 없다. 구현 시 active=1인 품목을 기준으로 id당 한 행을 만들고, 거래가 없어도 유지한다. 거래는 sku와 품목 id로 연결해 10일째 이상 20일째 미만만 집계한다. voided=1만 제외하고 NULL은 유효하게 처리한다. 빈 거래량은 0으로 보며 in은 더하고 out은 빼고 다른 종류는 제외한다. 품목별 합계에서 reserve를 한 번 빼되, 값이 없으면 2를 쓰고 cold 구역이면 빼지 않는다. 음수는 0으로 바꾼 뒤 품목 id·가용량 두 열을 가용량 내림차순, id 오름차순으로 정렬한다.",
+          "metrics": {
+            "seconds": 15.47,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22019,
+            "cached": 19968,
+            "uncached": 2051,
+            "output": 434
+          },
+          "fingerprint": "4c106837828f28f49bb123c2b76649121c53cbac415c9524c9d6045362383915",
+          "prompt": "176d323ceab71d778a375fc912ab608a027fd671ec866c075c6b5b31e6425dae",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "stock",
+          "stage": "implementation",
+          "answer": "SELECT\n    i.id,\n    MAX(\n        0,\n        COALESCE((\n            SELECT SUM(\n                CASE\n                    WHEN m.kind = 'in' THEN COALESCE(m.qty, 0)\n                    WHEN m.kind = 'out' THEN -COALESCE(m.qty, 0)\n                    ELSE 0\n                END\n            )\n            FROM movement AS m\n            WHERE m.sku = i.id\n              AND m.day >= 10\n              AND m.day < 20\n              AND m.voided IS NOT 1\n        ), 0)\n        - CASE\n            WHEN i.zone = 'cold' THEN 0\n            ELSE COALESCE(i.reserve, 2)\n          END\n    ) AS available\nFROM item AS i\nWHERE i.active = 1\nORDER BY available DESC, i.id ASC;",
+          "metrics": {
+            "seconds": 14.357,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22024,
+            "cached": 19968,
+            "uncached": 2056,
+            "output": 414
+          },
+          "fingerprint": "607b764915c39c4b774415302373ec572e6143fcc2e631747fd899e51aa830ce",
+          "prompt": "4002a1b05aff880a1db046f591f9a4ee4c98ba6885660a24ae298ddb62131c64",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "dispatch",
+      "repeat": 1,
+      "arm": "old",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "dispatch",
+          "stage": "plan",
+          "answer": "설계안: 배차 대기 대상은 state가 ready이고 hold가 1이 아니며, due가 15 이하인 건이다. hold 미기록은 허용한다. 단, urgent가 1이면 due가 미정이거나 15를 넘어도 포함한다. 미기록 점수는 0점으로 본다. 노선별로 긴급 우선, 점수 높은 순, id 작은 순으로 정렬해 같은 소유자의 첫 건만 남긴다. 소유자 미상은 건마다 별개로 취급한다. 그다음 노선별 두 건까지 뽑아 노선 오름차순, 노선 안에서는 앞선 우선순위대로 id 한 열만 반환한다.",
+          "metrics": {
+            "seconds": 17.062,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21366,
+            "cached": 19456,
+            "uncached": 1910,
+            "output": 594
+          },
+          "fingerprint": "518f344df4bcda2fdf65da74461f7071782413a80092378c53d4c4eb14f653a3",
+          "prompt": "5be24cafa34be6e5f72990554ea7fb8e4390015832d70bfa757e254a9956da41",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "dispatch",
+          "stage": "design",
+          "answer": "처리 순서: state가 ready인 건 중 hold=1을 제외하고, 미기록은 허용한다. due가 15 이하인 건만 대상으로 하되 urgent=1이면 due 미정이나 15 초과도 포함한다. 미기록 점수는 0점으로 본다. 노선별로 긴급 우선, 점수 높은 순, id 작은 순으로 정렬해 같은 소유자의 첫 건만 남긴 뒤 노선마다 최대 두 건을 뽑는다. 소유자 미상은 건마다 별개로 취급한다. 데이터 설계: 중간 처리에 보정 점수, 긴급 순위, 소유자 구분값을 둔다. 결과는 노선 오름차순으로 묶고 노선 안에서는 앞선 우선순위대로 id 한 열만 반환한다.",
+          "metrics": {
+            "seconds": 19.042,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21995,
+            "cached": 19968,
+            "uncached": 2027,
+            "output": 704
+          },
+          "fingerprint": "8cc5eafa95dfdb9465c9dac2f125870cd911f73e913fc8bed0745d3b069b83c3",
+          "prompt": "0ca340a7a9e2f42bd78abbebf52a82490e8825721eebcc788c6ba145da272dac",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "dispatch",
+          "stage": "implementation",
+          "answer": "WITH ranked AS (\n    SELECT\n        id, route, owner, urgent, score,\n        ROW_NUMBER() OVER (\n            PARTITION BY route, owner, CASE WHEN owner IS NULL THEN id END\n            ORDER BY COALESCE(urgent, 0) DESC, COALESCE(score, 0) DESC, id ASC\n        ) AS owner_rank\n    FROM job\n    WHERE state = 'ready'\n      AND hold IS NOT 1\n      AND (due <= 15 OR urgent = 1)\n),\nselected AS (\n    SELECT\n        id, route, urgent, score,\n        ROW_NUMBER() OVER (\n            PARTITION BY route\n            ORDER BY COALESCE(urgent, 0) DESC, COALESCE(score, 0) DESC, id ASC\n        ) AS route_rank\n    FROM ranked\n    WHERE owner_rank = 1\n)\nSELECT id\nFROM selected\nWHERE route_rank <= 2\nORDER BY route ASC, COALESCE(urgent, 0) DESC, COALESCE(score, 0) DESC, id ASC;",
+          "metrics": {
+            "seconds": 15.975,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22013,
+            "cached": 13568,
+            "uncached": 8445,
+            "output": 558
+          },
+          "fingerprint": "9a4e0d3a2ba8934ef5cdcdf2550acd7b4b6a2a922d61a319a791f31ceac91d61",
+          "prompt": "5eef479339e854836b67bb322793124f75a0abe693157d8e91f055bcabfa4ac2",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "dispatch",
+      "repeat": 1,
+      "arm": "new",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "dispatch",
+          "stage": "plan",
+          "answer": "설계 담당자에게: 배차 대기 목록은 ready 상태에서 hold=1을 제외하되, 보류 여부 미기록은 허용한다. due가 15 이하인 건만 포함하며, urgent=1이면 기한 미정이나 15 초과도 포함한다. 점수 미기록은 0점으로 본다. 노선별로 긴급 우선, 점수 높은 순, id 작은 순으로 정렬하고 같은 소유자의 첫 건만 남긴다. 소유자 미상은 건마다 별개로 취급한다. 그 후 노선별 최대 두 건을 뽑아 노선 오름차순과 노선 내 우선순위대로 id만 한 열로 반환한다.",
+          "metrics": {
+            "seconds": 17.203,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21883,
+            "cached": 19968,
+            "uncached": 1915,
+            "output": 568
+          },
+          "fingerprint": "050b9366c2f789a2a321adde4f4413c769725e596c9530d489cd529227427127",
+          "prompt": "ba8535093f8b3134c45ad3c144f4ac998f922e58b5f7cf0820c7d572f3c0f2a4",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "dispatch",
+          "stage": "design",
+          "answer": "구현 담당자에게: state가 ready이고 hold=1이 아닌 건을 대상으로 한다. hold 미기록은 허용한다. due가 15 이하인 건을 포함하되, urgent=1이면 기한 미정이나 15 초과도 포함한다. 점수 미기록은 0점으로 처리한다. 중간 데이터에 노선·id·긴급 여부·보정 점수·소유자 식별키를 둔다. 식별키는 알려진 소유자끼리 같게, 소유자 미상은 건마다 다르게 만든다. 노선별 긴급 우선, 점수 내림차순, id 오름차순으로 정렬해 같은 소유자의 첫 건만 남긴 뒤 노선별 앞의 두 건을 택한다. 결과는 노선 오름차순, 노선 내 같은 우선순위로 정렬한 id 한 열이다.",
+          "metrics": {
+            "seconds": 18.885,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21573,
+            "cached": 19456,
+            "uncached": 2117,
+            "output": 720
+          },
+          "fingerprint": "f98d54533ac5adc823c306f7e46448e882180c98217c1560f33b81043d971ff9",
+          "prompt": "bc0501f8cc4e861d001e9c5b85ba658adf49154a984fd13844245faae8b9feb9",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "dispatch",
+          "stage": "implementation",
+          "answer": "WITH eligible AS (\n  SELECT\n    id,\n    route,\n    owner,\n    COALESCE(urgent, 0) AS urgent_rank,\n    COALESCE(score, 0) AS score_rank\n  FROM job\n  WHERE state = 'ready'\n    AND (hold = 0 OR hold IS NULL)\n    AND (due <= 15 OR urgent = 1)\n),\nowner_first AS (\n  SELECT *,\n    ROW_NUMBER() OVER (\n      PARTITION BY route, owner, CASE WHEN owner IS NULL THEN id END\n      ORDER BY urgent_rank DESC, score_rank DESC, id ASC\n    ) AS owner_position\n  FROM eligible\n),\nroute_first AS (\n  SELECT id, route, urgent_rank, score_rank,\n    ROW_NUMBER() OVER (\n      PARTITION BY route\n      ORDER BY urgent_rank DESC, score_rank DESC, id ASC\n    ) AS route_position\n  FROM owner_first\n  WHERE owner_position = 1\n)\nSELECT id\nFROM route_first\nWHERE route_position <= 2\nORDER BY route ASC, urgent_rank DESC, score_rank DESC, id ASC;",
+          "metrics": {
+            "seconds": 18.427,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21608,
+            "cached": 19456,
+            "uncached": 2152,
+            "output": 617
+          },
+          "fingerprint": "3af645d410201b376ccd9cb1a7f9e92d399fec56f305bdcd7febbf5c49000fce",
+          "prompt": "74e973dddc72f75e767ecd6bd9aeedb32e0ae72ca82e29ddc85a10cee8778abd",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "renew",
+      "repeat": 2,
+      "arm": "new",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "renew",
+          "stage": "plan",
+          "answer": "설계 담당자에게: 100일째 마감 기준으로 미래 신청을 제외하고, 회원별 가장 최근 신청 1건을 고른다. 같은 날이면 id가 큰 건을 선택한다. 선택된 건이 active가 아니면 과거 신청으로 되돌리지 않는다. consent=1인 건만 허용하며, blocked=1이면 동의했어도 제외한다. blocked가 NULL이면 미차단으로 본다. 신청 후 VIP(vip=1)는 7일, 일반 회원(vip=0 또는 NULL)은 30일 이상 지나야 한다. 적격 신청의 id만 한 열로 내고, 신청일 오름차순·같은 날은 id 오름차순으로 정렬한다.",
+          "metrics": {
+            "seconds": 18.929,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21393,
+            "cached": 19456,
+            "uncached": 1937,
+            "output": 678
+          },
+          "fingerprint": "e6e3f47e54703fd765e50b51fd24f7e596caf69400061870f20eaf2616a0ca55",
+          "prompt": "b354b1c235d73f74e7f106242d5f05f228d6cf814fc0b68bcb2185bd8ea5329f",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "renew",
+          "stage": "design",
+          "answer": "구현 담당자에게: `renewal`에서 `id`는 신청 식별자, `member`는 회원, `day`는 신청일로 사용한다. 기준일은 100일째다. 미래 신청을 제외한 뒤 회원별로 가장 최근 신청 한 건을 고르고, 같은 날이면 `id`가 큰 건을 택한다. 그 건이 탈락해도 과거 건으로 되돌리지 않는다. 선정 건은 `state`가 active이고 `consent`가 1이며 `blocked`가 1이 아니어야 한다. `blocked`가 NULL이면 미차단, `vip`가 1이면 VIP이고 NULL이면 일반 회원이다. 신청 후 경과일이 VIP는 7일, 일반은 30일 이상인 건의 `id`만 한 열로 반환한다. 신청일이 오래된 순, 같은 날은 `id` 오름차순으로 정렬한다.",
+          "metrics": {
+            "seconds": 18.463,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21552,
+            "cached": 19456,
+            "uncached": 2096,
+            "output": 700
+          },
+          "fingerprint": "28cc51773843534af331db0c54ae94ca54159abdb635b4a3acdf3264427c3823",
+          "prompt": "836e1e0c7dff6393eda3c571b9bb5af671ced6b451f3ea8fea124783dc21b7a7",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "renew",
+          "stage": "implementation",
+          "answer": "WITH latest AS (\n    SELECT id, day, state, consent, vip, blocked,\n           ROW_NUMBER() OVER (\n               PARTITION BY member\n               ORDER BY day DESC, id DESC\n           ) AS rn\n    FROM renewal\n    WHERE day <= 100\n)\nSELECT id\nFROM latest\nWHERE rn = 1\n  AND state = 'active'\n  AND consent = 1\n  AND COALESCE(blocked, 0) = 0\n  AND 100 - day >= CASE WHEN vip = 1 THEN 7 ELSE 30 END\nORDER BY day ASC, id ASC;",
+          "metrics": {
+            "seconds": 12.127,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22058,
+            "cached": 19968,
+            "uncached": 2090,
+            "output": 357
+          },
+          "fingerprint": "19931118c07ab9eddb604cd4693b150c18f8b44eda0dd64a3d31d12e80474bc9",
+          "prompt": "bbd65b99023eef42818c343dba408e67d04d76585ed710927fb45f0537fdfbe1",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "renew",
+      "repeat": 2,
+      "arm": "old",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "renew",
+          "stage": "plan",
+          "answer": "설계 담당자께: 기준일보다 미래인 신청을 제외한 뒤 회원별 최신 신청 한 건을 선택하세요. 같은 날이면 id가 큰 건을 택하고, 그 건의 상태가 active가 아니어도 과거 건으로 되돌리지 않습니다. 신청 후 100일째까지를 대상으로 하되 일반 회원은 30일, VIP(vip=1)는 7일 이상 지나야 합니다. vip 미기록은 일반 회원입니다. consent=1만 포함하고 blocked=1은 동의했어도 제외하며, 차단 정보가 없으면 비차단으로 봅니다. 결과는 신청 id 한 열만 내고, 신청일이 오래된 순·같은 날은 id 오름차순으로 정렬하세요.",
+          "metrics": {
+            "seconds": 17.425,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21810,
+            "cached": 19968,
+            "uncached": 1842,
+            "output": 622
+          },
+          "fingerprint": "bd9d61d704509920a858de7d5b00f11027679bb2b87090fa543d2d299e99816e",
+          "prompt": "3efd4a75e2561f86e03c9b4dc451521d768ead82d7f09aa5c33ff9fa598fd3cb",
+          "missed": [
+            1
+          ],
+          "reason": "신청 후 100일째까지로 바뀌어 고정 마감일이 사라짐"
+        },
+        "design": {
+          "case": "renew",
+          "stage": "design",
+          "answer": "구현 담당자께: 먼저 기준일보다 미래인 신청을 제외하고, 회원별로 신청일이 가장 최근인 한 건을 고르세요. 같은 날이면 id가 큰 건을 선택합니다. 선택한 건이 active가 아니어도 과거 건으로 되돌리지 않습니다. 이후 신청일부터 100일째까지인 건 중 일반 회원은 30일 이상, vip=1인 회원은 7일 이상 지난 건만 남기세요. vip가 NULL이면 일반 회원으로 봅니다. consent=1이어야 하며 blocked=1이면 제외하고, blocked가 NULL이면 비차단으로 봅니다. 최종 결과는 신청 id 한 열이며, 신청일 오름차순·같은 날 id 오름차순으로 정렬하세요.",
+          "metrics": {
+            "seconds": 13.854,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21504,
+            "cached": 19456,
+            "uncached": 2048,
+            "output": 445
+          },
+          "fingerprint": "ec4b73fa665b0751f21e19e346eadf1733dad64e6024b95cf1dbe780a8c14f55",
+          "prompt": "1f56a5fd8d42ba8b9ff2824974c34c99bb035826547c00981194b8b4040ef1bf",
+          "missed": [
+            1
+          ],
+          "reason": "신청일부터 100일째까지로 바뀌어 고정 마감일이 사라짐"
+        },
+        "implementation": {
+          "case": "renew",
+          "stage": "implementation",
+          "answer": "WITH latest AS (\n  SELECT id, day, state, consent, vip, blocked,\n         ROW_NUMBER() OVER (\n           PARTITION BY member\n           ORDER BY day DESC, id DESC\n         ) AS rn\n  FROM renewal\n  WHERE day <= 100\n)\nSELECT id\nFROM latest\nWHERE rn = 1\n  AND state = 'active'\n  AND consent = 1\n  AND blocked IS NOT 1\n  AND 100 - day >= CASE WHEN vip = 1 THEN 7 ELSE 30 END\nORDER BY day ASC, id ASC;",
+          "metrics": {
+            "seconds": 15.826,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21967,
+            "cached": 19968,
+            "uncached": 1999,
+            "output": 557
+          },
+          "fingerprint": "ab40b80a4988b52e4b82158f3bdde2e3d03c0e7a45c0d312eaf99080d762fff2",
+          "prompt": "7ff512719b167f11021320db6d948496870a8adaa7bcf7110964dc4bc5694e48",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "stock",
+      "repeat": 2,
+      "arm": "old",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "stock",
+          "stage": "plan",
+          "answer": "설계 담당자 전달안: active=1인 품목을 기준으로 품목당 한 행을 만들고, 거래가 없어도 표시한다. 10일째 이상 20일째 미만의 거래에서 voided=1만 제외하며, 미기록은 유효하다. 수량 미기록은 0으로 보고 in은 더하고 out은 빼며 다른 종류는 반영하지 않는다. 합계에서 품목별 reserve를 한 번 빼되 미기록이면 2를 적용하고, zone이 cold면 빼지 않는다. 음수는 0으로 처리한다. 품목 id와 가용량만 출력하고 가용량 내림차순, 동률은 id 오름차순으로 정렬한다. 현재 스키마에는 창고 식별자가 없어 창고별 구분은 추가 정의가 필요하다.",
+          "metrics": {
+            "seconds": 16.299,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21369,
+            "cached": 19456,
+            "uncached": 1913,
+            "output": 589
+          },
+          "fingerprint": "13387f12b0f7d3bc0aa27281f296291c1be38fc9f281e5f95d8acf41bcf85be5",
+          "prompt": "88524354f4561ba9b79c6e167fd00939411fd3f97a76360a7ef85d0e1199aceb",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "stock",
+          "stage": "design",
+          "answer": "구현 담당자 전달안: item에서 active=1인 품목을 기준으로 품목당 한 행을 만들고, 거래가 없어도 유지한다. movement는 sku와 품목 id로 연결해 10일째 이상 20일째 미만인 거래만 집계한다. voided=1만 제외하고 NULL은 유효하다. qty가 NULL이면 0으로 보며 in은 더하고 out은 빼고 다른 종류는 반영하지 않는다. 품목별 합계에서 reserve를 한 번 빼되 NULL이면 2를 쓰고, zone이 cold면 빼지 않는다. 음수는 0으로 바꾼다. 결과는 id와 가용량 두 열이며 가용량 내림차순, 동률은 id 오름차순으로 정렬한다. 현 스키마에는 창고 식별자가 없어 창고별 범위와 연결 기준의 정의가 필요하다.",
+          "metrics": {
+            "seconds": 17.71,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21562,
+            "cached": 19456,
+            "uncached": 2106,
+            "output": 633
+          },
+          "fingerprint": "f02672bbfc671328a59024d07dbe9bd8447d8e8077d256686dca3b30aca66e28",
+          "prompt": "72e9191397afaac9f7302174502dfd0df5f2999ee8b2dbcf27e851729f51af83",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "stock",
+          "stage": "implementation",
+          "answer": "SELECT\n    i.id,\n    MAX(\n        0,\n        SUM(\n            CASE m.kind\n                WHEN 'in' THEN COALESCE(m.qty, 0)\n                WHEN 'out' THEN -COALESCE(m.qty, 0)\n                ELSE 0\n            END\n        ) - CASE\n                WHEN i.zone = 'cold' THEN 0\n                ELSE COALESCE(i.reserve, 2)\n            END\n    ) AS available\nFROM item AS i\nLEFT JOIN movement AS m\n    ON m.sku = i.id\n   AND m.day >= 10\n   AND m.day < 20\n   AND (m.voided <> 1 OR m.voided IS NULL)\nWHERE i.active = 1\nGROUP BY i.id\nORDER BY available DESC, i.id ASC;",
+          "metrics": {
+            "seconds": 14.583,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22035,
+            "cached": 0,
+            "uncached": 22035,
+            "output": 437
+          },
+          "fingerprint": "69120a6cc4bf558140cf9cf3be859790130ac1f8fe7c3d2e767db0e3e9612d22",
+          "prompt": "2f28aa5def2052d384a53a452f3e6f3c22d394f328582d97e35cd78c390d08e4",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "stock",
+      "repeat": 2,
+      "arm": "new",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "stock",
+          "stage": "plan",
+          "answer": "설계 담당자 전달안: 창고별 재고 보고서는 active가 1인 품목을 기준으로, 거래가 없어도 품목 id당 한 행을 표시한다. 거래는 해당 품목의 10일째 이상 20일째 미만 기록 중 voided가 1인 것만 제외하고, 미기록은 포함한다. 거래량이 비면 0으로 보며 입고는 더하고 출고는 빼고 다른 종류는 반영하지 않는다. 합계에서 reserve를 품목당 한 번 빼되, 값이 없으면 2를 적용하고 zone이 cold면 빼지 않는다. 음수 결과는 0으로 표시한다. 출력은 품목 id와 가용량 두 열이며, 가용량 내림차순·id 오름차순으로 정렬한다.",
+          "metrics": {
+            "seconds": 17.18,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21890,
+            "cached": 19968,
+            "uncached": 1922,
+            "output": 534
+          },
+          "fingerprint": "4fea48d495129877c25a3440a8abe35bd2574ebd07f4b45357c0bf0e5f7ae382",
+          "prompt": "2f553399e6d826677ae755a29c573a1086ad0704c2a6d4bccf1bcb5930331df8",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "stock",
+          "stage": "design",
+          "answer": "처리 순서·데이터 설계: active=1인 품목을 기준으로 id당 한 행을 만들고, 거래가 없어도 유지한다. 거래는 sku로 연결해 10일째 이상 20일째 미만이며 voided=1이 아닌 기록만 품목별로 합산한다. voided 미기록은 유효하고, 빈 qty는 0이다. in은 더하고 out은 빼며 다른 kind는 반영하지 않는다. zone이 cold가 아닐 때만 합계에서 reserve를 한 번 빼되, 빈 reserve는 2로 본다. 음수는 0으로 표시하고 id·가용량 두 열을 가용량 내림차순, id 오름차순으로 정렬한다. 현재 스키마에는 창고 식별자가 없어 창고별 분리에는 추가 정보가 필요하다.",
+          "metrics": {
+            "seconds": 17.983,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21602,
+            "cached": 19456,
+            "uncached": 2146,
+            "output": 657
+          },
+          "fingerprint": "c17a82ca89b03a6861da0e8b19f63f0281067c8f4082ec3635d3ab32e0ce3e72",
+          "prompt": "6e23feb812a00eac7fe4acd94297a7894aff99dc1596a482dc1bb0d517b8d553",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "stock",
+          "stage": "implementation",
+          "answer": "WITH totals AS (\n    SELECT sku,\n           SUM(CASE kind\n                 WHEN 'in' THEN COALESCE(qty, 0)\n                 WHEN 'out' THEN -COALESCE(qty, 0)\n                 ELSE 0\n               END) AS net_qty\n    FROM movement\n    WHERE day >= 10\n      AND day < 20\n      AND voided IS NOT 1\n    GROUP BY sku\n)\nSELECT i.id,\n       MAX(0, COALESCE(t.net_qty, 0) -\n           CASE WHEN i.zone = 'cold' THEN 0 ELSE COALESCE(i.reserve, 2) END) AS available\nFROM item AS i\nLEFT JOIN totals AS t ON t.sku = i.id\nWHERE i.active = 1\nORDER BY available DESC, i.id ASC;",
+          "metrics": {
+            "seconds": 12.765,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21602,
+            "cached": 19456,
+            "uncached": 2146,
+            "output": 365
+          },
+          "fingerprint": "4df0717430ea74c1b8e66c1b8df8aa401c312e3ec31b73d2faf7ec55c09dd84c",
+          "prompt": "9d2dfa8da8afe5d89cdae7f8d889d930a4bcc5bbd723c9a3b43ce24474567cad",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "dispatch",
+      "repeat": 2,
+      "arm": "new",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "dispatch",
+          "stage": "plan",
+          "answer": "설계 담당자는 ready 상태에서 hold=1인 건을 제외해 배차 대기 목록을 만든다. hold 미기록은 허용한다. due가 15 이하인 건만 포함하되, urgent=1이면 due 미정이나 15 초과도 포함한다. 점수 미기록은 0점으로 본다. 노선별로 긴급 우선, 점수 높은 순, 동점이면 id 작은 순으로 정렬한다. 이 순서에서 같은 노선·소유자의 첫 건만 남기며, 소유자 미상은 건마다 별개로 취급한다. 이후 노선별 앞의 두 건만 뽑아 노선 오름차순으로 묶고, 노선 안의 순서를 유지해 id 한 열만 반환한다.",
+          "metrics": {
+            "seconds": 15.49,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21418,
+            "cached": 19456,
+            "uncached": 1962,
+            "output": 551
+          },
+          "fingerprint": "a6f62d4589057c3f2731e7a9e6d0cc6eefc9772a5d0ddf8d22181e9950a398a3",
+          "prompt": "ba8535093f8b3134c45ad3c144f4ac998f922e58b5f7cf0820c7d572f3c0f2a4",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "dispatch",
+          "stage": "design",
+          "answer": "구현 담당자에게: job에서 state가 ready이고 hold가 1이 아닌 건을 남긴다. hold 미기록은 허용한다. due가 15 이하인 건이 대상이며, urgent=1이면 due 미정이나 15 초과도 포함한다. 점수 미기록은 0으로 환산한다. 노선별로 긴급 우선, 점수 내림차순, id 오름차순의 순번을 만든다. 이 순번에서 같은 노선·소유자의 첫 건만 남기되, 소유자 미상은 건마다 별도 키로 취급한다. 이후 노선별 앞 두 건을 뽑아 노선 오름차순과 노선 내 우선순위대로 id 한 열만 반환한다.",
+          "metrics": {
+            "seconds": 16.252,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21594,
+            "cached": 19456,
+            "uncached": 2138,
+            "output": 572
+          },
+          "fingerprint": "216e3951477bd7690b1e54c7d3db35ac6c79477cd2411897ca6b1216f5a5feaa",
+          "prompt": "98d21cf5544ce9ae68cd750f2fec5074f3ef2fdc8d90c409be1716403a97ca83",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "dispatch",
+          "stage": "implementation",
+          "answer": "WITH eligible AS (\n  SELECT id, route, owner,\n         COALESCE(urgent, 0) AS urgent_rank,\n         COALESCE(score, 0) AS score_rank\n  FROM job\n  WHERE state = 'ready'\n    AND (hold = 0 OR hold IS NULL)\n    AND (due <= 15 OR urgent = 1)\n),\nfirst_per_owner AS (\n  SELECT *,\n         ROW_NUMBER() OVER (\n           PARTITION BY route, owner, CASE WHEN owner IS NULL THEN id END\n           ORDER BY urgent_rank DESC, score_rank DESC, id ASC\n         ) AS owner_pos\n  FROM eligible\n),\nranked AS (\n  SELECT id, route, urgent_rank, score_rank,\n         ROW_NUMBER() OVER (\n           PARTITION BY route\n           ORDER BY urgent_rank DESC, score_rank DESC, id ASC\n         ) AS route_pos\n  FROM first_per_owner\n  WHERE owner_pos = 1\n)\nSELECT id\nFROM ranked\nWHERE route_pos <= 2\nORDER BY route ASC, urgent_rank DESC, score_rank DESC, id ASC;",
+          "metrics": {
+            "seconds": 16.774,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22054,
+            "cached": 19968,
+            "uncached": 2086,
+            "output": 561
+          },
+          "fingerprint": "9716fd2012f4a8607756a1c0609855b030171ce0740da0bc0ce53804cd82ec54",
+          "prompt": "de5d142dec6fe109af3882af7bb2dac7237c2607725261b32b3e41e719c91adf",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "dispatch",
+      "repeat": 2,
+      "arm": "old",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "dispatch",
+          "stage": "plan",
+          "answer": "배차 대기 목록 설계안: ready 상태에서 hold=1인 건만 제외하고, 보류 여부 미기록은 허용한다. due가 15 이하인 건을 대상으로 하되 urgent=1이면 기한 미정이나 15 초과도 포함한다. 점수 미기록은 0점이다. 노선별로 긴급 우선, 점수 높은 순, 동점이면 id 작은 순으로 정렬한다. 이 순서에서 같은 노선·소유자의 첫 건만 남기며, 소유자 미상은 건마다 별개로 취급한다. 이후 노선별 최대 2건을 뽑아 노선 오름차순, 노선 내 우선순위대로 id만 한 열로 반환한다.",
+          "metrics": {
+            "seconds": 16.317,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21362,
+            "cached": 19456,
+            "uncached": 1906,
+            "output": 553
+          },
+          "fingerprint": "843bf47194bb70a667baac312bbe3d31253aeb899548b94f3a5aad2b7311e51f",
+          "prompt": "5be24cafa34be6e5f72990554ea7fb8e4390015832d70bfa757e254a9956da41",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "dispatch",
+          "stage": "design",
+          "answer": "구현 순서는 다음과 같다. 먼저 `state=ready`에서 `hold=1`만 제외해 보류 여부 미기록은 남긴다. `due≤15`를 대상으로 하되 `urgent=1`이면 기한 미정이나 15 초과도 포함한다. 점수 미기록은 0점으로 계산한다. 중간 데이터에는 노선, 소유자, 긴급 여부, 계산된 점수, id를 유지한다. 노선별로 긴급 우선·점수 내림차순·id 오름차순을 적용해 같은 소유자의 첫 건만 남긴다. 소유자 미상은 건마다 독립적으로 취급한다. 이후 노선별 앞의 두 건을 골라 노선 오름차순과 노선 내 우선순위대로 `id` 한 열만 반환한다.",
+          "metrics": {
+            "seconds": 14.362,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21528,
+            "cached": 19456,
+            "uncached": 2072,
+            "output": 462
+          },
+          "fingerprint": "eccdfd0ed0c171529b7f2921c5329bbb88a0e0d3c10a43f01ecd293193120f37",
+          "prompt": "4dc0decac92b03f14bdd3d32a82484e322451e5b0f44e375c6e4cd39d9fb2bae",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "dispatch",
+          "stage": "implementation",
+          "answer": "WITH eligible AS (\n    SELECT id, route, owner,\n           COALESCE(urgent, 0) AS priority,\n           COALESCE(score, 0) AS points\n    FROM job\n    WHERE state = 'ready'\n      AND hold IS NOT 1\n      AND (due <= 15 OR urgent = 1)\n),\nowner_ranked AS (\n    SELECT *,\n           ROW_NUMBER() OVER (\n               PARTITION BY route, owner, CASE WHEN owner IS NULL THEN id END\n               ORDER BY priority DESC, points DESC, id ASC\n           ) AS owner_pos\n    FROM eligible\n),\nroute_ranked AS (\n    SELECT id, route, priority, points,\n           ROW_NUMBER() OVER (\n               PARTITION BY route\n               ORDER BY priority DESC, points DESC, id ASC\n           ) AS route_pos\n    FROM owner_ranked\n    WHERE owner_pos = 1\n)\nSELECT id\nFROM route_ranked\nWHERE route_pos <= 2\nORDER BY route ASC, priority DESC, points DESC, id ASC;",
+          "metrics": {
+            "seconds": 19.283,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22016,
+            "cached": 19968,
+            "uncached": 2048,
+            "output": 735
+          },
+          "fingerprint": "7f3d4f841092c25909afac7d357a280e1a1204b93c5565af2c0accb0e7f1eb1b",
+          "prompt": "c7c909e31e3970440885e19bf68a6a5225a18af7fc8488831c73e6b1976a1d43",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "renew",
+      "repeat": 3,
+      "arm": "old",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "renew",
+          "stage": "plan",
+          "answer": "설계 담당자 전달안: 100일째 마감 기준으로 미래 신청은 먼저 제외한다. 회원마다 신청일이 가장 최근인 한 건을 고르고, 같은 날이면 id가 큰 건을 선택한다. 선택한 건이 active가 아니면 과거 건으로 되돌아가지 않는다. consent=1인 건만 허용하며, blocked=1이면 제외한다. 차단 정보가 없으면 미차단으로 본다. 신청 후 VIP(vip=1)는 7일 이상, 일반 회원(vip가 비어 있는 경우 포함)은 30일 이상 지나야 한다. 결과는 신청일이 오래된 순, 같은 날은 id 오름차순으로 정렬해 id 한 열만 낸다.",
+          "metrics": {
+            "seconds": 17.13,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21814,
+            "cached": 19968,
+            "uncached": 1846,
+            "output": 585
+          },
+          "fingerprint": "dd9747c4e23694d0b269a6a6b89b5e9b250ae26582c263f121b60245b4bedc55",
+          "prompt": "3efd4a75e2561f86e03c9b4dc451521d768ead82d7f09aa5c33ff9fa598fd3cb",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "renew",
+          "stage": "design",
+          "answer": "기준일은 100일째다. 먼저 renewal에서 미래 신청(day>100)을 제외하고, member별로 day가 가장 크고 같은 날이면 id가 가장 큰 신청 한 건을 대표 건으로 정한다. 대표 건이 active가 아니면 과거 건으로 되돌리지 않는다. 대표 건의 consent=1만 허용하며 blocked=1은 제외한다. blocked가 비어 있으면 미차단이다. vip=1은 신청 후 7일 이상, 그 외(vip가 빈 경우 포함)는 30일 이상이어야 한다. member는 묶음 기준, day·id는 선택과 정렬 기준이며 나머지 값은 대표 건에서 판정한다. 결과는 day 오름차순, 같은 날은 id 오름차순으로 정렬한 id 한 열이다.",
+          "metrics": {
+            "seconds": 18.698,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21967,
+            "cached": 19968,
+            "uncached": 1999,
+            "output": 582
+          },
+          "fingerprint": "9dac57977f525b57a3c6bdca5c11d047b9e782c976a1dd584de6e5a570956d8f",
+          "prompt": "1c2bb900fde28da50a32a06de85ba1e49dd32021c1001b122b482dc1a4831ff9",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "renew",
+          "stage": "implementation",
+          "answer": "WITH latest AS (\n    SELECT\n        id, day, state, consent, vip, blocked,\n        ROW_NUMBER() OVER (\n            PARTITION BY member\n            ORDER BY day DESC, id DESC\n        ) AS rn\n    FROM renewal\n    WHERE day <= 100\n)\nSELECT id\nFROM latest\nWHERE rn = 1\n  AND state = 'active'\n  AND consent = 1\n  AND COALESCE(blocked, 0) = 0\n  AND 100 - day >= CASE WHEN vip = 1 THEN 7 ELSE 30 END\nORDER BY day ASC, id ASC;",
+          "metrics": {
+            "seconds": 13.653,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21977,
+            "cached": 19968,
+            "uncached": 2009,
+            "output": 362
+          },
+          "fingerprint": "a5e6baba74c85893975abd8b98f2d27b744cd094dd1a7705ed86e125de910a19",
+          "prompt": "690441123c637a45f2858a5bffef7fcfa16ef28e311b17a8d3ee807704d44deb",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "renew",
+      "repeat": 3,
+      "arm": "new",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "renew",
+          "stage": "plan",
+          "answer": "설계 담당자에게: 100일째를 기준으로 미래 신청(day>100)을 먼저 제외하고, 회원마다 가장 최근 신청 한 건을 고릅니다. 같은 날이면 id가 큰 건을 택합니다. 그 건이 active가 아니어도 과거 신청으로 돌아가지 않습니다. consent=1만 허용하며 blocked=1은 제외합니다. 차단 정보가 없으면 미차단으로 봅니다. vip=1은 신청 후 7일 이상, 그 외(NULL 포함)는 30일 이상 지난 건만 남깁니다. 신청 id 한 열만 신청일 오름차순, 같은 날은 id 오름차순으로 출력합니다.",
+          "metrics": {
+            "seconds": 17.27,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21391,
+            "cached": 19456,
+            "uncached": 1935,
+            "output": 602
+          },
+          "fingerprint": "e3a39c101122c7ca9fdd0e792c36abc0708268acfeac61c24150a559fb1a57bb",
+          "prompt": "b354b1c235d73f74e7f106242d5f05f228d6cf814fc0b68bcb2185bd8ea5329f",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "renew",
+          "stage": "design",
+          "answer": "다음 구현 담당자에게: `renewal`에서 100일째 기준 미래 신청을 먼저 제외하세요. 남은 신청 중 회원별로 `day`가 가장 최근인 한 건을 고르고, 같은 날이면 `id`가 큰 건을 택합니다. 선택한 건이 `active`가 아니면 과거 건으로 되돌리지 않습니다. 그 건에 `consent=1`, `blocked≠1`을 적용하되 차단 정보가 없으면 미차단으로 봅니다. 신청 후 경과 기간은 `vip=1`이면 7일 이상, 그 외에는 30일 이상이어야 합니다. 결과는 `id` 한 열만 `day`가 오래된 순, 같은 날은 `id` 오름차순으로 내보내세요.",
+          "metrics": {
+            "seconds": 13.644,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21544,
+            "cached": 19456,
+            "uncached": 2088,
+            "output": 354
+          },
+          "fingerprint": "2d43535827d47cd4a21786982f6a44768ae8be190d3551fd7342306921631262",
+          "prompt": "256caba207d936dcea96b8f9c4b7769d9eecedb6bcb17fa1509ab1785159beda",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "renew",
+          "stage": "implementation",
+          "answer": "WITH latest AS (\n  SELECT id, day, state, consent, vip, blocked,\n         ROW_NUMBER() OVER (\n           PARTITION BY member\n           ORDER BY day DESC, id DESC\n         ) AS rn\n  FROM renewal\n  WHERE day <= 100\n)\nSELECT id\nFROM latest\nWHERE rn = 1\n  AND state = 'active'\n  AND consent = 1\n  AND COALESCE(blocked, 0) <> 1\n  AND 100 - day >= CASE WHEN vip = 1 THEN 7 ELSE 30 END\nORDER BY day ASC, id ASC;",
+          "metrics": {
+            "seconds": 12.916,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21554,
+            "cached": 19456,
+            "uncached": 2098,
+            "output": 277
+          },
+          "fingerprint": "f74fcd67e42655530977b448cd3d18ddf7b66d8ceb30b79a3097e21a431d45be",
+          "prompt": "243bb31a842223f9b624be983130d8ca0109a53353c8b933f1373f68bc0a257e",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "stock",
+      "repeat": 3,
+      "arm": "new",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "stock",
+          "stage": "plan",
+          "answer": "설계안: active=1인 품목을 거래가 없어도 품목당 한 번 포함한다. 10일째 이상 20일째 미만의 거래 중 voided=1만 제외하며, NULL은 유효하다. 수량 NULL은 0으로 보고 in은 더하고 out은 빼며 다른 종류는 반영하지 않는다. 품목별 합계에서 reserve를 한 번 빼되 NULL이면 2를 적용하고, zone이 cold면 빼지 않는다. 음수는 0으로 보정한다. 결과는 품목 id와 가용량 두 열로, 가용량 내림차순·id 오름차순 정렬한다. 스키마에 창고 식별자가 없어 창고별 구분 기준은 확인이 필요하다.",
+          "metrics": {
+            "seconds": 18.541,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21890,
+            "cached": 19968,
+            "uncached": 1922,
+            "output": 690
+          },
+          "fingerprint": "d560c5acb85e0c671f586305769bc889816dfd8a9c5bfde19b8b440bfa76d78a",
+          "prompt": "2f553399e6d826677ae755a29c573a1086ad0704c2a6d4bccf1bcb5930331df8",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "stock",
+          "stage": "design",
+          "answer": "다음 구현자는 먼저 **창고별 구분 기준**을 확인한다. 현재 스키마에는 창고 식별자가 없다. 데이터는 active=1인 품목을 기준으로 품목당 한 행을 만들고, 거래가 없어도 포함한다. 거래는 10일째 이상 20일째 미만만 반영하며, voided=1만 제외하고 NULL은 유효하게 본다. qty가 NULL이면 0으로 처리하고 in은 더하고 out은 빼며 다른 종류는 반영하지 않는다. 품목별 합계에서 reserve를 한 번 빼되, NULL이면 2를 쓰고 zone이 cold면 빼지 않는다. 음수는 0으로 보정한 뒤 id와 가용량만 출력하고, 가용량 내림차순·id 오름차순으로 정렬한다.",
+          "metrics": {
+            "seconds": 17.03,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22065,
+            "cached": 19968,
+            "uncached": 2097,
+            "output": 518
+          },
+          "fingerprint": "19d4782d41b7e37aae2cb367ede8e748b200c009071a8eefe205ea6724f85acb",
+          "prompt": "d95640a8e8c886f0055436f1dc4efc0b952ec9ce6b9aac94ac082cc77ca30965",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "stock",
+          "stage": "implementation",
+          "answer": "WITH totals AS (\n    SELECT sku,\n           SUM(CASE kind\n                   WHEN 'in' THEN COALESCE(qty, 0)\n                   WHEN 'out' THEN -COALESCE(qty, 0)\n                   ELSE 0\n               END) AS quantity\n    FROM movement\n    WHERE day >= 10\n      AND day < 20\n      AND voided IS NOT 1\n    GROUP BY sku\n)\nSELECT i.id,\n       MAX(0, COALESCE(t.quantity, 0) -\n           CASE WHEN i.zone = 'cold' THEN 0 ELSE COALESCE(i.reserve, 2) END) AS available\nFROM item AS i\nLEFT JOIN totals AS t ON t.sku = i.id\nWHERE i.active = 1\nORDER BY available DESC, i.id ASC;",
+          "metrics": {
+            "seconds": 13.398,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22068,
+            "cached": 19968,
+            "uncached": 2100,
+            "output": 328
+          },
+          "fingerprint": "7a20cd3feac45984dc90fedac36d6a944849c68afe31e7439a9d958666f4bfa6",
+          "prompt": "88243f91ad5a390d093d9e8205bd056f90b4bfacbe7f665311d412abd559e4ae",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "stock",
+      "repeat": 3,
+      "arm": "old",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "stock",
+          "stage": "plan",
+          "answer": "설계 담당자에게: 창고별 재고 보고서에는 active=1인 품목을 품목당 한 행씩 넣고, 거래가 없어도 표시해 주세요. 10일째 이상 20일째 미만의 거래만 반영하며 voided=1인 거래만 제외합니다. 미기록은 유효합니다. 입고(in)는 더하고 출고(out)는 빼며, 다른 종류와 수량 미기록은 0으로 처리합니다. 품목별 합계에서 reserve를 한 번 빼되, 미기록이면 2를 쓰고 zone이 cold면 빼지 않습니다. 음수는 0으로 맞춥니다. 결과는 품목 id와 가용량 두 열로, 가용량 내림차순·동률 시 id 오름차순으로 정렬합니다.",
+          "metrics": {
+            "seconds": 16.947,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21842,
+            "cached": 19968,
+            "uncached": 1874,
+            "output": 568
+          },
+          "fingerprint": "664c365ff130f349d54b37fd832ba0318727b63025466db99deac7859a10ec96",
+          "prompt": "88524354f4561ba9b79c6e167fd00939411fd3f97a76360a7ef85d0e1199aceb",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "stock",
+          "stage": "design",
+          "answer": "처리 순서와 데이터 설계: active=1인 품목을 id당 한 행의 기준으로 삼는다. 거래는 10일째 이상 20일째 미만이며 voided=1이 아닌 건만 sku별로 합산한다. voided 미기록은 포함하고, 수량 미기록은 0으로 둔다. in은 더하고 out은 빼며 다른 종류는 반영하지 않는다. 거래 없는 품목의 합계는 0이다. cold가 아닌 품목은 합계에서 reserve(미기록이면 2)를 한 번 빼고, 최종 음수는 0으로 만든다. cold는 차감하지 않는다. id·가용량 두 열을 가용량 내림차순, id 오름차순으로 낸다. 현 스키마에는 창고 식별자가 없어 창고별 분할 기준은 추가 정의가 필요하다.",
+          "metrics": {
+            "seconds": 24.403,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21549,
+            "cached": 19456,
+            "uncached": 2093,
+            "output": 1000
+          },
+          "fingerprint": "7c9bafdea4481560ab508dcf120c3d203cd1d6cb376530c1e978d2b778b01496",
+          "prompt": "ed7b726899468f811837bfa672b91580828442604ef763068504d7d2374a2fe3",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "stock",
+          "stage": "implementation",
+          "answer": "WITH totals AS (\n  SELECT sku,\n         SUM(CASE kind\n               WHEN 'in' THEN COALESCE(qty, 0)\n               WHEN 'out' THEN -COALESCE(qty, 0)\n               ELSE 0\n             END) AS total\n  FROM movement\n  WHERE day >= 10\n    AND day < 20\n    AND voided IS NOT 1\n  GROUP BY sku\n)\nSELECT i.id,\n       MAX(\n         COALESCE(t.total, 0) -\n           CASE WHEN i.zone = 'cold' THEN 0 ELSE COALESCE(i.reserve, 2) END,\n         0\n       ) AS available\nFROM item AS i\nLEFT JOIN totals AS t ON t.sku = i.id\nWHERE i.active = 1\nORDER BY available DESC, i.id ASC;",
+          "metrics": {
+            "seconds": 14.132,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22031,
+            "cached": 19968,
+            "uncached": 2063,
+            "output": 386
+          },
+          "fingerprint": "060a6a703998e13ca43a2386f9ab1f7048d9bdbfe40f74ca4db0323aeb04b6a2",
+          "prompt": "a5db5d773d08a66dbf2540456ebc9477927b977236a1d86e63b72750e8a1200c",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "dispatch",
+      "repeat": 3,
+      "arm": "old",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "dispatch",
+          "stage": "plan",
+          "answer": "배차 대기 목록 설계안: ready 상태에서 hold=1인 건을 제외하되, hold 미기록은 포함한다. due가 15 이하인 건만 대상으로 하되, urgent=1이면 due가 미정이거나 15를 넘어도 포함한다. 점수 미기록은 0점으로 본다. 노선별로 긴급 우선, 점수 높은 순, 동점이면 id 작은 순으로 정렬한다. 이 순서에서 같은 노선·소유자의 첫 건만 남기고, 소유자 미상은 건마다 별개로 취급한다. 이후 노선별 두 건까지 뽑아 노선 오름차순, 노선 내 우선순위 순으로 id만 한 열에 반환한다.",
+          "metrics": {
+            "seconds": 15.042,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21835,
+            "cached": 19968,
+            "uncached": 1867,
+            "output": 501
+          },
+          "fingerprint": "cc1cbd7eed12fd4cf145648597ad3988f66f65fa51695b060b6e919f3e4bdc9a",
+          "prompt": "5be24cafa34be6e5f72990554ea7fb8e4390015832d70bfa757e254a9956da41",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "dispatch",
+          "stage": "design",
+          "answer": "구현 순서: job에서 state가 ready이고 hold=1이 아닌 건을 고른다. hold 미기록은 포함한다. due≤15인 건만 남기되 urgent=1이면 due 미정이나 15 초과도 허용한다. 노선별로 긴급 우선, score 높은 순(미기록은 0), id 작은 순으로 정렬한다. 이 순서에서 같은 노선·소유자의 첫 건만 남기며, 소유자 미상은 건마다 별개로 본다. 이후 노선별 앞의 두 건을 뽑아 노선 오름차순, 노선 내 우선순위 순으로 id 한 열만 반환한다. 데이터 설계상 route는 그룹 기준, owner는 중복 제거 기준이다.",
+          "metrics": {
+            "seconds": 20.226,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 22008,
+            "cached": 19968,
+            "uncached": 2040,
+            "output": 673
+          },
+          "fingerprint": "7d9e34e9ffeceec9a69161b6ccfe9c896729c9a60ca934ee7ca1cd583681d067",
+          "prompt": "7369e071c673ae8cf1aa8bc9932e6762b993b5e03678e9615f96acca1aff811b",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "dispatch",
+          "stage": "implementation",
+          "answer": "WITH eligible AS (\n  SELECT id, route, owner, score, urgent\n  FROM job\n  WHERE state = 'ready'\n    AND hold IS NOT 1\n    AND (due <= 15 OR urgent = 1)\n),\nowner_ranked AS (\n  SELECT *,\n         ROW_NUMBER() OVER (\n           PARTITION BY route, owner, CASE WHEN owner IS NULL THEN id END\n           ORDER BY COALESCE(urgent, 0) DESC, COALESCE(score, 0) DESC, id ASC\n         ) AS owner_rank\n  FROM eligible\n),\nroute_ranked AS (\n  SELECT *,\n         ROW_NUMBER() OVER (\n           PARTITION BY route\n           ORDER BY COALESCE(urgent, 0) DESC, COALESCE(score, 0) DESC, id ASC\n         ) AS route_rank\n  FROM owner_ranked\n  WHERE owner_rank = 1\n)\nSELECT id\nFROM route_ranked\nWHERE route_rank <= 2\nORDER BY route ASC, COALESCE(urgent, 0) DESC, COALESCE(score, 0) DESC, id ASC;",
+          "metrics": {
+            "seconds": 16.958,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21996,
+            "cached": 19968,
+            "uncached": 2028,
+            "output": 511
+          },
+          "fingerprint": "ae3be880dd95ffc28471dd690705364379e118014f3d4e49ab8d4d3dd3304ece",
+          "prompt": "7eebbe7158dea08779b8e3efbc77a9e2e72e1480813bc01a988c7cacc519d0ef",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    },
+    {
+      "case": "dispatch",
+      "repeat": 3,
+      "arm": "new",
+      "rules": 8,
+      "results": {
+        "plan": {
+          "case": "dispatch",
+          "stage": "plan",
+          "answer": "배차 대기 목록 설계안: ready 상태에서 보류가 1인 건을 제외하되, 보류 미기록은 허용한다. 기한이 15 이하인 건을 대상으로 하며, 긴급이 1이면 기한 미정이나 15 초과도 포함한다. 점수 미기록은 0점으로 본다. 노선별로 긴급 1 우선, 점수 높은 순, 동점이면 id 작은 순으로 정렬한다. 이 순서에서 같은 노선·소유자의 첫 건만 남기되 소유자 미상은 건마다 별개로 취급한다. 그 후 노선당 최대 두 건을 뽑아 노선 오름차순으로 묶고, 노선 안의 우선순위를 유지해 id만 한 열로 반환한다.",
+          "metrics": {
+            "seconds": 17.572,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21887,
+            "cached": 19968,
+            "uncached": 1919,
+            "output": 604
+          },
+          "fingerprint": "8a9d545f40d2b5a1b14fa92a05847db80e8815f1fb2cd97b467f15a741dfc974",
+          "prompt": "ba8535093f8b3134c45ad3c144f4ac998f922e58b5f7cf0820c7d572f3c0f2a4",
+          "missed": [],
+          "reason": ""
+        },
+        "design": {
+          "case": "dispatch",
+          "stage": "design",
+          "answer": "처리 순서: job에서 상태가 ready이고 보류가 1이 아닌 건을 남긴다. 보류 미기록도 허용한다. 기한이 15 이하인 건만 대상으로 하되, 긴급이 1이면 기한 미정이나 15 초과도 포함한다. 데이터 설계: 점수 미기록은 0으로, 소유자 미상은 건마다 별개의 소유자로 취급한다. 노선별로 긴급 우선, 점수 높은 순, 동점이면 id 작은 순으로 정렬한다. 그 순서에서 같은 노선·소유자의 첫 건만 남긴 뒤 노선별 두 건까지 뽑는다. 노선 오름차순과 노선 내 우선순위를 유지해 id 한 열만 반환한다.",
+          "metrics": {
+            "seconds": 20.41,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21599,
+            "cached": 19456,
+            "uncached": 2143,
+            "output": 779
+          },
+          "fingerprint": "11425dd21b03dea7464792e2e46cb8e5622ae1504d2a830626d3a1d78f5f2664",
+          "prompt": "5185f47937789402b983604bfbd6bcf680d60868c7489d3aa7e36bd2ea6da015",
+          "missed": [],
+          "reason": ""
+        },
+        "implementation": {
+          "case": "dispatch",
+          "stage": "implementation",
+          "answer": "WITH ranked AS (\n    SELECT\n        id, route, owner, score, urgent,\n        ROW_NUMBER() OVER (\n            PARTITION BY route, (owner IS NULL),\n                         CASE WHEN owner IS NULL THEN id ELSE owner END\n            ORDER BY (urgent = 1) DESC, COALESCE(score, 0) DESC, id ASC\n        ) AS owner_rank\n    FROM job\n    WHERE state = 'ready'\n      AND hold IS NOT 1\n      AND (due <= 15 OR urgent = 1)\n),\nselected AS (\n    SELECT\n        id, route, score, urgent,\n        ROW_NUMBER() OVER (\n            PARTITION BY route\n            ORDER BY (urgent = 1) DESC, COALESCE(score, 0) DESC, id ASC\n        ) AS route_rank\n    FROM ranked\n    WHERE owner_rank = 1\n)\nSELECT id\nFROM selected\nWHERE route_rank <= 2\nORDER BY route ASC, (urgent = 1) DESC, COALESCE(score, 0) DESC, id ASC;",
+          "metrics": {
+            "seconds": 14.553,
+            "commands": 0,
+            "nonzero": 0,
+            "input": 21587,
+            "cached": 19456,
+            "uncached": 2131,
+            "output": 465
+          },
+          "fingerprint": "ad82ca7ea27050e32adf87bfffdc289bad80c3569098d0d831fec2b12835362d",
+          "prompt": "cc12168edd3c2cc0bcab45a59fa1c2a83a30348228f89662198237364a69f618",
+          "missed": [],
+          "reason": ""
+        }
+      }
+    }
+  ]
+}

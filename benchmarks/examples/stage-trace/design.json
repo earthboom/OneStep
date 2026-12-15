@@ -1,0 +1,28 @@
+{
+  "items": {
+    "1.1": {
+      "rule": "가입일수는 30 이상",
+      "check": "가입일수",
+      "outcomes": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "decision": "가입일수 >= 30",
+      "handler": "work.py:age"
+    },
+    "1.2": {
+      "rule": "활성 회원만 허용",
+      "check": "활성 여부",
+      "outcomes": [
+        true,
+        false
+      ],
+      "decision": "state must equal active",
+      "handler": "work.py:active"
+    }
+  },
+  "basis": "6933e9175dfe2b2c46664ac2f4713983dd8451c00873de6451e574cbf196cc15"
+}

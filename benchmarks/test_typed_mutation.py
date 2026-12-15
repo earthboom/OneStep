@@ -10,7 +10,7 @@ CASES = ("weak", "gap", "strong")
 WITNESS = [10, True, 1.5, "VIP"]
 
 
-def trial(tools, lang, case, enable=True):
+def trial(tools, lang, case, enable=True, decision=None):
     with tempfile.TemporaryDirectory(prefix="typed repair ") as tmp:
         root = Path(tmp).resolve() / "repo"
         root.mkdir()
@@ -51,6 +51,8 @@ def trial(tools, lang, case, enable=True):
                                       parameters=["int", "bool", "double", "string"], returns="bool",
                                       cases=[[[9, True, 1.5, "VIP"], True], [target, False],
                                              [[11, True, 1.5, "VIP"], False]])
+            if decision is not None:
+                spec["strengthen"]["decision"] = decision
             args += ["--strengthen", test]
         (root / "spec.json").write_text(json.dumps({"T": spec}))
         out = root.parent / "report.json"
@@ -62,7 +64,10 @@ def trial(tools, lang, case, enable=True):
         assert (root / name).read_text(encoding="utf8") == body
         item = a["mutation_testing"]["mutants"][0]
         witness = item["checks"]["T"].get("witnesses", [])
-        return dict(complete=a["complete"], generated=test.is_file(), status=item["status"], witnesses=witness)
+        result = dict(complete=a["complete"], generated=test.is_file(), status=item["status"], witnesses=witness)
+        if decision is not None:
+            result["generation"] = a["mutation_testing"]["case_generation"]["T"]
+        return result
 
 
 class TypedRepairBenchmark(unittest.TestCase):

@@ -230,6 +230,290 @@ Supply 1–8 positional parameters and 1–64 distinct input rows of the form `[
 
 Use these types for both parameters and return values. Pass C++ arguments by value. For example, a string array uses `"string[]"` and a JSON value such as `["VIP", "guest"]`. Empty arrays are valid. Use exact numeric equality with no tolerance and compare array elements in order. Supply 1.0 for a double, 1 for an integer and true for a boolean. Reject null, nested arrays, repeated input rows and cases exceeding 64 KiB as ASCII JSON. Keep sensitive inputs out of the rule, exported source and evidence. Rerun capture when the rule or generator changes.
 
+### Generate missing combinations from requirements
+
+Use a reviewed decision table when a requirement defines the result across many combinations. Translate the requirement into explicit domains, conditions, exceptions and expected values. Check the translation against the source. Never fill a missing answer with the observed output. The tool reads structured JSON, so any ambiguity in the original prose needs resolution first.
+
+For the member example above, use this field. The three existing rows omit a VIP at 10. The first argument ranges from 0 to 20. A VIP must be a member.
+
+```json
+"strengthen": {
+  "source": "Member prices",
+  "caller": "test.py",
+  "function": "price.price",
+  "parameters": ["int", "bool", "double", "string"],
+  "returns": "bool",
+  "cases": [
+    [[9, true, 1.5, "VIP"], true],
+    [[10, true, 1.5, "guest"], false],
+    [[11, true, 1.5, "VIP"], false]
+  ],
+  "decision": {
+    "domains": [{"min": 0, "max": 20}, [false, true], [1.5], ["guest", "VIP"]],
+    "exclude": [[[1, "==", false], [3, "==", "VIP"]]],
+    "rules": [
+      {"when": [[0, "<", 10], [1, "==", true], [2, "==", 1.5], [3, "==", "VIP"]], "expected": true}
+    ],
+    "otherwise": false
+  }
+}
+```
+
+    python tools/requirement_cases.py prices.json prices
+
+This read-only preview needs only the named check's strengthen field. It runs no project code and needs no Git changes. Inspect axes, existing, excluded, rule_hits and missing. Missing means absent from the declared cases. The preview cannot infer which calls in a test actually checked their answers. Omitting cases starts with zero known examples. The same preview appears under mutation_testing.case_generation in the regular --plan output.
+
+- Give one domain per argument. A list enumerates exact choices, including whole arrays. Numeric min and max are inclusive. Sample endpoints, literal thresholds from rules and exclusions and the nearest value on either side within bounds. Integers use one step and doubles use adjacent representable values. Keep existing input values within the interval.
+- A comparison uses a zero-based index, operator and literal. Use == or != for all types and <, <=, > or >= for numbers. Compare two arguments of the same type with a reference such as `[0, "<=", {"arg": 1}]`. Numeric references also sample the other argument's fixed boundaries or choices. Values outside the sampled grid remain unverified.
+- All comparisons in a group must hold. Any matching exclude group removes an impossible combination. For an invalid input that should produce a particular result, keep it in scope and define a rule. Matching rules must agree. Only an explicit otherwise supplies a fallback. Planning rejects missing or contradictory answers, unreachable rules and excluded or inconsistent examples.
+- Use 1–32 rules, up to 32 exclusions and 1–16 comparisons per group. Split the table above 4096 candidate combinations or 64 allowed cases. No partial grid is accepted. In the example, 7 × 2 × 1 × 2 gives 28 candidates. Seven are excluded, three were supplied and 18 are generated, including the missing VIP case.
+- Use the same --mutate and --strengthen commands as above for trusted replay. With a decision table, both original controls run the full allowed grid even if the original caller already killed all mutants. A failed control blocks completion. Only surviving edits receive extra mutation attempts. The full audit summarizes generation and controls. Inspect execution.mutation_testing.repair.cases for the exact rows. As before, only confirmed new detections export a separate test.
+
+### Learn from prior checks
+
+Use this optional mode with the [local scheduler](#schedule-checks-by-risk-and-cost). A fresh history can start from any reviewed execution. Keep the printed learning_sha256 independently. For example, after planning and reviewing a local suite, replace PLAN with its ID.
+
+    python tools/selective_recheck.py review.json --execute PLAN --out pass1.json --learning-out history1.json
+    python tools/selective_recheck.py review.json --learning history1.json --learning-sha256 PIN
+    python tools/selective_recheck.py review.json --learning history1.json --learning-sha256 PIN --execute NEXT_PLAN --out pass2.json --learning-out history2.json
+
+Keep all other planning options identical for execution. Each output needs a fresh path. A stable failed execution exits 1 and can still publish history. A pass file and sha256 are available only on success. Never use learning files as pass evidence. Continue a single lineage by carrying forward the latest history and its own pin even after a failure. Add --baseline and --trusted separately for selective reuse. A stale plan or changed inputs stop publication. Replan without learning to reset or compare. The general read-only audit keeps its own policy.
+
+- Inspect schedule.tasks for base_weight, adjusted weight, recoveries, revisions, pending, cost_samples and predicted ms. A passing original check provides a timing even when an independent check fails. The median of the last five successful timings takes precedence over baseline and default estimates. An explicit estimate_ms still wins. A reused check or blocked descendant adds no observation. With --learning-out, cost_mae_ms gives the mean absolute prediction error across successful fresh checks, or null if none passed.
+- The runner marks an original output mismatch or test assertion as a candidate. A successful run of the same test on changed staged code resolves it as an observed recovery. Only the latest pending revision is retained per check. A retry passing on identical code clears the candidate. Mutant kills, missing coverage, timeouts and runtime errors cannot create recoveries. A recovery describes observed behavior. Review the underlying defect separately before attributing cause.
+- History is local to the current execution context. An incompatible context, invalid history or mismatched digest stops planning. A changed test script, declared test file, expected value, requirement contract, file list or linked prerequisite contract starts a fresh series for affected checks. Keep tests separate from implementation. For standalone compiled checks identify test sources in review_targets.tests, otherwise all build sources are treated as fixed when no consumer is known.
+- For --strategy history, each check retains at most 20 distinct revisions in observation order. Give them weights 1 through n, newest highest. Multiply the policy weight by 1 + 2 × (sum of recovery weights) / (sum of all weights + 2n). With no samples keep the original weight. This bounds the increase below threefold and leaves mandatory controls, coverage, budget and gating rules intact. Compare first_failure_ms on recurring and unfamiliar faults. Reordering can delay a new failure.
+
+### Assess changed behavior and downstream impact
+
+For Git targets, `python tools/check_evidence.py review.json --plan` reports semantic changes against HEAD or the pinned base_commit. Detected decision, boundary and exception changes raise the review level even under a spelling label. Other structural signals inform priority without independently escalating review. Inspect plan entries for semantic and impact alongside existing signals, coverage and gaps. Resolve gaps first. A read-only plan cannot establish correctness.
+
+For local replay, use --strategy auto with a [pinned successful baseline](#selectively-recheck-verified-dependencies) or [learning history](#learn-from-prior-checks). A comparable baseline takes precedence over the latest compatible original observation. Without a reference the current risk policy still applies. A tool revision requires new learning. Compare --strategy explore with the same pins to isolate the previous input and deferral heuristic.
+
+- Inspect schedule.tasks[ID].semantic. Python AST fingerprints distinguish a changed comparison on the same operand, added or removed comparisons, conditions, exception handling, interfaces, calls, calculations and results. Layout means the parsed structure matched. Other edits can be unresolved. Token signals for C++, C#, JavaScript, TypeScript and SQL are approximate and file-wide. Neither matching syntax nor a refactor proves equal behavior. Existing test selection, execution requirements, access checks, controls and dependency gates remain in force.
+- The plan counts unique downstream checks through declared and discovered paths and marks links to reviewed requirement policies. These indicate potential impact. They cannot identify all business-critical behavior. Declare known risks explicitly. Historical similarity requires a recovered original failure at a matching Python file, scope and change category. Comparison matches additionally require the same left operand. The history keeps structural hashes, up to 128 site identifiers per candidate and the existing bounded observation window. No raw source text is required for future comparison. Overlap alone cannot diagnose a cause.
+- In automatic mode the strongest structural signal replaces generic input credit for comparable changes. Relative to base weight, a changed comparison adds 95%, an added comparison 70% and a removed one 85%. Up to three distinct downstream checks add 10% each and a linked requirement adds 15% for non-layout changes. A matching recovery adds 40%. Retain the bounded recovery contribution and at most 25% wait credit. The total cap remains 2.75 times base. Review these assumptions with simultaneous edits and reverse which module fails before inferring a benefit.
+
+### Explore new risks
+
+With [pinned learning](#learn-from-prior-checks), the local runner uses --strategy auto by default. It adds [structural change analysis](#assess-changed-behavior-and-downstream-impact) to the exploration policy below. It balances observed recoveries against new inputs and repeated deferral. Use --strategy history with the same pin for the previous recovery-only ranking or omit learning for the static policy. The strategy and pin are bound to the reviewed plan. Carry forward the learning output even after a failed run. Start a new history when the runner version changes.
+
+Read `schedule.tasks[ID].exploration` for the input signal, consecutive deferrals and separate contributions to the weight. The following defaults are policy choices. They only order selected checks.
+
+- The recovery bonus uses the history-only increase times n/(n+3) for n distinct observed revisions, capped at 50% of the base weight.
+- A missing compatible record (cold), different staged inputs including prerequisite paths (changed), or a previously unobserved revision (unseen) earns an input bonus of 75% + 25%/(1+n) of the base. An unchanged pending failure gets no novelty bonus. An observed input needs no new credit.
+- A check earns at most one deferral per execution if it was ready with its resources free when other checks filled the worker slots. A check started at its first opportunity resets its counter. Blocked and reused checks supply no sample. After three consecutive deferrals the longest-deferred selected check per base risk tier receives up to 75% extra, breaking ties by descending ID. Total weight cannot exceed 2.75 times base. Priority still depends on cost and prerequisites. There is no fixed bound on wait time.
+- Inspect first_failure_ms on individual and simultaneous changes. An unrelated edit can bring a healthy check forward. Compare the same complete workload and verify failed, waiting, trials and mutations before interpreting timing. No predicted risk can authorize reuse or remove a control.
+
+### Schedule checks by risk and cost
+
+Use `python tools/check_evidence.py review.json --plan` for a read-only serial recommendation. Inspect schedule.priority and the existing actions. Correct gaps and incomplete change coverage before scheduling. Resolve held recovery steps separately. Reused and inapplicable checks stay out of the queue. Set a positive integer estimate_ms on a check for an end-to-end estimate up to one day. Advisory defaults of 5 ms for snapshots, 80 ms for runs and 300 ms for builds are rough starting points. Supply measured costs for expensive workflows. Planning never satisfies a check.
+
+The [selective runner](#selectively-recheck-verified-dependencies) schedules and executes eligible local checks automatically after review. For example, review these options and repeat them with the returned plan ID.
+
+    python tools/selective_recheck.py review.json --jobs 2 --budget-ms 1500
+    python tools/selective_recheck.py review.json --jobs 2 --budget-ms 1500 --execute PLAN --out first.json
+
+- The planner uses scope, risks, request, source, check, paths, commands and recognized operations in staged code. It also compares access guards with pinned evidence. Review unrecognized operations and declare missing risks. Source risks propagate to the first executable consumers. High-risk consumers and required controls run fresh even on a cache hit. Their dependents follow. A missing distinguishing control stops planning. Provide a control with case and a distinct expected value and return exact JSON such as `{"primary":"allow","control":"deny"}` from the test. For consumers undergoing dependency mutations, use risk_check naming a directly declared controlled prerequisite. Review that the test actually exercises both cases.
+- A declared estimate overrides the median of up to five pinned successful durations for compatible commands, context and edge count. Otherwise the runner budgets 80 ms per Python trial or 300 ms per build trial, allowing four trials per dependency and any extra consumer run. Inspect tasks, source, reasons, work_ms (serial total), timeline and estimate_ms (elapsed). The soft budget minimizes predicted overrun first. It never removes checks. Compare over_budget_ms with actual execution_ms, timings_ms and first_failure_ms. Execution timing excludes the initial scan and publication.
+- The weights express priority. They do not estimate failure probabilities. High risk uses 12, expanded checks 3 and other checks 1. With --jobs 1 and up to 12 selected checks, the planner minimizes the sum of weight times predicted completion over valid serial orders. Otherwise it compares risk per time, critical path, risk first, shortest first and declared priority using weighted completion plus elapsed time times total weight. This is a heuristic. Use --strategy declared --jobs 1 for comparison.
+- --jobs accepts 1 through 8 and defaults to 2. Only independent ready checks may overlap. List shared exclusive resources by identical name, for example `"resources":["fixture-db"]`. Builds share the compiler resource automatically. Use one worker when isolation is uncertain. A worker finishes before dependents start, independent checks continue after failure and all workers finish before the input recheck. Actual starts can differ from forecasts. Changed plans require fresh review.
+
+### Selectively recheck verified dependencies
+
+Use tools/selective_recheck.py for deterministic, trusted local checks with no external effects. It reviews all requirements and scans for new references on every invocation. It supports the source-only definitions and standalone exact tests in the [confirmation example](#confirm-a-dependency-with-live-execution), with optional declared dependencies. Use direct relative paths with forward slashes. Every executable check needs run and expected. List any extra input files in targets. Review-only tests, conditional checks, mutation plans, specialized coverage, task processing and external evidence require their original workflows. A selective report covers this local suite only.
+
+Start with a plan. Inspect its commands, files, proposed confirmations, removals and reasons. No project code runs during planning. A plan ID authorizes nothing by itself. After reviewing the scope and execution permission, repeat the same options with --execute and a new output path. Keep the SHA-256 returned on success separately from the evidence. For example, in PowerShell with the confirmation example beside review.json, run these commands in separate steps. Replace the uppercase values with the prior outputs.
+
+    python tools/selective_recheck.py review.json
+    python tools/selective_recheck.py review.json --execute PLAN --out first.json
+    python tools/selective_recheck.py review.json --baseline first.json --trusted SHA256
+    python tools/selective_recheck.py review.json --baseline first.json --trusted SHA256 --execute NEXT_PLAN --out second.json
+
+- A cold run confirms supported dependency candidates with live mutations. The runner checks originals and only counts a restored control as the consumer test when its staged inputs match exactly. Otherwise the full consumer runs separately. Temporary directories protect source files from mutation edits. They are not security sandboxes.
+- Reuse requires a successful selective result, an independently retained digest, matching checks, input bytes, declared and verified paths, and compatible runtime and tooling. The report labels reuse separately and preserves original trials. A changed check invalidates descendants along previous and current paths. Run prerequisites first. Failures block their descendants, leave independent results visible and prevent publication. Confirmed edges are only saved after successful verification.
+- Supply --context with a stable revision of external fixtures, packages and configuration that the file scan cannot see. For direct Windows builds also supply --compiler with the absolute cl.exe or csc.exe path, repeating the option for both if needed. A context identifying the SDK and libraries is required for builds. The environment fingerprint ignores CODEX_TOOL_CALL_ID. Never rely on reuse for tests depending on this ID, time, networks or untracked state.
+- --full forces a fresh run. A missing pin, an old source-only baseline, changed environment, unowned scanned file or revised dismissal policy expands to the full suite. A wrong pin, stale plan, unsupported check, unresolved discovery or inconsistent source stops the run. Resolve the cause before proceeding. Inspect retired_links and removed checks against the governing policy.
+- Exit 0 for planning indicates a plan only. For execution require passed true, a new evidence file and its digest. Exit 1 indicates failed verification. Exit 2 indicates an invalid request or unmet condition. Compare executed, reused, trials, mutations, builds and elapsed_ms against --full on the same revision. The builds field counts completed image checks. Measure process wall time separately when including startup.
+
+### Confirm a dependency with live execution
+
+Start with --discover alone. This never runs project code. For a pending dependency, inspect its provider, consumer, whole file path, source and test command. Use only authorized, trusted, repeatable checks with no external effects. Temporary copies isolate edits but cannot contain a program's side effects. Confirm only the exact ID you reviewed. The ID covers the definitions, reviewed sources and cited files. A changed ID needs fresh review.
+
+For a minimal example use these two files. In limits.py put
+
+```python
+def allowed(count):
+    return count < 10
+```
+
+In checks.py put
+
+```python
+from limits import allowed
+assert allowed(9)
+assert not allowed(10)
+print("ok")
+```
+
+Use policy.txt from the cross-document example below and save this review.json beside it.
+
+```json
+{
+  "limit": {
+    "requirement_text": {"path": "policy.txt", "arguments": ["수량"]},
+    "strengthen": {"parameters": ["int"], "returns": "bool"},
+    "targets": ["limits.py"]
+  },
+  "checkout": {"run": ["checks.py"], "expected": "ok"}
+}
+```
+
+    python tools/requirement_impact.py review.json --discover
+    python tools/requirement_impact.py review.json --discover --confirm CANDIDATE_ID --save checked.json
+
+Replace CANDIDATE_ID with the full dependency ID from the first report. The second command runs the consumer. Repeat --confirm for up to eight reviewed edges. Inputs are limited to the cited path. Use a standalone, unconditional test with exact nonempty stdout. Do not supply a build for Python. Use --compiler with the absolute cl.exe or csc.exe path for a direct quoted header or C# type dependency on Windows. Declare the consumer's targets, build and run. For example use build ["cl.exe", "caller.cpp"] for a header included in caller.cpp, or ["csc.exe", "Limit.cs", "Caller.cs"] for two managed sources, with run ["check.exe"]. Each build and observed process image is checked. Compiled evidence establishes a source effect in this isolated program. It cannot locate a particular runtime call within it.
+
+- Start from a matching original. Try single comparison, logical or return edits in the provider, up to the mutation planner's 32-site limit. Require repeated identical output mismatches or a repeated Python caller assertion, then a matching restored control. Each trial has a ten-second process timeout. Python must reach that line through the cited file chain without mixed paths. A crash, missed path, unstable control or undetected change cannot confirm the link.
+- Inspect discovery.confirmations for the chain, hashes, tested sites, trial outcomes and receipt. Confirmed edges enter dependencies and impact analysis for this invocation. Only matching intermediate file hints are cleared. Other candidates and unresolved scope still prevent saving a baseline. The source manifest remains unchanged.
+- A saved baseline retains the reviewed graph and successful trials. Use --baseline checked.json with fresh --discover --confirm IDs to recheck. Old observations are historical, never credentials for a new run. The checksum detects accidental changes, not malicious forgery. Promote enduring links to the project manifest after reviewing intent. The test demonstrates one observed dependency, without proving business intent or replacing the normal execution audit.
+
+### Discover undeclared requirements and dependencies
+
+Run discovery before accepting the review scope, after changes and before saving a new baseline. Use a bounded project directory with the manifest at its root. Keep other projects outside this directory. In the access example below, place a copy of policy.txt named amendment.txt beside it, changing only 10 to 11 in the copy.
+
+    python tools/requirement_impact.py access.json --discover
+
+The check should report a possible disagreement at 10. The example design and test names are placeholders. Provide the actual files when testing inventory coverage. Run with --baseline accepted.json to see the change report alongside the discovery report. The ordinary impact lists describe declared dependencies only. Also inspect discovery.review_checks and any unassigned material before concluding that work is unaffected.
+
+- Inspect candidates by ID, path, line, rule, witness or chain of references. A requirement can agree, disagree or match only part of a supported document. Verify the argument mapping and scope. An unassigned rule or obligation needs source review. An implementation hint matches a Python parameter, comparison operator and typed literal. Verify the containing function and its callers.
+- Trace an input or consumer to its owner. For a dependency proposal, check reads from depends_on through the cited files. A cycle flag considers pending proposals together with declared edges. Resolve the direction before adding an edge. A static reference cannot establish runtime use. Confirmed links belong in requirement_text.references, targets, review_targets or depends_on. Correct discrepancies at their source. Recheck the resulting graph and run the relevant tests.
+- For a false positive, record a nonempty explanation under its full candidate ID in a separate JSON object. Pass the file with --dismissals decisions.json. Inspect dismissed entries and remove obsolete decisions. Changing the declaration, reviewed policy or cited file invalidates a decision. The tool cannot authenticate its rationale. Dismissal does not clear source errors, inventory gaps or actual conflicts between registered documents.
+- Exit 1 and ready false hold the discovery review for candidates, stale dismissals, reported gaps or blocked checks. No baseline is saved in that state. Exit 2 indicates invalid input. Exit 0 is limited to the checks performed. Discovery alone never edits declarations or runs scanned files. See [live confirmation](#confirm-a-dependency-with-live-execution) for explicit execution.
+
+Scope includes UTF-8 .md and .txt rules and selected Korean and English obligation phrases, relative Markdown links, Python imports rooted at the manifest or package relative imports, quoted C/C++ includes and simple unique C# type names. It skips hidden entries, human translations, knowledge and record stores, and common dependency and build directories. It reports links it cannot safely traverse, decoding and Python syntax errors and bounded scan failures. Limits include 1,000 files, 256 KiB per file, a 16 MiB inventory budget, 512 policy comparisons and 512 candidates. Split excessive inventories while checking references across the split separately. Dynamic calls, aliases outside supported import forms, unresolved external references, generated files and implicit business relationships need separate review. A clean scan cannot prove absence of a hidden dependency.
+
+### Compare requirement documents and trace changes
+
+Link complete specifications of the same decision under one check ID. Each document must stand on its own using the [supported sentences](#verify-a-decision-table-against-natural-language). Match argument positions, types, units and meaning before comparison. The first document supplies the table for implementation. Each of up to seven references has its own path, names and optional local resolution. Documents can use different languages. No file wins a conflict by being first or newer.
+
+For example, place these files beside access.json. In policy.txt use
+
+```text
+수량은 0부터 20까지다.
+수량이 10 미만이면 허용한다.
+그 외에는 거부한다.
+```
+
+In design.txt use
+
+```text
+Count ranges from 0 to 20.
+If Count is at least 10, return false.
+Otherwise, return true.
+```
+
+In access.json use
+
+```json
+{
+  "access": {
+    "requirement_text": {
+      "path": "policy.txt", "arguments": ["수량"],
+      "references": [{"path": "design.txt", "arguments": ["Count"]}]
+    },
+    "strengthen": {"parameters": ["int"], "returns": "bool"}
+  },
+  "design": {"depends_on": ["access"], "review_targets": {"designs": ["access-flow.md"]}},
+  "regression": {"depends_on": ["design"], "review_targets": {"tests": ["test_access.py"]}}
+}
+```
+
+    python tools/requirement_impact.py access.json --save accepted.json
+    python tools/requirement_impact.py access.json --baseline accepted.json
+
+Run the first command on the reviewed revision before editing. Keep the new file in trusted storage outside the change set. It contains decisions and paths. The checksum detects accidental damage. It does not authenticate an author. Run the second command after each change. Without either option the tool checks current agreement only. It does not execute project code.
+
+- Each valid document is compared to a common valid document using their combined boundaries and ordering relations. Check both input spaces including exclusions, exceptions and defaults. Stop above 65,536 distinct representative inputs per comparison. One witness per disagreeing clause pair identifies both sources and outcomes. For example, changing only "at least 10" to "at least 11" causes a conflict at 10. Resolve against governing policy, record the basis in the authoritative revision and review both documents again. A single-document resolution cannot waive disagreement.
+- Exit 1 holds a faulty check and its dependents. Other checks can still be inspected. Exit 2 signals an invalid graph, baseline or invocation. Exit 0 establishes agreement within the declared scope. It does not complete a recheck. Changing both thresholds to 11 restores agreement but still changes the result at 10.
+- Inspect impact.direct for added, changed or removed checks and documents, including edits with unchanged decisions. Inspect impact.affected for dependency paths and artifact names in each revision. Review removed obligations too. Follow impact.recheck in prerequisite order, compare the table and rerun affected tests. An unknown policy difference requires review. Do not replace the accepted baseline until review is complete.
+- Declare consumers with depends_on. Optional review_targets lists design and test identifiers. Existing targets, run and proof fields are also reported. These are planning links. They do not attest to execution or discover undeclared dependencies. For actual evidence, bind the same requirement_text to the executable check. Planning, capture and audit check document agreement and bind every source digest.
+- Inventory other specifications, partial amendments, units and implicit assumptions separately. The tool cannot infer which unrelated files express the same policy. Use the original documents to review unsupported prose and confirm the scope manually.
+
+### Check requirements before implementation
+
+Use this check before creating a decision table, Git change or executable. In a JSON file keyed by check ID, give each entry a `requirement_text` with a relative UTF-8 path and positional argument names, and a `strengthen` with parameters and returns. Use the [supported sentences](#verify-a-decision-table-against-natural-language). No test, compiler or project code runs in this step.
+
+For example, put the following three sentences on separate lines in quantity.txt.
+
+```text
+Quantity ranges from 0 to 20.
+If Quantity is at most 10, return true.
+If Quantity is at least 10, return false.
+```
+
+Save the following as review.json beside that text.
+
+```json
+{"quantity":{
+  "requirement_text":{"path":"quantity.txt","arguments":["Quantity"]},
+  "strengthen":{"parameters":["int"],"returns":"bool"}
+}}
+```
+
+    python tools/requirement_readiness.py review.json quantity
+
+Both rules apply at 10. Inspect the issue ID, question, locations, inputs and outcomes. Exit 1 blocks the affected check and its dependents. Exit 2 signals an invalid declaration, inaccessible source or stale resolution. Inspect prerequisites with depends_on. Select one or more IDs or omit them to review the full file.
+
+- Resolve contradictions at the same priority. Exclusions define impossible inputs. Exceptions take precedence over ordinary rules. An allowed input with no answer is incomplete. Check missing domains, unreachable clauses, imprecise language and unsupported wording separately. Findings marked provisional use only the readable portion of the source.
+- Confirm the intended result from an authoritative source or ask the responsible person, for example whether quantity 10 qualifies. Record the basis. If the original must remain unchanged, put a resolution object under requirement_text. Copy the current review_id and the issue id from the original diagnosis. For example, if the policy establishes a strict upper limit, use the following shape.
+
+```json
+{"review_id":"<review_id>","changes":[
+  {"issue":"<id>","replace":[2,1],"basis":"Example policy section 2 excludes quantity 10",
+   "text":"If Quantity is less than 10, return true."}
+]}
+```
+
+- Replace only a cited sentence, using its one-based line and column. Omit replace to append a missing requirement for an incomplete issue. Use one change per location. The tool requires a basis but cannot authenticate it. Keep each change tied to the original review. To inspect the original again use --original. Keep earlier decisions when adding further edits. If a new issue needs a different revision, update the authoritative specification and review that revision.
+- Rerun without --original. It applies changes in memory and repeats the full check. Only exit 0 and ready true clear the source check for the selected scope. Inspect the effective decision and source references. A different source digest, argument mapping or type signature invalidates old resolutions. Use the same binding for table comparison and capture. Evidence binds the source, effective text, resolution, tool and reviewed check. Changing the basis also requires a fresh run.
+- For supported scalar comparisons the checker uses every listed choice and numeric boundary. Between boundaries it keeps enough distinct ordered representatives for all linked arguments, including ties. It stops above 65,536 representative combinations. Split large requirements without losing cross-argument constraints. The later 64-case execution limit is separate. Readiness establishes consistency within the declared inputs. It cannot find an omitted real-world policy, verify the owner's intent or replace execution checks.
+
+### Verify a decision table against natural language
+
+Read the original requirement before drafting the table. Keep a dedicated UTF-8 .txt or .md file beside the check. Preserve the wording, including negative conditions, exceptions and defaults. For a supported passage, add the following field to the check alongside `strengthen`. Bind the names to the real positional parameters in order. Keep the typed signature in `strengthen`. A source label alone does not enable this comparison.
+
+```json
+"requirement_text": {"path": "member-policy.txt", "arguments": ["Quantity", "Member", "Fee", "Tier"]}
+```
+
+For example, use this text with the member check above.
+
+```text
+Quantity ranges from 0 to 20.
+Member is true or false.
+Fee is 1.5.
+Tier is "guest" or "VIP".
+Exclude when Member is false and Tier is "VIP".
+If Quantity is less than 10 and Member is true and Fee is 1.5 and Tier is "VIP", return true.
+Except when Quantity is 5, return false.
+Otherwise, return false.
+```
+
+    python tools/requirement_text.py prices.json prices --extract
+    python tools/requirement_text.py prices.json prices
+    python tools/requirement_cases.py prices.json prices
+    python tools/check_evidence.py prices.json --plan --require-source
+
+1. The first command drafts a decision from the text and typed argument mapping. It ignores any candidate table or examples and writes nothing. Inspect each source sentence, line and column. Resolve ambiguity with the requirement owner before using a draft. Preserve the original and record any authorized clarification.
+2. Compare the reviewed table with the original using the second command. In this example the earlier table lacks `"exceptions": [{"when": [[0, "==", 5]], "expected": false}]`. A VIP member at 5 distinguishes the results. Add this section to decision if the source establishes it. A matched comparison exits 0. A blocked comparison exits 1 with issues, source excerpts and a distinguishing input when available. Invalid files or bindings can exit 2.
+3. Only a matched table can proceed to case generation and trusted replay when requirement_text is present. All allowed rows run through the ordinary decision checks. Inspect source_review in case_generation for the path, digest and sentence line associated with each table row. The audit recomputes the comparison and checks the original file and tool hashes. Recapture after edits. An untracked source used as evidence is itemized. Include tracked requirement changes in targets.
+4. Use --require-source on --plan and the final --results audit to reject executable checks without this binding. A --before check applies it to the prerequisites. Existing checks without this field retain their prior behavior by default.
+
+**Meaning.** Exclude removes impossible inputs. A matching exception overrides ordinary rules and still requires an observed result. Conflicting results at the winning level block the plan. Otherwise applies only when neither level matches. Compare complete clauses including domains, operators, argument positions, expected values and multiplicity. Reordering clauses, choices or conjuncts is fine. A dropped predicate still blocks when the samples happen to agree. An equivalent rewrite with a different structure needs review.
+
+**Language limits.** The deterministic reader accepts short Korean or English declarative sentences with explicit subjects and typed scalar values. Use exact argument names, double-quoted strings, integers, decimal doubles and true/false. Use ranges from ... to ... or is ... or ... for domains. Start rules with If, Except when, Exclude when or Otherwise. Comparisons include is, is not, is less than, is at most, is greater than and is at least. Use a conjunction or separate alternatives, splitting mixed AND/OR into complete sentences. Separate sentences by newlines or periods followed by whitespace. Unsupported wording, absent domains, ambiguous clauses or missing answers block verification. Never drop a sentence to make the comparison pass. Formatting, units, arbitrary prose, arrays and implicit context may require a separate reviewed specification. The tool cannot verify the authority of a source, its completeness outside the provided file, or the intended argument mapping.
+
 ## Verify changed decisions and integer boundaries
 
 For supported Git changes the existing plan and final audit automatically require both outcomes of the changed decision. With a direct comparison to an integer constant T, they also require T−1, T and T+1 at that comparison. For example, 1 and 20 exercise both sides of `n < 10` but leave 9, 10 and 11 untested. A nearby value in the command line, a printout or an unrelated comparison earns no credit. These coverage checks are separate from the expected business output.

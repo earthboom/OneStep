@@ -159,6 +159,15 @@ class ChangedExecution(unittest.TestCase):
         result = self.call("check", *self.run_case(), code=1)
         self.assertTrue(any(k.startswith("branch:") for _, k in result["execution_coverage"]["files"][0]["missing"]))
 
+    def test_runtime_integer_loads_and_reversed_comparison(self):
+        for expr, op, n in (("5 >= n", "<=", 5), ("n < 0", "<", 0), ("n > -2", ">", -2)):
+            with self.subTest(expr=expr):
+                current = f"def rate(n):\n    if {expr}: return 1\n    return 0\n"
+                points = coverage.points(OLD, current)["rate@1"]
+                site, rule = next(iter(points["conditions"].items()))
+                self.assertTrue(site.startswith("2:"))
+                self.assertEqual((rule["variable"], rule["operator"], rule["limit"]), ("n", op, n))
+
     def test_static_points_ignore_comments_and_preserve_nested_scope(self):
         self.assertIsNone(coverage.points(OLD, "# note\n" + OLD))
         self.assertIsNone(coverage.points(OLD, OLD.replace("    ", "  ")))

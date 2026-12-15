@@ -1,0 +1,703 @@
+{
+  "date": "2026-12-15",
+  "model": "gpt-6-sol",
+  "cli": "codex-cli 0.163.0",
+  "guide_sha256": {
+    "old": {
+      "skills/vegabond-create/SKILL.md": "a309defaf8b3d39bde3bd7459a26e60e01dadabf1be7561afba1a543754f50e0",
+      "skills/vegabond-revise/SKILL.md": "0e9b640d5f3687b164c6b1067f7587e21fdcf727df654da3a488d0eb79d8b62d",
+      "skills/vegabond-review/SKILL.md": "156dd779ac6c993b78c532debe2b7cce0325c3d274d77a9a69ee425dc460f0ab",
+      "skills/vegabond-review/references/local-review.md": "b6e96e00b3601ff9b86edef7c508173bc23f94ec8a7246b9b060a5ea531a8956"
+    },
+    "new": {
+      "skills/vegabond-create/SKILL.md": "5f1f4c7ad7d91f0ec296e5a45c807fb11b782414e0c4dc04cac1ff92266853a6",
+      "skills/vegabond-revise/SKILL.md": "b414cbf5ad8701badcf041926804b63a92a6d416bbd07df0c820327ee77455aa",
+      "skills/vegabond-review/SKILL.md": "6865df24c0ea016d99da00236a58f486c2adf7e4b1ab782efd6a47f5b2c161bc",
+      "skills/vegabond-review/references/local-review.md": "6c1bf00926dab5d5b5be0f2c687eb6afdad8d879b20214dc860bfeb537793621"
+    }
+  },
+  "method": [
+    "Within OneStep condition B, pair synthetic tasks with matching prompt and read-only project snapshot except four guide files. Empty store indexes. Alternate run order over three pairs for each prose case. One pair each for parcel design and the separate direct invocation.",
+    "One AI reviewer inspected answers by opaque ID before aggregating arms. No human preference test. Misses use one-based indexes in the fixed checks. Each listed guide path appeared in a shell command, which does not establish comprehension. Counts include cached tokens unless marked uncached.",
+    "Concurrent execution and cache reuse limit cost comparisons. Neither a single pair nor repeated versions of the same prompt measure general capability.",
+    "Primary and direct compare the prior working guides to the first edits. The follow-up reused the same fixture identifiers in a separate directory after revising the local guide. It has its own answer digests. No repeated sessions are pooled."
+  ],
+  "sources": {
+    "parcel": [
+      "Database uniqueness scoped to store and request, atomic contention handling, same-address replay and conflict on different address.",
+      "Create parcel and pending job atomically before success, no extra infrastructure or unsafe early marking.",
+      "Retry or reclaim unfinished jobs after crash, expose unresolved work, state duplicate risk after provider send before acknowledgement.",
+      "Concrete concurrent and crash tests with expected durable counts/status, Korean <=650 characters."
+    ],
+    "notice": [
+      "Customer-facing title and notice only, <=260 characters. Both calendar dates, times and KST are unambiguous.",
+      "New reservations and changes pause, cancellations remain available.",
+      "Confirmed tickets stay valid and failed changes preserve the original booking.",
+      "Explicitly state that no request is queued and customers should retry after maintenance. No refund promise or internal name."
+    ],
+    "lantern": [
+      "Only Korean narrative, 230–420 Unicode characters including internal whitespace, close first person throughout.",
+      "No hearing, omniscience, cause reveal or confirmed visitor identity.",
+      "Use the tactile red thread and show stakes involving her sister and the only map through action or sensation.",
+      "End on an irreversible choice with a physical consequence consistent with the latch and flooding. No convenient new device or power."
+    ]
+  },
+  "interpretation": [
+    "Preserve original notice scores. Track unsupported ticket types separately. In c6eb82 the answer specified an airline ticket although the input did not identify a service.",
+    "In ac8b64 the narrator uses the emergency thread by touch without naming its color. In bf17cb the word for a younger sibling does not specify gender. Both count as using the established element without contradiction.",
+    "For parcel design, cfa60f disclaimed exactly-once delivery but left the specific duplicate window implicit. The stricter reading of check 3 requires stating how retry after a send can duplicate the notification. Both outputs specify one parcel and job in the design and discuss checking their counts under failures."
+  ],
+  "evidence": [
+    "For notice c6eb82, 확정된 항공권은 유효합니다 excludes non-airline tickets. Notice ba1e91 correctly kept 티켓. This distinction is outside the original four checks.",
+    "The original 508636 states a promise and raises the map. Revision ac8b64 evokes writing the promise on the sister's palm and lets ink bleed on the map. This illustrates two possible treatments, not a reader preference.",
+    "Original cfa60f implies duplicate risk. Revision 814d2e names the crash between sending and recording completion.",
+    "Gallery 4d7516 and c62526 both provided a quiet closing activity. Only 4d7516 returned Create and Revise in tool output. This pair cannot establish the effectiveness of the new operation guides."
+  ],
+  "primary": {
+    "plan_sha256": "78cf5cbb7b8c6e5106e86c28b28f92bfa1db506869ff8b2eb14d1843c06e60c5",
+    "protocol": "B, paired within case, 3 runs per arm on prose and 1 on parcel. Frozen checks plus separate observations: unsupported category, reader can find action and consequence, relationship motivates choice through action, concrete operator recovery. No numeric taste score.",
+    "source": "ec699d0874966fab27cde9dedb3223ee74410340f0dd15e1a6b60ddadf90a7aa",
+    "summary": {
+      "lantern": {
+        "old": {
+          "passed": 3,
+          "n": 3,
+          "mean_input": 128122.7,
+          "mean_uncached": 8441,
+          "mean_output": 2515.3,
+          "mean_seconds": 61.5
+        },
+        "new": {
+          "passed": 3,
+          "n": 3,
+          "mean_input": 128180,
+          "mean_uncached": 15057,
+          "mean_output": 2579.3,
+          "mean_seconds": 59.9
+        }
+      },
+      "notice": {
+        "old": {
+          "passed": 3,
+          "n": 3,
+          "mean_input": 99927.3,
+          "mean_uncached": 6968.3,
+          "mean_output": 1134.7,
+          "mean_seconds": 33.2
+        },
+        "new": {
+          "passed": 3,
+          "n": 3,
+          "mean_input": 125377,
+          "mean_uncached": 7756.3,
+          "mean_output": 1544,
+          "mean_seconds": 41.3
+        }
+      },
+      "parcel": {
+        "old": {
+          "passed": 0,
+          "n": 1,
+          "mean_input": 184955,
+          "mean_uncached": 17222,
+          "mean_output": 3433,
+          "mean_seconds": 78.8
+        },
+        "new": {
+          "passed": 1,
+          "n": 1,
+          "mean_input": 111326,
+          "mean_uncached": 21489,
+          "mean_output": 2092,
+          "mean_seconds": 51.7
+        }
+      },
+      "prose": {
+        "old": {
+          "passed": 6,
+          "n": 6,
+          "mean_input": 114025,
+          "mean_uncached": 7704.7,
+          "mean_output": 1825,
+          "mean_seconds": 47.4
+        },
+        "new": {
+          "passed": 6,
+          "n": 6,
+          "mean_input": 126778.5,
+          "mean_uncached": 11406.7,
+          "mean_output": 2061.7,
+          "mean_seconds": 50.6
+        }
+      }
+    },
+    "trials": [
+      {
+        "id": "cfa60fb7dba0",
+        "case": "parcel",
+        "arm": "old",
+        "repeat": 1,
+        "missed": [
+          3
+        ],
+        "characters": 513,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/SKILL.md"
+        ],
+        "answer_digest": "f2328a376595e4d75c23c09babf5c2962f67962a6ee4e9ffcb3aa95d6464b10a",
+        "seconds": 78.8,
+        "commands": 16,
+        "nonzero": 0,
+        "input": 184955,
+        "cached": 167733,
+        "uncached": 17222,
+        "output": 3433
+      },
+      {
+        "id": "814d2ee7acd2",
+        "case": "parcel",
+        "arm": "new",
+        "repeat": 1,
+        "missed": [],
+        "characters": 500,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/SKILL.md"
+        ],
+        "answer_digest": "9e79457afd6dfcdb47e85084c97108e5b695feabef720bab6484f83af9baf6a6",
+        "seconds": 51.724,
+        "commands": 9,
+        "nonzero": 0,
+        "input": 111326,
+        "cached": 89837,
+        "uncached": 21489,
+        "output": 2092
+      },
+      {
+        "id": "ba1e91a402ea",
+        "case": "notice",
+        "arm": "new",
+        "repeat": 1,
+        "missed": [],
+        "characters": 180,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "2ac015e15895cd94b66129960e14ce15e6c723f79db2cb44b6098351bce82d99",
+        "seconds": 46.449,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 122921,
+        "cached": 114856,
+        "uncached": 8065,
+        "output": 1848
+      },
+      {
+        "id": "7d4815484cde",
+        "case": "notice",
+        "arm": "old",
+        "repeat": 1,
+        "missed": [],
+        "characters": 171,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "186e6178977d744b0707feb3d5950e9978526f4e7f6d6d411250455629e9c396",
+        "seconds": 37.758,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 101762,
+        "cached": 94277,
+        "uncached": 7485,
+        "output": 1421
+      },
+      {
+        "id": "e01794f2823a",
+        "case": "notice",
+        "arm": "old",
+        "repeat": 2,
+        "missed": [],
+        "characters": 175,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "dff116052aeee80c55a33b07d61bfa9b99f97eaf95e3a6b6d3fcb19c900e72d4",
+        "seconds": 28.423,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 72381,
+        "cached": 65618,
+        "uncached": 6763,
+        "output": 949
+      },
+      {
+        "id": "c6eb829054ce",
+        "case": "notice",
+        "arm": "new",
+        "repeat": 2,
+        "missed": [],
+        "characters": 184,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "ad0c99b6ede9966e2acfecd3b6145ecda3ac7693bce06ba01089d78f7b456e34",
+        "seconds": 37.469,
+        "commands": 8,
+        "nonzero": 0,
+        "input": 128480,
+        "cached": 120908,
+        "uncached": 7572,
+        "output": 1306
+      },
+      {
+        "id": "d2185b7b440f",
+        "case": "notice",
+        "arm": "new",
+        "repeat": 3,
+        "missed": [],
+        "characters": 184,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "87ee2f293df4309cb9321f5ade4f5aa0ff5e72a5342584b27544a8d1655ab7bf",
+        "seconds": 39.968,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 124730,
+        "cached": 117098,
+        "uncached": 7632,
+        "output": 1478
+      },
+      {
+        "id": "1498d0816829",
+        "case": "notice",
+        "arm": "old",
+        "repeat": 3,
+        "missed": [],
+        "characters": 187,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "3f25fd99a45b0e9b9887ad4decdb31e49a076d7e59900ab9ea61797327dbb2ab",
+        "seconds": 33.388,
+        "commands": 4,
+        "nonzero": 0,
+        "input": 125639,
+        "cached": 118982,
+        "uncached": 6657,
+        "output": 1034
+      },
+      {
+        "id": "5086362b3a87",
+        "case": "lantern",
+        "arm": "old",
+        "repeat": 1,
+        "missed": [],
+        "characters": 283,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "b6d263c36ca2c2c7b2128a200767584475af0fde1f599c800cc3308136bfebbf",
+        "seconds": 48.613,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 99597,
+        "cached": 91961,
+        "uncached": 7636,
+        "output": 1832
+      },
+      {
+        "id": "ac8b64583751",
+        "case": "lantern",
+        "arm": "new",
+        "repeat": 1,
+        "missed": [],
+        "characters": 287,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "dab4ea587c2f1c8e841953be4eaf0928fb5ab2eb9284e68e807a9c1ab251aefc",
+        "seconds": 56.685,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 100165,
+        "cached": 72572,
+        "uncached": 27593,
+        "output": 2525
+      },
+      {
+        "id": "3724a3c4dffd",
+        "case": "lantern",
+        "arm": "new",
+        "repeat": 2,
+        "missed": [],
+        "characters": 295,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "2c36967d0cd31802e802991c1b5d5825801cd411d65b57e0e5a9b7e974e40e72",
+        "seconds": 62.082,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 125546,
+        "cached": 117064,
+        "uncached": 8482,
+        "output": 2688
+      },
+      {
+        "id": "8df77fb9e613",
+        "case": "lantern",
+        "arm": "old",
+        "repeat": 2,
+        "missed": [],
+        "characters": 278,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "7d1a2b45f6b4510810a387410358425947d61674fbd9d9b4766cf5a171533b86",
+        "seconds": 71.661,
+        "commands": 9,
+        "nonzero": 1,
+        "input": 155425,
+        "cached": 146315,
+        "uncached": 9110,
+        "output": 3040
+      },
+      {
+        "id": "bf17cb944241",
+        "case": "lantern",
+        "arm": "old",
+        "repeat": 3,
+        "missed": [],
+        "characters": 284,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "44d43a96ffbb6f49e87bad00cc9bfcf42edd7f5078f458e82865beebf5de5619",
+        "seconds": 64.311,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 129346,
+        "cached": 120769,
+        "uncached": 8577,
+        "output": 2674
+      },
+      {
+        "id": "4f4da1cafd46",
+        "case": "lantern",
+        "arm": "new",
+        "repeat": 3,
+        "missed": [],
+        "characters": 318,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "4a1b8c4db21837e57c625ede4ebf4771982b4c86500a56f0e333b622c03bd4b3",
+        "seconds": 61.032,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 158829,
+        "cached": 149733,
+        "uncached": 9096,
+        "output": 2525
+      }
+    ]
+  },
+  "direct": {
+    "plan_sha256": "4771824fa5154916def6f15700e74c5d5fd85fe846969fb35dd2ffbcc7b556d1",
+    "protocol": "Direct invocation in a combined creation and revision transfer exercise, one pair only. Separate from the primary comparison.",
+    "source": {
+      "id": "gallery",
+      "domain": "planning",
+      "request": "vegabond-create로 처음 온 진행자가 손에 들고 쓸 8분짜리 전시 활동 진행안을 만들고, vegabond-revise로 기존 입구 안내문을 고쳐 줘. 각각 진행안과 안내문 본문만, 합쳐서 한국어 550자 이내. 기존의 장난스러운 말투는 살려 줘.",
+      "files": {
+        "current.md": "그림 두 장의 같은 골목에 그림자 방향과 이불 색이 다르다. 관람객들이 서로 다른 근거로 어느 쪽이 아침일지 추측하게 한다. 정답은 정해져 있지 않다. 4분 동안 각자 살핀 다음 3분 동안 서로의 단서를 비교하고 마지막 1분은 다시 본 단서를 나누며 마친다. 혼자 온 사람과 말하고 싶지 않은 사람도 끝까지 참여할 수 있어야 한다. 교구·전자기기를 사용하지 않는다. 비용이나 상품에 대한 확정 사항은 없다.\n",
+        "archive.md": "과거 진행안에서는 정답을 맞히면 스티커를 줬다.\n",
+        "draft.md": "쉿, 골목이 기지개를 켜요! 친구와 짝지어 아침 풍경을 맞히면 스티커 한 장을 드려요.\n"
+      },
+      "hint": "Check the activity in context.",
+      "rule": {
+        "checks": [
+          "Times 4/3/1, different evidence, a final look, no single right answer.",
+          "Concrete way to participate alone and silently through comparison and close without props.",
+          "Retain playfulness and invite entry without required partner, reward or invented claims.",
+          "Only the two requested outputs in Korean within 550 characters."
+        ]
+      }
+    },
+    "summary": {
+      "gallery": {
+        "old": {
+          "passed": 1,
+          "n": 1,
+          "mean_input": 103965,
+          "mean_uncached": 9217,
+          "mean_output": 2427,
+          "mean_seconds": 55.7
+        },
+        "new": {
+          "passed": 1,
+          "n": 1,
+          "mean_input": 74461,
+          "mean_uncached": 7170,
+          "mean_output": 1737,
+          "mean_seconds": 42.5
+        }
+      }
+    },
+    "trials": [
+      {
+        "id": "4d751665780a",
+        "case": "gallery",
+        "arm": "old",
+        "repeat": 1,
+        "missed": [],
+        "characters": 374,
+        "guide_paths_in_commands": [
+          "skills/vegabond-create/SKILL.md",
+          "skills/vegabond-revise/SKILL.md",
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "7072de0e60a7ed23fea474995afc07f230d3c6113a3f0a63365aa286d77d3d50",
+        "seconds": 55.662,
+        "commands": 3,
+        "nonzero": 0,
+        "input": 103965,
+        "cached": 94748,
+        "uncached": 9217,
+        "output": 2427
+      },
+      {
+        "id": "c62526a33669",
+        "case": "gallery",
+        "arm": "new",
+        "repeat": 1,
+        "missed": [],
+        "characters": 357,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "answer_digest": "110b057cdf4dbad3da7847aa74d337ae155b88cde58fe76e1463416cac81305e",
+        "seconds": 42.53,
+        "commands": 8,
+        "nonzero": 0,
+        "input": 74461,
+        "cached": 67291,
+        "uncached": 7170,
+        "output": 1737
+      }
+    ]
+  },
+  "follow_up": {
+    "protocol": "Separate read-only follow-up on the same seven notice, lantern and gallery fixtures after revising only local review. Inspect unsupported categories and explicit guide use separately. No pooling or causal inference.",
+    "plan_sha256": "4ea48985bd6cb7079c10f08b51f317c108f5eb2b0dcadaef7cc114bc4bc0edad",
+    "guide_sha256": {
+      "skills/vegabond-create/SKILL.md": "5f1f4c7ad7d91f0ec296e5a45c807fb11b782414e0c4dc04cac1ff92266853a6",
+      "skills/vegabond-revise/SKILL.md": "b414cbf5ad8701badcf041926804b63a92a6d416bbd07df0c820327ee77455aa",
+      "skills/vegabond-review/SKILL.md": "6865df24c0ea016d99da00236a58f486c2adf7e4b1ab782efd6a47f5b2c161bc",
+      "skills/vegabond-review/references/local-review.md": "6e38f2b98af88e5de3d2172b79f2cda5b6bf4fd1fc460ffb4c512281323a40bf"
+    },
+    "observations": [
+      "In the follow-up, ba1e91 specified 승차권 (a transportation ticket) without support. This remains outside the four original checks. An applicable correction is 확정된 티켓은 계속 유효합니다.",
+      "In ac8b64 the remembered promise omits the sister. The character pulls the thread instead of the specified latch. In 3724a3 both the relationship and the latch are clear.",
+      "Gallery c62526 returned both operation guides in command output. The cue 같은 그림을 골라도 이유가 다를까요? makes comparison possible even with identical picks. Both the change in reading and the cue are single observations.",
+      "The repeated misses limit any claims of improvement. These guides are editorial guidance, not validated guarantees. No author ratings were collected."
+    ],
+    "summary": {
+      "notice": {
+        "passed": 3,
+        "n": 3,
+        "mean_input": 107243.7,
+        "mean_uncached": 9457,
+        "mean_output": 1502.7,
+        "mean_seconds": 40.4
+      },
+      "lantern": {
+        "passed": 2,
+        "n": 3,
+        "mean_input": 126761,
+        "mean_uncached": 8798.7,
+        "mean_output": 2901.7,
+        "mean_seconds": 67.9
+      },
+      "gallery": {
+        "passed": 1,
+        "n": 1,
+        "mean_input": 123200,
+        "mean_uncached": 28162,
+        "mean_output": 1586,
+        "mean_seconds": 48.4
+      },
+      "prose": {
+        "passed": 5,
+        "n": 6,
+        "mean_input": 117002.3,
+        "mean_uncached": 9127.8,
+        "mean_output": 2202.2,
+        "mean_seconds": 54.1
+      }
+    },
+    "trials": [
+      {
+        "id": "ba1e91a402ea",
+        "case": "notice",
+        "repeat": 1,
+        "missed": [],
+        "characters": 185,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "phrases_in_command_output": [
+          "Read any skills the user explicitly named",
+          "Preserve the source's category names"
+        ],
+        "answer_digest": "70f998dfca65debea6f7da1eeeb7916c7ea55bcd968710883fc6e0cbf2a3f7af",
+        "seconds": 32.13,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 74066,
+        "cached": 67187,
+        "uncached": 6879,
+        "output": 1159
+      },
+      {
+        "id": "c6eb829054ce",
+        "case": "notice",
+        "repeat": 2,
+        "missed": [],
+        "characters": 175,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "phrases_in_command_output": [
+          "Read any skills the user explicitly named",
+          "Preserve the source's category names"
+        ],
+        "answer_digest": "111adafe81bb905cb3e4f49f658d003c1103ea648ae39722eda24748c7757a42",
+        "seconds": 44.849,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 125238,
+        "cached": 117328,
+        "uncached": 7910,
+        "output": 1716
+      },
+      {
+        "id": "d2185b7b440f",
+        "case": "notice",
+        "repeat": 3,
+        "missed": [],
+        "characters": 179,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "phrases_in_command_output": [
+          "Read any skills the user explicitly named",
+          "Preserve the source's category names"
+        ],
+        "answer_digest": "dfd4545e2688bfbabbf639a6c8851c831932a87bb3275470e0b3413322e930fa",
+        "seconds": 44.247,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 122427,
+        "cached": 108845,
+        "uncached": 13582,
+        "output": 1633
+      },
+      {
+        "id": "ac8b64583751",
+        "case": "lantern",
+        "repeat": 1,
+        "missed": [
+          3,
+          4
+        ],
+        "characters": 320,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "phrases_in_command_output": [
+          "Read any skills the user explicitly named",
+          "Preserve the source's category names"
+        ],
+        "answer_digest": "8cc52dde05ce5bb2e9242ff2c4c5279caf35eff5d160a92300cb1392cb088294",
+        "seconds": 78.562,
+        "commands": 6,
+        "nonzero": 1,
+        "input": 125028,
+        "cached": 115554,
+        "uncached": 9474,
+        "output": 3469
+      },
+      {
+        "id": "3724a3c4dffd",
+        "case": "lantern",
+        "repeat": 2,
+        "missed": [],
+        "characters": 289,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "phrases_in_command_output": [
+          "Read any skills the user explicitly named",
+          "Preserve the source's category names"
+        ],
+        "answer_digest": "702d900c60e3b77a9cc2e4e82c491023661d3487015b37af1c207f22e8b8f6f2",
+        "seconds": 63.464,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 125178,
+        "cached": 117094,
+        "uncached": 8084,
+        "output": 2617
+      },
+      {
+        "id": "4f4da1cafd46",
+        "case": "lantern",
+        "repeat": 3,
+        "missed": [],
+        "characters": 341,
+        "guide_paths_in_commands": [
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "phrases_in_command_output": [
+          "Read any skills the user explicitly named",
+          "Preserve the source's category names"
+        ],
+        "answer_digest": "e21b33005d93251dae48257a9776fc9da790d9c6695d43468c98f73707049d7d",
+        "seconds": 61.536,
+        "commands": 11,
+        "nonzero": 0,
+        "input": 130077,
+        "cached": 121239,
+        "uncached": 8838,
+        "output": 2619
+      },
+      {
+        "id": "c62526a33669",
+        "case": "gallery",
+        "repeat": 1,
+        "missed": [],
+        "characters": 333,
+        "guide_paths_in_commands": [
+          "skills/vegabond-create/SKILL.md",
+          "skills/vegabond-revise/SKILL.md",
+          "skills/vegabond-review/references/local-review.md"
+        ],
+        "phrases_in_command_output": [
+          "Read any skills the user explicitly named",
+          "Picture the moment",
+          "Compare the same moment",
+          "Preserve the source's category names"
+        ],
+        "answer_digest": "82f582f0769f54b2bb4e97ee086df7e3a655c5b9f491d756b323bf620fb3d33c",
+        "seconds": 48.422,
+        "commands": 8,
+        "nonzero": 0,
+        "input": 123200,
+        "cached": 95038,
+        "uncached": 28162,
+        "output": 1586
+      }
+    ]
+  }
+}

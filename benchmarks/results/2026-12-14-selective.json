@@ -1,0 +1,884 @@
+{
+  "cold": {
+    "ms": 1421.84,
+    "stdout_bytes": 1202,
+    "stdout_tokens": 416,
+    "passed": true,
+    "failed": {},
+    "waiting": {},
+    "executed": [
+      "other",
+      "checkout",
+      "billing",
+      "end"
+    ],
+    "reused": [],
+    "trials": 10,
+    "builds": 4,
+    "mutations": 4
+  },
+  "rows": [
+    {
+      "unchanged": {
+        "full": {
+          "ms": 1285.63,
+          "stdout_bytes": 1218,
+          "stdout_tokens": 419,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 322.26,
+          "stdout_bytes": 751,
+          "stdout_tokens": 306,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [],
+          "reused": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "trials": 0,
+          "builds": 0,
+          "mutations": 0
+        }
+      },
+      "unrelated": {
+        "full": {
+          "ms": 1270.79,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 428,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 344.09,
+          "stdout_bytes": 835,
+          "stdout_tokens": 332,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other"
+          ],
+          "reused": [
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "trials": 1,
+          "builds": 0,
+          "mutations": 0
+        }
+      },
+      "provider": {
+        "full": {
+          "ms": 2025.53,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 420,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 669.73,
+          "stdout_bytes": 962,
+          "stdout_tokens": 356,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "checkout",
+            "end"
+          ],
+          "reused": [
+            "other",
+            "billing"
+          ],
+          "trials": 5,
+          "builds": 0,
+          "mutations": 2
+        }
+      },
+      "intermediate": {
+        "full": {
+          "ms": 1301.92,
+          "stdout_bytes": 1220,
+          "stdout_tokens": 411,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 680.98,
+          "stdout_bytes": 943,
+          "stdout_tokens": 350,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "checkout",
+            "end"
+          ],
+          "reused": [
+            "other",
+            "billing"
+          ],
+          "trials": 5,
+          "builds": 0,
+          "mutations": 2
+        }
+      },
+      "regression": {
+        "full": {
+          "ms": 995.08,
+          "stdout_bytes": 1160,
+          "stdout_tokens": 377,
+          "passed": false,
+          "failed": {
+            "checkout": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "checkout"
+            ]
+          },
+          "executed": [
+            "other",
+            "checkout",
+            "billing"
+          ],
+          "reused": [],
+          "trials": 6,
+          "builds": 4,
+          "mutations": 2
+        },
+        "selective": {
+          "ms": 405.37,
+          "stdout_bytes": 904,
+          "stdout_tokens": 308,
+          "passed": false,
+          "failed": {
+            "checkout": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "checkout"
+            ]
+          },
+          "executed": [
+            "checkout"
+          ],
+          "reused": [
+            "other",
+            "billing"
+          ],
+          "trials": 1,
+          "builds": 0,
+          "mutations": 0
+        }
+      },
+      "uncertain": {
+        "full": {
+          "ms": 1274.01,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 442,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 1262.98,
+          "stdout_bytes": 1227,
+          "stdout_tokens": 429,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        }
+      },
+      "compiled": {
+        "full": {
+          "ms": 1263.54,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 435,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 875.49,
+          "stdout_bytes": 915,
+          "stdout_tokens": 354,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "billing"
+          ],
+          "reused": [
+            "other",
+            "checkout",
+            "end"
+          ],
+          "trials": 4,
+          "builds": 4,
+          "mutations": 2
+        }
+      }
+    },
+    {
+      "unchanged": {
+        "selective": {
+          "ms": 306.74,
+          "stdout_bytes": 752,
+          "stdout_tokens": 306,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [],
+          "reused": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "trials": 0,
+          "builds": 0,
+          "mutations": 0
+        },
+        "full": {
+          "ms": 1256.89,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 427,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        }
+      },
+      "unrelated": {
+        "selective": {
+          "ms": 348.97,
+          "stdout_bytes": 835,
+          "stdout_tokens": 335,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other"
+          ],
+          "reused": [
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "trials": 1,
+          "builds": 0,
+          "mutations": 0
+        },
+        "full": {
+          "ms": 1265.36,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 427,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        }
+      },
+      "provider": {
+        "selective": {
+          "ms": 670.07,
+          "stdout_bytes": 962,
+          "stdout_tokens": 354,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "checkout",
+            "end"
+          ],
+          "reused": [
+            "other",
+            "billing"
+          ],
+          "trials": 5,
+          "builds": 0,
+          "mutations": 2
+        },
+        "full": {
+          "ms": 1264.14,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 416,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        }
+      },
+      "intermediate": {
+        "selective": {
+          "ms": 663.39,
+          "stdout_bytes": 944,
+          "stdout_tokens": 348,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "checkout",
+            "end"
+          ],
+          "reused": [
+            "other",
+            "billing"
+          ],
+          "trials": 5,
+          "builds": 0,
+          "mutations": 2
+        },
+        "full": {
+          "ms": 1267.77,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 414,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        }
+      },
+      "regression": {
+        "selective": {
+          "ms": 391.09,
+          "stdout_bytes": 904,
+          "stdout_tokens": 308,
+          "passed": false,
+          "failed": {
+            "checkout": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "checkout"
+            ]
+          },
+          "executed": [
+            "checkout"
+          ],
+          "reused": [
+            "other",
+            "billing"
+          ],
+          "trials": 1,
+          "builds": 0,
+          "mutations": 0
+        },
+        "full": {
+          "ms": 992.4,
+          "stdout_bytes": 1158,
+          "stdout_tokens": 377,
+          "passed": false,
+          "failed": {
+            "checkout": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "checkout"
+            ]
+          },
+          "executed": [
+            "other",
+            "checkout",
+            "billing"
+          ],
+          "reused": [],
+          "trials": 6,
+          "builds": 4,
+          "mutations": 2
+        }
+      },
+      "uncertain": {
+        "selective": {
+          "ms": 1296.15,
+          "stdout_bytes": 1227,
+          "stdout_tokens": 428,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "full": {
+          "ms": 1276.1,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 442,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        }
+      },
+      "compiled": {
+        "selective": {
+          "ms": 888.51,
+          "stdout_bytes": 915,
+          "stdout_tokens": 360,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "billing"
+          ],
+          "reused": [
+            "other",
+            "checkout",
+            "end"
+          ],
+          "trials": 4,
+          "builds": 4,
+          "mutations": 2
+        },
+        "full": {
+          "ms": 1277.76,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 437,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        }
+      }
+    },
+    {
+      "unchanged": {
+        "full": {
+          "ms": 1282.28,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 420,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 303.4,
+          "stdout_bytes": 751,
+          "stdout_tokens": 306,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [],
+          "reused": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "trials": 0,
+          "builds": 0,
+          "mutations": 0
+        }
+      },
+      "unrelated": {
+        "full": {
+          "ms": 1271.08,
+          "stdout_bytes": 1218,
+          "stdout_tokens": 427,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 353.23,
+          "stdout_bytes": 835,
+          "stdout_tokens": 335,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other"
+          ],
+          "reused": [
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "trials": 1,
+          "builds": 0,
+          "mutations": 0
+        }
+      },
+      "provider": {
+        "full": {
+          "ms": 1254.52,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 416,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 664.8,
+          "stdout_bytes": 962,
+          "stdout_tokens": 357,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "checkout",
+            "end"
+          ],
+          "reused": [
+            "other",
+            "billing"
+          ],
+          "trials": 5,
+          "builds": 0,
+          "mutations": 2
+        }
+      },
+      "intermediate": {
+        "full": {
+          "ms": 1267.65,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 415,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 708.35,
+          "stdout_bytes": 943,
+          "stdout_tokens": 347,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "checkout",
+            "end"
+          ],
+          "reused": [
+            "other",
+            "billing"
+          ],
+          "trials": 5,
+          "builds": 0,
+          "mutations": 2
+        }
+      },
+      "regression": {
+        "full": {
+          "ms": 1630.91,
+          "stdout_bytes": 1161,
+          "stdout_tokens": 378,
+          "passed": false,
+          "failed": {
+            "checkout": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "checkout"
+            ]
+          },
+          "executed": [
+            "other",
+            "checkout",
+            "billing"
+          ],
+          "reused": [],
+          "trials": 6,
+          "builds": 4,
+          "mutations": 2
+        },
+        "selective": {
+          "ms": 388.6,
+          "stdout_bytes": 904,
+          "stdout_tokens": 308,
+          "passed": false,
+          "failed": {
+            "checkout": "baseline_failed"
+          },
+          "waiting": {
+            "end": [
+              "checkout"
+            ]
+          },
+          "executed": [
+            "checkout"
+          ],
+          "reused": [
+            "other",
+            "billing"
+          ],
+          "trials": 1,
+          "builds": 0,
+          "mutations": 0
+        }
+      },
+      "uncertain": {
+        "full": {
+          "ms": 1269.76,
+          "stdout_bytes": 1219,
+          "stdout_tokens": 438,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 1259.45,
+          "stdout_bytes": 1227,
+          "stdout_tokens": 426,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        }
+      },
+      "compiled": {
+        "full": {
+          "ms": 1297.78,
+          "stdout_bytes": 1220,
+          "stdout_tokens": 439,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "other",
+            "checkout",
+            "billing",
+            "end"
+          ],
+          "reused": [],
+          "trials": 10,
+          "builds": 4,
+          "mutations": 4
+        },
+        "selective": {
+          "ms": 890.54,
+          "stdout_bytes": 915,
+          "stdout_tokens": 356,
+          "passed": true,
+          "failed": {},
+          "waiting": {},
+          "executed": [
+            "billing"
+          ],
+          "reused": [
+            "other",
+            "checkout",
+            "end"
+          ],
+          "trials": 4,
+          "builds": 4,
+          "mutations": 2
+        }
+      }
+    }
+  ],
+  "encoding": "o200k_base",
+  "tiktoken": "0.14.0",
+  "date": "2026-12-14",
+  "package": "536710124759214341eba2bbf0d5ca3e24c7d2276529a163b97a420a72aeb8bd",
+  "pins": {
+    "benchmarks\\test_selective.py": "52efda047ff8eee9b6661d6a6b3e163351448b0f216a1164d501b942bfbbd30b",
+    "C:\\Projects\\OneStep\\benchmarks\\examples\\confirmation\\checks.py": "f1f54bcdb7e5639993365dff8fc53196e6ce36fb39a6a8cef2fc9982433ee8d1",
+    "C:\\Projects\\OneStep\\benchmarks\\examples\\confirmation\\limits.py": "34c688ebceb04e50a9f29c27e12adc315fad33b8ce10ee8006afaafb553f5bd0",
+    "C:\\Projects\\OneStep\\benchmarks\\examples\\confirmation\\orders.py": "460fd66fad4f906d811f9fed965827ced89875fca8ffa65d3a15851f9259566f",
+    "C:\\Projects\\OneStep\\benchmarks\\examples\\confirmation\\policy.txt": "cd3b2e081b516b28d50f625d25f3c3096381d2860e56b1b6d0ff88db6b04a8a8",
+    "C:\\Projects\\OneStep\\benchmarks\\examples\\confirmation\\review.json": "4222455c11b5fc5000df7f9ca8ea4ed64907f233222bec165d30663b1f8d41fa"
+  },
+  "method": "Same extracted ZIP and pinned cold evidence. Seven Windows Python and .NET Framework cases, three paired repetitions in alternating order. ms is wall time for planning and execution including process startup, staging and saving successful evidence. Cold run excluded. Commands emit compact JSON. stdout_bytes counts both responses, stdout_tokens sums o200k_base tokens of each UTF-8 stdout separately, excluding model prompts, agent actions and API billing."
+}

@@ -1,48 +1,51 @@
 # OneStep agent instructions
 
+Start with what the user should be able to do, decide or experience. Spend effort where it can improve that outcome. Within the user's constraints, choose the approach yourself. If a different approach could materially improve the result, compare the tradeoff before committing.
+
 ## Document boundary
 
-Keep guidance and skills canonical in English. Generate separate `<stem>.kr.md` human translations without skill frontmatter or rereading them. Exclude `*.kr.md` **before** reads, search, indexing or delegation. Put `-g '!*.kr.md'` last in rg globs. Use the requested language for conversation, inputs and deliverables.
+Keep guidance and skills canonical in English. Generate separate `<stem>.kr.md` human translations without skill frontmatter or rereading them. Exclude `*.kr.md` before reads, search, indexing or delegation. Put `-g '!*.kr.md'` last in rg globs. Use the requested language.
 
 ## Entry skill
 
-Read [Scout](../skills/vegabond-scout/SKILL.md) once per new substantive task. Select the route before loading other skills. On the local route, the single reference in Scout implements the checkpoints below. Skip full skill files, including linked knowledge and review instructions. Honor explicit requirements and expand for uncovered risks. Reuse valid evidence on follow-ups. No setup or delegation is implied.
+Read [Scout](../skills/vegabond-scout/SKILL.md) once per substantive task before other skills. Its local reference covers all checkpoints on that route. Reuse valid work on follow-ups. No setup or delegation is implied.
 
 ## Knowledge and problem records
 
-Keep physical paths and active source connections in the working project. Unbound identities, fingerprints, scoped lessons and incidents confer no access to other projects. For fiction first apply [authorized fiction references](references/fiction-sources.md).
+Keep paths and active connections in the working project. Historical identities, fingerprints and lessons grant no access elsewhere. Respect [authorized fiction references](references/fiction-sources.md).
 
 ### Knowledge application checkpoint
 
-Before consequential design, edits or review verdicts, including direct specialist work, apply [knowledge](../skills/vegabond-knowledge/SKILL.md) through the selected route. Only fully specified local spelling, exact replacement or formatting without external dependencies needs direct comparison alone.
+Before consequential design, edits or review, including direct specialist work, use [knowledge](../skills/vegabond-knowledge/SKILL.md) through Scout's chosen route. Fully specified local spelling or formatting without dependencies needs only direct comparison.
 
-1. **Retrieve.** Search both working-project stores by decision, action and conditions, including resolved incidents. Choose one lookup method per question.
-
-   - For small stores, use the inventory to read short candidate details once, including alternatives. If selection is unclear, search for filenames only (`rg -il <terms> knowledge records -g '!*.kr.md'`) before opening details. Check a lone index for entries or routing. Avoid printing catalogs, matches and originals together.
-   - For large stores, start with **one paired query** (`--store each --brief`) using distinctive operations and conditions from the source. Follow relevant hits to originals. If one side has no relevant result, first look for the same topic in the other filenames (`K-…` ↔ `R-…`, e.g. `rg --files knowledge records -g '*TOPIC*' -g '!*.kr.md'`). Verify each candidate's content. Try alternate terms for remaining gaps.
+1. Search both project stores once per decision, including resolved incidents. For small stores read relevant short originals directly or locate candidates by filename first. Check lone indexes. For large stores start with a paired query using the actual action and conditions.
 
    ```text
    python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store each --brief --query "<action and conditions>" --no-cache --limit 3
    ```
 
-   Linked projects use the configured helper with `--project .`. Check both result pages, gaps and source warnings. Search authorized additional stores separately. If unavailable use canonical indexes, bodies or native search. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.
-2. **Decide.** Open relevant details and originals. Connect question, IDs and sections, applicability or rejection, decision and check in the working brief. Reuse this trace while sources, artifact, question and conditions hold. Refine only new risks, including planned tool actions before first use.
-3. **Apply and verify.** Design names the invariant, failure sequence and expected check. Implementation runs the regression. Review tests the mechanism or identifies gaps. Reassess incidents. Match claims to execution and artifacts, complete skipped checks and revisit dependent work. Include IDs, material exclusions, checks and gaps in the normal handoff. No separate ledger. The host does not enforce compliance.
+   In linked projects use the configured helper with `--project .`. Search authorized additional stores separately. Check both pages, gaps and warnings. For one-sided hits check counterpart filenames by topic, then alternate terms. Use canonical indexes or bodies if tools fail. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.
+2. Check originals against current sources. In the existing brief connect the decision, relevant IDs and sections, applicability and concrete check. Reuse while valid. Revisit only new risks, including planned tool actions.
+3. Test the mechanism. For design identify the invariant and failure sequence. For implementation run the regression. Review actual results, reassess incidents and recheck affected dependencies. Keep material exclusions and gaps with the evidence. No separate ledger or automatic enforcement.
 
 ## Authorization for outward actions
 
-Require authorization covering action, destination and timing before posting, publishing, messaging or creating team items. A draft approval covers only the draft. Reversibility grants no consent. If ambiguous, pause that action, ask what was intended and offer “not yet”. Honor clear conditions and act once without redundant approval.
+Posting, publishing, messaging or creating team items requires authorization for action, destination and timing. Draft approval covers only the draft. Reversibility grants no consent. If ambiguous, pause that action and ask what was intended and whether to wait. Honor clear conditions and act once.
 
 ## Completion evidence for any deliverable
 
-Establish purpose, audience, format, language, sources, constraints, acceptance and checks before production. Clarify material uncertainty. For creation and revision, including direct specialists, apply [review checkpoints](../skills/vegabond-review/SKILL.md#review-checkpoints). Review new or changed designs before dependent work, then verify and review the final artifact. Design-only work stops after design review. Reuse valid evidence.
+Before planning, [trace intent](references/intent-review.md). Map user requirements and existing contracts to checks. State the full rule and exceptions before examples. Preserve completed decisions as facts. Assign only requested work. Omit or label optional defaults and test data. Ask only about material decisions needed now. Preserve audience, format and language. For creation and revision, apply [review checkpoints](../skills/vegabond-review/SKILL.md#review-checkpoints) within the chosen route. Review new or changed designs before dependent work. Stop at design review for design-only requests.
 
-Check the actual result. Rerun invalidated checks. Explain exclusions and replacement evidence. Resolve missing capabilities within scope or report blockers and unverified conditions. Never lower criteria or transfer missing AI checks to the user.
+At each [handoff](references/stage-trace.md), compare obligations with the current request and contracts. Trace them through applicable decisions to observable results. Repair the first divergence and recheck affected consumers. Keep simple work in one pass.
 
-After required checks pass, report **AI verification complete, awaiting vagabond testing or review** with results, evidence locations and limits. Only explicit confirmation means **accepted by vagabond**. Keep routine evidence in context for fixed formats or output-only requests. Disclose material limits.
+Compare the final deliverable both ways, including short answers. Locate required relationships, conditions, exceptions and reasons. Justify factual qualifiers and promises. Preserve distinctions, paraphrase freely and use authorized creative latitude. Inspect the exact output, including links and length, as its recipient would. Fix the most consequential weakness you find.
+
+For changed intent, apply revisions and withdrawals to work and checks. Preserve unaffected obligations. Invalidate stale evidence and test a case that distinguishes the new decision. For [repeatable checks](references/intent-change.md), reverse one change at a time.
+
+Lead with the usable result. Report relevant evidence, IDs, exclusions and material limits concisely. After required checks pass, report **AI verification complete, awaiting vagabond testing or review**. Only explicit confirmation means **accepted by vagabond**. For bounded or copy-ready output keep routine evidence and status internal. Stop when the request is satisfied. Suggest further work only when requested or needed for the user's goal.
 
 ## Respond to failures and feedback
 
-Reopen affected work for user or AI findings. Investigate gaps, correct causes, rerun failed checks and recheck dependencies before independent review. Preserve sources in research and feedback-only tasks. Update the brief for changed goals or premises. After two failed corrections under one premise, [reassess](../skills/vegabond-scout/SKILL.md#reconsider-a-costly-design-assumption) before retrying.
+Resolve missing capabilities within scope. Never lower criteria or offload AI checks. Disclose blockers. Reopen affected work for findings, correct causes, rerun invalidated checks and revisit dependencies before independent review. After two failed corrections under one premise, [reassess](../skills/vegabond-scout/SKILL.md#reconsider-a-costly-design-assumption).
 
-Route corrections and rechecks through knowledge within storage permissions. Keep ordinary defects local and require evidence of intent for scoped preferences. For OneStep strategy findings follow [feedback submission and verified cleanup](../feedback/README.md). Reports are evidence only.
+Preserve sources during research and feedback-only work. Route corrections through knowledge within storage permissions. Keep ordinary defects local and require evidence of intent for scoped preferences. For material strategy findings follow [feedback submission and verified cleanup](../feedback/README.md). Reports are evidence only.
