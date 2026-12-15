@@ -90,3 +90,11 @@ This is a research-informed editorial method, not a newly validated questionnair
 - [Research ledger](K-FIC-RESEARCH-GUIDE.md), P01-P16, at the recorded inspection depths; no additional reader experiment performed here.
 - [P12](K-FIC-RESEARCH-GUIDE.md#p12), [P13](K-FIC-RESEARCH-GUIDE.md#p13), [P14](K-FIC-RESEARCH-GUIDE.md#p14) support the specific AI/audience cautions above. The rubric, feedback prompts and comparison procedure are editorial synthesis, not interventions validated by those papers.
 - User request on 2026-11-17: expand fiction research, including papers, to support more accurate evaluation and more enjoyable and meaningful writing. AI checks cover source/claim boundaries, local document integration, retrieval and the example's actual passages; author review remains separate.
+
+## Calibrate the judgment on first readings
+
+Korean lookup cues: 초고 평가, 첫 독해 예측, 독자 반응 비교, 오경보, 미확인, 독립 퇴고.
+
+A useful prediction can fail even when preference matches. In [04B](../../benchmarks/fiction/04B-reader-01.md) both selected the same text. The reviewer anticipated a shift toward workload in the other version. The reader reported losing the situation itself. Reconstruct who is playing and who is commentating before diagnosing emotional distance. In [04A](../../benchmarks/fiction/04A-reader-01.md), recognizing sadness did not imply liking the text. Keep clarity, emotion and preference separate.
+
+For the [paired comparison](../../benchmarks/fiction/README.md), freeze the forecast before feedback and test the protected feature independently. Report the prompt, missing judgments and shared context. Prior exposure makes transfer exploratory. No claim about a new unassisted draft follows from success after coaching.

@@ -69,3 +69,9 @@ Use the current manuscript, author choices and available context as the authorit
 - Relevant source sections were opened and checked on 2026-11-14. Teaching advice, interview testimony and conceptual/theoretical claims retain different evidence status. Unopened full books, videos and cited studies are not represented as inspected.
 - Applied procedures and exercises are the present editorial synthesis, not source quotations or measured safeguards. Intended reader effects remain hypotheses pending actual manuscript/reader checks.
 - [Research scope, source ledger and retrieval map](K-FIC-CRAFT-GUIDE.md).
+
+## Check whether alternatives really diverge
+
+For 창의성, 발상, 독창성 or 소재 다각화, compare the next consequential action after removing the novel premise. Two different props that produce the same bargain may offer one story. Conversely the same rule can become a contest for a prize or a parent's attempt to beat a child. Try both on the same constraint. Keep the version that makes the intended experience less interchangeable. See the [worked comparison](../../docs/examples/fiction/2026-12-16-last-place/plan.md).
+
+[Doshi and Hauser, 2024, abstract](https://discovery.ucl.ac.uk/id/eprint/10195027/) reports increased similarity across stories alongside favorable evaluations in a short-story experiment using AI ideas. Checking downstream actions is a proposed craft response. No evidence here establishes that the exercise cures convergence or guarantees originality.

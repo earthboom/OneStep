@@ -38,3 +38,9 @@ P07 reports small average effects under particular outcomes and controls; P08 fo
 ## Evidence
 
 [P06](K-FIC-RESEARCH-GUIDE.md#p06), [P07](K-FIC-RESEARCH-GUIDE.md#p07), [P08](K-FIC-RESEARCH-GUIDE.md#p08), inspected at the access depths recorded on 2026-11-17. Application questions are editorial synthesis. See [character](K-FIC-CRAFT-CHARACTER.md), [relationships](K-FIC-CRAFT-RELATIONSHIPS.md), [viewpoint](K-FIC-CRAFT-POV.md) and [dialogue](K-FIC-CRAFT-DIALOGUE.md).
+
+## When someone can almost believe their excuse
+
+For 자기합리화, 자기기만 or a first lie, distinguish a desired conclusion from the reason this person could accept it. Give the actor an available fact that seems to support the excuse. Then let another person notice a cost, act for their own reason or refuse. Check whether the excuse still carries the choice. If the story needs deliberate dishonesty, allow the actor to know exactly what they are doing. No compulsory chain of minor transgressions follows.
+
+In [꼴찌상](../../docs/examples/fiction/2026-12-16-last-place/story.md) the daughter treats a newspaper photograph as reason to arrange an award. The father's interest in relative times weakens her reading. Compare what she does after hearing him. [Kunda, 1990, review abstract](https://pubmed.ncbi.nlm.nih.gov/2270237/) connects desired conclusions to the availability of plausible justifications. The scene test is an editorial application. It neither diagnoses an individual nor predicts reader empathy.

@@ -99,3 +99,9 @@ Return the requested text or analysis, important choices, review/correction evid
 ## Shared review checkpoints
 
 Apply [the shared review checkpoints](../vegabond-review/SKILL.md#review-checkpoints). Review new or changed narrative choices with fiction-design criteria before dependent drafting; reuse a still-valid design review. Before handoff, use fiction criteria on the actual final prose and incorporate the manuscript review above into the same pass. Carry canon, knowledge/problem IDs and evidence forward; return structural defects to design and recheck only affected passages and dependencies.
+
+## Carry the choice into the first delivery
+
+For an open scene use the [selected direction](../vegabond-fiction-design/SKILL.md#choose-what-makes-this-story-worth-telling) inline or reuse the existing design. Give the reader access to the pressure behind the action while another course is still possible. Test it from the listener's last available cue. For Korean prose, try the line in the narrator's plain language, let an ordinary detail carry it, or cut it. Hear the surrounding exchange. Protect distinctive diction, social distance and the requested effect. Use direct feeling words when they earn their place and the task allows them.
+
+Before delivery, reread the requested unit from its first line, including the first consequence of any edit. Verify that the promised event still gets its scene, the other person can act on what they know, and the ending adds something worth keeping. If an improvement shifts the problem elsewhere, restore the stronger passage or reopen the shared cause. After two failed corrections under one premise use [Scout's reassessment](../vegabond-scout/SKILL.md#reconsider-a-costly-design-assumption). Keep the user's scope. Deliver the requested form without a routine survey, working notes or unsolicited variants.

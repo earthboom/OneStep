@@ -1,0 +1,11 @@
+{
+  "description": "Observed fiction requests, focused recovery queries, composition variants and nearby negatives. Required IDs are declared before repair; top-three inclusion is not general relevance or writing quality.",
+  "cases": [
+    {"name":"Alternative story consequences","query":"창의성 발상 독창성 다각화","domains":["fiction"],"required":["K-FIC-CRAFT-WORLDBUILDING"],"limit":3},
+    {"name":"Character excuse under pressure","query":"자기합리화 자기기만 첫 거짓말","domains":["fiction"],"required":["K-FIC-RESEARCH-CHARACTER"],"limit":3},
+    {"name":"Cut or keep an emotional ending","query":"마지막 동작 삭제 감정 퇴고","domains":["fiction"],"required":["K-FIC-CRAFT-REVISION"],"limit":3},
+    {"name":"Judgment versus preference","query":"초고 평가 첫 독해 예측 독자 반응 비교","domains":["fiction"],"required":["K-FIC-EVALUATION"],"limit":3},
+    {"name":"Revisions move doubt to the speaker","query":"대사와 행동을 계속 고쳤더니 단장의 판단력이 의심스럽고 대면이 회상에 묻혔다","domains":["fiction"],"required":["R-FIC-REVISION-DRIFT-20261216"],"limit":3},
+    {"name":"Restoring a deleted file is not a narrative repair","query":"삭제된 녹음 파일을 복원하는 방법","domains":["fiction"],"forbidden":["R-FIC-REVISION-DRIFT-20261216","K-FIC-CRAFT-REVISION"],"limit":3}
+  ]
+}

@@ -66,3 +66,11 @@ Use the current manuscript, author choices and available context as the authorit
 - Relevant source sections were opened and checked on 2026-11-14. Teaching advice, interview testimony and conceptual/theoretical claims retain different evidence status. Unopened full books, videos and cited studies are not represented as inspected.
 - Applied procedures and exercises are the present editorial synthesis, not source quotations or measured safeguards. Intended reader effects remain hypotheses pending actual manuscript/reader checks.
 - [Research scope, source ledger and retrieval map](K-FIC-CRAFT-GUIDE.md).
+
+## Test the last beat in both directions
+
+Korean lookup cues: 마지막 동작 삭제, 감정 장면 퇴고, 결말 행동 생략, 그리움과 여운, 인물 판단력, 대화 수정 후 의심.
+
+For a Korean emotional ending, ask what would be lost if the last action disappeared. In [04A](../../benchmarks/fiction/04A-reader-01.md) a reader still felt the daughter's longing after the last two paragraphs were cut. The ordinary news she could no longer share stayed. In [02A](../../benchmarks/fiction/02A-reader-01.md) the elevator action let that reader see the speaker trying to help the very person she had harmed. Keep an action that changes the reading. Try a cut when the gesture merely demonstrates the feeling again.
+
+When repeated dialogue edits shift suspicion from one participant to another, use [the local revision incident](../../records/fiction/R-FIC-REVISION-DRIFT-20261216.md) before polishing another line. Return to the requested span and compare what each party can observe. A stronger exchange can still lose the requested event. These are scoped editorial hypotheses from one reader, not evidence that deleting final gestures always helps.

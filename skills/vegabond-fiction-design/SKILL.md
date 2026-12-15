@@ -80,3 +80,11 @@ Separate source-confirmed continuity constraints, reasoned editorial choices and
 ## Shared review checkpoints
 
 Before returning the design or advancing dependent writing, apply [the shared review checkpoints](../vegabond-review/SKILL.md#review-checkpoints) with fiction-design criteria. Incorporate the evidence-based narrative/whole-work review above into this same pass, reusing canon, retrieved craft references and valid checks. For design-only work this is also the final artifact review. Keep planned prose/audience effects unverified until their evidence exists; review does not authorize drafting or require routine author approval.
+
+## Choose what makes this story worth telling
+
+When shaping an open premise or consequential turn, first locate the reader's pleasure and one quality that must survive. Sketch the obvious direction and a materially different one in the existing brief. Change who wants something, what a rule costs or when the reader gets to know. A fixed plot may leave room only in distance, sound or timing. Skip this comparison for settled choices and bounded corrections. Draft only the selected direction unless asked for alternatives.
+
+Compare a specific consequence. Tomorrow's lost umbrella arrives today. A mystery gives the clerk until the last train to identify its owner. A comedy lets the owner arrive holding that umbrella, eager to lend tomorrow's one to her soaked husband. Which later action depends on the premise? What would disappear if it were an ordinary found object? Prefer the distinctive route that serves this request. Keep the simpler or established choice on a tie.
+
+For a turn that needs another person's cooperation, try a short version in which that person pursues their own goal and declines. Account for their cheapest credible option, including waiting. Preserve their agency even if the ending is fixed. Carry the selected choice, what each party can know and the first visible consequence into the draft. Reopen the premise if a new obstacle merely transfers improbable behavior to the other person.
