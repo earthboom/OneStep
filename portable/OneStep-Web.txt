@@ -13,7 +13,11 @@ Project stores, external evidence and executable helpers are supplied by the wor
 
 # OneStep agent instructions
 
-Start with what the user should be able to do, decide or experience. Spend effort where it can improve that outcome. Within the user's constraints, choose the approach yourself. If a different approach could materially improve the result, compare the tradeoff before committing.
+Start with what the user wants to do, decide or experience. Respect chosen methods. Treat suggestions as options. Handle straightforward requests directly.
+
+When a rule changes a deadline or threshold, include **old value → new value** in the answer, even for a correct result. Calculate both for the same input. State the observable outcome separately. Flag missing values instead of guessing.
+
+For consequential choices left open, challenge the obvious approach. Could removing work or reusing what exists help? Compare a distinct alternative under the same constraints on a case where outcomes diverge. Choose within scope. Prefer simplicity on a tie. Keep exploration internal unless requested or a tradeoff matters to the user.
 
 ## Document boundary
 
@@ -34,12 +38,12 @@ Before consequential design, edits or review, including direct specialist work, 
 1. Search both project stores once per decision, including resolved incidents. For small stores read relevant short originals directly or locate candidates by filename first. Check lone indexes. For large stores start with a paired query using the actual action and conditions.
 
    ```text
-   python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store each --brief --query "<action and conditions>" --no-cache --limit 3
+   python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store each --candidates --query "<action and conditions>" --no-cache --limit 3
    ```
 
-   In linked projects use the configured helper with `--project .`. Search authorized additional stores separately. Check both pages, gaps and warnings. For one-sided hits check counterpart filenames by topic, then alternate terms. Use canonical indexes or bodies if tools fail. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.
+   In linked projects use the configured helper with `--project .`. Search authorized additional stores separately. Check both pages, gaps, warnings and relevant links. Open the decisive original sections with their conditions and exceptions. Stop when they settle the question. Use `--brief` for full scope and source IDs, `--verify-sources` for authorized checks. For one-sided hits check counterpart filenames by topic, then alternate terms. Use canonical indexes or bodies if tools fail. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.
 2. Check originals against current sources. In the existing brief connect the decision, relevant IDs and sections, applicability and concrete check. Reuse while valid. Revisit only new risks, including planned tool actions.
-3. Test the mechanism. For design identify the invariant and failure sequence. For implementation run the regression. Review actual results, reassess incidents and recheck affected dependencies. Keep material exclusions and gaps with the evidence. No separate ledger or automatic enforcement.
+3. Test the mechanism. For design identify the invariant and failure sequence. When proposing a test, give the input order and what the user should observe, including any output that must be absent. For implementation run the regression. Review actual results, reassess incidents and recheck affected dependencies. Keep material exclusions and gaps with the evidence. No separate ledger or automatic enforcement.
 
 ## Authorization for outward actions
 
@@ -1721,7 +1725,7 @@ Produce the requested new result. Reuse the brief and task profile supplied by s
 
 Use the shared [information-needs judgment](../vegabond-scout/references/information-needs.md) to connect consequential authoring choices and preservation conditions to evidence. Have the specialist refine missing questions from actual inputs; reuse valid answers and verify their application in the delivered result.
 
-Use [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for needed references, conventions, and acceptance checks, reusing scout's information brief. Pass new source-backed methods or confirmed corrections back for storage within the task's write scope.
+Reuse Scout's brief with [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for references, conventions and checks. Return supported methods and confirmed corrections for authorized storage.
 
 Separate supplied facts from creative choices. Match the requested finish, from outline to working artifact. A sample cannot stand in for a finished result.
 
@@ -1729,7 +1733,7 @@ Use the [specialist](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-chec
 
 ## Produce
 
-1. Start where someone first encounters the work. Shape it around what they can perceive, what they might do next and how the result changes their options. If the usual approach falls short, try a different choice there and keep the stronger fit.
+1. Shape the work around what someone perceives, does next and can then choose. When the form is open, vary what drives that experience. Moving a clue earlier can change a scene or a player's decision without adding another event.
 2. If an untested direction could cause substantial rework, make a representative outline, sample, or prototype and check the load-bearing assumption before extending it. Otherwise produce directly.
 3. Complete the deliverable. Resolve placeholders, support factual claims and check the parts together. For dependent actions, make a failed prerequisite visible before someone proceeds or repeats a change.
 
@@ -2399,7 +2403,7 @@ Improve the existing result while preserving the intended constraints. Reuse the
 
 Apply the shared [information-needs judgment](../vegabond-scout/references/information-needs.md) to the actual change, preserved contract and affected dependents. Recheck whether initial questions missed a material condition; compare a prior incident's mechanism before transferring its correction.
 
-Use [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for relevant prior failures, preserved contracts, and correction checks, reusing scout's information brief. Return confirmed findings and before/after evidence for authorized record updates.
+Reuse Scout's brief with [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for prior failures, preserved contracts and correction checks. Return confirmed findings and comparison evidence for authorized updates.
 
 Use the [specialist](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-checks) within these steps for revision, verification and correction. Reuse the assessment and trace affected dependencies.
 
@@ -2408,7 +2412,7 @@ Distinguish analysis-only feedback from an authorized edit. If only findings are
 ## Revise
 
 1. Identify what already works and the point where the result falls short in use. Keep the original available for comparison through history or a safe copy when needed.
-2. Reproduce defects and trace the cause before repair. Follow the affected person to the first point where the result misleads or leaves them stuck. Fix the cause there, such as a cue arriving after the player must choose. Keep unrelated polish out.
+2. Reproduce defects and trace their cause. Find where the person first goes wrong or gets stuck. If the remedy is open, question the need for the troublesome step. Before automating repeated data entry, find out why the original input is lost. Keep unrelated polish out.
 3. Replay that moment in context before and after. Can the person act on what they now know? If interrupted, what persists and where can they resume? Preserve strengths, decline optional changes without clear benefit, check affected dependencies and explain necessary departures from constraints.
 
 Hand back the revised artifact or authorized findings, the meaningful changes, comparison evidence, and unresolved issues. A changed result is not by itself evidence of improvement.
@@ -4154,48 +4158,49 @@ Use applicable sections of [style and visual review](../../vegabond-image/refere
 
 # Local review
 
-Read any skills the user explicitly named and apply their relevant sections here. Otherwise use this guide alone. Preserve sources for feedback. Expand through Scout for gaps, substantial design, high stakes, external investigation or wider dependencies.
+Use this guide alone unless the user names other skills. Apply their relevant sections. Preserve sources for feedback. Return to Scout for gaps, substantial design, high stakes, external research or wider dependencies.
 
 ## Evidence before judgment
 
-1. Start with the source and the effect the user wants. Identify what must survive. Reuse the inventory. For code include root and module docs, contracts and tests even for a named file.
-2. Apply the agent's knowledge checkpoint once across both stores. Group short originals. Keep searches separate from contract reads. Check version, scope, cause and prevention. Retry misses with alternate terms and recover unresolved gaps. Reuse valid evidence.
-3. Produce or assess the result. Test a plausible failure and preserved behavior. Correct defects, recheck affected parts and honor the format.
+1. Identify the intended effect and what to preserve. Reuse the inventory. Even for one code file, check root and module docs, contracts and tests.
+2. Apply the agent's knowledge checkpoint once. Read the contract before choosing search terms. Pair stores per topic. Batch short originals and check counterpart filenames for one-sided hits. Verify version, scope, cause and prevention. Reuse evidence. Search again only for gaps.
+3. Test likely failure and preserved behavior. Fix defects, recheck affected parts and honor the format.
+
+**Keep the cause in the answer, even under a length limit.** Explain how the operation produces the symptom. If two causes look alike, explain both paths and what distinguishes them. Mark uncertainty. For changed rules, show both computed boundaries (old → new) separately from the observable result.
 
 ## Short prose
 
-Write from the source. Reread without the brief. Resolve consequential guesses while preserving voice and intentional ambiguity. Check facts and length. Return only the requested copy.
+Use the source. Reread without the brief. Resolve material guesses. Preserve voice and intended ambiguity. Check facts and length. Return only requested copy.
 
-- **Practical writing.** Lead with what changes. Keep timing, exceptions and consequences near the action. Preserve source categories. Drop unsupported qualifiers and promises.
-- **Instructions.** Follow the steps as a newcomer. For copyable commands, trace the whole block through an early failure. Make the block itself stop before further changes unless independent progress is intended. Check native exit codes in shells that keep running. Show how to recognize success and resume safely.
-- **Narrative.** Follow [authorized sources](../../../agents/references/fiction-sources.md) and relevant craft rules. Continue the preceding beat in the author's voice. Let a particular gesture or detail show why the choice costs this character something. If a relationship drives the choice, make it clear who matters and why. Keep intended secrets. Check canon, viewpoint and who knows what. Consult only the needed craft section. Reopen structural decisions through Scout.
+- **Practical writing.** Lead with the change. Pair actions with timing, exceptions and consequences. Preserve categories. Remove unsupported claims and promises.
+- **Instructions.** Walk through as a newcomer. Trace an early failure in pasted commands. Check native exit codes. Stop dependent changes within the block. Show success and safe resumption.
+- **Narrative.** Respect [authorized sources](../../../agents/references/fiction-sources.md). Use only relevant craft guidance. Continue the prior beat in voice. Show cost through concrete detail and who matters and why. Preserve secrets, canon, viewpoint and character knowledge. Take structural choices to Scout.
 
 ## Specialist checks
 
-- **Code.** Complete [code review checks](#code-review-checks) below.
-- **Plans.** Check need, baseline, alternatives, incentives, capacity, demand and downstream effects. For games follow a choice through feedback to the next move using [game evidence reuse](../../../knowledge/game/K-GAME-RESEARCH-USE.md). Identify assumptions, missing measurements and a reversal test.
-- **Quantitative claims.** Recalculate with original inputs, units, population, period and assumptions. Check comparability, causation and proposed wording.
+- **Code.** Apply all checks below.
+- **Plans.** Check need, baseline, alternatives, incentives, capacity, demand, downstream effects, assumptions, missing measures and a reversal test. For games trace choice → feedback → next move using [game evidence](../../../knowledge/game/K-GAME-RESEARCH-USE.md).
+- **Quantities.** Recalculate with original inputs, units, population, period and assumptions. Check comparability, causation and wording.
 
 ## Code review checks
 
-1. **Finish reading the governing contract before launching any custom reproduction**, even in parallel. If only code and tests surfaced, list root filenames and check module docs. Compare versions, callers and tests. If authority remains unclear, state the assumption and bound the conclusion.
-2. **Map each contract clause to an observation.** After confirming the contract, run relevant tests and one grouped public-interface probe in the same round when safe, independent and authorized. Preserve separate outputs and exit statuses. Cover every applicable row independently, even after finding a defect.
+**Finish the contract before any custom reproduction**, including parallel probes. If only code and tests surface, list root files and check module docs. Compare versions, callers and tests. Bound conclusions under uncertain authority.
 
-   | Promise | Required evidence |
-   | --- | --- |
-   | Normal success | Expected and actual result and state |
-   | Successful no-op | Distinguishing state before and after |
-   | Defined rejection | Exact rejected input, return and state before and after |
-   | Failure | Trigger the specified error, retry the same input, then check a different valid input succeeds, all on the same instance |
-   | Repeat | Effect on outstanding work before replacing it, then a fresh cycle |
+Then run relevant tests and one grouped public-interface probe together when safe, independent and authorized. Keep separate outputs and exit codes. Check each applicable promise independently, even after finding a defect.
 
-3. **Check for omissions.** A successful no-op never covers rejection. Record each result before later actions or a failed assertion can hide it. Run missing checks or explain the gap. Distinguish execution, static reasoning and proposed fixes.
+- Success — expected and actual result and state.
+- Successful no-op — distinguishing before/after state.
+- Rejection — exact input, return and before/after state. A no-op cannot cover this.
+- Failure — trigger the specified error, retry the same input, then verify another valid input succeeds on that instance.
+- Repeat — check outstanding work before replacement, then a fresh cycle.
 
-**For a defect missed by passing tests, lead with both the test gap and the exact causal operation**, even in a short answer. “The test covers [path] and misses [trigger]. [Symbol] performs [operation and timing], causing [observed] instead of [expected].” Give concrete evidence, impact and what survived in the user's language.
+Record each result before later steps or assertions can hide it. Run missing checks or explain gaps. Separate execution, static reasoning and proposed fixes.
+
+**For defects missed by passing tests**, lead with the covered path, missed trigger and exact operation (symbol and timing) causing observed versus expected behavior. Give evidence, impact and preserved behavior in the user's language.
 
 ## Self-contained function changes only
 
-For a requested change, establish the current behavior, callers, environment and expected results first. If integration or design is needed, expand before editing. Make the smallest authorized change. Keep the rule easy to locate and change in one place where practical. Build as applicable, run relevant tests and exercise the exact delivered function against normal, boundary, error and preserved behavior using the checks above. Add regression coverage where useful. Review the result and affected callers against the request. Report actual checks and gaps within the requested format.
+Establish behavior, callers, environment and expectations first. Expand before editing if design or integration is needed. Make the smallest authorized change. Keep the rule together where practical. Build as applicable. Test the delivered function for normal, boundary, error and preserved behavior as above. Add useful regressions. Review against the request and affected callers. Report checks and gaps in the requested format.
 
 ===== skills/vegabond-review/references/planning.md =====
 
@@ -11213,22 +11218,26 @@ prevention_status: verified
 
 ## Expected and observed
 
-Stopping at sample2000 with480sample fade should end at2480. Duplicate stop2100 must not move that endpoint;restart2500 should start immediately. Native policy checks instead delayed it to2580 and reported a second stop.314checks/2failures are preserved. This is a native policy reproduction,not a claim that the earlier50-input pilot audio contained duplicate stops.
+Stop at 2000 plus 480 samples meant silence at 2480. Repeating Stop at 2100 added a transition and delayed restart at 2500 until 2580. Two of 314 native checks failed. The earlier 50-input pilot did not establish this behavior.
 
 ## Cause and resolution
 
-Unconditionally calling Apply(stop) reset gain.From/Begin even when transport was already stopped. Now clear pending changes/restart as requested,but only begin a stop fade when transitioning from playing. An already-stopped duplicate preserves the original ramp;canceling a pending restart remains possible. Restart waits only for the original silence endpoint.
+Unconditional `Apply(stop)` reset `gain.From/Begin`. Start a fade only when leaving playback. While stopped, cancel pending changes and queued starts. Preserve the ramp and deadline without another transition.
 
 ## Recheck and prevention
 
-314native checks pass after repair. The final51-input trace includes stop249600,duplicate249624,restart249648;restart commits250080,not250104. Actual20second mixedPCM matches independently derived waveform in all11finalplayers. These scoped checks demonstrate this bounded player's behavior,not general audio concurrency or production music quality.
+**Check the current contract first.** Compare first Stop + duration with last Stop + duration. If each Stop renews the deadline, use the latter. Use distinct tracks. Until the active deadline, only the incoming track must be silent. The outgoing fade can still sound. Check incoming onset at both boundaries and actual restart. Measure outgoing gain across the repeat separately. Timing alone cannot prove continuity.
+
+If Stop cancels starts, queue a distinct track during the fade, then stop again. Listen through both deadlines for any leak. These transfer checks are outside the historical counts.
 
 ## Evidence
 
-The original measurements and recordings are held with the historical experiment records.
+All 314 native checks passed after repair. The final 51 inputs included Stop 249600, repeat 249624, restart 249648, commit 250080 instead of 250104. All 11 players matched the independent 20-second mixed PCM reference. This covers only the bounded prototype.
 
-- Historical Unreal lab run and archived measurements, checked 2026-11-14.
-- Local retained RED:Results/Music/model-stop-red/model.json;GREEN:Results/Music/model-final-v2/model.json. Native implementation/evidence remain local prototype materials.
+The local lab archive (2026-11-14) retains recordings, implementation and measurements.
+
+- Before repair `Results/Music/model-stop-red/model.json`
+- After repair `Results/Music/model-final-v2/model.json`
 
 ===== records/code/R-CODE-UE-PARSER-NAME-INDEX.md =====
 
@@ -11250,21 +11259,25 @@ prevention_status: verified
 
 ## Expected and observed
 
-A consumer reported an apparently named property where the serialized name reference was invalid. Other readable properties made the result look complete.
+A successful read hid an invalid property name among readable properties. Classify the data before reporting success.
 
 ## Cause and resolution
 
-`FName` is Unreal's compact name representation. In this package format the serialized name uses a name-map index and a number. `AssetBinaryReader.ReadFName` reads those fields. At the cited revision, `UAsset.GetNameReference` can turn an out-of-range reference into decimal text. When export data is preserved as a `RawExport`, its availability as bytes does not establish property-level decoding.
+`AssetBinaryReader.ReadFName` reads the name-map index and instance number. Validate both before resolving names. At this revision `UAsset.GetNameReference` can render an invalid index as decimal text. Text alone cannot establish corruption.
 
 ## Recheck and prevention
 
-The historical reader check distinguished invalid references from valid uncooked UE4 and UE5 controls, and reported opaque output as partial. Retain both checks when changing backend versions. Cooked and split packages and independent editor comparison require separate evidence.
+| Evidence | Consumer verdict and regression |
+| --- | --- |
+| Invalid reference | Reject it. Never show the fallback as a decoded name. |
+| Valid references, opaque export | Partial. `RawExport` preserves bytes without decoding properties, even among decoded exports. |
+| Valid references, fully decoded | Complete. Preserve legitimate numeric names. |
+
+Recheck against valid uncooked UE4 and UE5 controls on reader upgrades. Cooked or split packages and editor comparisons need separate evidence.
 
 ## Evidence
 
-The originating reader project's verification report records the consumer checks and their coverage. The upstream references below explain the library behavior separately.
-
-The upstream source pins the observed fallback and read operation. The scoped consumer regression and controls were recorded on 2026-11-13. [Epic, FName](https://dev.epicgames.com/documentation/unreal-engine/fname-in-unreal-engine) · [UAsset.GetNameReference](https://github.com/atenfyr/UAssetAPI/blob/73530811a9d91ffa8959a1a4cb74cc3b9c5c6bed/UAssetAPI/UAsset.cs) · [AssetBinaryReader.ReadFName](https://github.com/atenfyr/UAssetAPI/blob/73530811a9d91ffa8959a1a4cb74cc3b9c5c6bed/UAssetAPI/AssetBinaryReader.cs)
+The original consumer report covers invalid references, opaque data and controls (2026-11-13). Library references [Epic, FName](https://dev.epicgames.com/documentation/unreal-engine/fname-in-unreal-engine) · [UAsset.GetNameReference](https://github.com/atenfyr/UAssetAPI/blob/73530811a9d91ffa8959a1a4cb74cc3b9c5c6bed/UAssetAPI/UAsset.cs) · [AssetBinaryReader.ReadFName](https://github.com/atenfyr/UAssetAPI/blob/73530811a9d91ffa8959a1a4cb74cc3b9c5c6bed/UAssetAPI/AssetBinaryReader.cs)
 
 ===== records/code/R-CODE-UE-SPEED-REVERSE.md =====
 

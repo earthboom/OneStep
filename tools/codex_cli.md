@@ -42,29 +42,23 @@ python -B tools/check_search_runtime.py
 
 The [check](check_search_runtime.py) runs the launcher under the current Python, requests a read-only Codex sandbox, then uses PowerShell to resolve `python` as an agent would. It checks the selected executable and both knowledge and records for English and Korean questions with `--no-cache`. A successful result includes `"ok": true` and four pages. This opt-in check needs the full stores and the npm CLI's Windows sandbox command. It runs no model and installs nothing.
 
-On Windows, the launcher prefers the checkout's `.cache/onestep/python-win` if present. Otherwise it uses `.cache/onestep/python`, also the location on other platforms. An absent runtime leaves the general CLI available. An incomplete selected runtime or failed isolated PyYAML parse stops launch. Fix the selected environment before retrying. The launcher prepends its Scripts directory (bin on POSIX) only to the child PATH. For a prepared Windows runtime, it removes inherited `PYTHONHOME` from the child so a parent uv interpreter cannot override the venv's base. The project chosen by `-C` still owns the stores queried with `--project .`.
+On Windows, the launcher prefers the checkout's `.cache/onestep/python-win` if present. Otherwise it uses `.cache/onestep/python`, also the location on other platforms. An absent runtime leaves the general CLI available. An incomplete selected runtime or failed isolated PyYAML parse stops launch. Fix the selected environment before retrying. The launcher prepends its Scripts directory (bin on POSIX) only to the child PATH. For a prepared Windows runtime, it removes inherited `PYTHONHOME` and `PYTHONPATH` from the child to keep the selected base and imports consistent. The project chosen by `-C` still owns the stores queried with `--project .`.
 
-### Prepare a Windows environment
+### Prepare or repair a Windows environment
 
-Use a trusted Python 3.9+ executable that the restricted shell can actually run. For example, in a Desktop shell whose PowerShell comes from the packaged runtime, check the sibling Python if available. Otherwise supply the absolute path to a trusted installation. Run the setup commands in an authorized shell at the checkout root. Use a fresh destination and keep any existing environment until its replacement has been verified.
+After an update, a venv may still contain `Scripts/python.exe` but point to a removed base in `pyvenv.cfg`. Run the check above from an independent Python. For a missing or broken runtime, stop tasks using this checkout's venv. The following explicit repair uses the Python shipped alongside a trusted Desktop PowerShell and requires uv with the [pinned wheel](requirements-codex.txt) already cached. If your PowerShell is elsewhere, supply an absolute path to a trusted base Python 3.9+ instead. Run from the checkout root.
 
 ```powershell
-$dependencies = Split-Path (Split-Path (Split-Path (Get-Command pwsh).Source))
+$dependencies = Split-Path (Split-Path (Split-Path (Get-Command pwsh -ErrorAction Stop).Source))
 $base = Join-Path $dependencies 'python/python.exe'
-if (!(Test-Path -LiteralPath $base -PathType Leaf)) { throw 'Select an installed Python executable' }
-python -B tools/codex_cli.py sandbox -c 'sandbox_mode="read-only"' -- $base -I -B -c "import sys, venv; print(sys.version)"
-if ($LASTEXITCODE) { throw 'Base Python unavailable inside sandbox' }
-$envDir = '.cache/onestep/python-win'
-if (Test-Path -LiteralPath $envDir) { throw 'Choose a fresh destination before setup' }
-& $base -I -B -m venv --without-pip $envDir
-if ($LASTEXITCODE) { throw 'venv creation failed' }
-$exe = Join-Path $envDir 'Scripts/python.exe'
-uv pip install --offline --link-mode copy --only-binary=:all: --python $exe -r tools/requirements-codex.txt
-if ($LASTEXITCODE) { throw 'Check the pinned wheel is cached for this Python' }
-python -B tools/check_search_runtime.py
+if (!(Test-Path -LiteralPath $base -PathType Leaf)) { throw 'Select a trusted base Python executable' }
+python -B tools/check_search_runtime.py --repair $base
+if ($LASTEXITCODE) { throw 'Search runtime repair failed' }
 ```
 
-The offline example uses uv and a cached wheel. With authorized package access, standard `venv` with pip and a binary install of [the pinned requirement](requirements-codex.txt) in that venv also works as a setup method. Keep the Python installation available for the venv's lifetime. A versioned Desktop package can move during updates. If its base disappears, prepare a new venv from a verified base and repeat the check.
+Only `--repair` performs setup. It first runs the proposed base in the read-only sandbox without using the broken venv. It keeps the old environment as `python-win.backup-<id>` under `.cache/onestep`, builds a standard venv at the final path, installs the cached wheel offline in copy mode and checks both stores through the launcher. A failed setup or check moves the incomplete venv to `python-win.failed-<id>` and restores the previous directory when possible. The original can still be broken. The operation never replaces an unrelated directory lacking `pyvenv.cfg`.
+
+A forced termination or locked files may require recovery. Confirm no repair is running, inspect `python-win.repair.lock` for the operation ID, preserve any partial directory and restore the matching backup to its original path before clearing the stale lock. Repeat the check. Keep the base available for the venv's lifetime.
 
 ### Failure boundaries
 
@@ -76,7 +70,7 @@ The offline example uses uv and a cached wheel. With authorized package access, 
 ## Verification
 
 ```powershell
-python -B -m unittest discover -s tools -v
+python -B -m unittest discover -s tools -p test_codex_cli.py -v
 python -B tools/codex_cli.py --version
 python -B tools/check_search_runtime.py
 ```

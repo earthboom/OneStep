@@ -11,7 +11,7 @@ Produce the requested new result. Reuse the brief and task profile supplied by s
 
 Use the shared [information-needs judgment](../vegabond-scout/references/information-needs.md) to connect consequential authoring choices and preservation conditions to evidence. Have the specialist refine missing questions from actual inputs; reuse valid answers and verify their application in the delivered result.
 
-Use [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for needed references, conventions, and acceptance checks, reusing scout's information brief. Pass new source-backed methods or confirmed corrections back for storage within the task's write scope.
+Reuse Scout's brief with [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for references, conventions and checks. Return supported methods and confirmed corrections for authorized storage.
 
 Separate supplied facts from creative choices. Match the requested finish, from outline to working artifact. A sample cannot stand in for a finished result.
 
@@ -19,7 +19,7 @@ Use the [specialist](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-chec
 
 ## Produce
 
-1. Start where someone first encounters the work. Shape it around what they can perceive, what they might do next and how the result changes their options. If the usual approach falls short, try a different choice there and keep the stronger fit.
+1. Shape the work around what someone perceives, does next and can then choose. When the form is open, vary what drives that experience. Moving a clue earlier can change a scene or a player's decision without adding another event.
 2. If an untested direction could cause substantial rework, make a representative outline, sample, or prototype and check the load-bearing assumption before extending it. Otherwise produce directly.
 3. Complete the deliverable. Resolve placeholders, support factual claims and check the parts together. For dependent actions, make a failed prerequisite visible before someone proceeds or repeats a change.
 

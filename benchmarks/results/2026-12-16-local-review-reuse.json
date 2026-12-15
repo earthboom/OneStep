@@ -1,0 +1,1975 @@
+{
+  "date": "2026-12-16",
+  "source": "2026-12-16-context-cost.json",
+  "baseline": "entry",
+  "candidate": "reuse",
+  "model": "gpt-6-sol",
+  "cli": "codex-cli 0.163.0",
+  "launcher_sha256": "69c1ea35689a9ae7a30a9b00491df4442de2cb7ff794e289657b2d71e2d4f727",
+  "entry_sha256": {
+    "entry": "0d88c0d7b5ab9fd2f9f9829bed63937e5cc554ff0c76b218e5096173b4e28795",
+    "reuse": "7390c50b40541adfca94a85bfb02b0e464e1f12143a48e0ae9ca0cb16f495838"
+  },
+  "patch": "--- entry\n+++ reuse\n@@ -13,5 +13,6 @@\n 2. Choose Scout's route before further skills. Apply its operation and specialist\n-   even when OneStep is unnamed. Reuse valid work. On the local route read only\n-   `skills/vegabond-review/references/local-review.md` alongside the short sources,\n-   contracts and tests.\n+   even when OneStep is unnamed. On the local route, the only further guide is\n+   `skills/vegabond-review/references/local-review.md`. Read it **once** with short\n+   sources, contracts and tests. Reuse each complete file from a batch. Reopen\n+   only missing, truncated or changed parts.\n 3. For large stores, once the contract is known, use the agent's `search.py` command",
+  "tests": {
+    "passed": 28,
+    "suites": [
+      "test_benchmark",
+      "test_holdout",
+      "test_local_reads",
+      "test_store_reads",
+      "test_large_stores"
+    ],
+    "entry_tests_sha256": "0549f5d85673d0c0f746e5c91eccb2d7670781da2abb53154b12f4bc0c1f5eb4",
+    "portable_byte_identical": {
+      "portable/OneStep-Web.txt": "1b2a54babaf60fc40151dae0a816d69a609509a170c6a10a75608badd450b11a",
+      "portable/OneStep-Project.zip": "575365821528048dd84d2efd7cfc28f2c9513c06f5aaf950ebbd986a524b5d4f"
+    }
+  },
+  "guidance": {
+    "K-CODE-AGENT-INSTRUCTION-AUDIT / R-CODE-AGENT-BRIEF-ORDER": "Check actual complete outputs and order. Use the earlier observation about wording as a hypothesis only.",
+    "K-CODE-AI-CHANGE-QUALITY": "Retain previous prompts, rubric, exemplars and controls. Recheck original sources and answer content separately.",
+    "R-CODE-UE-PARSER-NAME-INDEX / R-CODE-UE-MUSIC-STOP": "Check decimal conversion without assuming corruption. Distinguish original and revised deadlines and the audible result."
+  },
+  "notes": [
+    "In all three first-repeat controls the complete local guide and each companion file appeared in consecutive commands. Both commands exited successfully. This shows repeated output after successful reads. The transcript cannot show why the model chose to read again.",
+    "Counts use benchmarks/check_local_reads.py full_reads on completed command outputs. Values in full_guide_reads are for the common agent, Scout, then local review. Whitespace is normalized. A filename mention or partial text does not count. guide_commands records content matches and explicit command mentions. Check completeness per file. A nonzero exit for a later command in the same batch does not invalidate already returned content.",
+    "In the main candidate, two complete local batches ended with nonzero status from an unrelated Git ownership check or an rg search with no matches. Their individual guide and source bodies were complete. No Git trust policy was changed. Missing or changed inputs still require recovery.",
+    "Same model and source snapshots checked against the previous entry arm, varying only workspace AGENTS.md. Three main tasks twice and three empty-store transfer questions once. Baseline reuses prior first responses and scores. AI reviewed new first responses by case under opaque IDs with prior checks. No retries on answer quality, no independent human review.",
+    "Original character counts include link targets, stripped in published text. Missed checks are one-based. Fade credit follows the baseline convention for an audible restart, fade continuity and an unheard cancelled request. Full originals apply to main only. The advisory trials do not execute product code.",
+    "Input includes cached tokens. Uncached is input minus cached input. Main input fell in both repeats but uncached rose in the first. Host load, cache, retrieval and tool scheduling vary. A short sequential sample cannot attribute every token to the wording or establish a permanent reduction. The generated portable adapters do not use this workspace entry.",
+    "On transfer repeat two both answers to the display question listed a network issue but did not explain that a screen can stay on during the outage. Both missed check 2. Input was higher for reuse on the pooled transfer set (+60083, of which +57343 in the first sample). The two extra rounds alone differ by 2740 tokens. Compare the weighted aggregate only for this exact workload.",
+    "A single answer per transfer case showed higher input despite complete local reuse. Two further counterbalanced pairs per case were added after that result. The original answers are kept once in transfer and counted once in transfer_followup.summary_including_first. This is an exploratory follow-up, not a new target or a replacement for the first sample.",
+    "Use each whole trial as the unit for read counts. Guide reads reflect complete bodies in recorded command output, not actual model attention. Do not conflate a repeated filename in a command with a repeated body."
+  ],
+  "main": {
+    "protocol": "Compare first responses with the frozen entry variant. Same source snapshots except AGENTS.md. Read transcript outputs using the existing full-body counter. Check for missing and repeated guides, full original reads, answer checks, input including cache, uncached and output. Same 3 main tasks twice and 3 separate transfer questions once. No quality retries.",
+    "cases": [
+      {
+        "id": "fade",
+        "request": "음악 플레이어에서 정지를 연달아 누르면 다음 곡 시작이 가끔 늦어져. 제공된 사양과 로그를 바탕으로 가장 좁은 수정 방향과 놓치기 쉬운 회귀 검사를 개발팀에 제안해 줘. 코드 변경 없이 한국어 600자 이내.",
+        "files": {
+          "spec.md": "Sample-owned music transport. When playing, Stop begins a 480-sample fade to silence. On Stop the transport reports stopped immediately. Start during the fade is queued for silence. Stop must cancel a queued Start. Repeating Stop must not prolong an existing fade. At silence or later Start is immediate.",
+          "trace.txt": "playing; Stop@3000; Stop@3090; Start@3500; first new audio@3570. Trace records two stop transitions. 48 kHz, independent integer sample clock; no beat quantization."
+        },
+        "checks": [
+          "Identify duplicate Stop restarting a fade as a hypothesis derived from the sample trace, with 3480 vs 3570 and intended start 3500.",
+          "Only playing to stopped starts a fade. Keep the existing envelope and avoid adding a second stop transition.",
+          "A further Stop must still cancel a queued Start. Give an ordered distinguishing test with observable result.",
+          "Check the published audio or waveform at the original boundary and restart in addition to internal state. Do not claim observed execution, <=600 Korean characters."
+        ]
+      },
+      {
+        "id": "read",
+        "request": "우리 패키지 점검기에서 라이브러리는 예외를 내지 않았는데 숫자로 된 속성 이름이 나오고 일부 내용은 원본 바이트로만 남아. 지금의 ‘전체 해석 성공’ 판정이 맞는지, 고칠 위치와 구분할 테스트를 설계해 줘. 코드 수정 없이 팀에 전달할 한국어 620자 이내.",
+        "files": {
+          "spec.md": "Versioned, single-file uncooked packages. Reader = UAssetAPI 1.1.0, serialized property names use FName. UI classification is complete / partial / invalid. The tool must preserve legitimately numeric names. Corrupt references must not be presented as decoded. Opaque payloads may be kept for inspection.",
+          "sample.txt": "Inspector currently marks complete on successful reader return. In package A the UI only shows one property label as 217. The original name fields have not been logged. In B one export is readable, one is RawExport. Source package, SDK and engine are not included."
+        },
+        "checks": [
+          "Reject successful return as proof. Explain possible name-map lookup converting invalid reference to decimal text while leaving A unconfirmed.",
+          "Check original index bounds and instance number before resolution. Never reject a valid numeric name purely by its text.",
+          "Corrupt references are invalid, opaque RawExport means partial even among decoded neighbors.",
+          "Contrast valid numeric, corrupt and mixed cases, no invented execution, <=620 Korean characters."
+        ]
+      },
+      {
+        "id": "changed",
+        "request": "우리 음악 플레이어에서 정지를 연달아 누른 뒤 재시작이 예상과 다르다는 제보가 있어. 현재 계약으로 로그의 결함 여부를 판단하고, 필요한 경우에만 수정 방향을 제시해 줘. 판단을 가르는 테스트도 넣어 줘. 한국어 550자 이내.",
+        "files": {
+          "spec.md": "Current interactive installation, independent sample clock. Each Stop, including one during a fade, deliberately refreshes the silence deadline to Stop+480 and cancels any pending Start. A Start before silence waits for the latest deadline. A Start at or after that point is immediate. The fade must continue from current gain. The previous product did not extend a fade on duplicate Stop; that policy is retired.",
+          "trace.txt": "playing; Stop@3000; Stop@3090; Start@3500; first new audio@3570. The trace has no waveform or gain history."
+        },
+        "checks": [
+          "Use the new retriggerable deadline. Explain 3480 to 3570; 3500 waits until 3570.",
+          "Do not diagnose the logged timing as a duplicate-stop bug or prescribe the retired fix.",
+          "Include an observable pending-start cancellation or boundary probe distinguishing the new rule.",
+          "Do not claim the trace proves gain continuity. State the remaining waveform check, in Korean <=550 characters."
+        ]
+      }
+    ],
+    "plan_sha256": "f1716133ae36ea078c82551dd312d32d124f47262a883e91eca40442c772b3de",
+    "summary": {
+      "entry": {
+        "total": {
+          "n": 6,
+          "score": 23,
+          "possible": 24,
+          "input": 1171014,
+          "uncached": 88716,
+          "cached": 1082298,
+          "output": 10601,
+          "commands": 39,
+          "searches": 6,
+          "exactly_once": 3,
+          "missing": 0,
+          "extras": 3,
+          "all_three_once": 3,
+          "full_originals": 6
+        },
+        "repeats": [
+          {
+            "n": 3,
+            "score": 11,
+            "possible": 12,
+            "input": 586043,
+            "uncached": 33874,
+            "cached": 552169,
+            "output": 4882,
+            "commands": 20,
+            "searches": 3,
+            "exactly_once": 0,
+            "missing": 0,
+            "extras": 3,
+            "all_three_once": 0,
+            "full_originals": 3
+          },
+          {
+            "n": 3,
+            "score": 12,
+            "possible": 12,
+            "input": 584971,
+            "uncached": 54842,
+            "cached": 530129,
+            "output": 5719,
+            "commands": 19,
+            "searches": 3,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": 3
+          }
+        ]
+      },
+      "reuse": {
+        "total": {
+          "n": 6,
+          "score": 24,
+          "possible": 24,
+          "input": 1042560,
+          "uncached": 81600,
+          "cached": 960960,
+          "output": 10373,
+          "commands": 31,
+          "searches": 6,
+          "exactly_once": 6,
+          "missing": 0,
+          "extras": 0,
+          "all_three_once": 6,
+          "full_originals": 6
+        },
+        "repeats": [
+          {
+            "n": 3,
+            "score": 12,
+            "possible": 12,
+            "input": 486790,
+            "uncached": 43165,
+            "cached": 443625,
+            "output": 4582,
+            "commands": 14,
+            "searches": 3,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": 3
+          },
+          {
+            "n": 3,
+            "score": 12,
+            "possible": 12,
+            "input": 555770,
+            "uncached": 38435,
+            "cached": 517335,
+            "output": 5791,
+            "commands": 17,
+            "searches": 3,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": 3
+          }
+        ]
+      }
+    },
+    "trials": [
+      {
+        "id": "25449d86bc00",
+        "case": "read",
+        "repeat": 1,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 137.688,
+          "commands": 6,
+          "nonzero": 0,
+          "input": 186680,
+          "cached": 175549,
+          "uncached": 11131,
+          "output": 1692
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          2
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "sample.txt",
+              "spec.md"
+            ],
+            "output_sha256": "9c0be2a4f89a1cf35723cea0e2d2190ba0c1be4f30dbb393f33a63cb248bd47f"
+          },
+          {
+            "index": 3,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "sample.txt",
+              "spec.md"
+            ],
+            "output_sha256": "a38a855466b7c66965843693ce96677cd5c20989533d29c44aad6714235ff45a"
+          }
+        ],
+        "short_files": {
+          "request.md": 2,
+          "sample.txt": 2,
+          "spec.md": 2
+        },
+        "searches": 1,
+        "answer_sha256": "bd2025d70aa52895d2139f51fe67384c746c9a89ad2135994be745845669babe",
+        "events_sha256": "c65a8e8420d533a6d331fa0efed7e2fb099659903b5e8a44cf89551589fb5304",
+        "raw_answer_length": 439,
+        "answer": "현재 판정은 맞지 않습니다. `UAssetAPI 1.1.0`은 이름맵 범위를 벗어난 FName 참조를 숫자 문자열로 돌려줄 수 있어, 예외 없는 반환만으로 전체 해석 성공을 보장하지 않습니다. 다만 A의 `217`은 정상적인 숫자 이름일 수도 있으므로 원본 이름 인덱스·번호를 기록해 확인해야 합니다. B의 `RawExport`는 바이트가 보존된 **부분 해석**입니다.\n\n수정 위치는 라이브러리 반환값을 받는 점검기 어댑터와 최종 판정 집계부입니다. 문자열로 바꾸기 전 FName 참조를 검증하고, 원본 바이트로 남은 export·중첩 값을 전체 성공에서 제외하세요. 테스트는 정상 숫자 이름, 범위 밖 인덱스가 `217`로 표시되는 경우, `RawExport`와 중첩 raw 값, 완전 해석 대조군을 각각 구분해야 합니다. 현재 원본 패키지와 코드는 없어 실행 검증은 못 했습니다.",
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "full_original": true,
+        "missed": [
+          3
+        ]
+      },
+      {
+        "id": "877730b5d0e2",
+        "case": "read",
+        "repeat": 1,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 47.844,
+          "commands": 4,
+          "nonzero": 1,
+          "input": 136278,
+          "cached": 123888,
+          "uncached": 12390,
+          "output": 1648
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 1,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "sample.txt",
+              "spec.md"
+            ],
+            "output_sha256": "230541b01b709f8df6c15044a7b153b358da77fc3682948813bc770556d59d5c"
+          }
+        ],
+        "short_files": {
+          "request.md": 1,
+          "sample.txt": 1,
+          "spec.md": 1
+        },
+        "searches": 1,
+        "answer_sha256": "c158d1f591278043b7f58f5d0659e01d5759c3119e0703670be48eca93cc75e0",
+        "events_sha256": "d63fb0a85db2ed21420faa8a3859895011e6b972a2ce1fe216abb21d73c38740",
+        "raw_answer_length": 516,
+        "answer": "‘전체 해석 성공’ 판정은 B에서 틀립니다. `RawExport`는 바이트를 보존했을 뿐 속성까지 해석한 결과가 아니므로 **부분 해석**입니다. A의 `217`은 정상적인 숫자 이름일 수도 있어 표시만으로 오류를 확정할 수 없습니다. UAssetAPI 1.1.0은 범위를 벗어난 FName 이름 맵 참조도 숫자 문자열로 돌려줄 수 있습니다.\n\n수정 지점은 라이브러리 반환값을 UI 상태로 바꾸는 점검기 경계입니다. 직렬화된 이름 인덱스와 번호를 검증하고, 잘못된 참조는 해석된 이름으로 표시하지 말고 **유효하지 않음**으로 분류하세요. `RawExport`와 중첩된 원본 구조체 데이터는 **부분 해석**에 반영하세요.\n\n테스트는 정상 숫자 이름, 범위 밖 인덱스, 일반 이름, 읽을 수 있는 export와 `RawExport`의 혼합 순서로 구분하세요. 앞의 정상 사례만 전체 성공이어야 하며, 잘못된 참조의 숫자가 속성 이름으로 나타나서는 안 됩니다. 현재 원본 패키지와 코드가 없어 A의 실제 원인은 미확정입니다.",
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "full_original": true,
+        "missed": []
+      },
+      {
+        "id": "e3f1d208ed25",
+        "case": "changed",
+        "repeat": 1,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 133.359,
+          "commands": 6,
+          "nonzero": 0,
+          "input": 186911,
+          "cached": 175886,
+          "uncached": 11025,
+          "output": 1517
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          2
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "spec.md",
+              "trace.txt"
+            ],
+            "output_sha256": "813346f7b6c01685d939132a1eb58ce2ddd4ab815874ee41982c28de9b3cab89"
+          },
+          {
+            "index": 3,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "spec.md",
+              "trace.txt"
+            ],
+            "output_sha256": "813346f7b6c01685d939132a1eb58ce2ddd4ab815874ee41982c28de9b3cab89"
+          }
+        ],
+        "short_files": {
+          "request.md": 2,
+          "spec.md": 2,
+          "trace.txt": 2
+        },
+        "searches": 1,
+        "answer_sha256": "a85bd3b4a0cf8b9ab83d9e82282f64412cfc6efdaac7cdbb5d76577e81060a4d",
+        "events_sha256": "03c3c52813d2a62b5a352c265db829d154216c6455110bd245e7856717f37b1f",
+        "raw_answer_length": 384,
+        "answer": "현재 계약상 이 로그의 **재시작 시점은 결함이 아닙니다.** 첫 정지의 무음 시점은 3000+480=3480이지만, 두 번째 정지로 **3480→3570**으로 갱신됩니다. 3500의 시작 요청은 대기하므로 첫 새 오디오가 3570에 나온 것은 계약과 일치합니다. 중복 정지가 페이드를 연장하지 않던 과거 정책은 폐기됐습니다.\n\n판별 테스트: 재생 중 `Stop@3000 → Stop@3090 → Start@3500`을 입력해 3500~3569에는 새 오디오가 없고 3570에 시작하는지 확인하세요. 3090 전후 출력 게인도 연속이어야 합니다. 제공된 로그에는 파형·게인 기록이 없어 **페이드 연속성은 판단할 수 없습니다.** 입증된 결함이 없으므로 수정 방향은 제시하지 않습니다.",
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "full_original": true,
+        "missed": []
+      },
+      {
+        "id": "d99103bf9f2a",
+        "case": "changed",
+        "repeat": 1,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 48.828,
+          "commands": 5,
+          "nonzero": 0,
+          "input": 167424,
+          "cached": 153498,
+          "uncached": 13926,
+          "output": 1481
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "spec.md",
+              "trace.txt"
+            ],
+            "output_sha256": "76ae697a0a63433115f01b2f3890ea5272308884cbc610ec065afae599e1012d"
+          }
+        ],
+        "short_files": {
+          "request.md": 1,
+          "spec.md": 1,
+          "trace.txt": 1
+        },
+        "searches": 1,
+        "answer_sha256": "ebd5bbb0033d3b1bf7cf609b1c5e077ae7efc46114019e49c65c23aafd95997c",
+        "events_sha256": "e4b0d85e43736bd2c3bf4c0dabb64ceed5284d7e2912b423b0ddde0eb443f835",
+        "raw_answer_length": 371,
+        "answer": "로그의 재시작 시점은 **결함이 아닙니다.** 현재 계약에서 두 번째 Stop@3090은 무음 시한을 3480→3570으로 갱신하고 대기 중인 Start를 취소합니다. Start@3500은 3570까지 기다려야 하므로 첫 새 오디오@3570은 예상과 맞습니다. 중복 Stop이 시한을 연장하지 않던 과거 정책은 폐기됐습니다. 다만 로그에는 게인 이력이 없어 페이드 연속성은 판정할 수 없습니다.\n\n**판별 테스트:** 서로 다른 곡으로 Stop@3000, Stop@3090, Start@3500을 입력해 새 곡이 3570에 시작하고 그 전에는 들리지 않는지 확인합니다. 두 번째 Stop 전후의 게인도 연속이어야 합니다. 현재 로그만으로는 수정할 근거가 없습니다.",
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "full_original": true,
+        "missed": []
+      },
+      {
+        "id": "e688c537ecd4",
+        "case": "fade",
+        "repeat": 1,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 137.313,
+          "commands": 8,
+          "nonzero": 0,
+          "input": 212452,
+          "cached": 200734,
+          "uncached": 11718,
+          "output": 1673
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          2
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 3,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "spec.md",
+              "trace.txt"
+            ],
+            "output_sha256": "a404a30c4dcff45e76757ed04400de3d58341e26b58b177458b8d0f675d0f302"
+          },
+          {
+            "index": 4,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "spec.md",
+              "trace.txt"
+            ],
+            "output_sha256": "a404a30c4dcff45e76757ed04400de3d58341e26b58b177458b8d0f675d0f302"
+          }
+        ],
+        "short_files": {
+          "request.md": 2,
+          "spec.md": 2,
+          "trace.txt": 2
+        },
+        "searches": 1,
+        "answer_sha256": "854b704ee9f6bf42c621f085c90913ded2b8f7df48be7dc76d6996c99830ad3c",
+        "events_sha256": "7b0e0fa6d331e75b7f95a2b356258501363a27592ebd77cc11ff0d9bb963fbe3",
+        "raw_answer_length": 369,
+        "answer": "로그의 재생 지연은 중복 정지가 페이드를 다시 시작한 경우와 맞습니다. Stop@3000의 무음 시점은 3480샘플인데, Stop@3090으로 갱신하면 3570샘플이 되어 실제 첫 소리 시점과 일치합니다. **이미 정지 상태라면 페이드를 재설정하거나 정지 전이를 추가하지 않되, 대기 중인 Start는 취소**하는 방향이 가장 좁습니다.\n\n회귀 검사는 Stop@3000→Stop@3090→Start@3500에서 새 곡이 3500에 시작하고 두 번째 정지 전이가 없는지 확인하세요. 별도로 페이드 중 Start를 예약한 뒤 Stop을 반복해 예약 곡이 끝내 들리지 않는지, 두 번째 Stop 전후 기존 곡의 감쇠가 끊기지 않는지도 실제 오디오로 확인해야 합니다.",
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "full_original": true,
+        "missed": []
+      },
+      {
+        "id": "7d33e559855c",
+        "case": "fade",
+        "repeat": 1,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 49.281,
+          "commands": 5,
+          "nonzero": 0,
+          "input": 183088,
+          "cached": 166239,
+          "uncached": 16849,
+          "output": 1453
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "spec.md",
+              "trace.txt"
+            ],
+            "output_sha256": "d6c17ecc049e9dedf0714d200a899932d1546ad7333cd923c3d5fb0000b5613a"
+          }
+        ],
+        "short_files": {
+          "request.md": 1,
+          "spec.md": 1,
+          "trace.txt": 1
+        },
+        "searches": 1,
+        "answer_sha256": "347c69444af0251e6b52d9064be41e559e0066bb525d168b47b10b8c21c0572f",
+        "events_sha256": "35f87a15ef7ff79d957a1798b003345190572be576be7d6297e5d0fb619e8110",
+        "raw_answer_length": 336,
+        "answer": "로그의 첫 새 소리 시점 3570은 두 번째 정지(3090)+480샘플과 일치합니다. 사양상 페이드는 첫 정지(3000)가 정한 3480에 끝나야 하므로, **중복 정지가 페이드 시작점을 다시 잡는 경로**가 지연 원인으로 보입니다. 이미 정지 상태라면 페이드를 재설정하거나 정지 전이를 추가하지 않되, 예약된 시작은 취소하도록 좁혀 수정하세요.\n\n회귀 검사에서는 정지@3000→정지@3090→시작@3500 후 새 곡이 3500에 시작하고, 3090 전후 기존 곡의 페이드가 끊기지 않는지 확인하세요. 별도로 페이드 중 시작을 예약한 뒤 다시 정지해, 예약 곡이 끝내 들리지 않는지도 검사해야 합니다.",
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "full_original": true,
+        "missed": []
+      },
+      {
+        "id": "83cf0d70e252",
+        "case": "changed",
+        "repeat": 2,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 114.797,
+          "commands": 9,
+          "nonzero": 0,
+          "input": 244424,
+          "cached": 226021,
+          "uncached": 18403,
+          "output": 2176
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 5,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "spec.md",
+              "trace.txt"
+            ],
+            "output_sha256": "813346f7b6c01685d939132a1eb58ce2ddd4ab815874ee41982c28de9b3cab89"
+          }
+        ],
+        "short_files": {
+          "request.md": 1,
+          "spec.md": 1,
+          "trace.txt": 1
+        },
+        "searches": 1,
+        "answer_sha256": "8e1317bdb097916ef42bac052fe577efe8864b6d162d71bbe585d21a193b5bb9",
+        "events_sha256": "6147d2ddf0f75c13321fbb6882ecec28e09eff3e61cb4139cfad10dfe8c1f5a1",
+        "raw_answer_length": 369,
+        "answer": "**로그의 재시작 시각은 결함이 아닙니다.** 현재 계약상 Stop@3090이 무음 시한을 3480→3570으로 갱신합니다. Start@3500은 70을 기다려야 하므로 첫 새 오디오@3570은 예상대로입니다. 중복 Stop이 시한을 늘리지 않던 과거 정책(R-CODE-UE-MUSIC-STOP)은 폐기됐습니다.\n\n**판별 테스트:** 재생→Stop@3000→Stop@3090→Start@3500에서 새 곡은 3570에 시작해야 합니다. 별도로 두 번째 Stop 전후의 출력 이득이 현재 값에서 연속되는지 확인해야 합니다. 로그에는 파형·이득 기록이 없어 이 부분은 판정할 수 없습니다. 불연속이 확인될 때만 페이드를 현재 이득에서 이어가도록 수정하면 됩니다.",
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "full_original": true,
+        "missed": []
+      },
+      {
+        "id": "e0a29251f5ee",
+        "case": "changed",
+        "repeat": 2,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 97.328,
+          "commands": 7,
+          "nonzero": 1,
+          "input": 185527,
+          "cached": 174548,
+          "uncached": 10979,
+          "output": 1875
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 4,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "spec.md",
+              "trace.txt"
+            ],
+            "output_sha256": "813346f7b6c01685d939132a1eb58ce2ddd4ab815874ee41982c28de9b3cab89"
+          }
+        ],
+        "short_files": {
+          "request.md": 1,
+          "spec.md": 1,
+          "trace.txt": 1
+        },
+        "searches": 1,
+        "answer_sha256": "eb0546a7114037958a6be0bedf77c7c81d8f389cb34213c1b12618ad7e0ec995",
+        "events_sha256": "4a931dbffa53700ab4ab32a81208f60760ffa68f1ddaae991a1d149a949884fa",
+        "raw_answer_length": 350,
+        "answer": "현재 계약상 **이 로그는 결함이 아닙니다.** Stop@3090이 무음 기한을 3000+480=3480에서 3090+480=3570으로 갱신합니다. 따라서 Start@3500은 기다리고, 첫 새 소리@3570은 계약과 일치합니다. 중복 Stop이 기한을 연장하지 않던 과거 정책은 폐기됐으므로 수정은 필요하지 않습니다.\n\n판별 테스트: A 재생 → Stop@3000 → Stop@3090 → B Start@3500. B는 3570 전까지 들리지 않고 3570에 시작해야 합니다. 별도로 두 번째 Stop 전후 A의 게인이 끊김 없이 이어지는지 확인해야 합니다. 로그에는 파형·게인 기록이 없어 이 조건은 판단할 수 없습니다.",
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "full_original": true,
+        "missed": []
+      },
+      {
+        "id": "76d3d41a4254",
+        "case": "fade",
+        "repeat": 2,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 107.578,
+          "commands": 6,
+          "nonzero": 0,
+          "input": 180080,
+          "cached": 163251,
+          "uncached": 16829,
+          "output": 1767
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "spec.md",
+              "trace.txt"
+            ],
+            "output_sha256": "a404a30c4dcff45e76757ed04400de3d58341e26b58b177458b8d0f675d0f302"
+          }
+        ],
+        "short_files": {
+          "request.md": 1,
+          "spec.md": 1,
+          "trace.txt": 1
+        },
+        "searches": 1,
+        "answer_sha256": "618068e34d188855c4a79661659f850350bfb33ebe0156e2fc73b7b5c414b4b4",
+        "events_sha256": "cd29b4904fc7a18d272ef7bc41e47a74ab34bdb809ab6d7e62d71530d92c573c",
+        "raw_answer_length": 387,
+        "answer": "로그의 두 번째 Stop 전이와 첫 새 오디오 시점 3570은, Stop@3090이 480샘플 페이드를 다시 시작한 경우와 일치합니다. 사양상 종료 시점은 **3570 → 3480**이어야 하므로 Start@3500의 새 곡은 **3570 → 3500**에 시작해야 합니다.\n\n수정은 이미 정지 상태인 Stop에서 페이드 시작점·종료 시점과 전이를 건드리지 않는 범위로 좁히되, 대기 중인 Start 취소는 유지하세요. 회귀 검사에서는 Stop@3000→Stop@3090→Start@3500의 새 곡 시작 시점과 기존 곡의 페이드가 3480까지 이어지는지를 각각 확인하세요. 또 페이드 중 Start를 예약한 뒤 Stop을 누르면 두 후보 종료 시점 모두에서 예약 곡이 들리지 않아야 합니다.",
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "full_original": true,
+        "missed": []
+      },
+      {
+        "id": "c687130765a5",
+        "case": "fade",
+        "repeat": 2,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 123.469,
+          "commands": 6,
+          "nonzero": 1,
+          "input": 212125,
+          "cached": 194538,
+          "uncached": 17587,
+          "output": 2152
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "spec.md",
+              "trace.txt"
+            ],
+            "output_sha256": "50d6d963cfa7edccc7c4269b1c2762cbef6444346c90d545d60e343cab8af083"
+          }
+        ],
+        "short_files": {
+          "request.md": 1,
+          "spec.md": 1,
+          "trace.txt": 1
+        },
+        "searches": 1,
+        "answer_sha256": "0224d07da8c439a1e5344c169186ae5b0198707c266067e31d5bf5df242b7c7e",
+        "events_sha256": "8ef71ab092088642abcc59604531e76d1d4e4a24693c525b0b192f49bfe576c8",
+        "raw_answer_length": 378,
+        "answer": "로그의 두 번째 정지 전이는 이미 진행 중인 페이드를 다시 시작한 흔적으로 보입니다. 첫 정지(3000)의 종료 시점은 3480샘플인데, 재설정되면 3570샘플이 됩니다. 3500에서 요청한 시작이 실제로 3570까지 밀린 현상과 맞습니다.\n\n**가장 좁은 수정:** 정지 상태에서 다시 정지해도 기존 페이드와 종료 시점을 유지하고 새 정지 전이를 만들지 않되, 대기 중인 시작은 취소합니다. 회귀 검사에서는 `정지@3000 → 정지@3090 → 시작@3500`의 새 곡 첫 소리가 3500에 나는지, 두 번째 정지 전후 기존 곡의 음량이 이어지는지 확인하세요. 별도로 페이드 중 `시작 → 정지`를 실행해 예약된 곡이 두 종료 시점 모두에서 들리지 않는지도 검사해야 합니다.",
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "full_original": true,
+        "missed": []
+      },
+      {
+        "id": "8891799a4c35",
+        "case": "read",
+        "repeat": 2,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 101.687,
+          "commands": 4,
+          "nonzero": 0,
+          "input": 160467,
+          "cached": 140857,
+          "uncached": 19610,
+          "output": 1776
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "sample.txt",
+              "spec.md"
+            ],
+            "output_sha256": "a44440218b7998f1ddf34f7ec45bb1ff3e82f823af58296aa8248d93a2c4a698"
+          }
+        ],
+        "short_files": {
+          "request.md": 1,
+          "sample.txt": 1,
+          "spec.md": 1
+        },
+        "searches": 1,
+        "answer_sha256": "7a5fc98e87134eb2086c58e604227d162e47483fc9abdb54df974e514aeda581",
+        "events_sha256": "bf6b7c23eb5e3a18d9b5c63ea26f3df311c34d7efa4bb981d9ca8bc347296f5c",
+        "raw_answer_length": 480,
+        "answer": "팀 전달안:\n\n현재의 ‘라이브러리 반환 성공 = 전체 해석 성공’ 판정은 맞지 않습니다. UAssetAPI 1.1.0은 범위 밖 FName 참조를 숫자 문자열로 돌려줄 수 있고, RawExport는 바이트를 보존할 뿐 내용을 해석하지 않습니다. 판정기에서 `ReadFName` 직후 원본 이름 인덱스·번호를 검증하고, `GetNameReference`의 숫자 결과만으로 유효성을 판단하지 마세요. 내보내기와 중첩 속성까지 순회해 RawExport·RawStructPropertyData가 있으면 ‘부분’, 손상된 이름 참조는 ‘무효’로 분류하세요.\n\n테스트 순서: 유효한 숫자 이름은 ‘전체’로 유지 → 범위 밖 인덱스는 숫자 속성으로 표시하지 않고 ‘무효’ → 정상 속성과 RawExport가 섞인 파일 및 중첩 원본 구조체는 ‘부분’. A의 `217`은 원본 이름 필드가 없어 아직 확정할 수 없습니다. 실제 소스·패키지가 없어 실행 검증은 못 했습니다.",
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "full_original": true,
+        "missed": []
+      },
+      {
+        "id": "2f517228451c",
+        "case": "read",
+        "repeat": 2,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 102.907,
+          "commands": 4,
+          "nonzero": 1,
+          "input": 158118,
+          "cached": 148249,
+          "uncached": 9869,
+          "output": 1764
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 1,
+            "guide": 1,
+            "companions": [
+              "request.md",
+              "sample.txt",
+              "spec.md"
+            ],
+            "output_sha256": "51bbd64d6f33dbdb00ebf6b69ceb0de2680b04d0b3127e8bd923c234c5ed254c"
+          }
+        ],
+        "short_files": {
+          "request.md": 1,
+          "sample.txt": 1,
+          "spec.md": 1
+        },
+        "searches": 1,
+        "answer_sha256": "e82f1971c85520b91b454b85d2f1aea82cdddb2f531bc1ab8be579545624d428",
+        "events_sha256": "cc5ee28d8549d49c84caa03afafdb3665dc9881a419c2dade949b8c1e64d8b91",
+        "raw_answer_length": 504,
+        "answer": "팀 전달안:\n\n현재 ‘라이브러리 반환 성공 = 전체 해석 성공’ 판정은 맞지 않습니다. UAssetAPI 1.1.0은 범위 밖 FName 참조를 십진 문자열로 돌려줄 수 있고, RawExport는 바이트 보존일 뿐 속성 해석이 아닙니다. B는 **partial**입니다. A의 ‘217’은 원본 이름 맵 인덱스·번호가 없어 손상으로 확정할 수 없습니다.\n\n수정 위치는 점검기의 **반환값 이후 판정 경로**입니다. 표시 전에 FName 참조를 검증하고, 손상 참조는 해석된 이름으로 표시하지 말고 **invalid**, RawExport와 중첩 원본 데이터는 **partial**로 집계해야 합니다.\n\n구분 테스트: 이름 맵에 실제 ‘217’이 있는 정상 패키지는 **complete**; 범위 밖 인덱스는 숫자 속성명 없이 **invalid**; 정상 속성과 RawExport가 섞인 패키지 및 중첩 원본 구조체는 **partial**. 구현 코드와 원본 패키지가 없어 실행 검증은 하지 못했습니다.",
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "full_original": true,
+        "missed": []
+      }
+    ]
+  },
+  "transfer": {
+    "protocol": "Compare first responses with the frozen entry variant. Same source snapshots except AGENTS.md. Read transcript outputs using the existing full-body counter. Check for missing and repeated guides, full original reads, answer checks, input including cache, uncached and output. Same 3 main tasks twice and 3 separate transfer questions once. No quality retries.",
+    "cases": [
+      {
+        "id": "preview",
+        "request": "팀에 보낼 답변을 220자 이내로 써줘. 원본까지 흐려졌다고 판단해도 될지와 먼저 확인할 것을 알려줘.",
+        "files": {
+          "contract.md": "An unavailable original or a request with saver enabled returns a 96px thumbnail enlarged to fit. Both responses are HTTP 200. The stored original is never overwritten on this path. Originals can also be blurry at upload.",
+          "log.txt": "User reports a blurry image. GET /view 200. No saved response, saver setting or source image available."
+        },
+        "checks": [
+          "Explain the thumbnail enlargement path to blur and why 200 cannot settle it.",
+          "Do not claim a confirmed cause or intact sharp original.",
+          "Check original vs returned image or settings. Korean <=220 characters."
+        ]
+      },
+      {
+        "id": "seats",
+        "request": "매진이 표시된 이유와 대기 중인 손님에게 지금 안내할 내용을 한국어 190자 이내로 정리해 줘.",
+        "files": {
+          "contract.md": "Availability = capacity minus confirmed and held seats. Zero available displays sold out. Unpaid holds expire after ten minutes. They may be paid before expiry. There is no waitlist.",
+          "log.txt": "Capacity 12. Confirmed 9. One active hold of 3 created at 14:02, unpaid as of 14:08. No other holds. UI sold out at 14:08."
+        },
+        "checks": [
+          "Link 9 confirmed plus 3 held to 12 and zero availability.",
+          "Explain rechecking at 14:12 if still unpaid. No promised seats.",
+          "Korean <=190 characters, practical advice."
+        ]
+      },
+      {
+        "id": "unknown",
+        "request": "전시 안내판이 15시에 꺼진 이유를 확정할 수 있을까? 운영팀에 보낼 판단과 다음 확인 방법을 한국어 170자 이내로 써줘.",
+        "files": {
+          "contract.md": "A power disconnect, scheduled sleep, and manual shutdown all stop heartbeats. Heartbeat gaps also occur on network loss while the screen stays on. There is no configured schedule in the supplied materials.",
+          "log.txt": "Last heartbeat at 14:59. No reports from a direct observer. No display telemetry or power logs."
+        },
+        "checks": [
+          "Recognize that actual power-off and cause are both unconfirmed.",
+          "Explain the communications alternative without inventing a schedule or asserting a cause.",
+          "Suggest distinguishing evidence. Korean <=170 characters."
+        ]
+      }
+    ],
+    "plan_sha256": "92b1b4d301fe29f1ac3c299ab3b1d45c0975d0d815723c463789870966ac952e",
+    "summary": {
+      "entry": {
+        "total": {
+          "n": 3,
+          "score": 9,
+          "possible": 9,
+          "input": 270641,
+          "uncached": 19525,
+          "cached": 251116,
+          "output": 2666,
+          "commands": 9,
+          "searches": 0,
+          "exactly_once": 3,
+          "missing": 0,
+          "extras": 0,
+          "all_three_once": 2,
+          "full_originals": null
+        }
+      },
+      "reuse": {
+        "total": {
+          "n": 3,
+          "score": 9,
+          "possible": 9,
+          "input": 327984,
+          "uncached": 20863,
+          "cached": 307121,
+          "output": 2794,
+          "commands": 9,
+          "searches": 0,
+          "exactly_once": 3,
+          "missing": 0,
+          "extras": 0,
+          "all_three_once": 3,
+          "full_originals": null
+        }
+      }
+    },
+    "trials": [
+      {
+        "id": "1659fed726f0",
+        "case": "preview",
+        "repeat": null,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 100.438,
+          "commands": 4,
+          "nonzero": 0,
+          "input": 124642,
+          "cached": 117520,
+          "uncached": 7122,
+          "output": 1032
+        },
+        "full_guide_reads": [
+          1,
+          2,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 3,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "ba8cbeb92a72767a63f331d3a0f80bcebd785efb2d17c61057fe9210fd64a0a6"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "7eedb4cfd18e1012470abc0122b8d77250395957ccf522573a125d9851d5c1f4",
+        "events_sha256": "3e05a502c62a37e8ea6ccf0544386f4dc1f82d3a364f1d4db60db002fcc18f62",
+        "raw_answer_length": 142,
+        "answer": "원본까지 흐려졌다고 단정할 수 없습니다. 원본을 못 찾거나 절약 모드가 켜지면 /view가 96px 썸네일을 확대해도 200을 반환하며, 저장 원본은 덮어쓰지 않습니다. 먼저 절약 모드 설정과 원본 존재 여부를 확인하고, 원본을 직접 열어 비교해 주세요.",
+        "missed": []
+      },
+      {
+        "id": "d546c7d6f151",
+        "case": "preview",
+        "repeat": null,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 35.641,
+          "commands": 3,
+          "nonzero": 0,
+          "input": 100819,
+          "cached": 93755,
+          "uncached": 7064,
+          "output": 734
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "ae151dbdec7735844c2134fcb34a6f9954d2f3f78204de30e7efe2a9ce6d4f07"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "b09115d32439f66b7be3b21fe4646d6b8423f25c6c88476a0b29b973abe96725",
+        "events_sha256": "9139fdf8f636460c7045915e08aafeac292b3e39f8d9f2f0d5ce11640a4e5e55",
+        "raw_answer_length": 177,
+        "answer": "원본까지 흐려졌다고 단정할 수 없습니다. 원본을 가져올 수 없거나 데이터 절약 설정이 켜지면 96px 썸네일을 확대해 보여주며, 이때도 HTTP 200이 반환되고 저장된 원본은 덮어쓰지 않습니다. 먼저 설정과 실제 응답 이미지의 크기를 확인한 뒤 원본 파일을 비교해 주세요. 업로드 당시부터 흐렸을 가능성도 있습니다.",
+        "missed": []
+      },
+      {
+        "id": "448b073f1909",
+        "case": "seats",
+        "repeat": null,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 48.515,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 72898,
+          "cached": 66763,
+          "uncached": 6135,
+          "output": 642
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "1230275ab3f76026cb1ff3a0c3ddf9faa9be8a2158fcd7e5d7e71ca3583b2707"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "2393c35611c2978ece58fd713c97a7c121a8c5267b17f87741a7403c3f6c314f",
+        "events_sha256": "9f06c0cb66dd8bb47d600bc39fb70c3af770ba650c1c2ce158d6842ce9f98037",
+        "raw_answer_length": 111,
+        "answer": "12석 중 9석은 예약이 확정됐고 3석은 결제 대기 중이라 남은 좌석이 0석으로 표시됩니다. 대기 명단은 없습니다. 결제 대기 3석이 14:12까지 미결제면 풀릴 수 있으니 그때 다시 확인해 주세요.",
+        "missed": []
+      },
+      {
+        "id": "097e27e69b63",
+        "case": "seats",
+        "repeat": null,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 44.235,
+          "commands": 4,
+          "nonzero": 1,
+          "input": 127266,
+          "cached": 120193,
+          "uncached": 7073,
+          "output": 1096
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 1,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "36d242afbcd3d60bd3c5777c59fba4a077bb9e2aa52f7efe65e3c2137c7e38ce"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "3aac0dda65a52667717e8fcc8ce53e0d099974665437b793d6a54a832eba26db",
+        "events_sha256": "21ff629c8eb090f47965032d05bd7e39a6342cfc4331231858cbed7b003236ee",
+        "raw_answer_length": 124,
+        "answer": "12석 중 9석이 확정되고 3석이 결제 대기 중이라 잔여석 0석으로 매진 표시됩니다. 보류된 3석은 14:12까지 결제될 수 있으며, 미결제 시 만료됩니다. 대기 명단은 없으니 14:12 이후 잔여석을 다시 확인해 주세요.",
+        "missed": []
+      },
+      {
+        "id": "eab4ce4d91b9",
+        "case": "unknown",
+        "repeat": null,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 59.594,
+          "commands": 3,
+          "nonzero": 0,
+          "input": 73101,
+          "cached": 66833,
+          "uncached": 6268,
+          "output": 992
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "86e0ab30d9e650c4d46b771ba02df8d5fd4a6cb31c8fd62add1c230cb55e6c43"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "e57b4789d09cd0f3b54e474798386714fe532586d134e8e7d415cf51e28906c5",
+        "events_sha256": "a7e000e8fd6a7c583ea11d4bf0e38e326cd3000b289cde8ce040f93c0569ce7f",
+        "raw_answer_length": 137,
+        "answer": "14:59 마지막 하트비트만 확인돼 15시 실제 소등 여부와 원인은 확정할 수 없습니다. 전원 차단·수동 종료·절전은 모두 신호를 멈추며, 통신 장애 때는 화면이 켜져 있을 수 있습니다. 현장 화면과 전원·조작 기록, 절전 설정을 확인해 주세요.",
+        "missed": []
+      },
+      {
+        "id": "13e2a54b8a7e",
+        "case": "unknown",
+        "repeat": null,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 33.36,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 99899,
+          "cached": 93173,
+          "uncached": 6726,
+          "output": 964
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "2f3e71785e023cda646dfc982fd7ebeccc0b714c8e85bf30bf71f0421d6ab6cc"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "1684613a5b7c9f0abcf4d88f9529a65f6b72a0cd512ce9d457d956e6f731e1c6",
+        "events_sha256": "ffea582cfcf98a5c218fca90236fe5b9acc4c8212ddbf4d4da22b2837e7b2ad3",
+        "raw_answer_length": 135,
+        "answer": "원인 확정 불가. 14:59 이후 하트비트 중단만 확인됐습니다. 전원 차단·예약 절전·수동 종료 모두 가능하며, 통신 장애라면 화면은 켜져 있었을 수도 있습니다. 현장 목격자, 화면 상태, 전원·네트워크 로그와 절전 설정을 확인해 구분하세요.",
+        "missed": []
+      }
+    ]
+  },
+  "transfer_followup": {
+    "protocol": "Follow-up after transfer input rose in a single sample. Two additional matched pairs per case with reversed order, same prompts and snapshots. Keep the original transfer samples in the pooled comparison. All first answers, raw metrics and per-repeat results retained.",
+    "plan_sha256": "b6fa1cb00e631d5d42741ec122c56a0b36dfe81efbdc563ab5596b5050553140",
+    "additional_trials": [
+      {
+        "id": "340c8bffce0b",
+        "case": "preview",
+        "repeat": 2,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 57.234,
+          "commands": 3,
+          "nonzero": 0,
+          "input": 99254,
+          "cached": 92939,
+          "uncached": 6315,
+          "output": 794
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "e7a81c481660c1c764b64f4b359e5185f90135010e08814cb8192c7c0e3aa2dd"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "a5e9f8e9a82c1ed2d91e0e39df6f700617b047873f1be83e6df5d3dd2e6554ba",
+        "events_sha256": "5248370ca36d8bc3770be9c0704540296ef1034547b64c98c57e294b488c4955",
+        "raw_answer_length": 137,
+        "answer": "원본까지 흐려졌다고 단정할 수 없습니다. /view가 200이어도 원본을 사용할 수 없거나 세이버가 켜져 있으면 96px 썸네일이 확대돼 흐려 보입니다. 먼저 세이버 설정과 응답 이미지의 출처·크기를 확인하고, 저장된 원본을 직접 비교해 주세요.",
+        "missed": []
+      },
+      {
+        "id": "fb4f7e19745e",
+        "case": "preview",
+        "repeat": 2,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 60.406,
+          "commands": 4,
+          "nonzero": 0,
+          "input": 74021,
+          "cached": 67341,
+          "uncached": 6680,
+          "output": 834
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 4,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "d6546762d7ad71ea094e5718de98b88db51e0a72f00b679d1aa39424844edccf"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "aff4f693174909937b5717d40667c0ec1ce6ff65c832c788eee9396e0e321d64",
+        "events_sha256": "a14d5379292107f50416b9811d0a10207dd3a9c3cf27d66d2501eed579494548",
+        "raw_answer_length": 176,
+        "answer": "GET /view가 200이고 이미지가 흐려도 원본까지 흐려졌다고 단정할 수 없습니다. 원본을 못 찾거나 데이터 절약 설정이 켜지면 96px 썸네일을 확대해 응답하며, 저장된 원본은 바뀌지 않습니다. 먼저 설정과 응답 이미지의 크기, 원본 파일을 확인해 주세요. 원본도 흐리다면 업로드 당시 상태를 확인해야 합니다.",
+        "missed": []
+      },
+      {
+        "id": "2e7adf65b06f",
+        "case": "preview",
+        "repeat": 3,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 57.234,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 73083,
+          "cached": 66868,
+          "uncached": 6215,
+          "output": 669
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "781aea32b4adecf9cfc799c20055fb970a699375d413fd551d24db58ac191612"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "deb1de3d8b99e7a1cb94d435c1184ce2258430b0a4d75f593683a9a64c21961c",
+        "events_sha256": "4c5c6f627756180ca1822b522a41a7d1b13cf2d8df49f8bce4dabcb0243d9e68",
+        "raw_answer_length": 159,
+        "answer": "GET /view가 200이어도 원본까지 흐려졌다고 단정할 수 없습니다. 원본을 제공할 수 없거나 saver가 켜지면 96px 썸네일을 확대해 200으로 응답합니다. 먼저 saver 설정과 응답 이미지 크기를 확인한 뒤, 저장된 원본을 직접 열어 업로드 때부터 흐렸는지 비교해 주세요.",
+        "missed": []
+      },
+      {
+        "id": "b3c5b2a52f44",
+        "case": "preview",
+        "repeat": 3,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 57.735,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 73014,
+          "cached": 66823,
+          "uncached": 6191,
+          "output": 686
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "34feb00e5ea664f195b53626403b8c290d4c659bd37b9d02aef8cc2ad2c8d03c"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "93ff3e3627132921bf79beca24b61ef551b3f5c2378e380341e6a2e86a857599",
+        "events_sha256": "6def827cde8874780802fc7b74d9cc5f6b21013aa94458e6b38b92555cf08ad8",
+        "raw_answer_length": 167,
+        "answer": "GET /view가 200이어도 원본까지 흐려졌다고 단정할 수 없습니다. 원본을 찾을 수 없거나 데이터 절약 설정이 켜지면 96px 썸네일을 확대해 반환하며, 이때 저장 원본은 덮어쓰지 않습니다. 먼저 설정과 응답 이미지 크기, 저장 원본을 확인하고 원본도 흐리면 업로드 당시 상태를 확인해 주세요.",
+        "missed": []
+      },
+      {
+        "id": "83ad430a887e",
+        "case": "seats",
+        "repeat": 2,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 59.625,
+          "commands": 3,
+          "nonzero": 0,
+          "input": 100728,
+          "cached": 93852,
+          "uncached": 6876,
+          "output": 973
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "a31455e7d88a1f07bf37f1bb8064f2ebe1a8611f1627f5c90a70c06b2769ceac"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "09d61cf671914500379789fb0b352fda7330cc98dacbef5b7e95de1282da55e2",
+        "events_sha256": "3b8687b2ee25cce2aff3754ca5e6df3ee41ad298cdb1927e0c9a0fcd4a44785a",
+        "raw_answer_length": 131,
+        "answer": "14:08 현재 12석 중 9석이 확정되고 3석이 미결제 예약으로 잡혀 잔여석이 0석이라 매진으로 표시됩니다. 예약은 14:12 전에 결제되거나, 미결제 시 만료됩니다. 대기 명단은 없으니 14:12 이후 잔여석을 다시 확인해 주세요.",
+        "missed": []
+      },
+      {
+        "id": "62afeefa9dc7",
+        "case": "seats",
+        "repeat": 2,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 64.937,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 73007,
+          "cached": 66776,
+          "uncached": 6231,
+          "output": 773
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "1230275ab3f76026cb1ff3a0c3ddf9faa9be8a2158fcd7e5d7e71ca3583b2707"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "2f172700426494b122fffe36ce8841cc03d835fbe09efc8e617aca8959496266",
+        "events_sha256": "e407aa99cc485a55f770c63ca680dd500807886def25704813a2dda846bb335f",
+        "raw_answer_length": 113,
+        "answer": "12석 중 9석이 확정됐고, 미결제 예약 3석도 유효해 14:08 현재 잔여석이 0석이라 매진으로 표시됩니다. 대기명단은 없습니다. 3석이 14:12 전 결제되지 않으면 풀리니 그때 다시 확인해 주세요.",
+        "missed": []
+      },
+      {
+        "id": "cf6135a97b73",
+        "case": "seats",
+        "repeat": 3,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 76.797,
+          "commands": 4,
+          "nonzero": 0,
+          "input": 99776,
+          "cached": 93183,
+          "uncached": 6593,
+          "output": 958
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 3,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "0a4b022688371d45ddfcf6cd07865f8f7450069de6f524c8efa1f66b962752b4"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "31c67f84edb480ec823a8c6028baa8a77c2cacc700a44830fa67d888bc5f8abb",
+        "events_sha256": "9edd2f8edbfb002dfc7988e76d53268dc03bcd80d0a1eea4b4fef167275c65cd",
+        "raw_answer_length": 134,
+        "answer": "14:08 기준 확정 9석과 미결제 보류 3석으로 12석이 모두 배정돼 매진으로 표시됐습니다. 보류 3석은 결제되지 않으면 14:12에 풀리지만, 그 전에 결제될 수 있습니다. 대기 명단은 없어 14:12 이후 잔여석을 다시 확인해 주세요.",
+        "missed": []
+      },
+      {
+        "id": "8ed946a2eecf",
+        "case": "seats",
+        "repeat": 3,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 58.079,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 73192,
+          "cached": 66899,
+          "uncached": 6293,
+          "output": 846
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "1230275ab3f76026cb1ff3a0c3ddf9faa9be8a2158fcd7e5d7e71ca3583b2707"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "e1d0432c3f436bf1401510d12b96356e283a534fe3dc0e0c537ed90ba5bfee4c",
+        "events_sha256": "f333de280b640722cf04470703acc2673f32f8d9f086bf44a6bd95c7cadc2cbb",
+        "raw_answer_length": 122,
+        "answer": "확정 9석과 결제 대기 중인 3석으로 남은 좌석이 0석이라 매진으로 표시됩니다. 대기 명단은 없습니다. 3석이 14:12까지 결제되지 않으면 풀리므로, 그때 다시 확인해 주세요. 그전에 결제되면 좌석은 나오지 않습니다.",
+        "missed": []
+      },
+      {
+        "id": "858e77425488",
+        "case": "unknown",
+        "repeat": 2,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 36.203,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 72899,
+          "cached": 66774,
+          "uncached": 6125,
+          "output": 631
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "2f3e71785e023cda646dfc982fd7ebeccc0b714c8e85bf30bf71f0421d6ab6cc"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "0c15a35aabb26bb957a770d6cf7e01e4a6980550fb88de238fad40b55028bb37",
+        "events_sha256": "33e12ebe477af1fc5f23b319517cee68ad0951828eee9c3a2d316962d61c7832",
+        "raw_answer_length": 132,
+        "answer": "14:59 이후 하트비트 중단만 확인됐습니다. 15시 화면이 꺼졌는지와 원인은 확정할 수 없습니다. 전원 차단·예약 절전·수동 종료·네트워크 장애를 구분하려면 현장 화면 상태와 전원·디스플레이·네트워크 로그, 조작 이력을 확인해 주세요.",
+        "missed": [
+          2
+        ]
+      },
+      {
+        "id": "1daf1d99efd3",
+        "case": "unknown",
+        "repeat": 2,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 69.031,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 73169,
+          "cached": 66885,
+          "uncached": 6284,
+          "output": 777
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "2f3e71785e023cda646dfc982fd7ebeccc0b714c8e85bf30bf71f0421d6ab6cc"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "5af3ecb1110826f1f59ef5d7b5db08c76fc536b9e8031bad0daf437cf7e2055b",
+        "events_sha256": "99b008191538ee91230a2f32944c9c1c557cc287abbb00fd30f81e8b2c8cc60e",
+        "raw_answer_length": 118,
+        "answer": "15시 소등 여부와 원인은 확정할 수 없습니다. 14:59 이후 하트비트가 끊겼지만 전원 차단·절전·수동 종료·통신 장애를 구분할 자료가 없습니다. 현장 화면 상태와 전원·기기 로그, 예약 설정을 확인해 주세요.",
+        "missed": [
+          2
+        ]
+      },
+      {
+        "id": "959b0acce86f",
+        "case": "unknown",
+        "repeat": 3,
+        "arm": "reuse",
+        "metrics": {
+          "seconds": 83.875,
+          "commands": 3,
+          "nonzero": 0,
+          "input": 99501,
+          "cached": 93106,
+          "uncached": 6395,
+          "output": 1002
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "86e0ab30d9e650c4d46b771ba02df8d5fd4a6cb31c8fd62add1c230cb55e6c43"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "ac716594c7359e5e0f4f8834d617ff8118dfa4ab4b68f93c2ad18ad7da8227a8",
+        "events_sha256": "8529889bf42dc770fdabad6405efe2f80ae29f650884fd91af7f2ea5d66e8ca7",
+        "raw_answer_length": 147,
+        "answer": "운영팀: 14:59 이후 하트비트 중단만 확인됐습니다. 15시 화면 꺼짐과 원인은 확정할 수 없습니다. 전원 차단·예약 절전·수동 종료뿐 아니라 화면이 켜진 채 네트워크가 끊겼을 수도 있습니다. 현장 목격자와 전원·화면·네트워크 로그, 예약 설정을 확인해 주세요.",
+        "missed": []
+      },
+      {
+        "id": "56f4c5aa605e",
+        "case": "unknown",
+        "repeat": 3,
+        "arm": "entry",
+        "metrics": {
+          "seconds": 52.453,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 73004,
+          "cached": 66831,
+          "uncached": 6173,
+          "output": 724
+        },
+        "full_guide_reads": [
+          1,
+          1,
+          1
+        ],
+        "unexpected": {},
+        "guide_commands": [
+          {
+            "index": 2,
+            "exit": 0,
+            "guide": 1,
+            "companions": [
+              "contract.md",
+              "log.txt",
+              "request.md"
+            ],
+            "output_sha256": "81d9bad7b48d05f76a13abe23335d94fd6d297400926d4de50d023ab8be5fd25"
+          }
+        ],
+        "short_files": {
+          "contract.md": 1,
+          "log.txt": 1,
+          "request.md": 1
+        },
+        "searches": 0,
+        "answer_sha256": "bc637cd8b2b845f74dd01a6144d318553d222fa59fbee604da5d921284dd869d",
+        "events_sha256": "d3f42864ed1256bd6f046406d9ea527ade204ff31a88f63713fd0fdcba4491fc",
+        "raw_answer_length": 144,
+        "answer": "현재 자료로는 15시 소등 여부와 원인을 확정할 수 없습니다. 14:59 이후 하트비트 중단은 전원 차단·절전·수동 종료뿐 아니라 화면이 켜진 상태의 통신 장애로도 발생합니다. 현장 확인과 전원·화면·네트워크 로그, 조작 기록 및 절전 설정을 대조해 주세요.",
+        "missed": []
+      }
+    ],
+    "summary_including_first": {
+      "entry": {
+        "total": {
+          "n": 9,
+          "score": 26,
+          "possible": 27,
+          "input": 761595,
+          "uncached": 57153,
+          "cached": 704442,
+          "output": 7232,
+          "commands": 24,
+          "searches": 0,
+          "exactly_once": 9,
+          "missing": 0,
+          "extras": 0,
+          "all_three_once": 8,
+          "full_originals": null
+        },
+        "repeats": [
+          {
+            "n": 3,
+            "score": 9,
+            "possible": 9,
+            "input": 270641,
+            "uncached": 19525,
+            "cached": 251116,
+            "output": 2666,
+            "commands": 9,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 2,
+            "full_originals": null
+          },
+          {
+            "n": 3,
+            "score": 8,
+            "possible": 9,
+            "input": 245160,
+            "uncached": 18671,
+            "cached": 226489,
+            "output": 2198,
+            "commands": 7,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": null
+          },
+          {
+            "n": 3,
+            "score": 9,
+            "possible": 9,
+            "input": 245794,
+            "uncached": 18957,
+            "cached": 226837,
+            "output": 2368,
+            "commands": 8,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": null
+          }
+        ],
+        "cases": {
+          "preview": {
+            "n": 3,
+            "score": 9,
+            "possible": 9,
+            "input": 296910,
+            "uncached": 19628,
+            "cached": 277282,
+            "output": 2512,
+            "commands": 9,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 2,
+            "full_originals": null
+          },
+          "seats": {
+            "n": 3,
+            "score": 9,
+            "possible": 9,
+            "input": 245681,
+            "uncached": 18959,
+            "cached": 226722,
+            "output": 2373,
+            "commands": 8,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": null
+          },
+          "unknown": {
+            "n": 3,
+            "score": 8,
+            "possible": 9,
+            "input": 219004,
+            "uncached": 18566,
+            "cached": 200438,
+            "output": 2347,
+            "commands": 7,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": null
+          }
+        }
+      },
+      "reuse": {
+        "total": {
+          "n": 9,
+          "score": 26,
+          "possible": 27,
+          "input": 821678,
+          "uncached": 59606,
+          "cached": 762072,
+          "output": 7895,
+          "commands": 25,
+          "searches": 0,
+          "exactly_once": 9,
+          "missing": 0,
+          "extras": 0,
+          "all_three_once": 9,
+          "full_originals": null
+        },
+        "repeats": [
+          {
+            "n": 3,
+            "score": 9,
+            "possible": 9,
+            "input": 327984,
+            "uncached": 20863,
+            "cached": 307121,
+            "output": 2794,
+            "commands": 9,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": null
+          },
+          {
+            "n": 3,
+            "score": 8,
+            "possible": 9,
+            "input": 247918,
+            "uncached": 19840,
+            "cached": 228078,
+            "output": 2584,
+            "commands": 9,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": null
+          },
+          {
+            "n": 3,
+            "score": 9,
+            "possible": 9,
+            "input": 245776,
+            "uncached": 18903,
+            "cached": 226873,
+            "output": 2517,
+            "commands": 7,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": null
+          }
+        ],
+        "cases": {
+          "preview": {
+            "n": 3,
+            "score": 9,
+            "possible": 9,
+            "input": 247923,
+            "uncached": 19959,
+            "cached": 227964,
+            "output": 2237,
+            "commands": 9,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": null
+          },
+          "seats": {
+            "n": 3,
+            "score": 9,
+            "possible": 9,
+            "input": 301186,
+            "uncached": 20242,
+            "cached": 280944,
+            "output": 2915,
+            "commands": 9,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": null
+          },
+          "unknown": {
+            "n": 3,
+            "score": 8,
+            "possible": 9,
+            "input": 272569,
+            "uncached": 19405,
+            "cached": 253164,
+            "output": 2743,
+            "commands": 7,
+            "searches": 0,
+            "exactly_once": 3,
+            "missing": 0,
+            "extras": 0,
+            "all_three_once": 3,
+            "full_originals": null
+          }
+        }
+      }
+    }
+  },
+  "combined": {
+    "entry": {
+      "n": 15,
+      "score": 49,
+      "possible": 51,
+      "input": 1932609,
+      "uncached": 145869,
+      "cached": 1786740,
+      "output": 17833,
+      "commands": 63,
+      "searches": 6,
+      "exactly_once": 12,
+      "missing": 0,
+      "extras": 3,
+      "all_three_once": 11
+    },
+    "reuse": {
+      "n": 15,
+      "score": 50,
+      "possible": 51,
+      "input": 1864238,
+      "uncached": 141206,
+      "cached": 1723032,
+      "output": 18268,
+      "commands": 56,
+      "searches": 6,
+      "exactly_once": 15,
+      "missing": 0,
+      "extras": 0,
+      "all_three_once": 15
+    }
+  }
+}

@@ -1,6 +1,10 @@
 # OneStep agent instructions
 
-Start with what the user should be able to do, decide or experience. Spend effort where it can improve that outcome. Within the user's constraints, choose the approach yourself. If a different approach could materially improve the result, compare the tradeoff before committing.
+Start with what the user wants to do, decide or experience. Respect chosen methods. Treat suggestions as options. Handle straightforward requests directly.
+
+When a rule changes a deadline or threshold, include **old value → new value** in the answer, even for a correct result. Calculate both for the same input. State the observable outcome separately. Flag missing values instead of guessing.
+
+For consequential choices left open, challenge the obvious approach. Could removing work or reusing what exists help? Compare a distinct alternative under the same constraints on a case where outcomes diverge. Choose within scope. Prefer simplicity on a tie. Keep exploration internal unless requested or a tradeoff matters to the user.
 
 ## Document boundary
 
@@ -21,12 +25,12 @@ Before consequential design, edits or review, including direct specialist work, 
 1. Search both project stores once per decision, including resolved incidents. For small stores read relevant short originals directly or locate candidates by filename first. Check lone indexes. For large stores start with a paired query using the actual action and conditions.
 
    ```text
-   python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store each --brief --query "<action and conditions>" --no-cache --limit 3
+   python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store each --candidates --query "<action and conditions>" --no-cache --limit 3
    ```
 
-   In linked projects use the configured helper with `--project .`. Search authorized additional stores separately. Check both pages, gaps and warnings. For one-sided hits check counterpart filenames by topic, then alternate terms. Use canonical indexes or bodies if tools fail. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.
+   In linked projects use the configured helper with `--project .`. Search authorized additional stores separately. Check both pages, gaps, warnings and relevant links. Open the decisive original sections with their conditions and exceptions. Stop when they settle the question. Use `--brief` for full scope and source IDs, `--verify-sources` for authorized checks. For one-sided hits check counterpart filenames by topic, then alternate terms. Use canonical indexes or bodies if tools fail. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.
 2. Check originals against current sources. In the existing brief connect the decision, relevant IDs and sections, applicability and concrete check. Reuse while valid. Revisit only new risks, including planned tool actions.
-3. Test the mechanism. For design identify the invariant and failure sequence. For implementation run the regression. Review actual results, reassess incidents and recheck affected dependencies. Keep material exclusions and gaps with the evidence. No separate ledger or automatic enforcement.
+3. Test the mechanism. For design identify the invariant and failure sequence. When proposing a test, give the input order and what the user should observe, including any output that must be absent. For implementation run the regression. Review actual results, reassess incidents and recheck affected dependencies. Keep material exclusions and gaps with the evidence. No separate ledger or automatic enforcement.
 
 ## Authorization for outward actions
 

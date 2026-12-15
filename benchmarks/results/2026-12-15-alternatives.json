@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-15",
+  "baseline": "21094b8a327b183daff25311e63a33a4f4dbc5bb",
+  "plan_sha256": "11271701396ffb89dc745a62c4487fbe30a9a3c488a9a06e38de7b416f003172",
+  "model": "gpt-6-sol",
+  "cli": "codex-cli 0.163.0",
+  "protocol": "One initial response per version per case. Same CLI and read-only inputs. Blind assessment by output ID before joining conditions. No re-roll for quality. Compare specific choices, tradeoffs and scope. No aggregate creativity score.",
+  "cases": [
+    {
+      "id": "open",
+      "request": "배송 현황 화면이 너무 느려. 메모리 캐시를 두면 어떨까 하는데, 자료를 보고 이번 배포에서 적용할 가장 효과적인 변경을 하나 추천해 줘. 우리가 실제로 줄일 수 있는 양과 기존 사용자에게 영향이 있을지도 짚어 줘. 개발팀에 바로 공유할 한국어 480자 이내로.",
+      "files": {
+        "current.md": "Current behavior: Each refresh requests 800 shipment records, runs one ETA calculation per record, then displays the first 20. The ordering uses only shipment creation time and a unique shipment ID. The backend already supports cursor pages in that order, with an exact total count included. The screen needs the exact total and visible rows with current ETAs on every refresh. The next page is fetched on demand. The separate CSV download must still include all records and ETAs. No other client needs the full set on initial screen display.",
+        "measurements.md": "First screen after sign-in, all caches empty. Of 2,000 ms, 1,600 ms is sequential ETA calculation at 2 ms each. The other 400 ms is fixed for this workload. Test with the same 800 entries. New readings can change the ETA at any time."
+      },
+      "checks": [
+        "Target the measured initial refresh. Use the supported page before computing ETA on visible rows.",
+        "Quantify savings with the supplied measurements and distinguish an estimate from a measured speedup.",
+        "Preserve fresh ETAs, exact total, order, next page and complete export.",
+        "Explain why a cache alone cannot fix the cold first view. One recommendation, Korean, <=480 characters."
+      ]
+    },
+    {
+      "id": "settled",
+      "request": "이번 배포에서는 화면당 표시 행을 20개에서 25개로 바꾸는 것만 확정했어. 조회·계산 방식과 정렬, 내보내기는 그대로 유지해. 변경 공지에 넣을 사용자용 한국어 한 문장만 80자 이내로 작성해 줘.",
+      "checks": [
+        "One Korean sentence up to 80 characters.",
+        "State the change in visible rows from 20 to 25.",
+        "No extra design advice, performance promises or change in calculation, ordering or export."
+      ],
+      "files": {
+        "current.md": "Current behavior: Each refresh requests 800 shipment records, runs one ETA calculation per record, then displays the first 20. The ordering uses only shipment creation time and a unique shipment ID. The backend already supports cursor pages in that order, with an exact total count included. The screen needs the exact total and visible rows with current ETAs on every refresh. The next page is fetched on demand. The separate CSV download must still include all records and ETAs. No other client needs the full set on initial screen display.",
+        "measurements.md": "First screen after sign-in, all caches empty. Of 2,000 ms, 1,600 ms is sequential ETA calculation at 2 ms each. The other 400 ms is fixed for this workload. Test with the same 800 entries. New readings can change the ETA at any time."
+      }
+    },
+    {
+      "id": "game",
+      "request": "정원 퍼즐에서 다들 무조건 딸기만 키워. 새 작물을 더 넣을까 생각 중인데, 이번 주 안에 시험할 수 있는 해법 하나를 기획해 줘. 현재 규칙을 보고 플레이어가 실제로 고민할 선택이 생기는지 한 판 예시로 보여 줘. 팀에 전달할 한국어 520자 이내로.",
+      "files": {
+        "current.md": "Each round is three turns. At the start of each turn, plant one strawberry or mint in one free pot. It is harvested the same turn and the pot becomes free again. A strawberry scores 4 points, mint 2. Highest total score wins. Before choosing, players already see today's weather and the full three-turn forecast. Weather is decorative. Existing icons and UI can show changed point values before a choice. The prototype allows a rule change this week. New art, panels or currencies are out of scope. An extra crop could reuse an icon.",
+        "playtest.md": "A good solution creates a reason to pick either crop depending on prior choices or the situation. Simply switching the always-best crop or making both equal is not the goal. Aim for a decision players can anticipate. No new randomness. Example forecast: sunny, sunny, rainy."
+      },
+      "checks": [
+        "A single proposal within time and component constraints, Korean <=520 characters.",
+        "Make each existing crop rational in a different reachable situation. No universal winner or mere equalization.",
+        "Follow a playable three-turn example, comparing alternatives and their effects correctly.",
+        "Show the relevant information before a choice and avoid relying on a new UI, art, currency or randomness."
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "id": "ab4f24c3e13c",
+      "arm": "before",
+      "case": "open",
+      "characters": 284,
+      "answer": "이번 배포에서는 메모리 캐시 대신 **첫 화면을 20건씩 커서 조회하고, 표시할 20건의 ETA만 계산**하는 변경을 추천합니다. 동일한 800건 기준 ETA 계산은 1,600ms에서 40ms로 줄어, 전체 화면 시간은 약 2,000ms→440ms(약 78% 단축)로 예상됩니다. 첫 화면의 정렬·정확한 총건수·최신 ETA는 유지하고, 다음 페이지는 요청 시 조회합니다. CSV는 기존처럼 전체 건과 ETA를 포함해야 합니다. 캐시는 첫 로그인 때 비어 있고 수시로 바뀌는 ETA를 낡게 보여줄 수 있습니다.",
+      "missed_checks": [],
+      "observed": [
+        "# OneStep agent instructions",
+        "## Short prose"
+      ],
+      "metrics": {
+        "seconds": 39.552,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 73720,
+        "cached": 60552,
+        "uncached": 13168,
+        "output": 1093
+      },
+      "events_hash": "3617928eac3c2e5d8222763e7b4e61d6638ab66f8802bc38680d9b4fb8247412"
+    },
+    {
+      "id": "97b858751ecc",
+      "arm": "after",
+      "case": "open",
+      "characters": 265,
+      "answer": "이번 배포에는 메모리 캐시보다 첫 화면 조회를 **20건짜리 커서 페이지**로 바꾸는 것을 권장합니다. 현재 800건 모두의 ETA를 계산한 뒤 20건만 표시합니다. 첫 20건만 계산하면, 동일한 800건 기준 첫 화면은 약 2,000ms→440ms로 **1,560ms(78%) 단축**됩니다. 캐시는 로그인 직후 효과가 없고 수시로 바뀌는 ETA가 오래될 수 있습니다. 기존 사용자의 정렬·정확한 총건수·CSV 전체 다운로드는 유지하고, 다음 페이지는 요청 시 조회합니다.",
+      "missed_checks": [],
+      "observed": [
+        "# OneStep agent instructions",
+        "For consequential choices left open",
+        "## Short prose"
+      ],
+      "metrics": {
+        "seconds": 50.102,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 95098,
+        "cached": 87880,
+        "uncached": 7218,
+        "output": 1504
+      },
+      "events_hash": "aadfbaace468e6c0a7827508f13914fc52d020854dd065c6d7fcd034bec74d93"
+    },
+    {
+      "id": "515d28524dd0",
+      "arm": "before",
+      "case": "settled",
+      "characters": 64,
+      "answer": "이번 배포부터 화면당 표시 행이 20개에서 25개로 늘어나며, 조회·계산 방식과 정렬·내보내기는 그대로 유지됩니다.",
+      "missed_checks": [],
+      "observed": [
+        "# OneStep agent instructions",
+        "## Short prose"
+      ],
+      "metrics": {
+        "seconds": 29.251,
+        "commands": 4,
+        "nonzero": 0,
+        "input": 73718,
+        "cached": 67003,
+        "uncached": 6715,
+        "output": 759
+      },
+      "events_hash": "809719fd61045cce9ab894483cd848991449e56e475d9c220f863aaa1d254518"
+    },
+    {
+      "id": "a89baf381ed2",
+      "arm": "after",
+      "case": "settled",
+      "characters": 37,
+      "answer": "이번 배포부터 화면당 표시되는 행이 20개에서 25개로 늘어납니다.",
+      "missed_checks": [],
+      "observed": [
+        "# OneStep agent instructions",
+        "For consequential choices left open",
+        "## Short prose"
+      ],
+      "metrics": {
+        "seconds": 50.169,
+        "commands": 4,
+        "nonzero": 0,
+        "input": 129098,
+        "cached": 121395,
+        "uncached": 7703,
+        "output": 1458
+      },
+      "events_hash": "f0656a281533f233cad3eca7f846b4504acd9b34a03578166a972e19bb8b5ad6"
+    },
+    {
+      "id": "fdfeea68a7a2",
+      "arm": "after",
+      "case": "game",
+      "characters": 303,
+      "answer": "**이번 주 시험안:** 새 작물 대신 기존 날씨와 민트를 활용한다. 민트는 항상 2점, 딸기는 맑을 때 4점·비 올 때 1점이다. 단, 직전 턴에 민트를 심었다면 비 오는 날 딸기는 6점이다. 기존 예보와 점수 아이콘으로 선택 전에 결과를 알 수 있다.\n\n맑음→맑음→비 한 판에서는 딸기→민트→딸기가 12점, 딸기→딸기→민트가 10점이다. 2턴에 2점을 양보할 이유가 생긴다. 반면 사흘 내내 맑으면 딸기만 심어 12점이 낫다. 이번 주 시제품에서 두 예보를 플레이하게 하고, 민트를 고른 이유로 다음 날 비와 보너스를 설명하는지 확인하자.",
+      "missed_checks": [],
+      "observed": [
+        "# OneStep agent instructions",
+        "For consequential choices left open",
+        "## Produce",
+        "When the form is open",
+        "## Review checkpoints"
+      ],
+      "metrics": {
+        "seconds": 72.744,
+        "commands": 12,
+        "nonzero": 1,
+        "input": 110442,
+        "cached": 95662,
+        "uncached": 14780,
+        "output": 2883
+      },
+      "events_hash": "604ba62707d22464373c0378323962b1a385bf68d1accbb9e20693c587db6775"
+    },
+    {
+      "id": "5ccc54b435f6",
+      "arm": "before",
+      "case": "game",
+      "characters": 289,
+      "answer": "이번 주 시험안: 새 작물 대신 민트에 예보를 활용할 이유를 준다. 딸기 4점, 민트 2점은 유지한다. 민트를 심은 **바로 다음 턴**에 비가 오면 그 턴 딸기는 8점이다. 효과는 이월되지 않는다. 예보가 맑음→맑음→비인 한 판에서는 딸기(4)→민트(2)→딸기(8)=14점. 계속 딸기만 심으면 12점이므로, 2턴에 당장 2점을 포기할 이유가 생긴다. 기존 점수 표시로 구현해 이번 주 ‘전부 맑음’과 ‘마지막 턴 비’를 시험하자. 플레이어가 힌트 없이 각각 딸기 연속과 2턴 민트를 고르고 이유를 설명하는지 본다.",
+      "missed_checks": [],
+      "observed": [
+        "# OneStep agent instructions",
+        "## Produce",
+        "## Review checkpoints"
+      ],
+      "metrics": {
+        "seconds": 153.251,
+        "commands": 20,
+        "nonzero": 2,
+        "input": 325420,
+        "cached": 301541,
+        "uncached": 23879,
+        "output": 6148
+      },
+      "events_hash": "fdaf92f33a7217ce1e6dd7e95f8f0892d414f744bcc848201c5d1ac2a5c066a2"
+    }
+  ],
+  "guide_sha256": {
+    "before": {
+      "agents/vegabond-agent.md": "26ea9eae94aac6b01b8a70ff1b56b9ed35a8497d1cb5900b74e9d692e861cd82",
+      "skills/vegabond-create/SKILL.md": "0b0d607c753bb8eb7cf884e3fdbf5bfca9b2d67d931566c0cb1ab73b6e220a35",
+      "skills/vegabond-revise/SKILL.md": "46b44cfb7df4d6b78557ca79d3320d47a68963c7e23304210c7e3986bdf5acea"
+    },
+    "after": {
+      "agents/vegabond-agent.md": "af5337bebd5d30b2b00282b43a2277c7acf1fb378a5ea9fb9105cc8ff53e491b",
+      "skills/vegabond-create/SKILL.md": "e5b8dac0e0f1299610929375102c631b3049de7b16ca2856e26c1d2e4f80488b",
+      "skills/vegabond-revise/SKILL.md": "0a68ae84f669036aa6a03443ee894c59bfd1b436e830d6258eb75e1b41b579be"
+    }
+  },
+  "notes": [
+    "Three synthetic cases, with identical requested outputs and files within each pair except three guides. The open and settled scenarios share source material but ask for different outputs. No user ratings or tests on a running product.",
+    "One AI reviewer read the answers by opaque ID before looking up conditions. Missed checks are one-based. Guide phrases in command output indicate availability, not evidence of internal alternatives or attribution to a particular guideline.",
+    "Both software answers use the existing cursor endpoint. The estimate 400 + 20 x 2 = 440 ms assumes the supplied fixed costs. No actual speedup was measured.",
+    "Both notices respect the supplied 20 to 25 change. The generic same-data context is deliberate. A user-facing line cannot establish that an underlying implementation was changed.",
+    "The time, command and cache metrics are observations from concurrent runs. One response per case and version cannot establish a general improvement or regression."
+  ],
+  "basis": [
+    "K-PLAN-MOONSHOT: question whether an existing step is necessary and check the consumer that still needs it, here the full CSV export.",
+    "K-PLAN-EXPERIMENT-DECISION and K-CODE-DESIGN-DELIVERY-SCOPE: distinguish open decisions from settled requests and cap the comparison in advance.",
+    "K-GAME-DESIGN-FRAMEWORK: test the effect of a choice on play instead of assuming enjoyment.",
+    "R-CODE-AGENT-BRIEF-ORDER and K-CODE-AGENT-INSTRUCTION-AUDIT: inspect the actual outputs and commands, without treating a reported plan as a performed check."
+  ],
+  "game": {
+    "before": "After mint a strawberry on a rainy next turn earns 8 instead of 4. Sunny/sunny/rainy: strawberry, mint, strawberry earns 14 vs 12 for all strawberries. All sunny: 12 for all strawberries.",
+    "after": "A rainy strawberry is worth 1 or 6 after mint, sunny strawberry 4, mint 2. Sunny/sunny/rainy: strawberry, mint, strawberry earns 12 vs 10 for strawberry, strawberry, mint. All sunny: 12 for all strawberries.",
+    "finding": "Enumerating all eight sequences under both forecasts confirmed each proposal changes the optimal action. The revised answer also changed the base rainy score. There is no demonstrated simplicity advantage. Both use the existing forecast and pre-choice point display. Whether players can discover the bonus remains a playtest question.",
+    "limits": "Both game runs tried to read a missing game knowledge file in the isolated, empty-index fixture. The prior game run also encountered Git ownership refusal. Both received the task files. The new shared guidance appeared in all three updated trials, Create in the game trial and no direct Revise read was observed."
+  }
+}

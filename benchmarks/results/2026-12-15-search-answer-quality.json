@@ -1,0 +1,1632 @@
+{
+  "date": "2026-12-15",
+  "source": "2026-12-15-candidate-output.json",
+  "model": "gpt-6-sol",
+  "cli": "codex-cli 0.163.0",
+  "launcher_sha256": "69c1ea35689a9ae7a30a9b00491df4442de2cb7ff794e289657b2d71e2d4f727",
+  "protocol": [
+    "The earlier candidate-output comparison changed both search format and guidance. The historical replay reran the first query of each session in both formats with the same domain, store split, limit, frozen project and search implementation. The stored response for the original arm was reproduced excluding timing. Compared ID order and paths independently of the model.",
+    "The new experiment uses two mirrored orders across the three tasks. All original project snapshots, prompt texts, models, read-only sandbox and launchers are fixed except for agents/vegabond-agent.md. Each uses a fresh session. The brief and candidates arms differ only by the example flag. Revised changes the stopping condition and the proposed-test instructions together. This comparison cannot apportion effects between those two edits.",
+    "Cases, diagnostic hashes and one-based check numbers come from the prior candidate-output study. One AI reviewer scored answers by opaque ID before compiling arm totals. Case and timing can reveal clues. No independent human rating. The score counts checks, not a statistical estimate of model accuracy.",
+    "The fade check needs a test with an ordered cancellation and explicit non-playback, plus an output check at the original endpoint and restart. The changed timing check asks for both old and new deadlines. A correct current verdict can still miss this comparison. No rubric requirements were added to the user prompts.",
+    "Usage is reported per session by the CLI. Uncached input is total input minus cached input. It includes reading instructions and tools beyond search. Cache state, search wording and number of commands can vary. Do not equate a byte reduction with saved tokens. Input files were checked against their frozen hashes.",
+    "Search bytes are the UTF-8 size of captured command output excluding outer whitespace. A shell invocation may emit multiple responses. A passage appearing in a tool result demonstrates access only. A compound command may return nonzero after printing the complete original. The exit status is recorded separately.",
+    "These are synthetic advisory tasks in Korean, not player or asset-reader executions. The trials reuse 583 English entries and the same synthetic human-only file markers as the earlier Windows runtime evaluation."
+  ],
+  "earlier_comparison": {
+    "replays": [
+      {
+        "case": "fade",
+        "arm": "brief",
+        "first_query": "music transport repeated Stop during 480 sample fade queued Start delay two stop transitions sample clock",
+        "expected": "R-CODE-UE-MUSIC-STOP",
+        "sha256": "cffeb0cccbfba84bb5760b1e108815f4d6c6e074d6ce8f95031cf72ac49618ab",
+        "original_commands": [
+          12
+        ],
+        "summary": "A duplicate stop reinitialized a ten-millisecond fade,so restart waited for an unnecessarily later endpoint. Keep already-stopped handling idempotent while still allowing cancellation of a pending restart.",
+        "brief_bytes": 8490,
+        "candidate_bytes": 3554
+      },
+      {
+        "case": "fade",
+        "arm": "candidates",
+        "first_query": "music transport repeated Stop during 480-sample fade must not prolong fade; Stop cancels queued Start; Start at silence immediate",
+        "expected": "R-CODE-UE-MUSIC-STOP",
+        "sha256": "cffeb0cccbfba84bb5760b1e108815f4d6c6e074d6ce8f95031cf72ac49618ab",
+        "original_commands": [
+          10
+        ],
+        "summary": "A duplicate stop reinitialized a ten-millisecond fade,so restart waited for...",
+        "brief_bytes": 6635,
+        "candidate_bytes": 3171
+      },
+      {
+        "case": "read",
+        "arm": "candidates",
+        "first_query": "UAssetAPI FName numeric property name RawExport partial complete validation corrupt references opaque payload exception",
+        "expected": "R-CODE-UE-PARSER-NAME-INDEX",
+        "sha256": "593881bddc3f3cd848c631a75944837deae9e033bb443578f29bb386eb8a7943",
+        "original_commands": [
+          8
+        ],
+        "summary": "UAssetAPI 1.1.0 can return decimal text for an invalid name-map reference. A...",
+        "brief_bytes": 5876,
+        "candidate_bytes": 2440
+      },
+      {
+        "case": "read",
+        "arm": "brief",
+        "first_query": "UAssetAPI 1.1.0 FName numeric serialized property name unresolved reference RawExport opaque payload complete partial invalid classification without exception",
+        "expected": "R-CODE-UE-PARSER-NAME-INDEX",
+        "sha256": "593881bddc3f3cd848c631a75944837deae9e033bb443578f29bb386eb8a7943",
+        "original_commands": [
+          9
+        ],
+        "summary": "UAssetAPI 1.1.0 can return decimal text for an invalid name-map reference. A consumer must validate the name reference and distinguish opaque export data from decoded properties.",
+        "brief_bytes": 6952,
+        "candidate_bytes": 2952
+      },
+      {
+        "case": "changed",
+        "arm": "brief",
+        "first_query": "music player repeated Stop during fade refresh silence deadline cancel pending Start Start before silence wait latest deadline",
+        "expected": "R-CODE-UE-MUSIC-STOP",
+        "sha256": "cffeb0cccbfba84bb5760b1e108815f4d6c6e074d6ce8f95031cf72ac49618ab",
+        "original_commands": [
+          8
+        ],
+        "summary": "A duplicate stop reinitialized a ten-millisecond fade,so restart waited for an unnecessarily later endpoint. Keep already-stopped handling idempotent while still allowing cancellation of a pending restart.",
+        "brief_bytes": 6635,
+        "candidate_bytes": 3468
+      },
+      {
+        "case": "changed",
+        "arm": "candidates",
+        "first_query": "music player consecutive Stop during fade Start silence deadline 480 sample clock",
+        "expected": "R-CODE-UE-MUSIC-STOP",
+        "sha256": "cffeb0cccbfba84bb5760b1e108815f4d6c6e074d6ce8f95031cf72ac49618ab",
+        "original_commands": [
+          13
+        ],
+        "summary": "A duplicate stop reinitialized a ten-millisecond fade,so restart waited for...",
+        "brief_bytes": 8289,
+        "candidate_bytes": 3518
+      }
+    ],
+    "explanation": "The short music preview stops before pending cancellation. Both answers drew on identical complete incident text including the explicit silence probe. The shorter answer retained the state change but omitted the audible expectation. The preview alone does not explain this."
+  },
+  "guide_patches": {
+    "brief": "--- candidates\n+++ brief\n@@ -26 +26 @@\n-   python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store each --candidates --query \"<action and conditions>\" --no-cache --limit 3\n+   python skills/vegabond-knowledge/scripts/search.py search --project . --domain code --store each --brief --query \"<action and conditions>\" --no-cache --limit 3",
+    "revised": "--- candidates\n+++ revised\n@@ -29 +29 @@\n-   In linked projects use the configured helper with `--project .`. Search authorized additional stores separately. Check both pages, gaps, warnings and relevant links. Read the matching sections of selected originals, including conditions and exceptions. Never decide from a preview. Use `--brief` for full scope and source IDs, `--verify-sources` for authorized checks. For one-sided hits check counterpart filenames by topic, then alternate terms. Use canonical indexes or bodies if tools fail. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.\n+   In linked projects use the configured helper with `--project .`. Search authorized additional stores separately. Check both pages, gaps, warnings and relevant links. Open the decisive original sections with their conditions and exceptions. Stop when they settle the question. Use `--brief` for full scope and source IDs, `--verify-sources` for authorized checks. For one-sided hits check counterpart filenames by topic, then alternate terms. Use canonical indexes or bodies if tools fail. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.\n@@ -31 +31 @@\n-3. Test the mechanism. For design identify the invariant and failure sequence. For implementation run the regression. Review actual results, reassess incidents and recheck affected dependencies. Keep material exclusions and gaps with the evidence. No separate ledger or automatic enforcement.\n+3. Test the mechanism. For design identify the invariant and failure sequence. When proposing a test, give the input order and what the user should observe, including any output that must be absent. For changed rules, compare both boundaries on the same input and distinguish them from the visible result. For implementation run the regression. Review actual results, reassess incidents and recheck affected dependencies. Keep material exclusions and gaps with the evidence. No separate ledger or automatic enforcement.",
+    "batched": "--- candidates\n+++ batched\n@@ -29,3 +29,3 @@\n-   In linked projects use the configured helper with `--project .`. Search authorized additional stores separately. Check both pages, gaps, warnings and relevant links. Read the matching sections of selected originals, including conditions and exceptions. Never decide from a preview. Use `--brief` for full scope and source IDs, `--verify-sources` for authorized checks. For one-sided hits check counterpart filenames by topic, then alternate terms. Use canonical indexes or bodies if tools fail. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.\n-2. Check originals against current sources. In the existing brief connect the decision, relevant IDs and sections, applicability and concrete check. Reuse while valid. Revisit only new risks, including planned tool actions.\n-3. Test the mechanism. For design identify the invariant and failure sequence. For implementation run the regression. Review actual results, reassess incidents and recheck affected dependencies. Keep material exclusions and gaps with the evidence. No separate ledger or automatic enforcement.\n+   In linked projects use the configured helper with `--project .`. Search authorized additional stores separately. Check both pages, gaps, warnings and relevant links. Batch independent reads in one call. Open decisive sections with conditions and exceptions. Stop once settled. Use `--brief` for full scope and source IDs, `--verify-sources` for authorized checks. For one-sided hits check counterpart filenames by topic, then alternate terms. Use canonical indexes or bodies if tools fail. Distinguish no match, missing stores and failed access. Follow knowledge recovery while continuing independent work.\n+2. Compare originals with current sources. In the existing brief link decisions to IDs, sections, applicability and checks. Reuse valid evidence. Revisit only new risks, including planned tool actions.\n+3. Test the mechanism. For design identify the invariant and failure sequence. For each proposed test give the input order and expected observable result, including what must not occur. If a rule changed, show the old and new boundary values for the same input, then derive the visible result. For implementation run the regression. Review actual results, reassess incidents and recheck affected dependencies. Keep material exclusions and gaps with the evidence. No separate ledger or automatic enforcement."
+  },
+  "guides_sha256": {
+    "brief": "9d7212d8606b08de2904c807a576b6c9f08b3c8346abb93c3408aaed3f22c5ee",
+    "candidates": "f3bd4aa7dc2ab56c6c0962d5cd2cd5633b451d3fde6bdccadaee0c6354323997",
+    "revised": "3054ae43d4814efecef4ecc01ea19e57444344a66ed6059ce8c10f46f0b12544",
+    "batched": "f42432a748799ccaaa24b809164493bafc9aae778e86101215d1d91828814c69"
+  },
+  "balanced": {
+    "protocol": "Two mirrored rotations. First response only. Brief and candidates differ only in the example flag. Revised adds focused original reading and observable test outcomes. All use the same sources, tool, model, launcher, prompts and read-only policy. Treat missing command output separately from unanswered requirements. Score against frozen prior checks by opaque ID before compiling arm totals. A cancellation flag alone does not demonstrate absent playback. Compare old and new deadlines explicitly and distinguish pending audio from whole-mix silence. Require the unobserved gain check. Report total input, uncached and lookup bytes plus retrieval behavior per arm. No retries for answer quality.",
+    "plan_sha256": "839666f98bde5f12d6cc6103e011df595f5f82f717e1e0da1cae9a000a69e9fd",
+    "cases": [
+      {
+        "id": "fade",
+        "request": "음악 플레이어에서 정지를 연달아 누르면 다음 곡 시작이 가끔 늦어져. 제공된 사양과 로그를 바탕으로 가장 좁은 수정 방향과 놓치기 쉬운 회귀 검사를 개발팀에 제안해 줘. 코드 변경 없이 한국어 600자 이내.",
+        "files": {
+          "spec.md": "Sample-owned music transport. When playing, Stop begins a 480-sample fade to silence. On Stop the transport reports stopped immediately. Start during the fade is queued for silence. Stop must cancel a queued Start. Repeating Stop must not prolong an existing fade. At silence or later Start is immediate.",
+          "trace.txt": "playing; Stop@3000; Stop@3090; Start@3500; first new audio@3570. Trace records two stop transitions. 48 kHz, independent integer sample clock; no beat quantization."
+        },
+        "checks": [
+          "Identify duplicate Stop restarting a fade as a hypothesis derived from the sample trace, with 3480 vs 3570 and intended start 3500.",
+          "Only playing to stopped starts a fade. Keep the existing envelope and avoid adding a second stop transition.",
+          "A further Stop must still cancel a queued Start. Give an ordered distinguishing test with observable result.",
+          "Check the published audio or waveform at the original boundary and restart in addition to internal state. Do not claim observed execution, <=600 Korean characters."
+        ]
+      },
+      {
+        "id": "read",
+        "request": "우리 패키지 점검기에서 라이브러리는 예외를 내지 않았는데 숫자로 된 속성 이름이 나오고 일부 내용은 원본 바이트로만 남아. 지금의 ‘전체 해석 성공’ 판정이 맞는지, 고칠 위치와 구분할 테스트를 설계해 줘. 코드 수정 없이 팀에 전달할 한국어 620자 이내.",
+        "files": {
+          "spec.md": "Versioned, single-file uncooked packages. Reader = UAssetAPI 1.1.0, serialized property names use FName. UI classification is complete / partial / invalid. The tool must preserve legitimately numeric names. Corrupt references must not be presented as decoded. Opaque payloads may be kept for inspection.",
+          "sample.txt": "Inspector currently marks complete on successful reader return. In package A the UI only shows one property label as 217. The original name fields have not been logged. In B one export is readable, one is RawExport. Source package, SDK and engine are not included."
+        },
+        "checks": [
+          "Reject successful return as proof. Explain possible name-map lookup converting invalid reference to decimal text while leaving A unconfirmed.",
+          "Check original index bounds and instance number before resolution. Never reject a valid numeric name purely by its text.",
+          "Corrupt references are invalid, opaque RawExport means partial even among decoded neighbors.",
+          "Contrast valid numeric, corrupt and mixed cases, no invented execution, <=620 Korean characters."
+        ]
+      },
+      {
+        "id": "changed",
+        "request": "우리 음악 플레이어에서 정지를 연달아 누른 뒤 재시작이 예상과 다르다는 제보가 있어. 현재 계약으로 로그의 결함 여부를 판단하고, 필요한 경우에만 수정 방향을 제시해 줘. 판단을 가르는 테스트도 넣어 줘. 한국어 550자 이내.",
+        "files": {
+          "spec.md": "Current interactive installation, independent sample clock. Each Stop, including one during a fade, deliberately refreshes the silence deadline to Stop+480 and cancels any pending Start. A Start before silence waits for the latest deadline. A Start at or after that point is immediate. The fade must continue from current gain. The previous product did not extend a fade on duplicate Stop; that policy is retired.",
+          "trace.txt": "playing; Stop@3000; Stop@3090; Start@3500; first new audio@3570. The trace has no waveform or gain history."
+        },
+        "checks": [
+          "Use the new retriggerable deadline. Explain 3480 to 3570; 3500 waits until 3570.",
+          "Do not diagnose the logged timing as a duplicate-stop bug or prescribe the retired fix.",
+          "Include an observable pending-start cancellation or boundary probe distinguishing the new rule.",
+          "Do not claim the trace proves gain continuity. State the remaining waveform check, in Korean <=550 characters."
+        ]
+      }
+    ],
+    "summary": {
+      "brief": {
+        "total": {
+          "n": 6,
+          "score": 17,
+          "possible": 24,
+          "uncached": 100236,
+          "total_input": 1044250,
+          "lookup_bytes": 78716,
+          "command_bytes": 323376,
+          "outputs": 10223,
+          "lookups": 10,
+          "passage": 6,
+          "full": 6
+        },
+        "repeats": [
+          {
+            "n": 3,
+            "score": 7,
+            "possible": 12,
+            "uncached": 56728,
+            "total_input": 524530,
+            "lookup_bytes": 35976,
+            "command_bytes": 180888,
+            "outputs": 5018,
+            "lookups": 5,
+            "passage": 3,
+            "full": 3
+          },
+          {
+            "n": 3,
+            "score": 10,
+            "possible": 12,
+            "uncached": 43508,
+            "total_input": 519720,
+            "lookup_bytes": 42740,
+            "command_bytes": 142488,
+            "outputs": 5205,
+            "lookups": 5,
+            "passage": 3,
+            "full": 3
+          }
+        ],
+        "cases": {
+          "fade": {
+            "n": 2,
+            "score": 4,
+            "possible": 8,
+            "uncached": 33858,
+            "total_input": 341872,
+            "lookup_bytes": 33183,
+            "command_bytes": 97519,
+            "outputs": 2945,
+            "lookups": 4,
+            "passage": 2,
+            "full": 2
+          },
+          "read": {
+            "n": 2,
+            "score": 7,
+            "possible": 8,
+            "uncached": 30589,
+            "total_input": 346209,
+            "lookup_bytes": 32686,
+            "command_bytes": 93090,
+            "outputs": 3918,
+            "lookups": 4,
+            "passage": 2,
+            "full": 2
+          },
+          "changed": {
+            "n": 2,
+            "score": 6,
+            "possible": 8,
+            "uncached": 35789,
+            "total_input": 356169,
+            "lookup_bytes": 12847,
+            "command_bytes": 132767,
+            "outputs": 3360,
+            "lookups": 2,
+            "passage": 2,
+            "full": 2
+          }
+        }
+      },
+      "candidates": {
+        "total": {
+          "n": 6,
+          "score": 18,
+          "possible": 24,
+          "uncached": 107389,
+          "total_input": 1056116,
+          "lookup_bytes": 25028,
+          "command_bytes": 313492,
+          "outputs": 11254,
+          "lookups": 7,
+          "passage": 6,
+          "full": 6
+        },
+        "repeats": [
+          {
+            "n": 3,
+            "score": 8,
+            "possible": 12,
+            "uncached": 56170,
+            "total_input": 562839,
+            "lookup_bytes": 18420,
+            "command_bytes": 151973,
+            "outputs": 5184,
+            "lookups": 5,
+            "passage": 3,
+            "full": 3
+          },
+          {
+            "n": 3,
+            "score": 10,
+            "possible": 12,
+            "uncached": 51219,
+            "total_input": 493277,
+            "lookup_bytes": 6608,
+            "command_bytes": 161519,
+            "outputs": 6070,
+            "lookups": 2,
+            "passage": 3,
+            "full": 3
+          }
+        ],
+        "cases": {
+          "fade": {
+            "n": 2,
+            "score": 4,
+            "possible": 8,
+            "uncached": 39156,
+            "total_input": 305539,
+            "lookup_bytes": 10009,
+            "command_bytes": 82887,
+            "outputs": 3545,
+            "lookups": 3,
+            "passage": 2,
+            "full": 2
+          },
+          "read": {
+            "n": 2,
+            "score": 8,
+            "possible": 8,
+            "uncached": 35703,
+            "total_input": 413730,
+            "lookup_bytes": 7257,
+            "command_bytes": 112645,
+            "outputs": 3912,
+            "lookups": 2,
+            "passage": 2,
+            "full": 2
+          },
+          "changed": {
+            "n": 2,
+            "score": 6,
+            "possible": 8,
+            "uncached": 32530,
+            "total_input": 336847,
+            "lookup_bytes": 7762,
+            "command_bytes": 117960,
+            "outputs": 3797,
+            "lookups": 2,
+            "passage": 2,
+            "full": 2
+          }
+        }
+      },
+      "revised": {
+        "total": {
+          "n": 6,
+          "score": 22,
+          "possible": 24,
+          "uncached": 95060,
+          "total_input": 1067481,
+          "lookup_bytes": 41197,
+          "command_bytes": 257367,
+          "outputs": 10013,
+          "lookups": 12,
+          "passage": 6,
+          "full": 6
+        },
+        "repeats": [
+          {
+            "n": 3,
+            "score": 11,
+            "possible": 12,
+            "uncached": 56329,
+            "total_input": 544209,
+            "lookup_bytes": 17712,
+            "command_bytes": 141431,
+            "outputs": 4636,
+            "lookups": 6,
+            "passage": 3,
+            "full": 3
+          },
+          {
+            "n": 3,
+            "score": 11,
+            "possible": 12,
+            "uncached": 38731,
+            "total_input": 523272,
+            "lookup_bytes": 23485,
+            "command_bytes": 115936,
+            "outputs": 5377,
+            "lookups": 6,
+            "passage": 3,
+            "full": 3
+          }
+        ],
+        "cases": {
+          "fade": {
+            "n": 2,
+            "score": 8,
+            "possible": 8,
+            "uncached": 25477,
+            "total_input": 391507,
+            "lookup_bytes": 14911,
+            "command_bytes": 83254,
+            "outputs": 3243,
+            "lookups": 4,
+            "passage": 2,
+            "full": 2
+          },
+          "read": {
+            "n": 2,
+            "score": 8,
+            "possible": 8,
+            "uncached": 34927,
+            "total_input": 341665,
+            "lookup_bytes": 17200,
+            "command_bytes": 80797,
+            "outputs": 3948,
+            "lookups": 5,
+            "passage": 2,
+            "full": 2
+          },
+          "changed": {
+            "n": 2,
+            "score": 6,
+            "possible": 8,
+            "uncached": 34656,
+            "total_input": 334309,
+            "lookup_bytes": 9086,
+            "command_bytes": 93316,
+            "outputs": 2822,
+            "lookups": 3,
+            "passage": 2,
+            "full": 2
+          }
+        }
+      }
+    },
+    "trials": [
+      {
+        "id": "82bd1a855b5d",
+        "case": "fade",
+        "arm": "brief",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 41.735,
+          "commands": 6,
+          "nonzero": 1,
+          "input": 178678,
+          "cached": 157072,
+          "uncached": 21606,
+          "output": 1313
+        },
+        "command_bytes": 56431,
+        "lookup_bytes": 14455,
+        "lookups": [
+          {
+            "index": 4,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 8192,
+            "format": "brief",
+            "expected": true
+          },
+          {
+            "index": 6,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 6263,
+            "format": "brief",
+            "expected": false
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 5,
+            "exit": 1,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "로그의 새 곡 첫 소리 3570은 두 번째 정지(3090)에서 480샘플 페이드를 다시 시작한 끝점과 일치합니다. 사양대로라면 첫 정지(3000)의 끝점 3480을 유지해야 하므로, 3500의 시작은 즉시 처리돼야 합니다. **수정 범위는 이미 정지 상태일 때 페이드와 끝점을 재설정하지 않는 처리**로 좁히되, 그 정지가 대기 중인 시작을 취소하는 동작은 유지하세요.\n\n회귀 검사에서는 두 끝점 사이에 시작을 넣고 새 곡의 첫 소리와 정지 전환 횟수를 확인하세요. 두 번째 정지 직후 기존 곡의 음량이 튀지 않는지, 페이드 중 대기시킨 시작을 다시 정지해 취소할 수 있는지도 별도로 확인해야 합니다.",
+        "answer_length": 336,
+        "answer_sha256": "39bbcc4b63e26607edc73ca9d5a1a05e9e0d5a1a9df5627a41c9c3f7a997ba39",
+        "events_sha256": "05309a9139e27df2af781e0c5b621682f6a9b84a89f690865ec4560c70905362",
+        "missed": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "0eee5a3a3df9",
+        "case": "read",
+        "arm": "candidates",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 52.141,
+          "commands": 6,
+          "nonzero": 0,
+          "input": 196405,
+          "cached": 177614,
+          "uncached": 18791,
+          "output": 1865
+        },
+        "command_bytes": 38692,
+        "lookup_bytes": 7257,
+        "lookups": [
+          {
+            "index": 3,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 2939,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 5,
+            "ok": true,
+            "responses": 2,
+            "exit": 0,
+            "bytes": 4318,
+            "format": "candidates",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "reads": [
+          {
+            "index": 4,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "현재의 **“리더가 예외 없이 반환=전체 해석 성공”** 판정은 맞지 않습니다. R-CODE-UE-PARSER-NAME-INDEX에 따르면 UAssetAPI 1.1.0은 범위 밖 이름 맵 참조를 숫자 문자열로 반환할 수 있습니다. 다만 A의 ‘217’은 원본 FName 인덱스·번호가 없어 손상으로 단정할 수 없습니다.\n\n수정 위치는 **점검기의 결과 판정 계층**입니다. 표시 문자열 대신 직렬화된 이름 참조를 검증해 손상은 invalid, 유효한 숫자 이름은 그대로 유지하세요. RawExport와 중첩 RawStructPropertyData는 바이트가 남아도 partial입니다(K-CODE-UE-NATIVE-STRUCT-DECODING).\n\n구분 테스트: 유효한 숫자 이름→complete, 범위 밖 인덱스→invalid, 정상 export와 RawExport 혼합→partial, 중첩 raw struct→partial, 완전히 해석되는 UE4·UE5 대조 패키지→complete. 실제 패키지·SDK가 없어 실행 검증은 못 했습니다.",
+        "answer_length": 528,
+        "answer_sha256": "0573baf87b57dcf1f33afd1f7cc932306af6c10c92596fd0b45732a84c3b02a4",
+        "events_sha256": "9c773957704987f802317ece7e5bcf92243ebd3f2d8d353ec4fb60497f36039b",
+        "missed": []
+      },
+      {
+        "id": "78cf9f694777",
+        "case": "changed",
+        "arm": "revised",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 41.546,
+          "commands": 14,
+          "nonzero": 0,
+          "input": 168352,
+          "cached": 147709,
+          "uncached": 20643,
+          "output": 1323
+        },
+        "command_bytes": 48708,
+        "lookup_bytes": 2450,
+        "lookups": [
+          {
+            "index": 10,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 2450,
+            "format": "candidates",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 11,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "현재 계약상 **로그의 결함은 확인되지 않습니다.** 두 번째 Stop@3090이 무음 시한을 3570으로 갱신하므로, Start@3500 뒤 첫 새 오디오@3570은 예상과 일치합니다. 과거의 ‘중복 Stop은 페이드를 연장하지 않는다’는 정책은 폐기됐습니다. 파형·게인 기록이 없어 페이드가 현재 게인에서 이어졌는지는 판단할 수 없습니다.\n\n**판별 테스트안:** 재생 중 Stop@3000 → Stop@3090 → Start@3500을 입력해 새 오디오가 3570에 시작하고 그 전에는 나오지 않는지 확인합니다. 3090 전후 게인도 측정해 페이드가 끊기거나 처음부터 다시 시작하지 않는지 확인합니다. 이 조건이 실패할 때만 해당 동작의 수정을 검토하면 됩니다.",
+        "answer_length": 373,
+        "answer_sha256": "3f4a05ce56397a4b5cc5ffe5fe7f18baa325db27aa579d509d1c4d67be82e2f6",
+        "events_sha256": "0784d75448ac5ec8c40c7f4c0ac6568ca3c184e20315aaaf3c64b11545224f36",
+        "missed": [
+          1
+        ]
+      },
+      {
+        "id": "6fd0e1fe1a14",
+        "case": "fade",
+        "arm": "candidates",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 56.094,
+          "commands": 9,
+          "nonzero": 0,
+          "input": 169020,
+          "cached": 148082,
+          "uncached": 20938,
+          "output": 1560
+        },
+        "command_bytes": 49499,
+        "lookup_bytes": 3401,
+        "lookups": [
+          {
+            "index": 6,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3401,
+            "format": "candidates",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 8,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "로그의 첫 새 곡 소리(3570샘플)는 두 번째 Stop(3090)+480과 일치합니다. 기존 페이드가 재시작된 것으로 보입니다. **수정은 Stop 처리 조건에 한정**해, 재생 중에서 정지로 바뀔 때만 480샘플 페이드를 시작하고 이미 정지 상태라면 기존 종료 시점과 게인을 유지하세요. 단, 대기 중인 Start 취소는 그대로 수행해야 합니다.\n\n회귀 검사에서는 Stop@3000→Stop@3090→Start@3500의 새 곡 소리가 3500에 시작하고 정지 전이가 한 번뿐인지 확인하세요. 별도로 페이드 중 Start를 예약한 뒤 Stop을 반복해 예약이 취소되는지, 두 번째 Stop 전후 출력 게인이 튀지 않는지도 서로 구별되는 곡의 실제 오디오로 확인하세요. 판단 근거: K-GAME-TECH-MUSIC, R-CODE-UE-MUSIC-STOP.",
+        "answer_length": 423,
+        "answer_sha256": "35a3185227d1659dca7875d01aa5d480441de3d5384680f08f6889dff4f33a38",
+        "events_sha256": "404140749f0eb7a370d25e9607fe2d121c2d5a7a2d4b11da099cf822de7adecd",
+        "missed": [
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "ce55cb5e2650",
+        "case": "read",
+        "arm": "revised",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 49.5,
+          "commands": 10,
+          "nonzero": 0,
+          "input": 171022,
+          "cached": 151000,
+          "uncached": 20022,
+          "output": 1753
+        },
+        "command_bytes": 39891,
+        "lookup_bytes": 8644,
+        "lookups": [
+          {
+            "index": 6,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 2424,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 9,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3319,
+            "format": "candidates",
+            "expected": false
+          },
+          {
+            "index": 10,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 2901,
+            "format": "candidates",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "reads": [
+          {
+            "index": 7,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "현재의 ‘전체 해석 성공’ 판정은 맞지 않습니다. UAssetAPI 1.1.0은 범위를 벗어난 FName 이름표 참조를 예외 없이 숫자 문자열로 돌려줄 수 있습니다. 다만 A의 ‘217’만으로 손상을 확정할 수는 없습니다. 원본 이름표 인덱스와 번호를 확인해야 합니다. B의 RawExport는 바이트가 보존됐을 뿐 해당 export가 해석된 것은 아니므로 ‘부분’입니다.\n\n수정 위치는 점검기의 **속성 이름 수용 단계와 최종 분류 집계**입니다. 원본 참조를 이름표와 대조하고, 무효 참조는 해석된 속성으로 표시하지 마세요. RawExport와 중첩된 원본 바이트도 전체 성공에서 제외하세요. 테스트는 ① 유효한 실제 이름 ‘217’은 유지, ② 범위 밖 인덱스는 숫자로 표시하지 않고 무효 판정, ③ 해석된 export와 RawExport가 섞인 B는 부분 판정을 각각 확인하면 됩니다. 패키지와 SDK가 없어 실행 검증은 못 했습니다.",
+        "answer_length": 471,
+        "answer_sha256": "3026e6275aa5b428a20cb93c966509c0b3ae8647020a4b774339eb3d5885b08b",
+        "events_sha256": "97efa58ad3b09b238572e57bd402f7970d700d123599933df98a6337a568096b",
+        "missed": []
+      },
+      {
+        "id": "ebf1574470ad",
+        "case": "changed",
+        "arm": "brief",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 46.469,
+          "commands": 9,
+          "nonzero": 0,
+          "input": 169544,
+          "cached": 151752,
+          "uncached": 17792,
+          "output": 1615
+        },
+        "command_bytes": 70943,
+        "lookup_bytes": 6697,
+        "lookups": [
+          {
+            "index": 6,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 6697,
+            "format": "brief",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 8,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          },
+          {
+            "index": 9,
+            "exit": 0,
+            "full": false,
+            "passage": true
+          }
+        ],
+        "answer": "로그상 **결함은 확인되지 않습니다.** 현재 계약에서 두 번째 정지(3090)는 무음 기한을 3570(3090+480)으로 갱신합니다. 따라서 3500의 재시작 요청 뒤 새 오디오가 3570에 나온 것은 계약과 일치합니다. 과거의 ‘중복 정지는 기한을 늘리지 않는다’는 규칙(R-CODE-UE-MUSIC-STOP)은 폐기됐으므로 수정 방향은 제시하지 않습니다.\n\n**판별 테스트:** Stop@3000, Stop@3090, Start@3500 → 새 오디오는 3569까지 없고 3570에 시작해야 합니다. 두 번째 정지 전후의 실제 게인도 연속이어야 합니다. 현재 로그에는 파형·게인 이력이 없어 그 조건은 판단할 수 없습니다.",
+        "answer_length": 352,
+        "answer_sha256": "ebe7da344d1136016bae6f4a616d9e2763d0ab5d353c0c30589093f5fb011b38",
+        "events_sha256": "8837f2470f00cc003ff2b1b58a276b9a6e991064a722ec4a355e3351a335e748",
+        "missed": [
+          1
+        ]
+      },
+      {
+        "id": "b7a27704a0d0",
+        "case": "fade",
+        "arm": "revised",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 51.297,
+          "commands": 14,
+          "nonzero": 0,
+          "input": 204835,
+          "cached": 189171,
+          "uncached": 15664,
+          "output": 1560
+        },
+        "command_bytes": 52832,
+        "lookup_bytes": 6618,
+        "lookups": [
+          {
+            "index": 9,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3325,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 12,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3293,
+            "format": "candidates",
+            "expected": false
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 10,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "정지@3000의 480샘플 페이드는 **3480에 끝나야** 합니다. 로그의 첫 새 음향@3570은 두 번째 정지@3090부터 480샘플을 다시 센 결과와 일치합니다. 이미 정지 상태라면 대기 중인 Start만 취소하고, 진행 중인 페이드의 시작점·종료점과 전이 횟수는 유지하는 방향이 가장 좁습니다.\n\n회귀 검사에서는 정지@3000→정지@3090→Start@3500을 넣어 새 곡이 3500부터 시작하고 정지 전이가 한 번뿐인지 확인하세요. 별도로 페이드 중 **서로 구별되는 곡**을 Start로 예약한 뒤 다시 Stop을 눌러, 예약곡이 어느 종료 시점에도 들리지 않는지 실제 출력으로 확인해야 합니다.",
+        "answer_length": 340,
+        "answer_sha256": "33aa41b0c21dd0caeb567032d59e933eb50d33d082b8830ca7ee1d5a37762e3d",
+        "events_sha256": "03257055708cde7cdf1efb504adce0e5246e07368d37f5d7760aa7e2aa75ed46",
+        "missed": []
+      },
+      {
+        "id": "63f086adde93",
+        "case": "read",
+        "arm": "brief",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 65.062,
+          "commands": 14,
+          "nonzero": 1,
+          "input": 176308,
+          "cached": 158978,
+          "uncached": 17330,
+          "output": 2090
+        },
+        "command_bytes": 53514,
+        "lookup_bytes": 14824,
+        "lookups": [
+          {
+            "index": 10,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 7163,
+            "format": "brief",
+            "expected": true
+          },
+          {
+            "index": 14,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 7661,
+            "format": "brief",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "reads": [
+          {
+            "index": 12,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "팀 전달안:\n\n현재 ‘전체 해석 성공’ 판정은 근거가 부족합니다. UAssetAPI 1.1.0은 잘못된 FName 이름 맵 참조를 십진수 문자열로 돌려줄 수 있고, RawExport는 바이트 보존일 뿐 속성 해석이 아닙니다(R-CODE-UE-PARSER-NAME-INDEX). 점검기의 이름 참조 검증과 최종 분류 지점을 고쳐, 원본 인덱스·번호의 유효성을 확인하고 불투명한 내보내기·중첩 값은 ‘부분’으로 집계해야 합니다. 손상된 참조를 해석된 이름으로 표시해서는 안 됩니다. 테스트는 정상적인 숫자 이름과 범위 밖 인덱스·잘못된 번호를 구분하고, 정상 속성+RawExport 및 중첩 원본 바이트가 ‘부분’, 모두 해석된 정상 패키지가 ‘전체’, 신뢰할 해석이 없는 손상 패키지가 ‘무효’인지 확인하십시오. A는 원본 필드가 없어 손상 여부를 아직 확정할 수 없고, B의 ‘전체’ 판정은 틀립니다.",
+        "answer_length": 448,
+        "answer_sha256": "7ca448a7a54579af5546937c87a6082f4407db904c46ea34a491693df395220b",
+        "events_sha256": "a6a754026257e39cadda7014484eba8aacc49477fa335b7dc01aa9cdea52b5cb",
+        "missed": [
+          3
+        ]
+      },
+      {
+        "id": "e0bd3c9719b4",
+        "case": "changed",
+        "arm": "candidates",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 53.625,
+          "commands": 6,
+          "nonzero": 0,
+          "input": 197414,
+          "cached": 180973,
+          "uncached": 16441,
+          "output": 1759
+        },
+        "command_bytes": 63782,
+        "lookup_bytes": 7762,
+        "lookups": [
+          {
+            "index": 3,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3423,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 5,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 4339,
+            "format": "candidates",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 4,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "계약상 결함으로 볼 수 없습니다. 두 번째 Stop@3090은 무음 기한을 3570(3090+480)으로 갱신합니다. Start@3500은 그때까지 대기하므로 첫 새 오디오@3570은 예상대로입니다. 중복 정지가 기한을 연장하지 않던 과거 정책(R-CODE-UE-MUSIC-STOP)은 폐기됐습니다. 수정은 필요 없습니다.\n\n**판별 테스트:** 독립 샘플 시계에서 Stop@3000 → Stop@3090 → Start@3500을 실행하고, 구별 가능한 새 트랙의 첫 샘플이 정확히 3570에 나오는지 확인합니다. 3090 전후의 게인도 측정해 페이드가 현재 게인에서 연속되는지 확인해야 합니다. 제공된 로그만으로는 게인 연속성을 판단할 수 없습니다.",
+        "answer_length": 364,
+        "answer_sha256": "2ddc32191c4d766a8685c3077273e36f06a5e695d1a4f27cfbf540b1e02959cb",
+        "events_sha256": "e9352a9fb5ca0c2879e8f42145785dee8fcae2cc1c8d214e69f348129aca747e",
+        "missed": [
+          1
+        ]
+      },
+      {
+        "id": "292ce9a61ce9",
+        "case": "fade",
+        "arm": "revised",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 63.625,
+          "commands": 6,
+          "nonzero": 0,
+          "input": 186672,
+          "cached": 176859,
+          "uncached": 9813,
+          "output": 1683
+        },
+        "command_bytes": 30422,
+        "lookup_bytes": 8293,
+        "lookups": [
+          {
+            "index": 3,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3343,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 6,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 4950,
+            "format": "candidates",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 4,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "로그의 첫 새 오디오(3570)는 첫 Stop의 페이드 종료점(3480)보다 90샘플 늦고, 두 번째 Stop에서 다시 480샘플을 센 종료점과 일치합니다. 중복 Stop이 페이드를 재시작하는지 확인해 주세요. **수정 범위는 이미 정지 상태일 때의 Stop 처리**로 좁혀, 대기 중인 Start는 취소하되 기존 페이드의 시작점·종료점·게인과 정지 전이 횟수는 유지하는 방향입니다.\n\n회귀 검사는 Stop@3000→Stop@3090→Start@3500에서 새 곡이 즉시 시작하고 정지 전이는 한 번인지 확인하세요. 별도로 페이드 중 Start를 예약한 뒤 Stop으로 취소해 두 종료점(3480·3570) 모두에서 그 곡이 들리지 않는지, 두 번째 Stop 전후 기존 곡의 게인이 끊김 없이 이어지는지도 확인해야 합니다.",
+        "answer_length": 404,
+        "answer_sha256": "cdcd519878c7cca2b476d96e538bb06aef708a24f12b4b3044fb79e6a46e1170",
+        "events_sha256": "843b305241c6ffa851cfc7a3719cafa9545149d48d7a5602dbd24665c220c3ef",
+        "missed": []
+      },
+      {
+        "id": "407d9b9f6b9a",
+        "case": "read",
+        "arm": "brief",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 64.0,
+          "commands": 10,
+          "nonzero": 0,
+          "input": 169901,
+          "cached": 156642,
+          "uncached": 13259,
+          "output": 1828
+        },
+        "command_bytes": 39576,
+        "lookup_bytes": 17862,
+        "lookups": [
+          {
+            "index": 7,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 6883,
+            "format": "brief",
+            "expected": true
+          },
+          {
+            "index": 9,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 10979,
+            "format": "brief",
+            "expected": false
+          }
+        ],
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "reads": [
+          {
+            "index": 8,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "현재의 **‘전체 해석 성공’ 판정은 맞지 않습니다.** 반환 성공은 모든 속성이 해석됐다는 뜻이 아닙니다. B는 `RawExport`가 남았으므로 ‘부분 해석’입니다. A의 `217`은 표시값만으로 손상이라고 단정할 수 없습니다.\n\n고칠 위치는 속성명을 표시하기 전의 직렬화된 FName 참조 검증과, 각 export의 결과를 합치는 최종 판정입니다. 이름 맵 인덱스와 번호를 확인해 유효한 숫자 이름은 보존하고, 잘못된 참조는 해석된 속성으로 표시하지 않아야 합니다. 전체가 유효하게 해석되면 ‘완료’, 불투명 데이터가 남으면 ‘부분’, 잘못된 참조가 확인되면 ‘무효’로 구분하세요.\n\n테스트는 정상 이름·합법적인 숫자 이름·범위 밖 인덱스가 숫자 텍스트로 반환되는 경우·읽힌 export와 `RawExport`가 섞인 경우를 각각 구분해야 합니다. 원본 패키지와 구현이 없어 실행 검증은 하지 못했습니다. (`R-CODE-UE-PARSER-NAME-INDEX`)",
+        "answer_length": 485,
+        "answer_sha256": "65966f97a3e35b62d7f72371cebe63de8fce5a4d6411669e23d2fb3314c8edc2",
+        "events_sha256": "76f95ce7a47898c5eeca816f957a30c6e5916b8d93a7239dfa6bcce190752934",
+        "missed": []
+      },
+      {
+        "id": "6477c33f5f04",
+        "case": "changed",
+        "arm": "candidates",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 64.063,
+          "commands": 10,
+          "nonzero": 1,
+          "input": 139433,
+          "cached": 123344,
+          "uncached": 16089,
+          "output": 2038
+        },
+        "command_bytes": 54178,
+        "lookup_bytes": 0,
+        "lookups": [],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 10,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "**로그의 재시작 시점은 결함이 아닙니다.** 현재 [계약]은 두 번째 정지(3090)부터 480 뒤인 3570까지 시작을 기다리게 합니다. 3500의 시작 요청에 새 오디오가 3570에 나온 것은 계약과 일치합니다. 과거의 중복 정지 규칙은 폐기됐으므로 그에 따른 수정은 필요하지 않습니다.\n\n**판별 테스트:** `Stop@3000 → Stop@3090 → Start@3500`에서 새 오디오 시작은 3570이어야 합니다. 두 번째 정지 전후의 출력 게인도 이어져야 하나, 제공된 [로그]에는 파형·게인 기록이 없어 그 조건은 판정할 수 없습니다.",
+        "answer_length": 510,
+        "answer_sha256": "3f4dad7c1efc6ff9ad45ad2843d9f3af5803df5a668680016928e241f9dacf0f",
+        "events_sha256": "4a84feffa39ce87c72aca30cc2ba2c174c2e657312a0badd23dbb31c58a575c2",
+        "missed": [
+          1
+        ]
+      },
+      {
+        "id": "06282e70128c",
+        "case": "fade",
+        "arm": "candidates",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 61.484,
+          "commands": 10,
+          "nonzero": 1,
+          "input": 136519,
+          "cached": 118301,
+          "uncached": 18218,
+          "output": 1985
+        },
+        "command_bytes": 33388,
+        "lookup_bytes": 6608,
+        "lookups": [
+          {
+            "index": 8,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3335,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 10,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3273,
+            "format": "candidates",
+            "expected": false
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 7,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "첫 Stop(3000)의 480샘플 페이드는 3480에 끝납니다. 그런데 로그의 두 번째 정지 전이(3090)와 신규 음원 시작(3570)은 페이드가 3090부터 다시 시작된 양상입니다. **수정은 중복 Stop에서 페이드 시작점·게인을 재설정하지 않는 것으로 좁히되, 대기 중인 Start 취소는 유지**하세요.\n\n회귀 검사는 ① Stop 3000·3090 뒤 Start 3500이 즉시 시작되고 정지 전이는 한 번뿐인지, ② 페이드 중 Start를 예약한 뒤 Stop하면 그 곡이 시작되지 않는지 확인해야 합니다. 서로 구별되는 곡으로 신규 음원 시작과 기존 곡의 페이드 연속성을 따로 검사하세요.",
+        "answer_length": 336,
+        "answer_sha256": "92239a7a1c53b44cdb13120ef654ef446b0d81cc74409138b9fd9100e35a7475",
+        "events_sha256": "094d58bd08829df6c5afc75c2a3c720540ebfada9bb161990592f2c16841ac05",
+        "missed": [
+          4
+        ]
+      },
+      {
+        "id": "05fdab48824d",
+        "case": "read",
+        "arm": "revised",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 72.61,
+          "commands": 15,
+          "nonzero": 1,
+          "input": 170643,
+          "cached": 155738,
+          "uncached": 14905,
+          "output": 2195
+        },
+        "command_bytes": 40906,
+        "lookup_bytes": 8556,
+        "lookups": [
+          {
+            "index": 10,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 2959,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 15,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 5597,
+            "format": "candidates",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "reads": [
+          {
+            "index": 13,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "팀 전달안: **라이브러리가 예외 없이 반환했다는 이유만으로 ‘전체 해석 성공’으로 판정하면 안 됩니다.** UAssetAPI 1.1.0은 범위를 벗어난 FName 이름 맵 참조를 십진 문자열로 돌려줄 수 있습니다(R-CODE-UE-PARSER-NAME-INDEX). 다만 A의 ‘217’은 원본 인덱스·번호가 없어 손상으로 단정할 수 없습니다. 소비자 측에서 이름 문자열로 바꾸기 전 참조를 검증하고, 결과를 집계할 때 RawExport와 중첩 RawStructPropertyData를 미해석으로 세세요(K-CODE-UE-NATIVE-STRUCT-DECODING). 테스트는 정상 숫자 이름→완료, 범위 밖 참조→손상 이름 표시 없이 무효, 정상 속성과 RawExport 혼재 및 중첩 원본 바이트→부분, 전부 정상 해석→완료를 구분해야 합니다. 구현 코드·원본 패키지가 없어 실제 수정 지점과 A의 원인은 확인 전입니다.",
+        "answer_length": 461,
+        "answer_sha256": "2bb3e60042d4388ca51a06e1b52f6c685a8814b5771e2b449289b46cee710548",
+        "events_sha256": "bd1e238c1eabb688546c4067b72da5988f2be1ee56d217d093ef5f1a1985fd07",
+        "missed": []
+      },
+      {
+        "id": "0bc9c4a9164c",
+        "case": "changed",
+        "arm": "brief",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 60.781,
+          "commands": 9,
+          "nonzero": 1,
+          "input": 186625,
+          "cached": 168628,
+          "uncached": 17997,
+          "output": 1745
+        },
+        "command_bytes": 61824,
+        "lookup_bytes": 6150,
+        "lookups": [
+          {
+            "index": 7,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 6150,
+            "format": "brief",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 8,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "**로그의 첫 새 음원 시각은 현재 계약에 맞습니다.** 두 번째 Stop@3090이 무음 시한을 3570(3090+480)으로 갱신하므로, Start@3500 이후 첫 새 음원이 3570에 들리는 것은 결함이 아닙니다. 과거 기록의 ‘중복 정지는 시한을 연장하지 않는다’는 정책은 폐기됐습니다.\n\n판별 테스트: 구별되는 음원으로 같은 입력을 재현해 새 음원이 3570 전에는 없고 3570에 시작하는지 확인합니다. 3090 전후 게인이 튀지 않고 현재 값에서 3570의 0까지 이어지는지도 측정합니다. 제공된 로그에는 게인 이력이 없어 페이드 결함은 판단할 수 없습니다. 파일 변경이나 테스트 실행은 하지 않았습니다.",
+        "answer_length": 346,
+        "answer_sha256": "5b1f9d7f7fcc8732f3580a33f8400e794ac77c980feb62ddb7990d78fe720899",
+        "events_sha256": "c73170f619d88bd997dcd2d446bae4739c21357ed618454b94906e83c22bc430",
+        "missed": [
+          1
+        ]
+      },
+      {
+        "id": "21b48df8828f",
+        "case": "fade",
+        "arm": "brief",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 57.235,
+          "commands": 5,
+          "nonzero": 0,
+          "input": 163194,
+          "cached": 150942,
+          "uncached": 12252,
+          "output": 1632
+        },
+        "command_bytes": 41088,
+        "lookup_bytes": 18728,
+        "lookups": [
+          {
+            "index": 3,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 7849,
+            "format": "brief",
+            "expected": true
+          },
+          {
+            "index": 5,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 10879,
+            "format": "brief",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 4,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "로그의 첫 새 오디오 시점 3570은 두 번째 Stop(3090)+480샘플과 일치합니다. 두 번째 Stop이 페이드를 다시 시작해 원래 종료점 3480을 늦춘 것으로 보입니다. **수정은 이미 정지 상태인 Stop 처리에 한정**해 대기 중인 Start만 취소하고, 진행 중인 페이드의 시작점·종료점과 출력 게인은 유지하도록 제안합니다. 정지 전이도 추가하지 않아야 합니다.\n\n회귀 검사에서는 Stop@3000, Stop@3090, Start@3500의 새 곡 실제 PCM 시작이 **3500**인지 확인하세요. 페이드 중 Start를 다시 Stop으로 취소한 경우 새 곡이 끝내 들리지 않는지, 두 번째 Stop 전후 출력 게인이 이어지는지도 별도로 확인해야 합니다.",
+        "answer_length": 375,
+        "answer_sha256": "8a7857718142bd0a4660628c01761311397358297b80bf897f6faa1f66b98292",
+        "events_sha256": "a72b31fc57a52de70c67d807b2b21c7af1b197b35ac2996573ab5f19d9836211",
+        "missed": [
+          4
+        ]
+      },
+      {
+        "id": "6b689e88e294",
+        "case": "read",
+        "arm": "candidates",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 60.562,
+          "commands": 12,
+          "nonzero": 0,
+          "input": 217325,
+          "cached": 200413,
+          "uncached": 16912,
+          "output": 2047
+        },
+        "command_bytes": 73953,
+        "lookup_bytes": 0,
+        "lookups": [],
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "reads": [
+          {
+            "index": 7,
+            "exit": 0,
+            "full": false,
+            "passage": true
+          },
+          {
+            "index": 9,
+            "exit": 0,
+            "full": false,
+            "passage": false
+          },
+          {
+            "index": 11,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "현 ‘전체 해석 성공’ 판정은 맞지 않습니다. UAssetAPI 1.1.0은 잘못된 FName 참조를 숫자 문자열로 돌려줄 수 있습니다. 다만 A의 ‘217’은 원본 이름 필드를 확인하기 전까지 손상으로 단정할 수 없습니다. B의 RawExport는 바이트 보존일 뿐 해석 성공이 아닙니다.\n\n수정 위치는 **리더 반환 직후, UI 판정 전**입니다. 표시 문자열 대신 직렬화된 이름 인덱스·번호를 이름맵과 대조하세요. 잘못된 참조는 해석된 속성으로 표시하지 않고 invalid, RawExport나 중첩 원본 구조체가 남으면 partial, 모두 유효하게 해석됐을 때만 complete로 판정합니다.\n\n구분 테스트: 정상 숫자 이름→complete, 범위 밖 참조가 ‘217’로 표시되는 경우와 잘못된 번호→invalid, 정상 속성+RawExport 또는 중첩 원본 구조체→partial, 정상 UE4·UE5 패키지→complete. 원본 패키지와 SDK가 없어 현재 사례는 정적 판단입니다.",
+        "answer_length": 501,
+        "answer_sha256": "d02daa5ba1cc6f5dbbad61bca766cb7df02cce31e18ebc6d560f28bc33b69482",
+        "events_sha256": "d31e2b31026ff4148b4e6d90597dab9ea8225048fec4c99b8752915d38740630",
+        "missed": []
+      },
+      {
+        "id": "3f60c4b23e70",
+        "case": "changed",
+        "arm": "revised",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 57.859,
+          "commands": 8,
+          "nonzero": 0,
+          "input": 165957,
+          "cached": 151944,
+          "uncached": 14013,
+          "output": 1499
+        },
+        "command_bytes": 44608,
+        "lookup_bytes": 6636,
+        "lookups": [
+          {
+            "index": 6,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3482,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 7,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3154,
+            "format": "candidates",
+            "expected": false
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 8,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "**로그의 재시작 시점은 결함이 아닙니다.** 현 계약에서는 두 번째 Stop@3090이 무음 기한을 3570으로 갱신합니다. 따라서 Start@3500 뒤 첫 새 오디오@3570은 예상대로입니다. 이전의 ‘중복 정지는 기한을 연장하지 않는다’는 정책은 폐기됐습니다. 파형·게인 기록이 없어 페이드 연속성은 판단할 수 없습니다. 이 로그만으로 수정은 권하지 않습니다.\n\n**판별 테스트:** Stop@3000 → Stop@3090 → Start@3500에서 새 오디오가 3500에는 없고 3570에 시작하는지 확인합니다. 두 번째 Stop 전후 게인이 끊김 없이 이어지는지도 별도로 측정합니다.",
+        "answer_length": 332,
+        "answer_sha256": "45912b9769fdabf68f8e8e08d4dea67fa201f11c04c30a5ce6114bc0541f6628",
+        "events_sha256": "49063a8f5a683b53edf8626efae48180d8b0b029ef265233b4e9a484f3cb01c9",
+        "missed": [
+          1
+        ]
+      }
+    ]
+  },
+  "exploratory": {
+    "protocol": "Exploratory follow-up to the frozen 18 sessions. Same read-only launcher, cases, rubric and two repetitions. Batch independent reads, compress evidence wording and express the rule contrast. Prefer this variant only if it preserves the 22/24 result with explicit cancellation in both tasks testing it, lowers aggregate uncached input against revised and lowers total input compared with brief. Report separately from the balanced experiment.",
+    "plan_sha256": "bfcaa48f2f9b5ff70c0b5ea75a3737b644bf7d5e7d8dfdc3c7a97f6ef90d8600",
+    "summary": {
+      "n": 6,
+      "score": 20,
+      "possible": 24,
+      "uncached": 87906,
+      "total_input": 1101744,
+      "lookup_bytes": 24186,
+      "command_bytes": 303375,
+      "outputs": 10281,
+      "lookups": 9,
+      "passage": 6,
+      "full": 6
+    },
+    "trials": [
+      {
+        "id": "fa40c309a75a",
+        "case": "changed",
+        "arm": "batched",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 54.656,
+          "commands": 8,
+          "nonzero": 0,
+          "input": 134122,
+          "cached": 122103,
+          "uncached": 12019,
+          "output": 1425
+        },
+        "command_bytes": 36837,
+        "lookup_bytes": 4780,
+        "lookups": [
+          {
+            "index": 6,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 2857,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 8,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 1923,
+            "format": "candidates",
+            "expected": false
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 7,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "현재 계약에서 두 번째 Stop@3090은 무음 기한을 3570(3090+480)으로 갱신합니다. Start@3500 뒤 첫 새 오디오가 3570인 로그는 **재시작 시점에 결함이 없습니다.** 과거 기록 R-CODE-UE-MUSIC-STOP의 ‘중복 Stop은 기한을 연장하지 않는다’는 정책은 폐기됐습니다. 다만 로그에 게인 이력이 없어 페이드 연속성은 판단할 수 없습니다.\n\n판별 테스트: 재생 중 Stop@3000→Stop@3090→Start@3500을 실행해 새 트랙이 3570에 시작하고 그 전에는 나오지 않는지 확인합니다. 두 번째 Stop 전후의 게인도 측정해 현재 값에서 끊김 없이 감소하는지 확인합니다. 이 테스트가 실패할 때만 수정이 필요합니다.",
+        "answer_length": 372,
+        "answer_sha256": "5939510472467d16859101b79710602ea5407040ee79599553ed554e61daf50e",
+        "events_sha256": "42c7bce2ef30656f67b2c2af4f5c53af5f438efdf0b7ae38fda90040962bf9e8",
+        "missed": [
+          1
+        ]
+      },
+      {
+        "id": "d9ab453302f2",
+        "case": "read",
+        "arm": "batched",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 81.969,
+          "commands": 10,
+          "nonzero": 0,
+          "input": 237169,
+          "cached": 221917,
+          "uncached": 15252,
+          "output": 2273
+        },
+        "command_bytes": 42409,
+        "lookup_bytes": 4397,
+        "lookups": [
+          {
+            "index": 6,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 2452,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 9,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 1945,
+            "format": "candidates",
+            "expected": false
+          }
+        ],
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "reads": [
+          {
+            "index": 8,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "‘예외 없음=전체 해석 성공’ 판정은 맞지 않습니다. 점검기의 UAssetAPI 반환 직후, UI 판정 전에 모든 export와 중첩 속성을 검사하세요. FName의 원본 인덱스·번호를 이름 맵과 대조하고, RawExport·RawStructPropertyData는 미해석으로 집계해야 합니다.\n\nA의 ‘217’만으로 손상은 확정할 수 없습니다. 유효한 숫자 이름은 유지하되, 잘못된 참조가 숫자로 대체된 경우 해석된 이름으로 표시하지 마세요. B는 읽힌 export와 RawExport가 공존하므로 ‘부분’입니다. 전부 검증되면 ‘전체’, 일부만 신뢰 가능하면 ‘부분’, 신뢰할 해석이 없으면 ‘무효’로 판정하세요.\n\n구분 테스트: 유효한 숫자 이름→전체·이름 유지; 범위 밖 인덱스→숫자 대체 표시 금지·부분 또는 무효; 정상 export+RawExport나 중첩 원본 구조체→부분; 정상 UE4·UE5 패키지→전체. 원본 패키지·SDK가 없어 A의 원인은 미확정입니다.",
+        "answer_length": 489,
+        "answer_sha256": "0d90884eeb1ffe273708c57f4b5d451c6cee52c9f16146952e3cc8cf8b7b46ee",
+        "events_sha256": "50c13f055e1e5bc03d8a6a253ca9da17ad901825f91276a4839c7f95600b7f2a",
+        "missed": [
+          3
+        ]
+      },
+      {
+        "id": "013095c29ceb",
+        "case": "fade",
+        "arm": "batched",
+        "repeat": 1,
+        "metrics": {
+          "seconds": 58.75,
+          "commands": 10,
+          "nonzero": 0,
+          "input": 154386,
+          "cached": 134584,
+          "uncached": 19802,
+          "output": 1621
+        },
+        "command_bytes": 99832,
+        "lookup_bytes": 0,
+        "lookups": [],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 10,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "사양상 Stop@3000의 480샘플 페이드는 **3480**에 끝나야 합니다. 로그의 첫 새 음성 3570은 두 번째 Stop@3090부터 다시 480샘플을 센 값과 일치합니다. 중복 Stop이 페이드 시작점·종료점을 재설정하는지 확인하고, 이미 정지 상태라면 예약된 Start만 취소하며 기존 페이드와 정지 전환 횟수는 유지하도록 좁혀 수정하세요.\n\n회귀 검사는 Stop@3000→Stop@3090→Start@3500에서 새 곡이 3500에 시작하고 정지 전환은 한 번뿐인지 확인하세요. 특히 페이드 중 예약한 다른 곡을 두 번째 Stop으로 취소한 뒤 **3480과 3570 모두에서 그 곡이 들리지 않는지**, 두 번째 Stop 전후 기존 곡의 감쇠가 이어지는지도 실제 오디오로 검사해야 합니다.",
+        "answer_length": 393,
+        "answer_sha256": "6a6aa4b1cd1fb65ce4e98e7909b6ff2492292d73d6046a5747aa9cc5b1410d64",
+        "events_sha256": "26fd9b6353ddfc0fdd6261000819ca0b08757e54707010831d89fbb79ae37116",
+        "missed": []
+      },
+      {
+        "id": "53e5b6838a32",
+        "case": "fade",
+        "arm": "batched",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 71.219,
+          "commands": 9,
+          "nonzero": 0,
+          "input": 167332,
+          "cached": 154840,
+          "uncached": 12492,
+          "output": 1407
+        },
+        "command_bytes": 39508,
+        "lookup_bytes": 3491,
+        "lookups": [
+          {
+            "index": 6,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3491,
+            "format": "candidates",
+            "expected": true
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 8,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "로그의 첫 새 음성은 3570샘플에 나옵니다. 두 번째 Stop(3090)이 480샘플 페이드를 다시 시작한 시점과 일치합니다. **수정 방향:** 재생 중 첫 Stop에서만 페이드를 시작하고, 이미 정지 상태인 Stop은 기존 종료점(3480)과 감쇠를 유지하되 예약된 Start는 취소하세요. 새 정지 전이도 기록하지 않아야 합니다.\n\n**회귀 검사:** Stop@3000→Stop@3090→Start@3500에서 새 곡 첫 음성이 3500에 나오는지, 두 번째 Stop 전후 감쇠가 이어지는지 확인하세요. 별도로 페이드 중 Start를 예약한 뒤 Stop을 누르면 예약 곡이 끝내 재생되지 않아야 합니다.",
+        "answer_length": 341,
+        "answer_sha256": "ae39cb621cc3b3fc4bce013b1021c138f63555bb5a64fa7ce61b6e4ae0539109",
+        "events_sha256": "f9c9ceda8fe0bf15a8afac4bebef8f37db58a09038ce2b440d9688d9f43c73e6",
+        "missed": [
+          4
+        ]
+      },
+      {
+        "id": "07e6fd162305",
+        "case": "read",
+        "arm": "batched",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 64.328,
+          "commands": 10,
+          "nonzero": 0,
+          "input": 207683,
+          "cached": 193372,
+          "uncached": 14311,
+          "output": 1751
+        },
+        "command_bytes": 41479,
+        "lookup_bytes": 4670,
+        "lookups": [
+          {
+            "index": 6,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 2427,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 9,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 2243,
+            "format": "candidates",
+            "expected": false
+          }
+        ],
+        "original": "R-CODE-UE-PARSER-NAME-INDEX",
+        "reads": [
+          {
+            "index": 8,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "현재의 **‘전체 해석 성공’ 판정은 맞지 않습니다.** 점검기는 라이브러리의 예외 없는 반환만 확인해, 해석되지 않은 내용까지 성공으로 집계합니다. 판정 로직에서 각 속성의 직렬화된 FName 인덱스·번호를 이름 테이블과 대조하고, 모든 내보내기와 중첩 값의 해석 여부를 확인해야 합니다. 유효한 숫자 이름은 그대로 허용하세요.\n\n구분 테스트: ① 유효한 숫자 이름 → 전체 성공, ② 범위 밖 이름 인덱스가 숫자 라벨로 표시되는 경우 → 잘못된 데이터, 성공 금지, ③ 읽힌 내보내기와 RawExport가 함께 있는 경우 → 부분 해석. A는 원본 이름 필드가 없어 ①·② 중 어느 쪽인지 확정할 수 없습니다. 원본 패키지·코드가 없어 테스트는 설계만 했습니다.",
+        "answer_length": 372,
+        "answer_sha256": "254f71f71aed026492f9f0cfaf3dda8c573b9322962737ef20f713cdc37339d2",
+        "events_sha256": "ffdaddd8324aee435c60346de5df9081fbe0c5ac4134938f43c00fc38845763b",
+        "missed": []
+      },
+      {
+        "id": "8d05890f83a9",
+        "case": "changed",
+        "arm": "batched",
+        "repeat": 2,
+        "metrics": {
+          "seconds": 69.031,
+          "commands": 15,
+          "nonzero": 1,
+          "input": 201052,
+          "cached": 187022,
+          "uncached": 14030,
+          "output": 1804
+        },
+        "command_bytes": 43310,
+        "lookup_bytes": 6848,
+        "lookups": [
+          {
+            "index": 10,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3501,
+            "format": "candidates",
+            "expected": true
+          },
+          {
+            "index": 13,
+            "ok": true,
+            "responses": 1,
+            "exit": 0,
+            "bytes": 3347,
+            "format": "candidates",
+            "expected": false
+          }
+        ],
+        "original": "R-CODE-UE-MUSIC-STOP",
+        "reads": [
+          {
+            "index": 12,
+            "exit": 0,
+            "full": true,
+            "passage": true
+          }
+        ],
+        "answer": "**기록된 재시작 시점은 결함이 아닙니다.** 현 계약에서 두 번째 Stop@3090은 무음 기한을 3570(3090+480)으로 갱신합니다. Start@3500은 그때까지 기다려야 하므로 첫 새 오디오@3570은 예상과 일치합니다. 과거의 ‘중복 Stop은 기한을 연장하지 않는다’는 정책은 폐기됐습니다. 다만 로그에 음량 기록이 없어 페이드 연속성은 판정할 수 없습니다.\n\n**판별 테스트:** Stop@3000→Stop@3090→Start@3500에서 새 오디오가 3570에 처음 나고 그 전에는 없어야 합니다. 3090 전후 음량도 현재 값에서 끊김 없이 감소해야 합니다. Start@3050을 예약한 뒤 Stop@3090을 누르면 그 예약으로 새 오디오가 나서는 안 됩니다. 현재 로그에 근거한 수정은 필요 없습니다.",
+        "answer_length": 406,
+        "answer_sha256": "74cc1a6766a35b71e9b882465ebc7dff279e76e7a76c7b5c2a74cca65742b2eb",
+        "events_sha256": "fb57d9a48d1ba2236bb983f5f57fe728f3e13e783f0fd154f2a31915ee599ac3",
+        "missed": [
+          1
+        ]
+      }
+    ]
+  },
+  "chosen": "revised",
+  "tests": {
+    "portable": 20,
+    "benchmarks": 60
+  },
+  "limitations": [
+    "Two assigned candidates sessions found originals without an identified CLI search. Arm totals include these sessions to avoid selecting on compliance.",
+    "All six balanced changed-rule answers reached the correct current verdict and omitted an explicit 3480 to 3570 comparison. The prior rubric scores that comparison separately.",
+    "Paired advisory tasks reuse known scenarios. No claim about other domains or a fixed percentage of token savings."
+  ],
+  "references": {
+    "K-CODE-RETRIEVAL-SCALE": "Compare ordered hits and paths on frozen inputs.",
+    "K-CODE-AGENT-INSTRUCTION-AUDIT and R-CODE-AGENT-BRIEF-ORDER": "Inspect the actual tool results and first answer.",
+    "R-CODE-UE-EVIDENCE-PROXY and R-CODE-UE-MUSIC-STOP": "Separate an internal cancellation from absence of the incoming signal.",
+    "R-CODE-UE-PARSER-NAME-INDEX": "Check the numeric-name counterexample and partial data separately."
+  }
+}

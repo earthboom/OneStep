@@ -1,31 +1,24 @@
-# Feedback: Brief search output is dominated by unbound source checks
+# Feedback on multi-query search output in short previews
 
 - Date: 2026-12-15
 - OneStep version used: 1d217a8, 562 entries
-- Relevant skills/instructions: vegabond-knowledge, skills/vegabond-knowledge/scripts/search.py, agents/vegabond-agent.md (knowledge application checkpoint)
+- Relevant skills/instructions: vegabond-knowledge, skills/vegabond-knowledge/scripts/search.py, agents/vegabond-agent.md
 - Kind: problem
-- Status: received
-- Task context: Read-only research in a linked game project. The task surveyed the rendering knowledge entries and judged which ones could guide performance work.
+- Status: reviewing
+- Task context: Read-only rendering research in a linked game project.
 
 ## Expected and observed
 
-Expected: a paired query with `--store each --brief` returns a list short enough to read several queries in one tool result, so the candidates can be compared before opening details.
-
-Observed (AI observation): four queries with `--domain code --store each --brief --limit 6 --no-cache` in one shell call returned 57.6 KB. The host cut the result to a 2 KB preview. That preview held one result and most of it was the `caveats` text and the `source_checks` array for nine unbound registered sources. A single query with `--limit 3` returned 8.3 KB.
-
-Impact: the first search pass gave no usable candidate list. A small filter script that prints only `id` values was written to read the results, and the searches were run again.
+A 2 KB tool preview cut off the first of four paired searches. The original 57.6 KB brief put nine unbound source descriptions ahead of later results.
 
 ## Evidence and suspected cause
 
-- Command shape: `python skills/vegabond-knowledge/scripts/search.py search --project <checkout> --query "<terms>" --domain code --store each --brief --limit 6 --no-cache`.
-- The first result was `K-CODE-PERFORMANCE-MEASUREMENT`. Its brief row repeated each of its nine `SRC-UE-LAB-*` identifiers twice: once in the `caveats` sentence and once as a `source_checks` object with seven fields, all reporting `unbound` or `not_checked`.
-- Suspected cause: brief mode keeps the full per-source check objects. For an entry with many registered sources that are not bound in the working project, these fields are larger than the summary itself. This was not confirmed by reading the script.
-- Not checked: whether a flag already suppresses source checks, and how the size behaves for entries without registered sources.
+The candidate view now groups unchecked sources by state. The full brief remains available for source IDs. A [controlled replay](../benchmarks/results/2026-12-15-candidate-output.json) with four rendering queries and a limit of six retained 25 primary hits across eight pages. Output fell from 41,638 to 16,576 bytes. These are comparable queries. The original four strings were not recorded.
 
 ## Suggested improvement
 
-In brief mode, replace the per-source objects with one count per state (for example `sources: 9 unbound`) and drop the repeated identifier list from `caveats`. Keep the full objects for the non-brief output and for an explicit source request. A check: the same four-query call should fit within a few kilobytes and still show every returned `id`, `summary` and store.
+The remaining issue is seeing later queries when a host truncates the entire response. In a short preview, query one topic at a time. Keep warnings, source details on demand and access to the original documents.
 
 ## Review and verification
 
-Maintainer fills during processing.
+The single-topic correction is covered by `test_lookup_contract.py`. Keep the batch issue open because all four queries still exceed the preview budget.

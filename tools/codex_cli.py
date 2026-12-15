@@ -49,11 +49,18 @@ def python_directory(runtime):
     if not executable.is_file():
         raise RuntimeError("Incomplete OneStep Python runtime: {}".format(runtime))
     probe = subprocess.run([str(executable), "-I", "-B", "-c",
-                            "import sys, yaml; assert sys.version_info >= (3, 9); "
-                            "assert yaml.safe_load('ready: true')['ready'] is True"],
+                            "import sys; print('started', flush=True); "
+                            "assert sys.version_info >= (3, 9); print('supported', flush=True); "
+                            "import yaml; assert yaml.safe_load('ready: true')['ready'] is True"],
                            capture_output=True, timeout=30)
     if probe.returncode:
-        raise RuntimeError("OneStep Python runtime cannot load PyYAML; see tools/codex_cli.md.")
+        if b"started" not in probe.stdout.splitlines():
+            reason = "cannot start its base interpreter (exit {})".format(probe.returncode)
+        elif b"supported" not in probe.stdout.splitlines():
+            reason = "requires Python 3.9+"
+        else:
+            reason = "cannot load PyYAML"
+        raise RuntimeError("OneStep Python runtime {} at {}. See tools/codex_cli.md.".format(reason, runtime))
     return str(directory)
 
 
@@ -62,8 +69,8 @@ def child_environment(environ, windows, python_dir=None):
     # sandbox/approval switch. Keep every permission and sandbox setting intact.
     omit = {"CODEX_WINDOWS_REGISTERED_CORE"}
     if python_dir:
-        # A uv parent can export its own base, overriding the selected venv.
-        omit.add("PYTHONHOME")
+        # Do not let the parent replace the selected interpreter base or its modules.
+        omit.update({"PYTHONHOME", "PYTHONPATH"})
     child = {key: value for key, value in environ.items()
              if not (windows and key.upper() in omit)}
     if python_dir:

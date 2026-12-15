@@ -33,19 +33,23 @@ prevention_status: verified
 
 ## Expected and observed
 
-Stopping at sample2000 with480sample fade should end at2480. Duplicate stop2100 must not move that endpoint;restart2500 should start immediately. Native policy checks instead delayed it to2580 and reported a second stop.314checks/2failures are preserved. This is a native policy reproduction,not a claim that the earlier50-input pilot audio contained duplicate stops.
+Stop at 2000 plus 480 samples meant silence at 2480. Repeating Stop at 2100 added a transition and delayed restart at 2500 until 2580. Two of 314 native checks failed. The earlier 50-input pilot did not establish this behavior.
 
 ## Cause and resolution
 
-Unconditionally calling Apply(stop) reset gain.From/Begin even when transport was already stopped. Now clear pending changes/restart as requested,but only begin a stop fade when transitioning from playing. An already-stopped duplicate preserves the original ramp;canceling a pending restart remains possible. Restart waits only for the original silence endpoint.
+Unconditional `Apply(stop)` reset `gain.From/Begin`. Start a fade only when leaving playback. While stopped, cancel pending changes and queued starts. Preserve the ramp and deadline without another transition.
 
 ## Recheck and prevention
 
-314native checks pass after repair. The final51-input trace includes stop249600,duplicate249624,restart249648;restart commits250080,not250104. Actual20second mixedPCM matches independently derived waveform in all11finalplayers. These scoped checks demonstrate this bounded player's behavior,not general audio concurrency or production music quality.
+**Check the current contract first.** Compare first Stop + duration with last Stop + duration. If each Stop renews the deadline, use the latter. Use distinct tracks. Until the active deadline, only the incoming track must be silent. The outgoing fade can still sound. Check incoming onset at both boundaries and actual restart. Measure outgoing gain across the repeat separately. Timing alone cannot prove continuity.
+
+If Stop cancels starts, queue a distinct track during the fade, then stop again. Listen through both deadlines for any leak. These transfer checks are outside the historical counts.
 
 ## Evidence
 
-The original measurements and recordings are held with the historical experiment records.
+All 314 native checks passed after repair. The final 51 inputs included Stop 249600, repeat 249624, restart 249648, commit 250080 instead of 250104. All 11 players matched the independent 20-second mixed PCM reference. This covers only the bounded prototype.
 
-- Historical Unreal lab run and archived measurements, checked 2026-11-14.
-- Local retained RED:Results/Music/model-stop-red/model.json;GREEN:Results/Music/model-final-v2/model.json. Native implementation/evidence remain local prototype materials.
+The local lab archive (2026-11-14) retains recordings, implementation and measurements.
+
+- Before repair `Results/Music/model-stop-red/model.json`
+- After repair `Results/Music/model-final-v2/model.json`

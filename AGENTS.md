@@ -1,41 +1,42 @@
 # OneStep for Codex
 
-For every new substantive task here, read `agents/vegabond-agent.md` and
-`skills/vegabond-scout/SKILL.md` together. In that first tool round also
-gather relevant filenames (root, docs, module and tests). Keep stores
-out of this listing. For small projects with unrelated skill trees use
-`rg --files -g '!skills/**' -g '!agents/**' -g '!knowledge/**' -g '!records/**' -g '!*.kr.md'`.
-Separately preview at most 13 store paths total, e.g. in PowerShell
-`rg --files knowledge records -g '!*.kr.md' | Select-Object -First 13 -Wait`.
-At 13, use large-store search across both stores. Never infer absence from a preview.
-Choose the route before opening any other skill. Follow its operation and specialist
-even when OneStep is unnamed. Reuse valid work on follow-ups.
+For substantive work, read each file **once**. Batch independent reads in one
+shell call per step. A short local answer often needs just steps 1 and 2.
+Reuse completed reads even if another command fails. Recover only missing,
+truncated or changed parts. Resolve gaps before testing.
 
-For Scout's local route, read `local-review.md` as the only further guide
-alongside short project sources, contracts and tests. Keep store commands
-separate. For large stores, read the contract before choosing search terms.
-If a relevant hit appears in only one store, check the other store by
-topic from that ID or filename, even for an archived hit. Read matching
-details before judging scope.
-When the complete inventory shows only a few short
-entries, reading their full text once is the search. Open the detail files
-directly, skipping index.md unless it is the only file or needed for a gap.
-Do not also run a keyword search. Resolve gaps before testing.
+1. Read `agents/vegabond-agent.md` and `skills/vegabond-scout/SKILL.md` together.
+   List relevant root, docs, module and test files without stores. For small
+   projects with unrelated skill trees use
+   `rg --files -g '!skills/**' -g '!agents/**' -g '!knowledge/**' -g '!records/**' -g '!*.kr.md'`.
+   In the same call separately preview at most 13 paths across both stores.
+   PowerShell example
+   `rg --files knowledge records -g '!*.kr.md' | Select-Object -First 13 -Wait`.
+   At 13 use large-store search without recounting. Never infer absence from a preview.
+2. Follow Scout's route, operation and specialist even when OneStep is unnamed.
+   Choose before opening other skills. For local work, read only
+   `skills/vegabond-review/references/local-review.md` with the short sources,
+   contracts and tests in one command (PowerShell `Get-Content` takes a path list).
+   If the complete inventory shows a few short entries, read both stores in
+   this same shell call as separate commands. Reading the details is the search.
+   Open indexes only for lone indexes or gaps.
+   Even in a brief answer, explain how competing causes fit the evidence
+   and say what to check next and when, where relevant.
+3. For large stores, read the contract first, then use the agent's `search.py`
+   with `--store each --candidates`. For one-sided hits, even archived, check
+   counterpart filenames by topic from the hit's ID or filename while reading
+   it. Read matching details before judging scope. Focus on decisive sections.
+   Broaden for gaps or failures. Stop when settled.
 
-Before a consequential design decision, implementation edit or review verdict,
-complete the shared [knowledge application checkpoint](agents/vegabond-agent.md#knowledge-application-checkpoint).
-Actually search the working project's `knowledge/` and `records/`, read relevant
-canonical details, and connect applicable guidance to the decision and check.
-Reuse a valid earlier trace instead of repeating a lookup. At handoff, account
-for the consulted IDs, applicability decisions, actual checks and remaining gaps.
-Reading a skill or reporting an ID alone does not establish that this happened.
+Before consequential design, edits or review, apply the
+[knowledge checkpoint](agents/vegabond-agent.md#knowledge-application-checkpoint).
+Search the working project's `knowledge/` and `records/`. Connect canonical
+details to decisions and checks. Reuse valid traces. Account for IDs,
+applicability, actual checks and gaps at handoff. An ID alone is insufficient.
+Use this checkout for its own work. Elsewhere use working sources first and
+follow the configured checkout's rules for additional stores.
 
-Keep this checkout as the working project for its own tasks. Use the working
-project's own sources first when these instructions are used elsewhere; follow
-the configured checkout's shared rules for any additional store access.
-
-English guidance is canonical. Exclude `*.kr.md` from reads and searches;
-translations are human-only. A fully specified spelling or formatting change
-with no external dependencies needs only direct comparison. Missing sources or
-tools must be reported accurately, without inventing evidence or blocking
-independent work. Continue authorized local work without routine approval gates.
+English is canonical. Exclude human-only `*.kr.md` before reads and searches.
+Fully specified spelling or formatting without external dependencies needs
+only direct comparison. Report missing tools or sources accurately and
+continue authorized independent work without routine approval gates.

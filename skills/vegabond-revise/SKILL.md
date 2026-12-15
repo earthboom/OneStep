@@ -11,7 +11,7 @@ Improve the existing result while preserving the intended constraints. Reuse the
 
 Apply the shared [information-needs judgment](../vegabond-scout/references/information-needs.md) to the actual change, preserved contract and affected dependents. Recheck whether initial questions missed a material condition; compare a prior incident's mechanism before transferring its correction.
 
-Use [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for relevant prior failures, preserved contracts, and correction checks, reusing scout's information brief. Return confirmed findings and before/after evidence for authorized record updates.
+Reuse Scout's brief with [vegabond-knowledge](../vegabond-knowledge/SKILL.md) for prior failures, preserved contracts and correction checks. Return confirmed findings and comparison evidence for authorized updates.
 
 Use the [specialist](../vegabond-scout/SKILL.md#connect-steps-to-skills-and-checks) within these steps for revision, verification and correction. Reuse the assessment and trace affected dependencies.
 
@@ -20,7 +20,7 @@ Distinguish analysis-only feedback from an authorized edit. If only findings are
 ## Revise
 
 1. Identify what already works and the point where the result falls short in use. Keep the original available for comparison through history or a safe copy when needed.
-2. Reproduce defects and trace the cause before repair. Follow the affected person to the first point where the result misleads or leaves them stuck. Fix the cause there, such as a cue arriving after the player must choose. Keep unrelated polish out.
+2. Reproduce defects and trace their cause. Find where the person first goes wrong or gets stuck. If the remedy is open, question the need for the troublesome step. Before automating repeated data entry, find out why the original input is lost. Keep unrelated polish out.
 3. Replay that moment in context before and after. Can the person act on what they now know? If interrupted, what persists and where can they resume? Preserve strengths, decline optional changes without clear benefit, check affected dependencies and explain necessary departures from constraints.
 
 Hand back the revised artifact or authorized findings, the meaningful changes, comparison evidence, and unresolved issues. A changed result is not by itself evidence of improvement.

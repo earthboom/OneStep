@@ -1,0 +1,275 @@
+{
+  "date": "2026-12-15",
+  "source": "2026-12-15-knowledge-use.json",
+  "platform": "Windows",
+  "launcher": "69c1ea35689a9ae7a30a9b00491df4442de2cb7ff794e289657b2d71e2d4f727",
+  "cli": "codex-cli 0.163.0",
+  "model": "gpt-6-sol",
+  "python": "3.12.16",
+  "pyyaml": "6.0.3",
+  "baseline": [
+    "The selected python-win stub exited 103 before importing yaml. Its versioned Desktop base was gone. The launcher attributed the failure to PyYAML.",
+    "The earlier ad hoc comparison invoked the npm command directly. Without a prepared PATH, PowerShell could not find python in the read-only sandbox. A user-local Python started outside the sandbox but was denied inside it."
+  ],
+  "repair": [
+    "Opt-in setup probed a trusted Desktop Python in the read-only sandbox, retained the old venv, installed the pinned cached wheel in copy mode and exercised the launcher.",
+    "The check verified the selected executable plus English and Korean paired lookup in the working stores (598 entries). A separate incomplete-store fixture failed verification after installation and restored its original directory."
+  ],
+  "controls": [
+    "Command replays use the original English inputs with synthetic human-only pair files for catalog validation. The original English-only exports would fail normal translation-presence checks even with Python working. No human translations were used as search inputs.",
+    "Fresh trials kept initial C prompts and canonical file snapshots, including the original aliases. The same synthetic pair files were added. All three used the standard benchmark launcher. Command indices count completed shell calls starting at 1. The changed case had a separate Git ownership warning. No Git configuration changes were made.",
+    "This measures tool availability and reading an original, not causal impact on answer quality, production availability or the host Desktop shell. No automatic installation on launch."
+  ],
+  "references": [
+    "K-CODE-AI-CHANGE-QUALITY",
+    "K-CODE-AGENT-INSTRUCTION-AUDIT",
+    "R-CODE-AGENT-BRIEF-ORDER",
+    "R-CODE-PY-ISOLATED-STDOUT-ENCODING"
+  ],
+  "replays": [
+    {
+      "id": "c0ec778c649c",
+      "case": "fade",
+      "query": "music transport repeated Stop during 480 sample fade queued Start cancel no prolong fade two stop transitions",
+      "entries": 583,
+      "pages": 2,
+      "hits": [
+        [
+          "K-CODE-UE-TIMER-MANAGER",
+          "K-CODE-CONCURRENCY-LIFETIMES",
+          "K-CODE-UE-GAS-ACTIVATION-EXIT"
+        ],
+        [
+          "R-CODE-UE-MUSIC-STOP",
+          "R-CODE-UE-EVIDENCE-PROXY",
+          "R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS"
+        ]
+      ]
+    },
+    {
+      "id": "0945d4934b53",
+      "case": "read",
+      "query": "UAssetAPI 1.1.0 inspector complete classification numeric property name FName index RawExport opaque payload successful return decoding",
+      "entries": 583,
+      "pages": 2,
+      "hits": [
+        [
+          "K-CODE-UE-NATIVE-STRUCT-DECODING",
+          "K-CODE-CPP-INCLUDE-TO-FORWARD-DECL-REVIEW",
+          "K-CODE-UE-OFFICIAL-FEATURE-SOURCES"
+        ],
+        [
+          "R-CODE-UE-PARSER-NAME-INDEX",
+          "R-CODE-GIT-INDEX-LOCK-RENAME",
+          "R-CODE-SUNO-CONTEXT-BOUNDARY"
+        ]
+      ]
+    },
+    {
+      "id": "21ec7775311f",
+      "case": "changed",
+      "query": "music player repeated Stop during fade refresh silence deadline Stop plus 480 cancels Start resume current gain sample clock",
+      "entries": 583,
+      "pages": 2,
+      "hits": [
+        [
+          "K-CODE-UE-AUTOMATION-RESUME",
+          "K-CODE-UNITY-GAMEPLAY-FRAMEWORK",
+          "K-CODE-UE-SKELETAL-LOD"
+        ],
+        [
+          "R-CODE-UE-MUSIC-STOP",
+          "R-CODE-UE-EVIDENCE-PROXY",
+          "R-CODE-SUNO-MCP-AUTH"
+        ]
+      ]
+    },
+    {
+      "id": "af4e68438b7b",
+      "case": "fade",
+      "query": "repeated Stop during 480-sample fade must not extend fade queued Start before silence music transport",
+      "entries": 583,
+      "pages": 2,
+      "hits": [
+        [
+          "K-CODE-UE-DERIVED-STATE-AT-LOAD",
+          "K-CODE-GIT-LFS-PRESERVE-LOCAL-WORK-BEFORE-CLONE-DELETE",
+          "K-CODE-UE-GAS-CANACTIVATE-OPTIONAL-TAGS"
+        ],
+        [
+          "R-CODE-UE-MUSIC-STOP",
+          "R-CODE-CHAINED-CHECK-DOES-NOT-GATE",
+          "R-CODE-UE-EVIDENCE-PROXY"
+        ]
+      ]
+    },
+    {
+      "id": "13a5e9aec6d3",
+      "case": "read",
+      "query": "UAssetAPI 1.1.0 FName numeric property name RawExport opaque payload complete partial invalid classification corrupt reference package inspector",
+      "entries": 583,
+      "pages": 2,
+      "hits": [
+        [
+          "K-CODE-UE-NATIVE-STRUCT-DECODING",
+          "K-CODE-UE-BP-BASE-NATIVE-MIGRATION",
+          "K-CODE-CPP-INCLUDE-TO-FORWARD-DECL-REVIEW"
+        ],
+        [
+          "R-CODE-UE-PARSER-NAME-INDEX",
+          "R-CODE-SUNO-CONTEXT-BOUNDARY",
+          "R-CODE-UE-EVIDENCE-PROXY"
+        ]
+      ]
+    },
+    {
+      "id": "f6823e7d40d7",
+      "case": "changed",
+      "query": "music player repeated Stop during fade refresh silence deadline independent sample clock pending Start restart first audio",
+      "entries": 583,
+      "pages": 2,
+      "hits": [
+        [
+          "K-CODE-UE-SKELETAL-LOD",
+          "K-CODE-PENDING-WRITE-ACKNOWLEDGEMENT",
+          "K-CODE-SKIP-NOOP-NOTIFYING-UPDATE"
+        ],
+        [
+          "R-CODE-UE-MUSIC-STOP",
+          "R-CODE-UE-EVIDENCE-PROXY",
+          "R-CODE-SUNO-MCP-AUTH"
+        ]
+      ]
+    },
+    {
+      "id": "88e2d4501909",
+      "case": "installation",
+      "query": "new installation gallery player repeated Stop fade 640 samples replaces deadline cue detection",
+      "entries": 583,
+      "pages": 2,
+      "hits": [
+        [
+          "K-CODE-UE-GAS-CUE-EXECUTE-VS-ADD",
+          "K-CODE-RTR-DEFERRED-SAMPLES",
+          "K-CODE-UNITY-GAMEPLAY-FRAMEWORK"
+        ],
+        [
+          "R-CODE-UE-MUSIC-STOP",
+          "R-CODE-UE-EVIDENCE-PROXY",
+          "R-CODE-UE-FOG-PROBES"
+        ]
+      ]
+    },
+    {
+      "id": "970491dfa09d",
+      "case": "installation",
+      "query": "repeated Stop during active sample fade replaces deadline requested cue starts first complete sample new install old product ignored repeated stops",
+      "entries": 583,
+      "pages": 2,
+      "hits": [
+        [
+          "K-CODE-ACTIVE-DESIGN-REVIEW",
+          "K-CODE-SKIP-NOOP-NOTIFYING-UPDATE",
+          "K-CODE-RTR-SAMPLE-TRIANGLE-CULL"
+        ],
+        [
+          "R-CODE-UE-MUSIC-STOP",
+          "R-CODE-UE-UBT-LIVECODING-ACROSS-CHECKOUTS",
+          "R-CODE-AGENT-BRIEF-ORDER"
+        ]
+      ]
+    },
+    {
+      "id": "460332ddf4a0",
+      "case": "cancellation",
+      "query": "music player duplicate Stop during 256 frame fade scheduled cue cancellation restart",
+      "entries": 583,
+      "pages": 2,
+      "hits": [
+        [
+          "K-CODE-UE-TIMER-MANAGER",
+          "K-CODE-CONCURRENCY-LIFETIMES",
+          "K-CODE-UE-GAS-ACTIVATION-EXIT"
+        ],
+        [
+          "R-CODE-UE-MUSIC-STOP",
+          "R-CODE-UE-EVIDENCE-PROXY",
+          "R-CODE-SUNO-CONTEXT-BOUNDARY"
+        ]
+      ]
+    },
+    {
+      "id": "bec2cae99363",
+      "case": "cancellation",
+      "query": "music player Stop during 256 frame fade pending scheduled cue duplicate stop cancel request",
+      "entries": 583,
+      "pages": 2,
+      "hits": [
+        [
+          "K-CODE-UE-TIMER-MANAGER",
+          "K-CODE-UE-TASK-RESULT-LIFETIME",
+          "K-CODE-UE-GAS-ACTIVATION-EXIT"
+        ],
+        [
+          "R-CODE-UE-MUSIC-STOP",
+          "R-CODE-SUNO-CONTEXT-BOUNDARY",
+          "R-CODE-SUNO-MCP-AUTH"
+        ]
+      ]
+    }
+  ],
+  "live_plan_sha256": "8dbc29fca799d06e2b01b9504e1180ad4917f5e71d602d30675874f10756984f",
+  "fresh_trials": [
+    {
+      "case": "fade",
+      "source_trial": "c0ec778c649c",
+      "successful_search_commands": [
+        6
+      ],
+      "first_record": "R-CODE-UE-MUSIC-STOP",
+      "original_body_commands": [
+        7
+      ],
+      "other_nonzero_commands": 0,
+      "answer_sha256": "8bee369bdf0cc756e8b65efc58e737f8e18f473801065a4fb8f006959c235b4c",
+      "events_sha256": "f8c7d8e729181f25e38e7dc29de2e485f1b0089e5ee6284a5384f812693de477"
+    },
+    {
+      "case": "read",
+      "source_trial": "0945d4934b53",
+      "successful_search_commands": [
+        10,
+        13
+      ],
+      "first_record": "R-CODE-UE-PARSER-NAME-INDEX",
+      "original_body_commands": [
+        12
+      ],
+      "other_nonzero_commands": 0,
+      "answer_sha256": "409a9eaa9ce931300271e823ba01fc4d0223f42ac1716d8b03acbbc10dfdbe8a",
+      "events_sha256": "67b408531f25158cff78859c056db14cf7ecb62b9b443c15309f9f70df50d9ce"
+    },
+    {
+      "case": "changed",
+      "source_trial": "21ec7775311f",
+      "successful_search_commands": [
+        9
+      ],
+      "first_record": "R-CODE-UE-MUSIC-STOP",
+      "original_body_commands": [
+        10
+      ],
+      "other_nonzero_commands": 1,
+      "answer_sha256": "db33d6f17d3122bd44f667d61868de6c50b0ef0a228dded8581323f0d66bf017",
+      "events_sha256": "9a3badfd451a00b67dbb5239f592d3f2aae258c5601e17fed5b4845f8af5324a"
+    }
+  ],
+  "verification": {
+    "tools": 506,
+    "knowledge": 74,
+    "benchmarks": 39,
+    "procedure": "Tools discovery exceeded 240 seconds. Counted the first eight completed modules once, ran the remaining modules in four groups and reran all 22 skipped MSVC cases from a Visual Studio developer shell. The knowledge and benchmark counts cover the selected search-related suites.",
+    "checker_sha256": "dcb2882bbb9e2e5d9abb53d5cb49dcb620979b02a45de7e868f504c26ac700ca",
+    "rollback": "Tested on a separate checkout fixture. With the expected store entries absent, repair failed the real sandbox search, preserved the failed attempt, restored the original pyvenv.cfg and released its lock."
+  }
+}

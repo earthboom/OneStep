@@ -81,3 +81,100 @@ class LookupContract(unittest.TestCase):
         self.assertEqual(result["results"][0]["prevention_status"], "proposed")
         self.assertIn("K-CODE-AGENT-INSTRUCTION-AUDIT",
                       [h["id"] for h in result["relations"]["related"]])
+
+    def test_symptoms_find_incidents_with_specific_context(self):
+        music = "R-CODE-UE-MUSIC-STOP"
+        names = "R-CODE-UE-PARSER-NAME-INDEX"
+        queries = [
+            ("음악 플레이어에서 정지를 연달아 누르면 다음 곡 시작이 늦어져", music),
+            ("오디오 정지 버튼을 연속으로 눌렀더니 다음 트랙 시작이 밀림", music),
+            ("패키지 속성 이름이 숫자로 나와 전체 해석 성공", names),
+            ("에셋을 읽자 필드명이 숫자로 표시돼요", names),
+            ("숫자 이름 원본 바이트 속성 파싱 실패", names),
+            ("다음 곡 시작이 늦어져", None),
+            ("패키지 배송 수량이 숫자로 나와", None),
+            ("속성 이름이 숫자로 보이는 웹 폼", None),
+            ("재생 목록 정렬을 연달아 누르면 다음 곡 시작이 느림", None),
+        ]
+        args = [part for q, _ in queries for part in ("--query", q)]
+        result, _ = self.cli("--store", "each", "--domain", "code", "--brief", "--limit", "3", *args)
+        pages = [page for page in result["queries"] if page["store"] == "records"]
+        self.assertEqual(len(pages), len(queries))
+        for (query, expected), page in zip(queries, pages):
+            with self.subTest(query=query):
+                ids = [hit["id"] for hit in page["results"]]
+                if expected:
+                    self.assertEqual(ids[:1], [expected])
+                else:
+                    self.assertFalse({music, names}.intersection(ids))
+
+    def test_candidates_reduce_source_repetition_without_losing_routing(self):
+        args = ("--store", "each", "--domain", "code", "--limit", "3",
+                "--query", "K-CODE-PERFORMANCE-MEASUREMENT", "--query", "agent instructions audit",
+                "--query", "missing-abc-919845", "--context", "phase=review")
+        brief, original_size = self.cli("--brief", *args)
+        small, size = self.cli("--candidates", *args)
+        self.assertLess(size, original_size)
+        self.assertEqual(len(small["queries"]), 6)
+        for page, original in zip(small["queries"], brief["queries"]):
+            for key in ("store", "query", "ok", "retrieval_ok", "gap", "total_matches", "offset", "truncated"):
+                self.assertEqual(page[key], original[key])
+            self.assertEqual([h["id"] for h in page["results"]], [h["id"] for h in original["results"]])
+            graph = original["relations"]
+            if graph and (graph["edges"] or graph["total_related"]):
+                links = small["relation_pages"][page["relation_page"]]
+                for key in ("edges", "truncated", "total_related", "offset"):
+                    self.assertEqual(links[key], graph[key])
+                self.assertEqual([h["id"] for h in links["related"]], [h["id"] for h in graph["related"]])
+            for new, old in zip(page["results"], original["results"]):
+                for key in ("status", "path", "cause_status", "prevention_status"):
+                    self.assertEqual(new.get(key), old.get(key))
+                for key in ("summary", "scope"):
+                    self.assertTrue(new[key])
+                    self.assertTrue(old[key].startswith(new[key].removesuffix("...")))
+                for note in old["caveats"]:
+                    if not note.startswith("Registered originals"):
+                        self.assertIn(note, new["caveats"])
+        first = small["queries"][0]["results"][0]
+        checks = brief["queries"][0]["results"][0]["source_checks"]
+        self.assertGreater(len(checks), 1)
+        self.assertEqual(first["unchecked_sources"], {"unbound": len(checks)})
+        self.assertNotIn(checks[0]["source_id"], json.dumps(small["queries"][0]))
+
+    def test_candidate_preview_reaches_the_incident_before_relation_details(self):
+        query = "music transport repeated Stop fade 480 samples queued Start delay transition log"
+        result, _ = self.cli("--store", "each", "--domain", "code", "--limit", "3",
+                             "--query", query, "--candidates")
+        self.assertTrue(result["candidates"])
+        first = result["queries"][1]["results"][0]
+        self.assertEqual(first["id"], "R-CODE-UE-MUSIC-STOP")
+        preview = json.dumps(result, ensure_ascii=True, separators=(",", ":"))[:2048]
+        self.assertIn(first["id"], preview)
+        self.assertLessEqual(len(first["summary"]), 80)
+        self.assertLessEqual(len(first["scope"]), 48)
+        self.assertTrue(first["summary"].endswith("..."))
+        self.assertNotIn('"relation_pages":', preview)
+
+    def test_candidate_view_does_not_hide_failed_verification(self):
+        args = ("--query", "K-CODE-PERFORMANCE-MEASUREMENT", "--store", "each", "--limit", "1",
+                "--verify-sources")
+        full, _ = self.cli("--brief", *args, status=1)
+        explicit, _ = self.cli("--candidates", *args, status=1)
+        self.assertEqual(explicit["queries"], full["queries"])
+        self.assertFalse(explicit["ok"])
+        self.assertTrue(explicit["queries"][0]["retrieval_ok"])
+
+    def test_candidate_session_can_request_full_source_details(self):
+        args = ("--query", "K-CODE-PERFORMANCE-MEASUREMENT", "--store", "knowledge", "--limit", "1")
+        lines = [list(args), [*args, "--verify-sources"], [*args, "--brief"]]
+        data = ("\n".join(map(json.dumps, lines)) + "\n").encode()
+        replies = subprocess.run([sys.executable, "-B", str(SCRIPT), "session", "--project", str(ROOT),
+                                  "--no-cache", "--candidates"], input=data, capture_output=True,
+                                 timeout=60, check=True)
+        compact, verified, brief = map(json.loads, replies.stdout.splitlines())
+        self.assertTrue(compact["results"][0]["unchecked_sources"])
+        self.assertFalse(verified["ok"])
+        self.assertTrue(verified["source_verification"]["requested"])
+        self.assertTrue(verified["results"][0]["source_checks"])
+        self.assertTrue(brief["results"][0]["source_checks"])
+        self.assertTrue(brief["brief"])

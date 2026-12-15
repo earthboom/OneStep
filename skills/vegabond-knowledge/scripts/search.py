@@ -404,7 +404,7 @@ def registered_ids(project, doc):
     return ids
 
 
-def annotate_sources(project, documents, result, *, verify=False, roots=None):
+def annotate_sources(project, documents, result, *, verify=False, roots=None, candidates=False):
     """Describe returned references; open only explicitly requested originals.
 
     Results are never cached: an unchanged entry cannot hide a changed original.
@@ -435,6 +435,12 @@ def annotate_sources(project, documents, result, *, verify=False, roots=None):
                     outcomes[ident] = dict(ok=False, source_id=ident, status="invalid", access_status="not_checked",
                                            identity_status="not_checked", message=str(exc))
             checks.append(outcomes[ident])
+        # Count only routine, unchecked references. Invalid descriptions and
+        # explicit verification still need the original per-source diagnostics.
+        if candidates and not verify and all(c["status"] in ("unbound", "not_checked") for c in checks):
+            if checks:
+                hit["unchecked_sources"] = dict(Counter(c["status"] for c in checks))
+            continue
         hit["source_checks"] = checks
         if checks:
             states = ", ".join(f"{r['source_id']}: {r['status']}" for r in checks)
@@ -689,16 +695,37 @@ def evaluate(documents, cases):
                 limitation="Recall covers only declared required IDs; forbidden-hit checks are not a general precision estimate.")
 
 
-def brief_result(result):
+def preview(text, limit):
+    if len(text) <= limit:
+        return text
+    prefix = text[:limit - 3]
+    boundary = prefix.rfind(" ")
+    return (prefix[:boundary] if boundary >= limit // 2 else prefix) + "..."
+
+
+def brief_result(result, *, candidates=False):
     """Keep routing evidence and source outcomes after ranking and verification."""
     fields = ("id", "path", "summary", "scope", "status", "cause_status",
-              "prevention_status", "caveats", "source_checks")
+              "prevention_status", "caveats", "source_checks", "unchecked_sources")
     for page, key in ((result, "results"), (result.get("relations"), "related")):
         if page:
             page[key] = [{k: hit[k] for k in fields if k in hit} for hit in page[key]]
     for key in ("expanded_terms", "inferred_concepts", "relevance_policy", "diversity"):
         result.pop(key, None)
-    result["brief"] = True
+    if not candidates:
+        result["brief"] = True
+        return
+    for hit in result["results"]:
+        hit["summary"] = preview(hit["summary"], 80)
+        hit["scope"] = preview(hit["scope"], 48)
+        if not hit["caveats"]:
+            del hit["caveats"]
+    if result["relations"]:
+        for hit in result["relations"]["related"]:
+            # Keep the link, status and warnings. The relation is not a ranked hit.
+            del hit["summary"], hit["scope"]
+    if "invalid" not in result["source_verification"]["statuses"]:
+        del result["source_verification"]
 
 
 def lookup(documents, args, query, filters, roots, *, store=None):
@@ -710,11 +737,13 @@ def lookup(documents, args, query, filters, roots, *, store=None):
                         limit=args.limit, offset=args.offset, diversify=not args.all_variants)
         ids = [h["id"] for h in result["results"]]
         result["relations"] = related(documents, ids, depth=args.depth, limit=args.limit) if ids else None
-    verification = annotate_sources(args.project, documents, result, verify=args.verify_sources, roots=roots)
+    candidates = args.view == "candidates"
+    verification = annotate_sources(args.project, documents, result, verify=args.verify_sources,
+                                    roots=roots, candidates=candidates)
     result["source_verification"] = verification
     result["retrieval_ok"] = True
-    if args.brief:
-        brief_result(result)
+    if args.view:
+        brief_result(result, candidates=candidates)
     if verification["statuses"].get("invalid", 0):
         return result, 2
     return result, int(verification["ok"] is False)
@@ -725,9 +754,13 @@ def add_lookup_options(parser):
     parser.add_argument("--domain", action="append", default=[])
     parser.add_argument("--store", choices=("knowledge", "records", "both", "each"), default="both",
                         help="Use each for independent knowledge and records pages per query.")
-    parser.add_argument("--brief", action="store_true",
-                        help="Return search candidates with paths, scope, warnings and source checks. "
-                             "Omit this flag for snippets, ranking details and hashes.")
+    views = parser.add_mutually_exclusive_group()
+    views.add_argument("--candidates", dest="view", action="store_const", const="candidates",
+                       help="Preview ranked hits with scope, warnings and unchecked source counts. "
+                            "Open originals before use. --verify-sources returns full brief checks.")
+    views.add_argument("--brief", dest="view", action="store_const", const="brief",
+                       help="Return search candidates with paths, scope, warnings and source checks. "
+                            "Omit this flag for snippets, ranking details and hashes.")
     parser.add_argument("--status", action="append", default=[])
     parser.add_argument("--scope")
     parser.add_argument("--context", action="append", default=[])
@@ -761,8 +794,11 @@ def execute(args):
                         runtime=runtime, fallback="Search knowledge/ and records/ in the working project "
                         "with rg -g '!*.kr.md' -e '<term>' knowledge records or read their English "
                         "indexes and matching details. No lookup was performed."), 2
-        if args.command != "search" and (args.brief or args.store == "each"):
-            raise ValueError("--brief and --store each apply only to search and session")
+        if args.view == "candidates" and args.verify_sources:
+            # A request for evidence always gets per-source detail.
+            args = argparse.Namespace(**dict(vars(args), view="brief"))
+        if args.command != "search" and (args.view or args.store == "each"):
+            raise ValueError("--brief, --candidates and --store each apply only to search and session")
         if not args.project.is_dir():
             raise ValueError("--project must be an existing directory")
         if not 1 <= args.limit <= 100 or not 0 <= args.depth <= 3:
@@ -798,13 +834,26 @@ def execute(args):
                 for store in stores:
                     entry, code = lookup(documents, args, query, filters, roots, store=store)
                     if args.store == "each":
-                        entry["store"] = store
+                        entry = dict(store=store, **entry) if args.view == "candidates" else dict(entry, store=store)
                     results.append(dict(query=query, ok=code == 0, **entry))
                     exit_code = max(exit_code, code)
             result = dict(queries=results)
+            if args.view == "candidates":
+                # Put all ranked pages before the supporting graph, so a short
+                # terminal preview reaches both stores. Keep explicit links.
+                graphs = []
+                for page in results:
+                    graph = page.pop("relations")
+                    if graph and (graph["edges"] or graph["total_related"]):
+                        page["relation_page"] = len(graphs)
+                        graphs.append(graph)
+                if graphs:
+                    result["relation_pages"] = graphs
         else:
             query = args.query[0] if args.command == "search" else None
             result, exit_code = lookup(documents, args, query, filters, roots)
+        if args.view == "candidates":
+            result = dict(candidates=True, **result)
         return dict(ok=exit_code == 0, command=args.command, index=stats,
                     elapsed_ms=round((time.perf_counter() - started) * 1000, 3), **result), exit_code
     except SEARCH_ERRORS as exc:
@@ -857,7 +906,7 @@ def main():
         args.project = args.project.resolve()
         return search_session(args)
     response, code = execute(args)
-    if args.brief:
+    if args.view:
         print(json.dumps(response, ensure_ascii=True, separators=(",", ":")))
     else:
         print(json.dumps(response, ensure_ascii=True, indent=2))

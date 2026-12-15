@@ -109,6 +109,90 @@ class StandaloneCliTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "complete pairs"):
             check_search_runtime.verify(output(), exe)
 
+    def test_broken_base_is_not_reported_as_missing_yaml(self):
+        runtime = self.prefix / "stale"
+        venv.create(runtime, with_pip=False)
+        with patch("codex_cli.subprocess.run", return_value=subprocess.CompletedProcess(
+                [], 103, b"", b"No Python at old base")):
+            with self.assertRaisesRegex(RuntimeError, "base interpreter.*103"):
+                codex_cli.python_directory(runtime)
+
+    def test_windows_prepared_child_cannot_import_from_parent_pythonpath(self):
+        env = {"PythonPath": "unrelated/site-packages", "Path": "old", "PYTHONUTF8": "1"}
+        self.assertEqual(codex_cli.child_environment(env, True, "venv"),
+                         {"PATH": "venv;old", "PYTHONUTF8": "1"})
+        self.assertEqual(codex_cli.child_environment(env, True), env)
+        self.assertIn("PythonPath", codex_cli.child_environment(env, False, "bin"))
+
+    def test_repair_preserves_previous_venv_on_failed_check(self):
+        root = self.prefix
+        target = root / ".cache/onestep/python-win"
+        target.mkdir(parents=True)
+        (target / "pyvenv.cfg").write_text("original", encoding="utf-8")
+        with patch.object(check_search_runtime, "ROOT", root):
+            with self.assertRaisesRegex(RuntimeError, "probe"):
+                with check_search_runtime.replacement() as runtime:
+                    self.assertEqual(runtime, target)
+                    (runtime / "partial").touch()
+                    raise RuntimeError("probe failed")
+            self.assertEqual((target / "pyvenv.cfg").read_text(encoding="utf-8"), "original")
+            self.assertFalse((target / "partial").exists())
+            with check_search_runtime.replacement() as runtime:
+                (runtime / "new").touch()
+            self.assertTrue((target / "new").is_file())
+            backups = list(target.parent.glob("python-win.backup-*/pyvenv.cfg"))
+            self.assertEqual(len(backups), 1)
+            self.assertEqual(backups[0].read_text(encoding="utf-8"), "original")
+
+    def test_repair_refuses_non_venv_and_busy_cache(self):
+        cache = self.prefix / ".cache/onestep"
+        target = cache / "python-win"
+        target.mkdir(parents=True)
+        with patch.object(check_search_runtime, "ROOT", self.prefix):
+            with self.assertRaisesRegex(RuntimeError, "venv"):
+                with check_search_runtime.replacement():
+                    self.fail("unrelated directory")
+            (target / "pyvenv.cfg").touch()
+            with check_search_runtime.replacement():
+                with self.assertRaises(FileExistsError):
+                    with check_search_runtime.replacement():
+                        self.fail("second repair")
+
+    def test_failed_sandbox_probe_never_replaces_runtime(self):
+        base = self.prefix / "base python.exe"
+        base.touch()
+        with patch.object(check_search_runtime, "ROOT", self.prefix), \
+                patch.object(check_search_runtime, "command", return_value=["npm-codex"]), \
+                patch.object(check_search_runtime.shutil, "which", return_value="uv"), \
+                patch.object(check_search_runtime.subprocess, "run",
+                             side_effect=subprocess.CalledProcessError(1, "sandbox")) as run:
+            with self.assertRaises(subprocess.CalledProcessError):
+                check_search_runtime.repair(base, "pwsh")
+        self.assertEqual(run.call_count, 1)
+        self.assertIn('sandbox_mode="read-only"', run.call_args[0][0])
+        self.assertFalse((self.prefix / ".cache").exists())
+
+    def test_repair_is_offline_and_rolls_back_on_incomplete_search(self):
+        base = self.prefix / "base python.exe"
+        base.touch()
+        target = self.prefix / ".cache/onestep/python-win"
+        target.mkdir(parents=True)
+        (target / "pyvenv.cfg").write_text("original", encoding="utf-8")
+        with patch.object(check_search_runtime, "ROOT", self.prefix), \
+                patch.object(check_search_runtime, "command", return_value=["npm-codex"]), \
+                patch.object(check_search_runtime.shutil, "which", return_value="uv"), \
+                patch.object(check_search_runtime.subprocess, "run") as run, \
+                patch.object(check_search_runtime, "check", side_effect=ValueError("Incomplete lookup")):
+            with self.assertRaisesRegex(ValueError, "Incomplete lookup"):
+                check_search_runtime.repair(base, "pwsh")
+        self.assertEqual((target / "pyvenv.cfg").read_text(encoding="utf-8"), "original")
+        install = run.call_args[0][0]
+        self.assertIn("--offline", install)
+        self.assertEqual(install[install.index("--link-mode") + 1], "copy")
+        self.assertIn(str(target / "Scripts/python.exe"), install)
+        self.assertIn(str(self.prefix / "tools/requirements-codex.txt"), install)
+        self.assertTrue(all(call[1]["check"] for call in run.call_args_list))
+
     def test_absent_runtime_keeps_general_cli_available(self):
         self.assertIsNone(codex_cli.python_directory(self.prefix / "absent"))
 
