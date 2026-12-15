@@ -28,6 +28,12 @@ Keep one brief. Link each requirement and preservation constraint to its check u
 
 Choose by outcome. [Create](../vegabond-create/SKILL.md) new work, [revise](../vegabond-revise/SKILL.md) existing work or [research](../vegabond-research/SKILL.md) answers and feedback without edits. Use [learn](../vegabond-learn/SKILL.md) for teaching or practice.
 
+### Route analysis requests
+
+Use research to explain behavior or meaning, diagnose a cause, compare options or verify a factual claim. Match the evidence to the question. Trace callers and reproduce runtime symptoms, check a source's date and version for factual claims, and ground narrative interpretation in the text. For a judgment against criteria, use the applicable review method. When the request includes a fix, use revise and recheck the behavior after the change.
+
+When the user identifies a target and only asks to analyze it, start with a bounded explanation of its structure, behavior or meaning. State the scope you assumed. Ask only when an unresolved choice would materially change the result, and continue work that does not depend on the answer.
+
 ### Find evidence for the decision
 
 Use [information needs](references/information-needs.md) and the [knowledge checkpoint](../../agents/vegabond-agent.md#knowledge-application-checkpoint). Start with the current owner, version and exceptions. Search both stores for risks, using alternate terms on misses. Test distinguishing behavior at the normal entry point. Reuse verified answers. For pilot transfer test reversal conditions at the receiving site. For games follow [game evidence reuse](../../knowledge/game/K-GAME-RESEARCH-USE.md), including the technique guide after a symptom miss.

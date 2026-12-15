@@ -29,6 +29,8 @@ Second recurrence on 2026-11-30, another task: the other checkout's editor had b
 
 Recurrence on 2026-12-08, another task in the same checkout: the pre-build check was run as written (by image name) and showed the other checkout's editor and Live Coding console, but a full target build was started anyway and was refused with exit code 6 (executed, then not acted on). A module-restricted build of the game module alone then succeeded, but the headless editor could not load that module: `Failed to load ... (GetLastError=127)`, procedure not found, followed by `Missing import` for the game module in its dependent modules. The task branch had been created from a newer base, so other project modules and project-plugin modules had changed source but stale binaries from an earlier full build, and the rebuilt game module needed exports they did not yet have.
 
+Related failure on 2026-12-10, the reverse direction: another checkout's build had relinked binaries of the shared engine, which changed the engine's build ID. An unattended editor started in a checkout whose last full build was earlier the same day showed `Plugin '<project plugin>' failed to load because module '<module>' could not be found`, although the module DLL was present, and exited after the message box closed. No Live Coding refusal was involved.
+
 ## Cause and resolution
 
 Confirmed in UBT source: the Live Coding check opens a mutex named `Global\LiveCoding_` followed by the editor executable path. The name contains no project path, so any Live Coding session of that engine executable matches. On 2026-11-24, closing the other checkout's editor released the mutex and the same build then succeeded.
@@ -36,6 +38,8 @@ Confirmed in UBT source: the Live Coding check opens a mutex named `Global\LiveC
 The check runs only when hot reload from the IDE is allowed (`bAllowHotReloadFromIDE`, disabled by the command-line flag `-NoHotReloadFromIDE`). On 2026-11-27 the other editor belonged to someone else's work and could not be closed. The build was rerun with `-Module=<the project's game module> -NoHotReloadFromIDE`. UBT then compiled and linked only that module into the building checkout's own `Binaries` folder, so no file loaded by the other editor was written.
 
 On 2026-12-08 the modules to rebuild were chosen by listing the source folders under the project's `Source` and `Plugins` that had commits after the timestamp of the oldest stale binary (`git log --since=<time> --name-only -- Plugins Source`), then mapping each folder to its module names. One build named all ten modules with repeated `-Module` and `-NoHotReloadFromIDE`; it linked those module DLLs only and the editor then loaded the game module and ran the tests.
+
+For the 2026-12-10 failure, the `BuildId` in the engine's `Engine/Binaries/Win64/UnrealEditor.modules` (written 18 minutes before the run) differed from the `BuildId` in the checkout's `Binaries/Win64/UnrealEditor.modules` and in the project plugin's `UnrealEditor.modules`. The editor refuses modules whose manifest build ID does not match the engine's and reports them as not found. A full target build of that checkout (Editor target, no Live Coding session running) rewrote the project and plugin manifests with the engine's build ID, and the same unattended run then started and completed.
 
 ## Recheck and prevention
 
@@ -56,6 +60,8 @@ Limits:
 - Separate engine installations have different executable paths and do not share the mutex. Behavior on other platforms was not examined.
 - Filter the pre-build process listing by the engine executable path (or by image name alone), never by the project path: a project-path filter is exactly the check that misses this case.
 - `-Module` also skips plugin modules that the named module imports. In a checkout without an earlier full build, the editor then fails to load the named module (`Missing import`). Check that every imported plugin module has a binary, or add it with another `-Module`, before relying on the result; after the other editor closes, a full target build fills the gap.
+
+- A build in one checkout can change the shared engine's build ID and so invalidate every other checkout's project and plugin binaries. Before an unattended editor run, compare the `BuildId` of the engine's `UnrealEditor.modules` with the checkout's `Binaries/Win64/UnrealEditor.modules`; if they differ, build the checkout's editor target first. A module-restricted build rewrites only the named modules' manifests, so it does not cover project plugins (not tested).
 
 On 2026-12-08 the changed-module build succeeded (`Result: Succeeded`, links of project and project-plugin module DLLs only), and the later game-module-only rebuilds and headless automation runs that day loaded without import errors while the other checkout's editor kept running.
 
@@ -82,3 +88,7 @@ On 2026-12-08 the changed-module build succeeded (`Result: Succeeded`, links of 
   - The full build anyway: exit code 6, `Unable to build while Live Coding is active`.
   - Game module only: `Result: Succeeded`, then the headless editor logged `GetLastError=127` for the game module DLL and `Missing import` for it in dependent modules.
   - Ten changed modules by name: `Result: Succeeded`; the following headless runs loaded and completed their tests.
+- Session observation, 2026-12-10:
+  - The editor log: `Plugin '<project plugin>' failed to load because module '<module>' could not be found`, then `Engine exit requested`, 27 seconds after launch; the plugin's DLL existed.
+  - `BuildId` of the engine's `UnrealEditor.modules` (modified 18 minutes earlier by another checkout's build) differed from the checkout's and the plugin's manifest `BuildId`.
+  - Full editor target build of the checkout: `Result: Succeeded` in 254 seconds; the plugin manifest then carried the engine's `BuildId`, and the unattended editor run completed.
