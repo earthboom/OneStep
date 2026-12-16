@@ -100,14 +100,28 @@ Apply the [agent rules](../../agents/vegabond-agent.md) once. Exclude `*.kr.md` 
 
 ## Choose the scope first
 
-Consider who will use the result, in what setting and with what information. Let dependencies and the cost of mistakes set the scope. Check permissions, reversibility and actual effects, including removed safeguards. Distinguish requests from examples, prohibitions and simulations. Map staged, unstaged, new, renamed and deleted files to checks. Match execution claims to actual runs of changed functions and paths.
+Check audience, authority, dependencies, reversibility and the cost of mistakes. Distinguish action from examples, prohibitions and simulations. Map all changes, including removed safeguards, to actual checks.
 
-- **Expanded first.** High stakes, consequential or uncertain impact, release decisions, cross-service guarantees, wider dependencies, uncertain authority, external research or unresolved design require the [work lifecycle](../../agents/references/work-lifecycle.md). Review consequential plans and designs before dependent work. For software design use [design review](../vegabond-review/references/code-design.md) before local probes. Check dependencies, a distinguishing control or independent observation and the integrated result.
+- **Expanded first.** High stakes, consequential or uncertain impact, release decisions, cross-service guarantees, wider dependencies, uncertain authority, external research or missing design premises require the [work lifecycle](../../agents/references/work-lifecycle.md). Review consequential plans and designs before dependent work. For software design use [design review](../vegabond-review/references/code-design.md) before local probes. Check dependencies, a distinguishing control or independent observation and the integrated result.
 - **Mechanical.** Directly compare a fully specified local spelling, exact replacement or formatting change and preserved material when no external dependencies apply.
-- **Local.** For bounded read-only feedback, a self-contained function change with settled contract and tests, or short prose with settled facts, voice and purpose (such as a notice or scene continuation), use **only [local review](../vegabond-review/references/local-review.md)** for operation, specialist, knowledge and review. Keep job applications, specialist files and open narrative design on their specialist routes. Read the relevant sections with the sources and check both stores. Finish the contract before choosing probes. **Stop routing here.** Expand for a specific gap or changed risk.
-- **Single pass.** For other clear local creations or revisions, use the operation and specialist sections below once. Produce, verify and review the actual result and affected neighbors without separate planning paperwork.
+- **Answer only.** For one low-risk pure function returned as code (new or fixed), or a short passage in a settled voice, skip the Local guide. Check sources and both stores. Confirm the contract and callers, then exercise the delivered code on normal, boundary, invalid and repeated inputs as applicable. For prose check facts, voice, form and length. In continuations respect authorized sources, canon, viewpoint and character knowledge. Carry the prior beat and show the cost of choices. Stop here. Exclude file edits, feedback, plans, operational instructions and specialist formats. Reassess gaps or side effects.
+- **Proposal.** For low-risk advice on a plan or design with supplied constraints and no implementation, use the proposal checks below alone. Read the brief and both stores. Stop after comparing options and reviewing the recommendation. Expand for missing evidence, wider dependencies or consequential decisions.
+- **Local.** For bounded feedback, isolated function edits with settled tests, or short prose with settled facts and purpose, use only [local review](../vegabond-review/references/local-review.md) with the sources. Finish the contract before probes. Stop here unless risk changes or evidence is missing. Keep specialist files, job applications and open narrative design on their specialist routes.
+- **Bounded implementation.** For low-risk edits to existing software within one local component, including multi-file changes and follow-up requirements, use only [local implementation](../vegabond-code/references/local-implementation.md) and the [Code review checks section](../vegabond-review/references/local-review.md#code-review-checks). Require a settled contract, existing design pattern and runnable local checks. Exclude explicit reviews, open design, specialist toolchains, gameplay, concurrency, persistence, security and external integration. Read the section from its heading to the next level-two heading. Batch with sources and small stores. This covers revision, code, verification and review. Apply agent rules inline. Stop routing unless a gap or new risk requires more.
+- **Single pass.** For other clear local creations and revisions follow the relevant sections below once. Verify the deliverable and affected neighbors.
 
-On every route, start with relevant filenames. Read the smallest sections that answer the open question. Batch short originals. Keep store searches separate from contract reads. Inspect failures and truncation. Widen for conflicts, dependencies, absence claims or new risks. Keep required checks and reuse valid evidence.
+Start with filenames. Batch short sources. Separate store searches from contract reads. Recover failures or truncation. Expand for conflicts, dependencies, absence claims or new risks.
+
+## Proposal checks
+
+Trace the requested outcome to a mechanism and a counterexample. Give the tradeoff and the condition that changes the choice. Use the supplied constraints. Keep checks internal unless they explain the decision.
+
+- For plans with time limits, **include capacity in the answer**. Give stage rates, how many can finish by closing after handoffs, and a cutoff with an overflow action. Check peak arrivals and verify every finish time against breaks and closing, including the last slot. Compare like demand and populations, counting dropouts and unfinished work.
+- For designs, explain both sides of a change. What makes the update atomic? How does a reader keep one consistent snapshot until the last use, even across another update? Walk through interruption, restart, stale input and recovery within resource limits. Separate design reasoning from tested behavior.
+
+## Code review checks on every route
+
+Run [code review checks](../vegabond-review/references/local-review.md#code-review-checks) once, even on expanded reviews. For callbacks isolate direct retry from same-ID resubmission on separate instances. In short answers retain each trigger, effect and resulting state, including unchanged history and retry outcomes. Omit speculation beyond the contract.
 
 ## Frame and classify
 
@@ -117,13 +131,11 @@ For single-pass and expanded work, keep one brief connecting requirements and pr
 
 ### Route analysis requests
 
-Use research to explain behavior or meaning, diagnose a cause, compare options or verify a factual claim. Match the evidence to the question. Trace callers and reproduce runtime symptoms, check a source's date and version for factual claims, and ground narrative interpretation in the text. For a judgment against criteria, use the applicable review method. When the request includes a fix, use revise and recheck the behavior after the change.
-
-When the user identifies a target and only asks to analyze it, start with a bounded explanation of its structure, behavior or meaning. State the scope you assumed. Ask only when an unresolved choice would materially change the result, and continue work that does not depend on the answer.
+Explain from evidence. Trace callers and reproduce runtime symptoms. Check facts against dated, versioned sources and ground narrative interpretations in the text. Use review criteria for judgments. Preserve the source for analysis alone. State scope when unspecified and continue independent work. For requested fixes revise and recheck.
 
 ### Find evidence for the decision
 
-Use [information needs](references/information-needs.md) and the [knowledge checkpoint](../../agents/vegabond-agent.md#knowledge-application-checkpoint). Confirm current authority, version and exceptions. Check distinguishing behavior at the normal entry point. For pilot transfer test reversal conditions at the receiving site. For games follow [game evidence reuse](../../knowledge/game/K-GAME-RESEARCH-USE.md), including the technique guide after a symptom miss.
+Apply [information needs](references/information-needs.md) and the [knowledge checkpoint](../../agents/vegabond-agent.md#knowledge-application-checkpoint). Check current authority and exceptions. Test distinguishing behavior at the entry point and reversal conditions at the receiving site. For games follow [game evidence reuse](../../knowledge/game/K-GAME-RESEARCH-USE.md), including the technique guide after a symptom miss.
 
 ### Reconsider a costly design assumption
 
@@ -138,6 +150,10 @@ Choose only relevant sections. Verify uncertain capabilities early and disclose 
 ## Execute and hand back
 
 Use [review](../vegabond-review/SKILL.md) for explicit reviews outside local scope and [checkpoints](../vegabond-review/SKILL.md#review-checkpoints) for creation or revision. Follow [completion and failure rules](../../agents/vegabond-agent.md#completion-evidence-for-any-deliverable) and [confirm strategy feedback delivery](../../feedback/README.md#confirm-delivery-at-handoff).
+
+## Fiction references in follow-ups
+
+When a reader answers a taste question with a title, carry that preference forward within the project. Keep the active request for research, design, drafting or review. A title by itself does not change stages. In fiction searches, follow a title miss or unrelated hit with the relevant craft question in the reader's language. For a local passage use the local route above.
 
 ===== agents/references/checking-evidence.md =====
 
@@ -1869,6 +1885,12 @@ Return the requested text or analysis, important choices, review/correction evid
 
 Apply [the shared review checkpoints](../vegabond-review/SKILL.md#review-checkpoints). Review new or changed narrative choices with fiction-design criteria before dependent drafting; reuse a still-valid design review. Before handoff, use fiction criteria on the actual final prose and incorporate the manuscript review above into the same pass. Carry canon, knowledge/problem IDs and evidence forward; return structural defects to design and recheck only affected passages and dependencies.
 
+## Carry the choice into the first delivery
+
+For an open scene use the [selected direction](../vegabond-fiction-design/SKILL.md#choose-what-makes-this-story-worth-telling) inline or reuse the existing design. Give the reader access to the pressure behind the action while another course is still possible. Test it from the listener's last available cue. For Korean prose, try the line in the narrator's plain language, let an ordinary detail carry it, or cut it. Hear the surrounding exchange. Protect distinctive diction, social distance and the requested effect. Use direct feeling words when they earn their place and the task allows them.
+
+Before delivery, reread the requested unit from its first line, including the first consequence of any edit. Verify that the promised event still gets its scene, the other person can act on what they know, and the ending adds something worth keeping. If an improvement shifts the problem elsewhere, restore the stronger passage or reopen the shared cause. After two failed corrections under one premise use [Scout's reassessment](../vegabond-scout/SKILL.md#reconsider-a-costly-design-assumption). Keep the user's scope. Deliver the requested form without a routine survey, working notes or unsolicited variants.
+
 ===== skills/vegabond-fiction-design/SKILL.md =====
 
 ---
@@ -1953,6 +1975,14 @@ Separate source-confirmed continuity constraints, reasoned editorial choices and
 ## Shared review checkpoints
 
 Before returning the design or advancing dependent writing, apply [the shared review checkpoints](../vegabond-review/SKILL.md#review-checkpoints) with fiction-design criteria. Incorporate the evidence-based narrative/whole-work review above into this same pass, reusing canon, retrieved craft references and valid checks. For design-only work this is also the final artifact review. Keep planned prose/audience effects unverified until their evidence exists; review does not authorize drafting or require routine author approval.
+
+## Choose what makes this story worth telling
+
+When shaping an open premise or consequential turn, first locate the reader's pleasure and one quality that must survive. Sketch the obvious direction and a materially different one in the existing brief. Change who wants something, what a rule costs or when the reader gets to know. A fixed plot may leave room only in distance, sound or timing. Skip this comparison for settled choices and bounded corrections. Draft only the selected direction unless asked for alternatives.
+
+Compare a specific consequence. Tomorrow's lost umbrella arrives today. A mystery gives the clerk until the last train to identify its owner. A comedy lets the owner arrive holding that umbrella, eager to lend tomorrow's one to her soaked husband. Which later action depends on the premise? What would disappear if it were an ordinary found object? Prefer the distinctive route that serves this request. Keep the simpler or established choice on a tie.
+
+For a turn that needs another person's cooperation, try a short version in which that person pursues their own goal and declines. Account for their cheapest credible option, including waiting. Preserve their agency even if the ending is fixed. Carry the selected choice, what each party can know and the first visible consequence into the draft. Reopen the premise if a new obstacle merely transfers improbable behavior to the other person.
 
 ===== skills/vegabond-image/SKILL.md =====
 
@@ -2552,6 +2582,19 @@ When introducing a new language feature or ownership model, designing a public A
    - **When to apply** — Base Blueprint exposure on actual Blueprint callers. Route state changes from C++ and Blueprint through the same validation and explain any wider exposure in the change summary.
    - **Unreal C++ example** — Expose the validated reward grant function to Blueprint and keep the stack array `private`.
 
+===== skills/vegabond-code/references/local-implementation.md =====
+
+# Local software implementation
+
+Use only for Scout's bounded implementation route. This is the combined revision, code, verification and review procedure for that scope. Keep the agent's knowledge, intent, failure and handoff rules. Keep one brief and use the existing project tools.
+
+1. **Establish the contract.** Check project instructions, relevant docs, callers, source, tests and both stores. Trace the public entry point through affected files to outputs and errors. Identify environment and test commands. Resolve conflicting expectations before relying on them. Map each requirement and preserved behavior to an observable check. For changed intent retain unaffected obligations and replace obsolete expectations.
+2. **Before editing**, establish the baseline. Reproduce defects and capture a failing regression where practical. For new behavior choose an independent example that would fail on the old version. Check the intended change against affected callers. If a design choice remains open, impact widens, or the contract cannot be settled locally, return to Scout before dependent work.
+3. **Implement one coherent change.** Preserve unrelated edits, established interfaces and valid assertions. Keep a shared rule consistent across callers. Update affected tests and documentation. Justify any removed or weakened assertion against the changed contract.
+4. **Verify and review the actual revision.** Build or prepare the affected target. Run discovered regressions and exercise the real public interface through its consumer. Apply the Code review checks from the same source batch. Include both sides of changed decisions, values below, at and above applicable thresholds, and a case that distinguishes revisions. Compare results, state and absent effects with independent expectations. Inspect the diff, callers and tests for omissions. Fix at the cause, repeat affected checks and verify the integrated result.
+
+Report actual checks and material gaps. Keep blocked checks open. Reuse valid evidence when continuing, rechecking changed requirements, dependencies and behavior.
+
 ===== skills/vegabond-code/references/verification.md =====
 
 # Software verification and handoff
@@ -2876,6 +2919,65 @@ A five-person customer support team piloted a revised routing checklist for one 
 - **Experience statement.** “I drafted the checklist and logged incomplete handoffs during the team's one-week pilot. The team recorded 6 incomplete handoffs out of 60 during the pilot, compared with 12 out of 60 the week before.” The observed change is from 20% to 10%, a decrease of 10 percentage points. Keep the comparison scoped to those weeks. The records establish the difference, and the pilot by itself leaves the cause uncertain.
 - **Motivation.** “I want to help new staff learn support procedures. Having drafted a handoff checklist and tracked missed handoffs during a team pilot, I can bring that approach to the process documentation this role calls for.” An organization-specific reason would need its own evidence.
 
+===== skills/vegabond-fiction/references/character-response.md =====
+
+# Character responses
+
+Use the section that explains the difficulty. Work from the manuscript, author decisions and [current context](../SKILL.md#gather-the-relevant-story-context). These are drafting experiments. The invented scenes below supply their own facts.
+
+## Start one moment earlier
+
+Hide the ending. Just before the interruption, what was this person already doing, avoiding or expecting? Take one specific detail from ordinary life in the work. Include the person who gives permission, delivers news or is expected to step aside. Imagine the protagonist never arrived. What would that person finish today? Let a small trace of it survive the encounter when it matters. They may gladly help.
+
+For a difficult turn, try the nearest plausible alternative **from that person's seat**. Could they see it, afford it, and authorize it? What would they expect to lose? A person can miss a real option or choose badly. A false belief needs a route in. Distinguish what was unavailable, overlooked, distrusted and deliberately refused. If a cheaper path still serves everything they care about, let them try it or revisit the design. Do not produce a new rule just to close it.
+
+If the author fixed the outcome, preserve it. Look for an earlier, authorized condition that could earn the choice. If none exists, mark the missing premise and offer the smallest conditional repair. Keep a proposed discovery out of established history. For a long arc, [date the formation of the goal](../../../knowledge/fiction/K-FIC-CRAFT-GOAL-FORMATION.md) before assigning it to this scene.
+
+**When loyalties collide.** Give the other side its best workable offer on the evidence available. Who can bind whom, who would have to bear the loss, and what could the other person actually verify? Try an ordinary compromise before demanding sacrifice. If a concession works, let it work. If it fails, carry the specific promise, spent resource or change of trust into their next meeting. Do not give close friends a sudden inability to talk for the convenience of the ending.
+
+## What arrived, and what did they make of it?
+
+Separate three things when they matter. What reached this person, what they think it means and what they believe the other person knows. Two people can possess the same information without knowing they share it. Check a message's sender, recipient, timing and actual wording. An unanswered letter establishes neither receipt nor refusal.
+
+If a person reasons toward a desired answer, find a reason **they** could cite or act on. Which source would they consult first? What evidence would be costly to ignore? Reverse the pressure. Someone who evades a critic over dinner may seek out that very critic before signing their name. Preserve uncertainty when several explanations fit. An outward cue can justify suspicion without proving a motive.
+
+For concealment, decide who should hear which part, what saying it openly would commit the speaker to, and what the listener actually infers. Compare the line in private and before a witness. Do not assume that intimacy implies access to every secret or that silence means assent. A direct answer or an accidental disclosure may fit better than a clever evasion.
+
+## Rehearse the exchange from both sides
+
+For one troublesome line, try two verbs aimed at the listener, such as *release* and *test*. What response would count as success for each? Keep the words fixed for one trial. Now let the listener do what suits them, including misunderstanding, complying too literally or going back to work. Write the next line from the result they gave. Remove the rehearsal labels.
+
+**A family portrait.** A photographer is closing up. His older sister has come for a print for their mother's birthday. They have picked a test shot from the last sitting before their father died. The photographer's first instinct is to crop the untidy edge. In that strip of mirror the photographer himself is visible.
+
+> “끝에 좀 잘라 낼까?”
+>
+> “그럼 넌 또 빠지잖아.”
+>
+> 사진사는 거울 속에서 제 얼굴을 찾았다. 아버지 어깨 너머로 눈 하나가 겨우 보였다.
+>
+> “이것도 나라고 쳐주냐?”
+>
+> “엄마는 대번에 알아보시던데.”
+
+The sister reports that their mother recognized him. The photographer hears that claim only now. Keep that discovery inside his viewpoint. How the mother saw the image remains unspecified. He need not have wanted inclusion all along. The sister's line can tease him or insist that he belongs. Neither reading requires a statement of her private feelings. If the image is established as a surprise no one has seen, the last line breaks the facts. A prediction such as “엄마는 알아보실걸.” makes a different claim.
+
+**Change one answer.** Suppose the sister says “응. 액자에 맞게.” Now a refusal to crop needs a reason of his own. If he has kept every photograph in which he appears with his father, he might hesitate over losing this one. Otherwise let him crop it. Do not invent a sentimental history to keep the last line. If he lacks authority over the print, his remaining choice might be to ask once. Check whether the reply gives him permission, merely makes a preference known or changes nothing.
+
+## When a response seems out of character
+
+- **Same person, different company.** Use an established relationship to predict a small difference in what feels safe, shameful or obligatory. Hold the problem steady and change the listener. A blunt answer to both can be the point. Test the cost of saying it to each. For Korean dialogue, hear the ending, title and degree of certainty together.
+- **Feeling and action.** What does the person think is still under their control? Separate what they feel, what they show and what they risk. Two frightened people may ask opposite questions. Avoid assigning behavior from an emotion, identity or diagnosis alone.
+- **Habit and interruption.** Let a familiar cue start an old action before conscious appraisal. Find the first different thing they notice and whether it changes the completion. A retired usher in the queue may reach for a stranger's ticket, then show her own. Do not give every reflex a plan.
+- **Little freedom.** Keep compulsion and lack of information real. Locate any discretion in timing, attention, an interpretation or whom they tell. If none remains, show what was done to them without pretending they chose it.
+
+## Carry the consequence only as far as it travels
+
+Cover the explanatory sentence and reread in order. What can a reader infer now, and what must stay open? A deliberate ambiguity about love or loyalty can coexist with complete clarity about who accepted which task. Restore explanation if the voice or the necessary inference needs it.
+
+At the next affected moment, follow the change to its actual recipient. A tentative offer, accepted responsibility and completed act have different consequences. An abandoned request may simply lapse. A later return to it may need one concrete reminder. When testing a revision, reverse only the crucial input, keep other facts fixed and read the next move again. An unchanged action can be valid if another established reason survives or the actor never received the news.
+
+Use [scene revision](scene-revision.md) for speaker handoffs and cuts. Use the existing [characterization review](review.md#review-characterization) for the final reading. Keep tests outside the story and respect a narrow edit or feedback-only request.
+
 ===== skills/vegabond-fiction/references/genre.md =====
 
 # From genre to scene
@@ -2948,6 +3050,119 @@ This approach helped readers recognize a marble final as a judging mystery. In t
 ##### When an absent sign reads as a wish
 
 When the rule is already clear but a reader remembers how long the child waited, check the sentences on either side of the missing sign. If the first names the reward the child wants and the next explains the child's mistake about warmth, the absence marks a disappointment while the explanation takes place elsewhere. Move the wish to an earlier beat. At the reveal, give the absence a question of its own: which half could prove the debt? Mentally cover each half in turn, without adding an action. Steam on one half fits either account; no steam on the other contradicts what a gift must show. Let the reader test that difference before the teller names the half that gave the answer. In an oral tale the teller can invite a guess, then close by paying off that same challenge. In a blind reading, record explicit exclusion of the gift separately from recognition of a customary sign and from the genre of the whole tale.
+
+===== skills/vegabond-fiction/references/linked-scenes.md =====
+
+# Writing linked scenes
+
+Use the relevant passage below inside the [fiction brief and manuscript review](../SKILL.md#draft-or-revise). The examples are invented. Keep the work's own voice, including direct emotion where it belongs.
+
+## Which draft continues?
+
+When a story restarts, match the manuscript index, opening event and last consequential choice to the version under review. The same chapter number can now name a different story. If an older correction points to a passage that disappeared, carry its **question** forward. Check the answer again in the current text before restoring a line, a backstory or a chapter target. A trial scene can demonstrate a technique while its events remain provisional.
+
+## What could this person want today?
+
+Cover the later [arc goal](../../../knowledge/fiction/K-FIC-CRAFT-GOAL-FORMATION.md). Would the character still stay for dinner, turn down a post or seek out a rival? Try the reason they would give a friend. If it holds, let that reason drive the scene. Curiosity, pleasure and wanting company can sustain a chapter. Locate the experience that later changes the choice. Preserve an existing ambition when the character already acts on it.
+
+With an [established friendship](../../../knowledge/fiction/K-FIC-CRAFT-CHARACTER.md), try a request one friend can refuse and a smaller thing they still do for each other. Who else can hear them? Let that change the words if it matters.
+
+> “보증은 못 서 준다.”
+>
+> “그럼 제가 딴 데 알아보죠.”
+>
+> 객주가 나가자 사형이 물었다.
+>
+> “네 방이 어디냐?”
+>
+> “마구간 옆이요.”
+>
+> 사형이 제 방문 열쇠를 내 쪽으로 밀었다.
+>
+> “바꿔. 넌 말이 한 번만 울어도 날 새잖아.”
+
+Try reading this without the last sentence. The key still offers a better room. Remembering how the other sleeps gives the two a past. The refusal stands.
+
+If two lines of reassurance still feel awkward after merging, try removing one intent and read the reply. Keep both when the second changes what the listener can say or do. Respect an author's specific deletion within its original scope.
+
+## What did the encounter prove?
+
+In wuxia, separate [training, attainment and the result under these terms](../../../knowledge/fiction/K-FIC-REF-MARTIAL-TAXONOMY.md). A pupil who wins a restricted contest can be proud of that win. What could the watching elder actually recognize? If the elder has seen the pupil perform only the first lesson, let the judgment reach as far as that evidence allows. A school may have lost its next lesson while its pupils can still refine the first.
+
+In retrospective narration, distinguish what I noticed then, what I guessed and what I learned later. Give a changed judgment its source when it matters. If the author has yet to decide how a lost teaching returned, keep that [causal question](../../../knowledge/fiction/K-FIC-PLAUSIBILITY-REVIEW.md) open for design before writing the discovery. A narrator can hear news of its return in the meantime.
+
+## Who has the next move?
+
+Read across the cut. For a [handoff](../../../knowledge/fiction/K-FIC-REF-SPATIAL-BLOCKING.md), name the person giving, the person receiving and the person who can confirm it. A letter written tonight can still be in the writer's sleeve tomorrow. A courier's receipt can settle the writer's promise to dispatch it while leaving the addressee unaware. Check the next consequential verb against the last visible action. If a [gesture](../../../knowledge/fiction/K-FIC-REF-BODY-MOTION.md) seems to last through an entire conversation, try ending it at the first response. Add a cue only where the missing step changes the reading.
+
+If the same demand returns, try turning it back on the person who made it. Someone who insists on permission to use a school seal might pause over their own unsigned petition. Read the two moments together. What does the second cost them?
+
+For [serial pacing](../../../knowledge/fiction/K-FIC-CRAFT-SERIAL-ARC-BUDGET.md), distinguish an outline event from a published installment. If a section runs short, try keeping a decision with its immediate price. If it repeats, locate the change in responsibility, knowledge or available choices before expanding it. A quiet aftermath can earn the closing page. Recheck the next opening for any injury, debt, promise or unanswered question that still matters.
+
+## When one person's wish comes true
+
+Use this when the same event can [answer one question](../../../knowledge/fiction/K-FIC-CRAFT-BUILDUP.md) and make another person's future matter more urgently. Establish what each person wants and [how their lives depend on each other](../../../knowledge/fiction/K-FIC-CRAFT-RELATIONSHIPS.md). Give the first person a concrete moment of success. Let what they notice, try or ask next turn the reader's attention toward the other person. The viewpoint can stay where it is.
+
+In *매화락 첫 소절*, the wife can hear even the crack in the first note after three years of silence. Her recovery means her husband may have lost his hearing. Now the sound she wants is his answering whistle. She watches his lips. His failure to whistle leaves his hearing uncertain, and when she writes in his palm the couple can still argue. Placing the warning before the note lets dread accompany relief. Revealing it afterward gives the joy a moment of its own.
+
+The change can be ordinary. A daughter finally lands her first job at sea. Her father hugs her, then asks her to teach him to braid her little sister's hair before she sails. His request shows what her departure will mean at home. No repeated gesture or equal loss is required.
+
+**Read across the turn.** Where does the first wish come true? What about that result gives us reason to worry about the second person now? What can they still choose? If the same worry would arise unchanged even if the wish failed, look for a closer connection or let the first moment stand. Keep a possible cost distinct from a confirmed loss.
+
+## Decide whether to repeat it now
+
+Name the feeling you want at this point and [what the reader is waiting for](../../../knowledge/fiction/K-FIC-CRAFT-TENSION-PACING.md). Imagine the reader recognizing the habit at this exact line. Which question does that answer, and which does it sharpen?
+
+In *느티나무에서 느티나무까지*, a father sits on his hands to stop himself coaching strangers at chess. Later, his daughter leads her first negotiation. In both versions he lets her speak.
+
+- **Repeat now** if the reader should share the daughter's amusement. She sees him tuck one hand under himself and checks under the table. The other hand is already there. A family joke lets her know he will leave this to her.
+- **Use another action** if the reader should wonder whether he can hold his tongue. He cups his tea without drinking. The pause leaves room for him to interrupt.
+- **Delay recognition** if the scene needs both effects in sequence. As a third possibility, show the father withdrawing his hand. Let the daughter finish proposing her terms before she looks under the table and sees where both hands went. Showing even one hand tucked away earlier could give the joke away. Check when the reader can first tell and whether the viewpoint character has a reason to look then.
+
+Recognition can also heighten tension. If someone always sets down their cup before refusing a request, the sound of porcelain can make the next word harder to wait for.
+
+### When the reader is watching for a sign
+
+**Let the cost change what the reader wants.** Establish why someone wants to see the sign. While the outcome is still open, reveal what recognizing it would cost and who would pay. Let the gesture occur at the next natural opportunity. In *네 번째 노인*, a familiar grip on a cup could identify the missing master and free twelve disciples. Once the interrogator hints at the master's fate, the reader has a reason to hope the finger stays still. Only then does it slip under the cup. The habit is teachable, so a private memory still matters.
+
+Read just before and after the cost becomes clear. Can you name a different hope on each side? If the intervening lines merely pass time, shorten the wait. When [suspense depends on the choice](../../../knowledge/fiction/K-FIC-RESEARCH-TENSION.md) the disciple will make, showing the gesture early gives that choice more room.
+
+**Check what omission suggests.** A detailed setup trains the reader to watch. If the narration follows the cup to the man's lips but skips his fingers, a reader may suspect an impostor or wonder whether they missed a line. Decide which reading the scene should support.
+
+- If the absence is a [deliberate clue](../../../knowledge/fiction/K-FIC-REF-KNOX-FAIR-PLAY.md), show the opportunity, a clear view and what happened instead. Check whether the habit could vary under these conditions. A visible departure may justify suspicion without settling identity.
+- If identity should stay open, try shortening the earlier memory or shifting attention to a competing demand before the decisive instant. Preserve what the viewpoint character would notice. If the character saw and understood the gesture, keep that knowledge in their next choice.
+
+Reread the setup and the later passage together. What did the viewpoint character actually see? What could the reader reasonably conclude? Silence alone cannot establish that the gesture never happened.
+
+## Bring back an ordinary action
+
+Use this when a familiar act could let the reader feel [a change in meaning](../../../knowledge/fiction/K-FIC-RESEARCH-MEANING.md). Start with something the characters would do even if the later scene never happened. What does one person do, and what does someone else usually do in reply? Give the reader a chance to learn that pattern through an earlier scene or a brief, motivated memory.
+
+Find a present reason for the act to recur. Keep one recognizable detail and let the changed circumstances affect who initiates it, who can answer or what the answer costs. In the two drafts of *산문 밖 한 굽이*, the same farewell supports different turns.
+
+- **An expected response is missing.** As boys, two disciples measured their height back to back. Their master pressed the older boy's heels down when he cheated. Now they compare heights to carry his bier. The younger feels the familiar shoulder rise and turns to tell on him. That turn gives the absence a place in the scene.
+- **The roles reverse.** The older boy used to scratch at the door so the younger would let him in. Years later, the younger must keep the gate closed. He scratches to call the older man back. The man turns before the signal is complete. Their private understanding survives the refusal.
+
+The same device can carry relief or welcome. A lodger always knocks twice on the kitchen door to ask if there's a bowl to spare. One evening the cook calls out after the first knock, “네 밥은 벌써 펐다.”
+
+**Review the two moments together.** Check what the reader could [recognize by the return](../../../knowledge/fiction/K-FIC-CRAFT-BUILDUP.md). If the choice is close, hold the outcome fixed and swap only the gesture and the viewpoint character's response. Read through the next consequential line. Which version puts the laugh, worry or realization where the scene needs it? Keep the stronger reading even if the earlier habit appears only once. If the return feels staged, change its occasion or let it go. Retain an explanation when the speaker's judgment, humor or uncertainty adds something. A routine can also repeat simply to show stability.
+
+## Reuse a familiar way of judging
+
+A character can repeat a calculation, comparison or test entirely in thought. Give it a practical use the first time. When circumstances change, keep the measure recognizable and let the character apply it to a different concern. Ask [what the same measure means now](../../../knowledge/fiction/K-FIC-RESEARCH-MEANING.md). Whose gain or loss are they counting this time?
+
+In *강을 건너는 법*, twenty passengers at two coins each make forty coins a crossing. The younger brother first reckons how much the ferryman might have saved toward a bridge. When the bridge opens, he counts pedestrians in boatloads. Halfway through filling a third boat in his head, he sees his brother's ferry still tied up. The arithmetic gives him reason to worry. It cannot tell him how his brother will make a living.
+
+Read the two passages without any explanation of the change. Can the reader tell what prompted each calculation and why the answer matters differently? If the second could occur unchanged before the intervening event, revisit what the character notices or leave the calculation out.
+
+## Keep the last line and change what precedes it
+
+When the words already fit the speaker, hold the events and final exchange fixed. Vary only [what the viewpoint character attends to](../../../knowledge/fiction/K-FIC-CRAFT-POV.md) just before it. In the same scene the mother says, “갈 때는 느이 형도 불러라. 셋이 나란히 좀 걸어 보자.”
+
+- Linger on a neighbor casually arranging to meet Mother at the market. The invitation extends her recovered freedom to the whole family.
+- End the count on the ferry across the river. The invitation draws attention to the brother still standing apart and the work he may lose.
+
+Read through the line each time. Whom do you picture afterward, and what feels settled or still in doubt? Keep the version that serves the intended ending. The mother's invitation can carry the reader's worry even if she knows nothing of the calculation. If the speaker's words themselves conflict with their knowledge or intent, revise the dialogue within scope.
 
 ===== skills/vegabond-fiction/references/review.md =====
 
@@ -3031,6 +3246,238 @@ Repeat affected checks after each repair, revisiting expression and orthography 
 Finish when the requested writing goal and constraints are met and confirmed in-scope errors are resolved. Account for material reader-understanding risks with evidence, correction, or an explicit unresolved condition; a preference difference alone does not prevent completion. Report remaining editorial choices and unavailable evidence rather than endlessly polishing or seeking universal agreement. If missing intent or material prevents judging a required condition, report that condition under the agent's completion contract instead of claiming verification complete.
 
 For critique-only or research work, verify and correct the findings rather than rewriting the manuscript. Hand back the requested text or analysis, important editorial choices, problem resolutions and recheck evidence, reusable prevention references, and open questions. The agent instructions govern vagabond's independent review and explicit acceptance.
+
+## Check the prediction before hearing the answer
+
+When an editorial choice depends on likely reception, locate the strongest cue, a plausible competing reading and the earliest point of divergence. Read only up to that point before using the ending to evaluate it. Distinguish following someone's reasoning, sharing their wish and approving their act. Compare the target effect and the protected strength separately. If neither candidate works, say so. A surprising choice can be intelligible without being admirable.
+
+For an evaluation trial, fix those forecasts privately before feedback. Collect an unprompted account before naming an emotion or pointing at a line. Count a miss only against an observed reaction, and a false alarm only where a reader addressed it. Keep silence unknown. Compare the reason as well as preference. Preserve the uncoached first output separately from later revisions. Use [evaluation](../../../knowledge/fiction/K-FIC-EVALUATION.md) for limits and [revision](../../../knowledge/fiction/K-FIC-CRAFT-REVISION.md) for the reuse decision. These comparisons do not make a human review mandatory for ordinary drafting.
+
+===== skills/vegabond-fiction/references/scene-continuity.md =====
+
+# Scene continuity
+
+Choose the smallest test that resolves the doubt. Start with the active draft and the [existing handoff check](linked-scenes.md#who-has-the-next-move). Use the work's current notes for consequential facts. The examples below are independent inventions. Keep calculations and experiments outside the prose.
+
+## Read the cut in both directions
+
+Read the last consequential action before the cut and the first action that depends on it, even if another scene intervenes. Try one sentence in the brief. “Because ___ changed, ___ can now do ___, at the cost of ___.” A lost opportunity, a delay or new doubt counts. Stop if the connection is only mood, contrast or ordinary passage of time and the passage makes no stronger claim.
+
+Then start at the result. What had to exist, what set events in motion, who chose to act and what carried the effect here? A spare key makes entry possible. A child's cry prompts the visit. Mud on the floor may reveal the visit later. Moving the clue earlier cannot by itself supply access or motive. Try removing the supposed cause while holding other facts fixed. If the same outcome follows, look for an independent route, a change in timing or a smaller contribution. Allow several causes to work together.
+
+| What the reader encounters | Smallest useful response |
+| --- | --- |
+| A normal trip with a clear destination and no contested deadline | Start at arrival. Let one familiar detail orient the reader. |
+| A possible trip with a confusing direction or speaker | Clarify one landmark, subject or source of sound at first use. |
+| A necessary condition with no established way to satisfy it | Check the owning facts. Repair the earlier condition within scope or flag the dependency for design. |
+| A result excluded by established facts | Change the blocking, sequence or result within authority. A time label alone cannot reopen a closed route. |
+| A deliberate mystery | Keep the cause hidden if intended. Check privately that a path exists and that the eventual answer fits the earlier evidence. |
+
+## Check the occupied space
+
+Stand where the viewpoint character last stood. Distinguish what is visible from what can be heard, recognized or inferred. Locate the other person before attributing a gesture. A wall behind a chair does not establish the gap, the doorway or the route a visitor took. If only the greeting matters, “a voice at the door” may settle the question without a floor plan. If the listener identifies a hidden visitor, ask which sound or prior encounter permits it.
+
+For an action interrupted by conversation, try the next verb with the same hands, support and object location. Who still has the bundle? Where is the weight resting? A free hand can open a door. Two occupied hands may require the parcel to be set down. State that transfer once if a later action depends on it. Preserve restrictions on reach, fatigue, injury and attention until something changes them.
+
+## Keep three orders distinct
+
+- **Occurrence.** What happened when? Mark only the latest possible start or earliest arrival when timing matters. Check whether simultaneous tasks compete for the same person, attention or resource.
+- **Notification.** Who could observe it, who carried the news, who could decide and how long would execution take? The fastest message can still contain yesterday's location.
+- **Reading.** When does this viewpoint or the reader encounter the fact? A flashback may explain an earlier act. It cannot give a past actor knowledge acquired later. On returning, resume the action that was interrupted or show what changed while attention was elsewhere.
+
+In a remembered exchange during a performance, a performer about to begin before the memory may already be taking a bow on return. The prose spent on the memory does not measure stage time. Let the bow, a repeated passage or a changed audience locate the return. Avoid assigning a duration solely from paragraph length. In an alternating narrative, establish a shared event only if the plots really share it. Adjacent scenes alone do not establish simultaneity.
+
+## Test a deadline before adding urgency
+
+**Invented ferry timetable.** At 8:00 a clerk learns that a passenger list is wrong. The packet will leave at 8:30 exactly. Reaching the quay takes at least 20 minutes and checking the correction there takes at least 15 more. The same clerk must present the list before the check can start. The earliest completion is 8:35. “Meanwhile” cannot make these steps overlap.
+
+Test the actual dependency. If the rule only requires **filing** before departure and verification may follow, filing at 8:20 could work. If prior verification is required, shifting the discovery to 7:50 gives a possible finish at 8:25. Recheck who could have noticed the error earlier. A lower bound makes the new schedule possible, never certain. If neither change is allowed, retain the missed departure and trace its cost or return the conflict to design. A fabricated delay to the boat would solve the story by accident.
+
+When timing is qualitative, compare order instead of inventing speeds. If the runner arrived after the vote, the message cannot have changed that vote. The vote could still be reopened under an established rule.
+
+## Let a consequence reach the next person
+
+**Invented silk shop.** The shop needs ten bolts for an order. Ten were sent. Two arrived stained and must be set aside. The manager has already promised the other eight to the customer. A later scene gives a neighbor two clean bolts from the same delivery and still fills the order.
+
+Count three different things. Ten reached the shop. Eight are usable. None of those eight is uncommitted. The original order is already two short. Giving away two more leaves six for the order. A missing handoff sentence cannot balance this. Look for established stock, renegotiation or a delayed order. Who can authorize it? Which promise becomes harder to keep?
+
+One possible version if the customer is present and can accept a split delivery:
+
+> “열 필 다 왔다며?”
+>
+> “예. 한데 두 필에 얼룩이 졌습니다.”
+>
+> 손님은 얼룩진 비단을 한참 들여다보더니 도로 말아 놓았다.
+>
+> “여덟 필은 오늘 가져가겠소. 나머지 두 필은 초닷새까지만 좀 맞춰 주시오.”
+
+The customer has set a deadline. The shop has yet to agree to that date or source the balance. Nothing has been freed for the neighbor. If the story needs the gift, find its price. For a small correction, a single line may suffice. Keep the arithmetic behind the scene.
+
+**Follow the effect outward.** Who sees an exception, has reason to act and can change a practice? If the customer complains privately, the whole market cannot react without a route. A clerk might inspect the next delivery before promising stock. A guild rule requires further evidence of authority and adoption. Distinguish one accommodation from a new custom. Let the first visible change in work carry the consequence. Relief or no response can be credible if costs, ignorance or competing duties explain it.
+
+**Carry feeling through a cut.** A welcome can end a long wait without settling an old grievance. What did the encounter allow the viewpoint character to stop doing? Which concern still has a cost? At the next quiet opportunity, try a changed routine or a question they can finally ask. If the prose already carries the feeling, cut the duplicate explanation. Give a visibly different mood room for an intervening cause when needed.
+
+## After a move or deletion
+
+Read the altered passage without the plan. Check backward to the nearest surviving support and forward to the first use of each changed fact, even in another chapter. A scene moved later may leave an early reply to news nobody has heard. A discovery moved earlier may make the second search pointless. Ask whether the same event happened offstage or has actually been removed from the story.
+
+Reverse just one input. A delayed witness changes when the truth can be reported, although the event itself may stand. If the next decision is unaffected, identify another adequate reason or let the dependency go. Retain a deliberate echo when its meaning changes. Stop when the next action, costs and remaining uncertainties agree with the current text. Record only durable changes in existing authorized notes. For a fixed passage, give the location, reading and conditional repair without rewriting it.
+
+===== skills/vegabond-fiction/references/scene-revision.md =====
+
+# Revising a scene without losing what it does
+
+Use one question that fits the passage. Reuse the work's current facts and [voice baseline](../SKILL.md#gather-the-relevant-story-context). The examples are invented comparisons. They do not establish story facts.
+
+## What must survive the cut?
+
+For a new scene, imagine the last moment the reader should carry away. For a revision, find it on the page. From the viewpoint character's position, finish two short thoughts in the existing brief: “Today I want …” and “By the end I can, or can no longer, …”. Permission to rest, ask again or let someone leave can be enough. An unchanged relationship can also be the discovery.
+
+Read just the entrance, the most developed exchange and the exit. If each invites a different question, find the first line that makes the reader wait for a different story. A visitor who draws a refusal can stay. Following them outside to investigate their trouble may start the next chapter. Try stopping at the agreed exit and compare what the last image asks the reader to remember. Preserve an intended interruption or parallel plot.
+
+Before shortening, name the **job** of the material being moved. If a public welcome was the only proof of restored standing, moving it also moves the proof. In the retained scene, can someone now make a request they previously withheld? Show who had reason and authority to make it. Let the public consequence wait if that is the intended reveal. Never invent a promotion, an emergency or a promise just to balance an edit.
+
+Use the work's counting convention and exceptions. Cut duplicated explanations and competing errands before cutting recognition, travel cues or the pause that lets a decision register. A shortfall calls for a missing choice, consequence or experience supported by the story. Do not add a new errand to reach a number.
+
+## Would these two say it here?
+
+Test the line with the actual listener, then with a stranger. Mark what each could recognize by face, voice, reputation or report, and what each still assumes. Name the cue available **before** recognition. A mentor may recognize a voice at once and be startled by what the visitor can now do. A new apprentice may know the title and miss its owner. Doubt needs its own cause if the pair are close.
+
+Separate what the reader needs from what the listener needs. With the reader's need covered, would this person still ask? If only the audience needs a route or a backstory, try one short narrative bridge. Keep repetition used to bargain, tease, check a changed belief or force someone to say a hard thing aloud.
+
+With several speakers, follow the reply that changes the next person's options. If every participant announces a plan and receives encouragement in turn, let one practical matter pass between them. A request to return a shop key can reveal who is leaving and who expected to come back. Someone can decline to answer. Preserve a formal roll call when the ritual itself matters.
+
+For successive reunions, give each listener a different consequence of the same news. One can stop waiting, another can ask for help, a third can risk practising something that takes weeks. Use only the reactions the scene needs. Keep the old bond distinct from a newly acquired skill, title or loyalty.
+
+## Can the reader tell who spoke in time?
+
+Read the exchange up to the contested reply, covering the next line. Who seems to be speaking, to whom, and on what evidence? Test the other plausible speaker. A third voice entering a pair's exchange often inherits the wrong turn. Move one usable cue to the handoff if a joke, refusal or decision would land on the wrong person. Try a plain tag, an established form of address or a consequential action. Do not make someone ask for agreement just to say a name.
+
+Three siblings are closing their shop. The eldest asks the youngest. The middle sibling volunteers.
+
+> 맏이가 막내에게 물었다. "오늘도 네가 남을래?"
+>
+> "오늘은 내가 남을게."
+
+The reply can sound like the youngest agreeing. If the wording and events are fixed, try a plain attribution before the line:
+
+> 둘째가 먼저 대답했다. "오늘은 내가 남을게."
+
+If the page already has the middle sibling putting on shoes to leave, an action can show the changed decision:
+
+> 둘째가 신던 구두를 도로 벗었다. "오늘은 내가 남을게."
+
+Check the room and the departure first. Inventing shoes in a telephone call or making a seated sibling head out just to identify a voice creates a new problem. A vocative such as “막내야” points to the listener and may still leave two possible speakers. When only the expected pair are present, the untagged version can be clear.
+
+In Korean narration, restore an omitted actor mentally and try the previous subject in that slot. If both readings work, name the actor near the change. If the same name starts several sentences, regroup the event around a cause and its result. Keep a connected description together where the work's style allows. Read aloud for rhythm, then silently for referents. Neither task replaces the other.
+
+## What belongs to the observer?
+
+For a limited viewpoint, mark the source of a decisive fact and the owner of a loaded word separately. Can the observer see, recall or infer this? Would the narrator use this nickname or judgment at the chosen distance? Replacing “I” with a name can leave the old commentary intact. Where distance is wanted, let the narrator describe a habit the observer has no reason to explain. Preserve deliberate free indirect speech and direct feeling when the work calls for them.
+
+Test a joke, threat or sentimental line against the action immediately before and after it. Remove the explanation of what the next line will mean. If the joke now lands but the danger vanishes, restore a cost or habit already in the scene. If the genre detail creates a fresh investigation, try a quieter existing trace. An affectionate exchange can carry danger without foreshadowing a betrayal the characters have no reason to anticipate.
+
+## What changed on the second reading?
+
+Check the nearest setup, the edited turn and its next use, including across a chapter break. Restore one reader orientation cue at a time when person, place, time or remembered speech changes. Use the work's own punctuation. Do not prescribe one convention for every language.
+
+- Keep an echo when the same words acquire a new speaker, cost or answer. Cut a second explanation when removing it changes nothing. Ask what the listener learned the first time.
+- If the news now arrives sooner, check the next question, plan, reaction and unresolved request. A different listener may still need the news. A request can wait if the interruption is legible. Carry it into the next permitted scene only when authorized.
+- Compare one tempting wrong fix with the proposed passage. Hold the facts steady. Can the reader now identify the speaker without a planted name, or feel the changed standing without a speech of praise? Record the cue and any remaining ambiguity in the ordinary review. Respect exact edits and feedback-only requests.
+- Confirm the final saved version, chapter boundary and length. Distinguish what the text supports from actual reader response. No score or phrase count proves naturalness.
+
+## Evidence and limits
+
+Checked 2026-12-15. These are editorial trials. The underlying sources have different scopes.
+
+- [Wilkes-Gibbs and Clark, Coordinating Beliefs in Conversation](https://web.stanford.edu/~clark/1990s/Wilkes-Gibbs%2C%20D.%20_%20Clark%2C%20H.H.%20_Coordinating%20beliefs%20in%20conversation_%201992.pdf) studied references to figures across partners. The listener swap above is an analogy.
+- [송현주·윤정은, 2007, KCI abstract](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001221704) reports a prior-subject advantage in Korean null-subject comprehension. The order effect differed between reading and listening. This does not test dialogue attribution directly.
+- [Prose Fiction, 5.3](https://books.openbookpublishers.com/10.11647/obp.0187.05.pdf#page=10) distinguishes narration from focalisation. The separate vocabulary check is a practical extension.
+- Writing Excuses transcripts on [exposition](https://writingexcuses.com/15-19-as-you-know-this-episode-is-about-exposition/), [context](https://writingexcuses.com/writing-excuses-10-38-how-does-context-shape-dialog/), [subtext](https://writingexcuses.com/17-34-developing-subtext/) and [chapter pacing](https://writingexcuses.com/writing-excuses-7-26-qa-at-uvu-part-2/) offer practitioner choices. The [Open University editing exercises](https://www.open.edu/openlearn/mod/oucontent/view.php?id=20423&printable=1) support reviewing intention at different scales. None establishes a mandatory scene structure.
+
+===== skills/vegabond-fiction/references/serial-evidence.md =====
+
+# Evidence for decisions in a long serial
+
+Consulted 2026-12-15. These are sources for the [serial exercises](serial-fiction.md). Each trial below is an editorial proposal. Research observations come from the linked abstracts, article sections and repository summaries. Craft observations use written notes and transcript excerpts. No viewing, listening, purchase or independent replication is claimed.
+
+## Where to stop
+
+[Research on Korean mobile episode services](https://www.kci.go.kr/kciportal/mobile/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003372687) describes cuts around new information, an arrival or emotional intensity as well as interrupted action. [A comparison of web novel craft manuals](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002929591) covers delayed gratification alongside differences between writers' methods. [A study of paid serialization](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002308911) discusses repetition and variation in platform conditions. These describe formats and incentives. Try the two best stopping places on this manuscript before inferring a format requirement.
+
+In [Schibler, Hahn and Green's two written-story experiments](https://static1.squarespace.com/static/5ccc945ee8ba44b238bf7c0f/t/647df15b54ef3349cf71da20/1685975388393/%2B%2BInvestigating%2BResponses%2Bto%2BNarrative%2BCliffhangers%2BUsing%2BAffective%2BDisposition%2BTheory.pdf#page=2), participants wanted another installment more after a cliffhanger than after a protagonist victory. The contrast with antagonist victory held in the second study. Enjoyment and suspense showed no significant differences between these endings. In [a separate drama viewing experiment](https://sonar.rero.ch/unifr/documents/319990) arousal increased without an increase in enjoyment or stated intention to continue. Different media, comparisons and measures limit transfer. Separate the wish for an answer from satisfaction with the installment. Purchases and sustained readership remain untested here.
+
+## What survives an interval
+
+[Experiments with separated events in audio stories](https://pmc.ncbi.nlm.nih.gov/articles/mid/NIHMS1719628/) found better recall for coherent side stories in most tested conditions. [Reading experiments on goal reactivation](https://pubmed.ncbi.nlm.nih.gov/8409848/) found that action can bring a backgrounded goal to mind. [Work on changing character goals](https://pubmed.ncbi.nlm.nih.gov/25520532/) found reduced activation of an earlier goal when another was introduced. These tasks involve limited intervals and specific stimuli. Test whether a present action restores a forgotten concern. There is no measured chapter interval for reminders here.
+
+[A study of a Korean martial fiction opening](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003115995) examines how unfamiliar readers can learn genre conventions and values. [A study of Korean comments on a translated Chinese serial](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003386882) reports a shift from checking setting details toward connecting dispersed clues. These are individual cases. Check the scene once from the position of a newcomer to the genre and once with earlier cues in view. Commenters can share background knowledge that a solitary reader lacks. Keep necessary evidence in the work.
+
+## What grows in the middle
+
+[Writing Excuses on series structure](https://writingexcuses.com/12-45-structuring-a-series/) distinguishes continuous, episodic and ensemble forms. [Its serialization discussion](https://writingexcuses.com/15-23-serialization/) separates the events of a story from emotional development. [Its long-term character discussion](https://writingexcuses.com/12-43-serialized-storytelling/) cautions against undoing a relationship to manufacture a new arc. Identify what the serial invites readers to enjoy again. When the same pleasure returns, try letting the characters use what they gained last time.
+
+[Sanderson's plot lecture notes](https://www.brandonsanderson.com/blogs/blog/brandon-sandersons-2025-guide-to-plot-lecture-2) connect expectations with progress and payoff. [Writing Excuses on perceived progress](https://writingexcuses.com/writing-excuses-10-31-how-do-i-control-the-readers-sense-of-progress/) ties progress to the outcome readers are following. [Its discussion of difficult middles](https://writingexcuses.com/18-36-the-soggy-middle-pays-the-rent-or-stand-alone-with-series-potential/) suggests following the trouble a solution can cause. Try tracking who can now choose differently because someone succeeded. Protect a genuine victory where the conditions for it still hold.
+
+## What the ending owes
+
+[A controlled study of narrative closure](https://ejournals.bib.uni-wuppertal.de/diegesis/en/article/view/104) links closure judgments to completeness and open questions. Scope matters when applying this to the close of a single installment, an arc or a novel. Test the cost of omitting the final explanation. Which question still blocks understanding of the decision, and which can remain with the reader?
+
+[Writing Excuses on story bibles](https://writingexcuses.com/writing-excuses-5-34-story-bibles/) describes recording promises and maintaining continuity across releases. For a revised plan, trace the earliest affected passage into the next choice and the ending. The release check and the two reading orders are editorial safeguards proposed here. Their effect on a given serial requires evidence from that work.
+
+===== skills/vegabond-fiction/references/serial-fiction.md =====
+
+# Sustaining a long serial
+
+Use the part that bears on the current decision. Keep existing chapter IDs and work in the author's outline or review notes when a record is useful. For a local revision, a passage and its nearest consequence may be enough. See the [research notes](serial-evidence.md) for evidence and limits.
+
+## Find the expectation a reader can actually have
+
+Cover the outline beyond the current page. Point to the line, recurring pleasure or conspicuous omission that gives the reader grounds to expect something. Separate what the audience has seen, what a character believes and what the author has planned. A secret known only to the author can still shape events. Readers have had no reason to wait for its answer yet.
+
+Read at three distances. What can this installment give in full? What attempt can succeed or fail by the end of the current story? What experience or question has held the work together since the opening? A reunion can finish today while learning to live together takes a season. Keep a span of ease if enjoying their company is part of what readers came for.
+
+## Choose the break on the page
+
+Check the work's length convention and exceptions. An event number can cover several installments. Estimate by drafting a representative turn and its cost when drafting is in scope. With only an outline, identify where the estimate could change and leave the count provisional. Use the [arc budget](../../../knowledge/fiction/K-FIC-CRAFT-SERIAL-ARC-BUDGET.md) when a target exists.
+
+Compare the last paragraph and the next opening at two possible cuts. Try the instant of uncertainty and the first visible result. What does each version give today, and what would tomorrow have to repeat or skip? Keep suspense when the unresolved choice matters. Move past the answer if living with it is more compelling. A quiet close can stand. If the next opening immediately retracts the danger, test reading straight through without that interruption.
+
+If short, bring the immediate consequence onto the page or join material that belongs to the same decision. If long, look for the point at which someone else can act, responsibility passes or the meaning changes. Recount after the edit. Flag a genuine shortage of material. Avoid padding with travel, redundant reactions or a second recital of terms.
+
+## Test the middle where it feels interchangeable
+
+Compare two similar successes or defeats. Carry the first result forward and try the earlier solution again. Who learned to use it, who lost the power to offer it, who now has grounds to refuse? Let a good solution keep working where its conditions hold. If nothing changes when the scenes trade places, look for growth in trust, skill, pleasure or interpretation before compressing either.
+
+Follow a secondary character across an absence. From their last resources, knowledge and interests, what could they attempt while unseen? At the next intersection, find what the viewpoint character encounters that changes a current option. Check elapsed time and [who could learn what](scene-continuity.md). Omit courtesy visits that only prove the person still exists. Preserve an independent story whose value lies in comparison or delight.
+
+## Return after a gap
+
+Read the return first with only the present scene. Can someone who remembers the relationship but has forgotten the name follow the immediate stakes? Restore the smallest identifying detail through the person's current business. Read again from the last appearance with the interval removed. Cut the part that now only recites history. If the original already works both ways, leave it.
+
+When an answer has been delayed, compare the last two times the subject came up. Did a plausible explanation fall away, an obligation change hands or a hope grow more precise? A reminder may orient the reader even if it advances nothing. Count progress only where something changes. If the thread has no work until later, allow silence. Revisit it before a decision requires knowledge the audience might have lost.
+
+## Work through one example
+
+A baker gives a neighbor oven time before dawn. The neighbor sells enough bread to pay rent. Later another family needs the same hour. Ending at the knock offers surprise. Ending when the baker finds two trays at the door lets the reader understand whose livelihood a choice will affect. Keep the earlier cut if the visitor's identity is the real question.
+
+Try a return after several stories. “She was the neighbor he had once helped.” Compare “She had brought the dough an hour early to leave the other family time.” The second line lets the neighbor propose a solution. Check who told her, who can light the oven earlier and what the fuel costs. Without that knowledge, try “She came for her usual hour and found another tray on the step.” No new agreement is implied.
+
+## Close what the work has earned
+
+At the decisive turn, cover the explanation that follows. Could a first reader understand how this outcome became possible, even if they guessed wrong? Remove one early choice. Identify what would now fail, or which feeling would change. A late memory can change the meaning of a loss. If it supplies the only means of resolving the crisis, restore an earlier trace where the viewpoint allows.
+
+Distinguish the answer, its price and the life it leaves possible. Find who acts differently afterward. Keep a deliberate uncertainty if the promised decision has landed and its cost is visible. Test the last image without an explanatory paragraph. Stop where the intended effect is strongest.
+
+## When a running serial changes course
+
+Separate released text, editable drafts and plans. Check the actual release version when available. A draft file alone establishes no publication history. For a changed promise, find the first incompatible line, the next decision relying on it and the ending it supports. Preserve released facts unless a correction is authorized. If the old line was a character's inference, a later discovery may revise it. Flag a direct contradiction that still needs an editorial decision.
+
+Use reader comments to locate a passage to reread. Check what those readers could see at the time, including version and release order. Keep speculation, confusion and preference distinct. Report the tested passage, what changed or held up, and what still needs a draft or readers. Avoid inferring retention from a desk review.
+
+## Rehearse a changed premise on the page
+
+When an earlier fact changes, use the actual setup, the dependent choice and the return. Keep one unrelated detail fixed. Try the altered wording through all three passages, tracking who learned what when. A changed clue may require a different response several chapters later. Restore the original after a diagnostic exercise. Do not silently change released canon. See the [three-part exercise](../../../docs/examples/fiction/2026-12-16-last-place/review.md). This scales the plan and current-state distinction in [Re3](https://aclanthology.org/2022.emnlp-main.296/) to a manual editorial check. Its reported results do not validate this exercise or an entire serial.
 
 ===== skills/vegabond-fiction-design/references/review.md =====
 
@@ -4173,34 +4620,45 @@ Use this guide alone unless the user names other skills. Apply their relevant se
 Use the source. Reread without the brief. Resolve material guesses. Preserve voice and intended ambiguity. Check facts and length. Return only requested copy.
 
 - **Practical writing.** Lead with the change. Pair actions with timing, exceptions and consequences. Preserve categories. Remove unsupported claims and promises.
-- **Instructions.** Walk through as a newcomer. Trace an early failure in pasted commands. Check native exit codes. Stop dependent changes within the block. Show success and safe resumption.
+- **Instructions.** Walk through as a newcomer. Trace an early failure in pasted commands. Check native exit codes. Stop dependent changes within the block. Show success and safe resumption. Omit retired commands from copy-ready instructions.
 - **Narrative.** Respect [authorized sources](../../../agents/references/fiction-sources.md). Use only relevant craft guidance. Continue the prior beat in voice. Show cost through concrete detail and who matters and why. Preserve secrets, canon, viewpoint and character knowledge. Take structural choices to Scout.
 
 ## Specialist checks
 
 - **Code.** Apply all checks below.
-- **Plans.** Check need, baseline, alternatives, incentives, capacity, demand, downstream effects, assumptions, missing measures and a reversal test. For games trace choice → feedback → next move using [game evidence](../../../knowledge/game/K-GAME-RESEARCH-USE.md).
+- **Plans.** Check need, baseline, alternatives, incentives, capacity, demand, downstream effects, assumptions, missing measures and a reversal test. Compare stage capacities and show how to handle peak demand and end-of-window limits. For games trace choice → feedback → next move using [game evidence](../../../knowledge/game/K-GAME-RESEARCH-USE.md).
 - **Quantities.** Recalculate with original inputs, units, population, period and assumptions. Check comparability, causation and wording.
 
 ## Code review checks
 
 **Finish the contract before any custom reproduction**, including parallel probes. If only code and tests surface, list root files and check module docs. Compare versions, callers and tests. Bound conclusions under uncertain authority.
 
-Then run relevant tests and one grouped public-interface probe together when safe, independent and authorized. Keep separate outputs and exit codes. Check each applicable promise independently, even after finding a defect.
+When safe, independent and authorized, run tests and one grouped public-interface probe in one shell call. Print separate results and exit codes. Cover every applicable promise even after finding a defect.
 
 - Success — expected and actual result and state.
 - Successful no-op — distinguishing before/after state.
-- Rejection — exact input, return and before/after state. A no-op cannot cover this.
-- Failure — trigger the specified error, retry the same input, then verify another valid input succeeds on that instance.
+- Rejection — exact input, return and before/after state. Test invalid input with and without pending work. A no-op cannot cover this.
+- Failure — trigger the specified error, record and report state and absent effects, retry the same input, then verify another valid input succeeds on that instance.
 - Repeat — check outstanding work before replacement, then a fresh cycle.
 
-Record each result before later steps or assertions can hide it. Run missing checks or explain gaps. Separate execution, static reasoning and proposed fixes.
+**Callback re-entry.** Run two fresh instances with the same starting request. During the callback on each, try the same ID once with a non-recursive receiver. Change only one thing.
+
+- Control — retry directly, without resubmitting.
+- Contrast — resubmit that ID via the public API just before retrying.
+
+Capture both nested results, effects, pending state and final history separately. A later retry on the same instance cannot serve as the control. Report the sequence and difference. For exceptions state what remained pending, what history recorded and whether retry worked. Test failure after replacement separately and check that newer work survives. Honor dependency guarantees.
+
+Report pre-retry state, history (even empty) and effects. Run missing checks or disclose gaps. Separate execution, static reasoning and proposed fixes.
 
 **For defects missed by passing tests**, lead with the covered path, missed trigger and exact operation (symbol and timing) causing observed versus expected behavior. Give evidence, impact and preserved behavior in the user's language.
 
 ## Self-contained function changes only
 
 Establish behavior, callers, environment and expectations first. Expand before editing if design or integration is needed. Make the smallest authorized change. Keep the rule together where practical. Build as applicable. Test the delivered function for normal, boundary, error and preserved behavior as above. Add useful regressions. Review against the request and affected callers. Report checks and gaps in the requested format.
+
+## Local wuxia feedback
+
+Respect the requested span. When a reader names a reference, keep the title and their actual response separate from an inferred reason. Test a voice concern against a second possibility, such as what the ending rewards. For a change in mastery, compare the earlier limit with what a witness could see now. Leave future growth unknown if it falls outside the passage.
 
 ===== skills/vegabond-review/references/planning.md =====
 

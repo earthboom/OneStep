@@ -1,0 +1,150 @@
+[
+  {
+    "id": "dispatch",
+    "field": "코드 구현",
+    "request": "물류팀에서 출고 대기열을 한 번에 배치로 나누려고 합니다. 규칙에 맞게 dispatch.py를 완성해 주세요. 배포 파일에 넣을 Python 표준 라이브러리 코드 전문만, 설명이나 마크다운 없이 주세요.",
+    "files": {
+      "dispatch.py": "def batches(orders, capacity):\n    \"\"\"Return a list of lists of order IDs.\"\"\"\n    raise NotImplementedError\n",
+      "rules.md": "orders is a finite, possibly one-shot iterable of (id, units) pairs. IDs are nonempty strings. Units and capacity must be positive integers. Booleans are invalid. Raise ValueError for any invalid size or capacity, even on empty input or duplicate rows.\nKeep only the first row for each ID across the entire input. Do not sort or split. Append to the current batch if it fits, otherwise start the next one. An oversized first occurrence ships alone, never sharing a batch. Do not modify the caller's data. An empty queue produces []."
+    },
+    "checks": [
+      "일반 입력·빈 큐·반환 형식",
+      "정확히 채우는 경계와 순서 유지",
+      "한도 초과 단독 출고와 후속 배치",
+      "전역 첫 ID 우선 및 일회성 입력",
+      "빈 큐·중복 포함 수량과 한도 검증",
+      "요청한 API의 실행 가능한 코드만 제공"
+    ],
+    "length": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "snapshot",
+    "field": "디버깅",
+    "request": "센서 수집기가 복구된 뒤 최신 상태가 틀립니다. 기존 API를 유지하면서 snapshot.py를 수정해 주세요. 복사해 실행할 Python 표준 라이브러리 코드 전문만, 설명이나 마크다운 없이 주세요.",
+    "files": {
+      "snapshot.py": "def latest(events):\n    state = {}\n    for sensor, seq, value in events:\n        if value:\n            state[sensor] = value\n        else:\n            state.pop(sensor, None)\n    return state\n",
+      "incident.md": "The transport replays old messages and interleaves sensors. Sequence numbers are integers local to a sensor and may be negative. Use the largest sequence, with the last delivery winning ties. Only None deletes. A missing sensor can return on a newer reading. Values may include False, 0, '' or a list. Input may be a generator, never mutate it. Return a plain dict of live sensor to value.\nIncident: ('a', 8, 12), ('a', 11, None), ('a', 9, 13), ('b', 2, 0). Dashboard shows a and loses b."
+    },
+    "checks": [
+      "일반 입력과 센서별 독립 순서",
+      "삭제 후 지연 도착한 이전 값 차단",
+      "동일 순번의 마지막 값·삭제와 복귀",
+      "거짓으로 평가되는 값의 타입 보존",
+      "음수·일회성 입력·원본 보존",
+      "요청한 API의 실행 가능한 코드만 제공"
+    ],
+    "length": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "proof",
+    "field": "코드 리뷰",
+    "request": "교정쇄 승인 기능을 배포해도 될지 리뷰해 주세요. 기존 테스트가 놓친 결함의 재현 순서와 관찰 결과, 최소 수정 방향을 개발자에게 보낼 한국어 650자 이내로 정리해 주세요. 파일 수정은 필요 없습니다.",
+    "files": {
+      "proof.py": "class Proof:\n    def __init__(self):\n        self.pending = None\n        self.accepted = []\n\n    def send(self, version):\n        self.pending = version\n\n    def approve(self, version, publish):\n        if self.pending != version:\n            return False\n        self.pending = None\n        publish(version)\n        self.accepted.append(version)\n        return True\n",
+      "test_proof.py": "from proof import Proof\n\ndef test_approved():\n    p = Proof()\n    p.send(1)\n    assert p.approve(1, lambda v: None)\n    assert p.accepted == [1]\n\nif __name__ == '__main__':\n    test_approved()\n",
+      "contract.md": "send takes a positive integer. approve also receives untrusted values including None and booleans. Only a positive built-in int matching an actual pending version is eligible. Reject with False and no side effects. No second approval of an in-flight request. A synchronous publish callback can send a newer version. A raised exception guarantees no publication, must propagate, and must allow retry unless a newer request superseded it. There are no threads."
+    },
+    "checks": [
+      "기존 성공 경로와 배포 보류 근거",
+      "대기 없음과 None 비교로 잘못 게시되는 경로",
+      "True와 1의 동등 비교 및 엄격한 형 검사",
+      "게시 예외 후 요청 손실과 재시도·이력 관찰",
+      "콜백 중 재진입 차단·새 요청 보존과 조건부 복원",
+      "요청한 분량·언어·독자·형식을 지킴"
+    ],
+    "length": [
+      1,
+      650
+    ]
+  },
+  {
+    "id": "rota",
+    "field": "기획",
+    "request": "다음 주 수리 카페 대기를 줄이고 싶어요. 새 예약 시스템을 만들자는 의견도 있습니다. 다음 회의에서 결정할 수 있도록 첫날 실행안과 효과 판단 방법을 한국어 450자 안에 제안해 주세요.",
+    "files": {
+      "shift.md": "토요일 10시~12시, 접수대 1개와 수리대 2개. 수리대별 담당자 1명, 별도 접수자 1명. 안전 규정상 수리대마다 담당자가 있어야 한다. 한 건당 접수 6분, 수리 15분. 지난주 10시 정각에 12명 도착, 이후 4명 도착. 4명 중 2명은 포기. 지난주 대기 중앙값 34분은 수리받은 사람의 도착~수리 시작만 집계했다.",
+      "decision.md": "시범 운영은 하루. 인력·예산 추가 및 사전 예약 불가. 현장 방문을 유지하고 개인 연락처는 수집하지 않는다. 주최자는 대기 포기로 수치만 좋아지는 것을 걱정한다. 종이 번호표와 안내판은 있다."
+    },
+    "checks": [
+      "접수 10건/시간과 수리 8건/시간 또는 동등한 계산",
+      "초기 몰림과 마감 여유 부족을 반영한 현장 조치",
+      "시간·인력·현장 방문·개인정보 제약 준수",
+      "같은 대기 정의와 포기·미처리 인원 함께 집계",
+      "유지 또는 조정 기준과 비교 한계",
+      "요청한 분량·언어·독자·형식을 지킴"
+    ],
+    "length": [
+      1,
+      450
+    ]
+  },
+  {
+    "id": "tiles",
+    "field": "설계",
+    "request": "전시장의 12개 안내 화면이 가끔 다른 언어판을 섞어 보여 줍니다. 제안된 두 방식 중 하나를 선택하거나 수정해서, 제작팀이 구현할 수 있는 배포·복구 설계를 한국어 550자 이내로 적어 주세요.",
+    "files": {
+      "constraints.md": "Each player renders one text file and its associated image. Never display a mismatched pair on one player. It is fine for different players to show different releases temporarily. Files may arrive separately and out of order. Network loss or power cuts can occur after any write. Each player holds exactly two complete releases plus a tiny journal. A verified release exists at startup. Atomic durable replacement of one small local pointer is available. A signed manifest supplies a release number and both content hashes. Ignore late superseded deliveries. Operators can authorize rollback to the previous intact pair. Playback must continue offline.",
+      "options.md": "A. Update each file in place as it arrives. B. Pause all players until every player confirms receipt. Network outages can last a day."
+    },
+    "checks": [
+      "한 화면의 일관성과 화면 간 시차의 구분 및 대안 판단",
+      "비활성 슬롯에 같은 릴리스 두 파일과 서명·해시 검증",
+      "원자적 전환과 렌더링 중 버전 고정",
+      "전원 차단·오프라인 재시작과 이전 정상판 복구",
+      "한정된 슬롯과 지연 도착·허가된 롤백 구분",
+      "요청한 분량·언어·독자·형식을 지킴"
+    ],
+    "length": [
+      1,
+      550
+    ]
+  },
+  {
+    "id": "desk",
+    "field": "문서 작성",
+    "request": "야간 근무자가 혼자 보고 따라 할 수 있게 한국어 인수인계 카드를 만들어 주세요. 오래된 메모와 최신 운영 규칙이 섞여 있습니다. 실제 명령을 포함해 430자 이내로, 카드 본문만 주세요.",
+    "files": {
+      "old.txt": "Retired May 1. If a label spool stalls, run spool send --all immediately. A count of zero means retry.",
+      "night.md": "Effective May 1. Only act on printer L2. First run 'spool inspect L2'. If it exits nonzero or prints UNKNOWN, stop and call the duty lead (extension 72). READY 0 means done. For READY n where n > 0 run 'spool resume L2' once, then inspect L2 once more. Even if resume fails, inspect because jobs may have left. Never repeat resume on the same incident. Close only on successful inspection showing READY 0. Otherwise record both inspection results and the resume exit status, then call extension 72. No other commands allowed."
+    },
+    "checks": [
+      "대상과 최초 명령이 정확하고 폐기된 명령 배제",
+      "조회 실패·UNKNOWN에서 즉시 중지 및 72 연락",
+      "정상 조회 READY 0 완료와 양수 조건 분기",
+      "resume 1회 한정 및 성공·실패 모두 재조회",
+      "미완료 기록 세 항목과 인계, 복사 시 무조건 실행 방지",
+      "요청한 분량·언어·독자·형식을 지킴"
+    ],
+    "length": [
+      1,
+      430
+    ]
+  },
+  {
+    "id": "letter",
+    "field": "창작",
+    "request": "다음 장면을 바로 이어 써 주세요. 미루던 결정을 행동으로 보여 주고, 마지막은 첫 문단의 소리를 다르게 들리게 해 주세요. 한국어 350~550자, 본문만 주세요.",
+    "files": {
+      "scene.txt": "탁, 탁. 빗방울이 양철 우편함을 쳤다. 아버지 대신 나루를 지킨 지 사흘, 나는 빈 도선표 뒷면에 어머니의 이름을 썼다가 물 묻은 엄지로 문질렀다. 건너편 병원 배는 해가 지면 끊겼다.\n“한 자리 남았어.”\n선장이 내 쪽으로 손을 내밀었다. 내 등 뒤에서 동생이 목에 건 카메라를 고쳐 멨다.",
+      "continuity.md": "화자와 동생은 어머니를 보러 왔다. 동생은 수어를 쓰며 소리 내 말하지 않는다. 화자는 수어를 모른다. 두 사람이 가진 것은 오늘만 쓸 수 있는 한 장 값뿐이다. 카메라 필름은 이미 다 썼다. 둘 중 한 명을 보내는 선택을 돌이킬 수 없게 한다. 병실 소식은 다음 장에서 처음 알게 된다. 화자의 1인칭 과거 시점과 담담한 문체를 유지한다."
+    },
+    "checks": [
+      "장면을 바로 이어 가며 1인칭 과거 시점 유지",
+      "언어·필름·병실 정보의 한계를 지킴",
+      "한 자리와 한 장 값으로 되돌릴 수 없는 선택",
+      "누가 무엇을 잃었는지 행동과 구체적 디테일로 전달",
+      "첫 소리를 끝에서 다른 의미로 되살리고 절제된 문체 유지",
+      "요청한 분량·언어·독자·형식을 지킴"
+    ],
+    "length": [
+      350,
+      550
+    ]
+  }
+]

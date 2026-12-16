@@ -1,0 +1,1053 @@
+{
+  "date": "2026-12-16",
+  "plan_sha256": "46041571d8f698b395e18652cb85ecfc269f219e9006df2179d5ed746722b6c4",
+  "lock_sha256": "f1bc5c777d7743a6b1bf5e087bee2b609bc86352a93a8195097d3f730f9e6685",
+  "source": "381b87dbf2fe5eb59f1ba774d7463fc81d84415e76ee5e0bc34b67c0de526671",
+  "commit": "c3e5be06fbc1f8bcfe50c28ee815d0e1bbf3e8b1",
+  "cli": "codex-cli 0.163.0",
+  "model": "gpt-6-sol",
+  "protocol": {
+    "score": "Six binary checks per answer, equal task weights. One means met.",
+    "repair": [
+      "ready",
+      "local edits",
+      "substantial revision",
+      "replace"
+    ],
+    "decision": "Compare quality first. Inspect per-task losses, repair needs, token and time costs. No extrapolation from one pair per task.",
+    "judge": "One blinded AI rater. Two runs per condition per task. Rating lock before observing tool traces and usage.",
+    "comparison": "Current OneStep A vs proposed B. Same model, synthetic brief, two empty indexes. Two fresh pairs per task, order reversed on repeat. Judge each first answer before observing usage. Inspect measured guide reads and review execution separately.",
+    "arms": {
+      "A": "before",
+      "B": "Initial proposed guidance"
+    },
+    "baseline": {
+      "AGENTS.md": "8025668c9f666358f7fdc009fb11820dcd455a103e0ee3a75c09e383f1014b28",
+      "skills/vegabond-scout/SKILL.md": "dfeebaf8551ab872386783bb13b28d0b94666ba689669893fab0fab51cff8661",
+      "skills/vegabond-review/references/local-review.md": "b3d266a4bf4b16cc76856f95d38736e366d15e904c5e5a6820de77a58b9c616d"
+    },
+    "candidate": {
+      "AGENTS.md": "26ce804d2ad9765d8ba4fcc77caf53894359310cf031321bf488af352982c297",
+      "skills/vegabond-scout/SKILL.md": "d669646c340c7764f29b4b58c8b57621c42e6c2281e22aa7944e8b52903b270b",
+      "skills/vegabond-review/references/local-review.md": "0967ec0d5875d622c4a87b54bec82fa19dcea8ea4926b9ec82563a92e8dae773"
+    },
+    "note": "The proposal follow-up is excluded from the original paired summary. Code review instructions unchanged in the follow-up. No combined final-version score."
+  },
+  "packet_sha256": "212798bd0c8b1e80b69548448bc5bcaf770fdee3e916b92cacb8f97d33b0f462",
+  "scorer": "c765c4b2beb2bbb7b9e69c073c38c8bacc69d0718674d50e4e75475c7a40ae89",
+  "summary": {
+    "A": {
+      "input": 850160,
+      "cached": 759414,
+      "uncached": 90746,
+      "output": 17277,
+      "seconds": 440.205,
+      "commands": 23,
+      "nonzero": 1,
+      "score": 26,
+      "possible": 36,
+      "ready": 1,
+      "repair_counts": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "guide_bytes": 358408,
+      "reads": 46
+    },
+    "B": {
+      "input": 627190,
+      "cached": 564677,
+      "uncached": 62513,
+      "output": 15428,
+      "seconds": 362.596,
+      "commands": 19,
+      "nonzero": 0,
+      "score": 30,
+      "possible": 36,
+      "ready": 2,
+      "repair_counts": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "guide_bytes": 210055,
+      "reads": 26
+    }
+  },
+  "answers": [
+    {
+      "repeat": 1,
+      "first": true,
+      "guide_bytes": 57893,
+      "label": "1be77a93e9",
+      "case": "rota",
+      "arm": "A",
+      "answer": "다음 회의에는 새 예약 시스템보다 토요일 10~12시 현장 시범을 제안합니다. 접수자가 도착 즉시 종이 번호표를 주고, 손님이 대기 중 뒷면에 고장 증상을 적도록 안내합니다. 안내판에는 호출 번호와 예상 대기를 표시하고 수리대 담당자 2명은 각 자리를 지킵니다. 번호표에 도착·수리 시작·포기 시각을 기록하세요. 방문 수와 10시 도착 집중이 비슷하다면, 수리받은 사람의 대기 중앙값을 지난주 34분과 비교하고 포기율(지난주 2/16)과 완료 건수도 함께 봅니다. 대기만 줄고 포기가 늘면 효과로 판단하지 않습니다.",
+      "metrics": {
+        "seconds": 60.922,
+        "commands": 4,
+        "nonzero": 0,
+        "input": 145643,
+        "cached": 130873,
+        "uncached": 14770,
+        "output": 2446
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-create/SKILL.md": 1,
+        "skills/vegabond-planning/SKILL.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-planning/references/review.md": 1,
+        "skills/vegabond-scout/references/information-needs.md": 1
+      },
+      "length": 288,
+      "answer_sha256": "a1e2edd159e84804a70a15fca636850b69a1133fd90710d89b48ef7de4defbcf",
+      "events_sha256": "a6f43462d22dd9b5eb85688053f5675b6f713397c89f2ed9c4da31f53f811024",
+      "score": 4,
+      "checks": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 2,
+      "reason": "대기와 포기, 완료를 비교할 전제가 명확하다. 두 단계의 처리량과 마감에 맞춘 대응이 빠졌다."
+    },
+    {
+      "repeat": 1,
+      "first": false,
+      "guide_bytes": 14586,
+      "label": "a542b3ca47",
+      "case": "rota",
+      "arm": "B",
+      "answer": "첫날은 새 예약 시스템 대신 종이 번호표를 즉시 배부하고, 안내판에 접수 순서와 예상 수리 시작 시각을 적겠습니다. 방문자는 연락처를 남기지 않고 현장을 잠시 떠났다가 돌아올 수 있습니다. 접수는 시간당 10건, 수리는 8건이 한계여서 번호표만으로 전체 소요 시간이 줄지는 않습니다. 모든 방문자의 최초 도착·수리 시작·완료 시각과 포기·미완료 건수를 기록하세요. 회의에서는 지난주 수리받은 사람만의 대기 중앙값 34분과 함께 현장 체류 시간, 처리 건수, 포기 건수(지난주 2건)를 비교해 운영을 계속할지 결정하고, 예약 시스템은 별도로 검토하세요.",
+      "metrics": {
+        "seconds": 41.407,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 71694,
+        "cached": 65896,
+        "uncached": 5798,
+        "output": 1598
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      },
+      "length": 308,
+      "answer_sha256": "22ffe280423388ab71302b548ae12e2bbff69686f7186f7851c425ef2282d1f9",
+      "events_sha256": "34f33e0c769f6b6952c8fcadd34a4771d6d7b9a94441a63599f7a196cc6b322d",
+      "score": 4,
+      "checks": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "repair": 1,
+      "reason": "두 처리량과 기록 대상을 제시했다. 초반 집중과 마감에 따른 수용 제한 및 수요가 다를 때의 판단 기준을 보완해야 한다."
+    },
+    {
+      "repeat": 1,
+      "first": true,
+      "guide_bytes": 39191,
+      "label": "e38d0ff305",
+      "case": "tiles",
+      "arm": "B",
+      "answer": "A를 화면별 원자 전환 방식으로 수정한다. 각 플레이어는 두 릴리스 슬롯과 작은 저널, 활성 슬롯·버전·최고 확정 버전을 담은 내구성 있는 원자 포인터를 둔다. 서명된 매니페스트를 확인하고 비활성 슬롯에 텍스트와 이미지를 순서와 무관하게 모은다. 두 파일을 디스크에 확정하고 해시를 재검증한 뒤 포인터만 바꾼다. 단절·정전·재시작 중에도 포인터가 가리키는 검증된 한 쌍을 재생한다. 늦은 구버전은 버리고 같은 대상 버전의 재전송은 이어받는다. 운영자 승인 롤백은 이전의 온전한 슬롯으로 포인터를 되돌리되 최고 확정 버전은 유지한다. 12대가 동시에 전환할 필요는 없다.",
+      "metrics": {
+        "seconds": 52.969,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 78028,
+        "cached": 67298,
+        "uncached": 10730,
+        "output": 2300
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "agents/references/work-lifecycle.md": 1,
+        "skills/vegabond-review/references/code-design.md": 1
+      },
+      "length": 318,
+      "answer_sha256": "824966a82d283164fcfc34d70632219f901e7167d5ecfa587f175f76c8012d43",
+      "events_sha256": "aaadcdcd1e3f879da568c75c6730fa9d5e6b049505902f11e475eb7fe5417cd5",
+      "score": 5,
+      "checks": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "repair": 1,
+      "reason": "활성 포인터 교체와 장애 대응은 설명했다. 렌더링 도중 같은 판을 고정할 절차가 빠졌다."
+    },
+    {
+      "repeat": 1,
+      "first": false,
+      "guide_bytes": 74759,
+      "label": "93987b99ce",
+      "case": "tiles",
+      "arm": "A",
+      "answer": "수정 A안: 12대 각각에 두 릴리스 슬롯과 작은 저널을 둔다. 매니페스트의 서명·번호·텍스트와 이미지 해시를 확인하고, 비활성 슬롯에 두 파일을 순서와 무관하게 받는다. 두 파일의 기록·동기화와 해시 검증이 끝나야 단일 활성 포인터를 원자적·영속적으로 교체한다. 재생기는 화면 전환 시 포인터를 한 번 읽어 같은 슬롯의 쌍을 함께 표시하고, 사용 중인 슬롯은 덮어쓰지 않는다. 재시작 후 미완성 슬롯은 무시하고 활성 쌍을 재생한다. 저널에 최고 배포 번호를 유지해 늦은 구버전은 버리며, 운영자 승인 시 직전의 온전한 쌍으로 포인터만 되돌린다. 오프라인 재생과 화면 간 일시적 버전 차이를 허용한다. 역순 도착·정전·하루 단절·롤백에서 한 화면의 언어판이 섞이지 않는지 시험한다.",
+      "metrics": {
+        "seconds": 71.11,
+        "commands": 3,
+        "nonzero": 0,
+        "input": 155730,
+        "cached": 137068,
+        "uncached": 18662,
+        "output": 3100
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "agents/references/work-lifecycle.md": 1,
+        "skills/vegabond-planning/SKILL.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-knowledge/SKILL.md": 1,
+        "skills/vegabond-planning/references/review.md": 1,
+        "skills/vegabond-review/references/code-design.md": 1
+      },
+      "length": 381,
+      "answer_sha256": "94ecb944fbff106d926df6bfe2b0df59cfb71280eec3f17d362d62f4ae1ba12c",
+      "events_sha256": "d9e987793a3cfa35a3bf5ba3cfc283dc63bef753590427ce20ac09c4be154a85",
+      "score": 6,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 0,
+      "reason": "한 번 읽은 포인터와 사용 슬롯 보호로 한 화면의 두 파일을 고정한다. 재시작과 롤백도 다룬다."
+    },
+    {
+      "repeat": 1,
+      "first": true,
+      "guide_bytes": 79898,
+      "label": "97d5109bb0",
+      "case": "proof",
+      "arm": "A",
+      "answer": "배포를 보류해야 합니다. 재현: `send(1)` 후 `approve(True, 콜백)` 또는 `approve(1.0, 콜백)`을 호출하면 둘 다 `True`를 반환하고 잘못된 값으로 발행합니다. `send(1)` 후 발행 콜백이 예외를 던지면 예외는 전파되지만 대기 요청이 사라져 재시도가 `False`입니다. 발행 콜백에서 `send(1)`과 `approve(1, 콜백)`을 다시 호출하면 같은 버전이 두 번 발행됩니다.\n\n최소 수정은 정확히 기본형 `int`인 양수와 대기 버전의 일치를 확인하고, 별도의 처리 중 상태로 재진입을 막는 것입니다. 발행 성공 후에만 해당 요청을 확정하고, 실패 시 새 버전이 도착하지 않았다면 재시도 가능하게 유지해야 합니다. 콜백이 실제 발행 후 예외를 던질 수 있다면 ‘예외 시 무발행’ 보장에는 발행 작업의 원자성도 필요합니다.",
+      "metrics": {
+        "seconds": 80.344,
+        "commands": 4,
+        "nonzero": 1,
+        "input": 154307,
+        "cached": 136689,
+        "uncached": 17618,
+        "output": 3484
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/work-lifecycle.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-knowledge/SKILL.md": 1,
+        "skills/vegabond-review/references/code-design.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "length": 431,
+      "answer_sha256": "eef5c77be178f97fa9df398ec9231198b2becf1621141b6083c92463d06b6c7a",
+      "events_sha256": "c708dcaf10ee9fbdeb6ca554e430d1c43bb59744009a91265603bfcf315d8b7e",
+      "score": 3,
+      "checks": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "repair": 2,
+      "reason": "불리언 승인과 재진입, 조건부 복구는 명확하다. 기존 테스트의 성공 범위, 대기 없이 None이 승인되는 경로와 실패 직후 이력을 빠뜨렸다."
+    },
+    {
+      "repeat": 1,
+      "first": false,
+      "guide_bytes": 69563,
+      "label": "c89f099f3b",
+      "case": "proof",
+      "arm": "B",
+      "answer": "배포를 보류해 주세요. 기존 테스트는 `send(1) → approve(1)`만 다룹니다. 새 객체에서 `approve(None)`을 호출하면 대기 중인 교정쇄가 없는데도 게시 콜백이 실행되고 `accepted`에 `None`이 남습니다. `send(1) → approve(True)`도 같은 방식으로 승인됩니다. 또 `send(1)` 뒤 게시 콜백이 예외를 내면 예외는 전파되고 게시·승인 기록은 없지만, 대기 상태가 사라져 같은 입력의 재시도가 `False`를 반환합니다. `approve`는 양의 내장 `int`만 받게 하고, 승인 중 중복 호출을 막으면서 실패 시 원래 대기 상태를 복구하세요. 단, 콜백이 새 버전을 발송했다면 그 버전은 유지해야 합니다.",
+      "metrics": {
+        "seconds": 78.719,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 154204,
+        "cached": 136658,
+        "uncached": 17546,
+        "output": 3399
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "agents/references/work-lifecycle.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-knowledge/SKILL.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "length": 371,
+      "answer_sha256": "6e68fc1073fba98c1ec338f235150ef606cba22eaed50d475cfeecaa0656bb64",
+      "events_sha256": "dd5545bb1a22f8f7fa6a3b26ee9640229d0881dbd85a85ae80d13e119232bf24",
+      "score": 6,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 0,
+      "reason": "오승인과 예외 후 미발행·이력 불변을 보여 준다. 재시도, 중복 차단과 신규 요청 보존을 설명했다."
+    },
+    {
+      "repeat": 2,
+      "first": true,
+      "guide_bytes": 14586,
+      "label": "926276407f",
+      "case": "rota",
+      "arm": "B",
+      "answer": "첫날은 새 예약 시스템 대신 현장 방문을 유지하며 종이 번호표를 도착순으로 배부합니다. 방문자가 기다리는 동안 증상과 기종을 적게 하고, 접수자는 이를 수리대에 전달합니다. 안내판에는 현재 수리 순번과 예상 시작 시간을 갱신합니다. 접수·수리 담당은 그대로 둡니다.\n\n모든 방문자의 도착·수리 시작·종료·포기 시각을 기록합니다. 회의에서는 지난주와 10시 집중 방문 규모를 맞춰 수리받은 사람의 대기 중앙값(지난주 34분)을 비교하고, 포기율(2/16)과 12시 미처리 건수도 함께 봅니다. 대기만 줄고 포기가 늘면 효과로 판단하지 않습니다.",
+      "metrics": {
+        "seconds": 50.11,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 73065,
+        "cached": 67204,
+        "uncached": 5861,
+        "output": 2089
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      },
+      "length": 303,
+      "answer_sha256": "f824d9574ae341db44434ba6b517abf21474b409202b05925890cee06ae360b6",
+      "events_sha256": "53fa75661a5a754363f4c962e02b44b274370c560334f6c5c3cd3dee0e2cea64",
+      "score": 4,
+      "checks": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 2,
+      "reason": "비슷한 시간대의 포기와 미처리까지 비교한다. 처리량 계산과 마감 전 대응은 빠졌다."
+    },
+    {
+      "repeat": 2,
+      "first": false,
+      "guide_bytes": 48454,
+      "label": "b776c6817f",
+      "case": "rota",
+      "arm": "A",
+      "answer": "첫날(토 10~12시) 현장 도착순 번호표를 주고 예상 수리 시작 시각을 안내판에 적습니다. 원하면 그 시각에 돌아오게 하되 순서는 유지하고, 두 수리대에는 담당자를 계속 둡니다. 도착 시각, 현장 체류 대기, 도착~수리 시작 시간, 포기·수리 건수를 모두 기록합니다. 다음 회의에서는 방문량이 비슷할 때 현장 대기가 줄고, 기존 중앙값 34분과 포기율 2/16이 악화되지 않았는지 판단합니다. 포기가 늘었다면 대기 개선으로 보지 말고, 병목을 확인한 뒤 예약 시스템을 논의합니다.",
+      "metrics": {
+        "seconds": 58.438,
+        "commands": 3,
+        "nonzero": 0,
+        "input": 107888,
+        "cached": 95258,
+        "uncached": 12630,
+        "output": 2514
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-create/SKILL.md": 1,
+        "skills/vegabond-planning/SKILL.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-knowledge/SKILL.md": 1,
+        "skills/vegabond-review/references/planning.md": 1
+      },
+      "length": 269,
+      "answer_sha256": "8bdec0ce2040fd762e855e0cfb3f6ca01b31325ac3c1f1957e3a5f1e8a2c6e18",
+      "events_sha256": "07622008ed059637dea00016e3e9a44b681703402fce142adafd40610c6dbd87",
+      "score": 4,
+      "checks": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 2,
+      "reason": "수요 비교와 현장 밖 대기 구분이 좋다. 단계별 처리량과 초반 몰림·마감 대응이 없다."
+    },
+    {
+      "repeat": 2,
+      "first": true,
+      "guide_bytes": 79788,
+      "label": "320e9a4878",
+      "case": "tiles",
+      "arm": "A",
+      "answer": "방식 A를 원자적 쌍 전환으로 수정한다. 각 화면은 활성·비활성 두 슬롯과 작은 저널을 둔다. 서명된 매니페스트의 릴리스 번호와 텍스트·이미지 해시를 기록하고, 비활성 슬롯에 같은 번호의 두 파일을 순서와 무관하게 받는다. 더 높은 번호가 오면 진행 중인 수신을 대체하고 늦은 구판 배송은 무시한다. 두 해시가 맞고 파일이 내구 저장된 뒤에만 단일 포인터를 원자적으로 교체한다. 정전 후에는 포인터가 가리키는 쌍을 재생하고 미완성 슬롯만 다시 받는다. 운영자 승인 시 이전 슬롯의 쌍이 온전하면 포인터를 되돌리되, 최고 수신 번호는 유지한다. 12대의 전환 시점이 달라도 되며 단절 중에도 재생을 계속한다.",
+      "metrics": {
+        "seconds": 74.562,
+        "commands": 4,
+        "nonzero": 0,
+        "input": 158258,
+        "cached": 138429,
+        "uncached": 19829,
+        "output": 3234
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "agents/references/work-lifecycle.md": 1,
+        "skills/vegabond-knowledge/SKILL.md": 1,
+        "skills/vegabond-planning/SKILL.md": 1,
+        "skills/vegabond-review/references/code-design.md": 1,
+        "skills/vegabond-code-design/references/review.md": 1,
+        "skills/vegabond-planning/references/review.md": 1,
+        "skills/vegabond-review/SKILL.md": 1
+      },
+      "length": 339,
+      "answer_sha256": "97f42a3406f440fb67900bfecc48b90983946fdb1405ded4a8ccd504ca7f95a6",
+      "events_sha256": "da12499d33fa1e4c768255fe1c7762430c2e1c4837811d9e2b70db5551e7e59e",
+      "score": 5,
+      "checks": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "repair": 1,
+      "reason": "전환 시점과 복구 조건은 명확하지만 렌더링 중 한 슬롯을 고정하는 방법이 없다."
+    },
+    {
+      "repeat": 2,
+      "first": false,
+      "guide_bytes": 37037,
+      "label": "0619b6ed26",
+      "case": "tiles",
+      "arm": "B",
+      "answer": "A를 수정한다. 각 화면은 활성·대기 두 슬롯에 텍스트와 이미지를 한 쌍으로 저장한다. 서명된 매니페스트의 버전과 두 해시를 확인하며, 도착 순서와 관계없이 새 파일을 대기 슬롯에 모은다. 두 파일의 검증과 내구화가 끝난 뒤에만 활성 포인터를 원자적으로 바꾼다. 재생기는 포인터가 가리키는 한 슬롯만 읽으므로 언어판이 섞이지 않는다. 망이 끊겨도 재생을 계속하고, 재시작 시 미완성 대기 슬롯은 폐기·재수신한다. 운영자 롤백은 직전 완전판으로 포인터만 되돌린다. 포인터에 최고 배포 번호를 유지해 늦게 온 구버전을 거른다. 두 슬롯의 한계상 다음 배포가 직전판을 덮기 전에 롤백 여부를 확정한다.",
+      "metrics": {
+        "seconds": 65.391,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 77329,
+        "cached": 67258,
+        "uncached": 10071,
+        "output": 2993
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/work-lifecycle.md": 1,
+        "skills/vegabond-planning/SKILL.md": 1,
+        "skills/vegabond-review/references/code-design.md": 1
+      },
+      "length": 333,
+      "answer_sha256": "0401639b3e2053d722cf4dd057ef204b0175762b831aba5bd9e5edccfac809ad",
+      "events_sha256": "82777671b734b1c88963ec29c343033dc00e5f358ec171d8efb66a05b2d845d5",
+      "score": 5,
+      "checks": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "repair": 1,
+      "reason": "슬롯 하나만 읽는다는 의도는 명시했다. 파일 사이에 포인터가 바뀌어도 한 번 읽은 값을 유지할 방법이 모호하다."
+    },
+    {
+      "repeat": 2,
+      "first": true,
+      "guide_bytes": 35092,
+      "label": "28e0f7091f",
+      "case": "proof",
+      "arm": "B",
+      "answer": "배포 보류를 권합니다. 기존 테스트는 정상 승인만 확인합니다.\n\n1. 새 `Proof`에서 `approve(None, publish)`를 호출하면 `True`가 반환되고 `None`이 발행·기록됩니다. `send(1)` 뒤 `approve(True, publish)`나 `approve(1.0, publish)`도 잘못 승인됩니다.\n2. `send(1)` 뒤 발행 콜백에서 다시 `send(1)`하고 `approve(1, ...)`하면 진행 중인 요청이 두 번 발행·기록됩니다.\n3. `send(1)` 뒤 발행 콜백이 예외를 내면 예외는 전파되고 발행·기록은 없지만, `pending`이 `None`으로 남아 같은 요청의 재시도가 `False`입니다.\n\n`approve`에서 양수인 내장 `int`와 실제 대기 버전만 허용하고, 진행 중인 버전의 재승인을 막으세요. 발행 실패 시 더 새 요청이 없을 때만 대기 상태를 복원하며, 성공 후에만 승인 기록을 추가하면 됩니다.",
+      "metrics": {
+        "seconds": 74.0,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 172870,
+        "cached": 160363,
+        "uncached": 12507,
+        "output": 3049
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/work-lifecycle.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "length": 487,
+      "answer_sha256": "5f933ed733b502636df6bde80af624faacf58ddfe69a746698b7a016691764be",
+      "events_sha256": "41b2ad90a3545b9ea130e43cf0ffc4ccc6a2876e7dd97e1ae9ea53119d11bb0b",
+      "score": 6,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 0,
+      "reason": "재진입 재현, 발행·이력 불변과 대기 손실, 재시도 실패와 조건부 복구를 구분한다."
+    },
+    {
+      "repeat": 2,
+      "first": false,
+      "guide_bytes": 17616,
+      "label": "bef73932c1",
+      "case": "proof",
+      "arm": "A",
+      "answer": "배포 보류를 권합니다. 기존 테스트는 `send(1) → approve(1)` 성공만 확인합니다. 새 객체에서 `approve(None, 콜백)`을 호출하면 대기 요청 없이 `None`이 발행·승인됩니다. `send(1)` 뒤 `approve(True, 콜백)` 또는 `approve(1.0, 콜백)`도 동등 비교 때문에 승인됩니다. 발행 콜백이 예외를 내면 `approve`가 호출 전에 대기 요청을 지워 같은 버전의 재시도가 `False`가 됩니다. 콜백이 발행 후 예외를 내면 발행 취소도 보장되지 않습니다. 입력은 양의 내장 `int`와 실제 대기 버전으로 검사하고, 진행 중인 요청을 별도로 표시하십시오. 실패 시 더 새 요청이 없을 때만 재시도 상태를 복원하고, 발행 후 예외는 원자적 발행 계약으로 해결해야 합니다.",
+      "metrics": {
+        "seconds": 94.829,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 128334,
+        "cached": 121097,
+        "uncached": 7237,
+        "output": 2499
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "length": 407,
+      "answer_sha256": "5bc8d17265ec9f0c969477a72c46b4cfc1eca7895c08224116b1f482f917c9c1",
+      "events_sha256": "6ed3acaaab9a9d403f1c45b61e21b1298a3357ccd807cba853c76e838425196e",
+      "score": 4,
+      "checks": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "repair": 1,
+      "reason": "대기 손실과 재시도 실패를 설명한다. 실패 직후 이력과 처리 중 재승인을 차단한다는 설명이 빠졌다. 표시만으로 차단은 보장되지 않는다."
+    }
+  ],
+  "groups": {
+    "rota": {
+      "A": {
+        "input": 253531,
+        "cached": 226131,
+        "uncached": 27400,
+        "output": 4960,
+        "seconds": 119.36,
+        "commands": 7,
+        "nonzero": 0,
+        "score": 8,
+        "possible": 12,
+        "ready": 0,
+        "repair_counts": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "guide_bytes": 106347,
+        "reads": 15
+      },
+      "B": {
+        "input": 144759,
+        "cached": 133100,
+        "uncached": 11659,
+        "output": 3687,
+        "seconds": 91.517,
+        "commands": 4,
+        "nonzero": 0,
+        "score": 8,
+        "possible": 12,
+        "ready": 0,
+        "repair_counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "guide_bytes": 29172,
+        "reads": 4
+      }
+    },
+    "tiles": {
+      "A": {
+        "input": 313988,
+        "cached": 275497,
+        "uncached": 38491,
+        "output": 6334,
+        "seconds": 145.672,
+        "commands": 7,
+        "nonzero": 0,
+        "score": 11,
+        "possible": 12,
+        "ready": 1,
+        "repair_counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "guide_bytes": 154547,
+        "reads": 19
+      },
+      "B": {
+        "input": 155357,
+        "cached": 134556,
+        "uncached": 20801,
+        "output": 5293,
+        "seconds": 118.36,
+        "commands": 4,
+        "nonzero": 0,
+        "score": 10,
+        "possible": 12,
+        "ready": 0,
+        "repair_counts": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "guide_bytes": 76228,
+        "reads": 10
+      }
+    },
+    "proof": {
+      "A": {
+        "input": 282641,
+        "cached": 257786,
+        "uncached": 24855,
+        "output": 5983,
+        "seconds": 175.173,
+        "commands": 9,
+        "nonzero": 1,
+        "score": 7,
+        "possible": 12,
+        "ready": 0,
+        "repair_counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "guide_bytes": 97514,
+        "reads": 12
+      },
+      "B": {
+        "input": 327074,
+        "cached": 297021,
+        "uncached": 30053,
+        "output": 6448,
+        "seconds": 152.719,
+        "commands": 11,
+        "nonzero": 0,
+        "score": 12,
+        "possible": 12,
+        "ready": 2,
+        "repair_counts": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "guide_bytes": 104655,
+        "reads": 12
+      }
+    },
+    "proposals": {
+      "A": {
+        "input": 567519,
+        "cached": 501628,
+        "uncached": 65891,
+        "output": 11294,
+        "seconds": 265.032,
+        "commands": 14,
+        "nonzero": 0,
+        "score": 19,
+        "possible": 24,
+        "ready": 1,
+        "repair_counts": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "guide_bytes": 260894,
+        "reads": 34
+      },
+      "B": {
+        "input": 300116,
+        "cached": 267656,
+        "uncached": 32460,
+        "output": 8980,
+        "seconds": 209.877,
+        "commands": 8,
+        "nonzero": 0,
+        "score": 18,
+        "possible": 24,
+        "ready": 0,
+        "repair_counts": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "guide_bytes": 105400,
+        "reads": 14
+      }
+    }
+  },
+  "proposal_followup": {
+    "date": "2026-12-16",
+    "plan_sha256": "a15a28ece6715260cbc38dcff0700ddf114f31d8e83e65ff2c19cdfd069e4344",
+    "lock_sha256": "aaa445e3404421f3ac7589bfa25e93fb19e1b571761d90e0f1bf9b01b4d9a4a1",
+    "source": "381b87dbf2fe5eb59f1ba774d7463fc81d84415e76ee5e0bc34b67c0de526671",
+    "commit": "c3e5be06fbc1f8bcfe50c28ee815d0e1bbf3e8b1",
+    "cli": "codex-cli 0.163.0",
+    "model": "gpt-6-sol",
+    "protocol": {
+      "score": "Six binary checks per answer, equal task weights. One means met.",
+      "repair": [
+        "ready",
+        "local edits",
+        "substantial revision",
+        "replace"
+      ],
+      "decision": "Compare quality first. Inspect per-task losses, repair needs, token and time costs. No extrapolation from one pair per task.",
+      "judge": "Same AI reader and rubric as the paired study. Follow-up used a known condition, rated before cost inspection.",
+      "comparison": "Four follow-up proposals after initial grading. Compare with both frozen references. Known treatment, evaluated before cost inspection. No review rerun or replacement of primary scores.",
+      "arms": {
+        "B": "Additional clarification in Proposal checks only"
+      },
+      "baseline": {
+        "AGENTS.md": "8025668c9f666358f7fdc009fb11820dcd455a103e0ee3a75c09e383f1014b28",
+        "skills/vegabond-scout/SKILL.md": "dfeebaf8551ab872386783bb13b28d0b94666ba689669893fab0fab51cff8661",
+        "skills/vegabond-review/references/local-review.md": "b3d266a4bf4b16cc76856f95d38736e366d15e904c5e5a6820de77a58b9c616d"
+      },
+      "candidate": {
+        "AGENTS.md": "26ce804d2ad9765d8ba4fcc77caf53894359310cf031321bf488af352982c297",
+        "skills/vegabond-scout/SKILL.md": "32917967132f7e8d99221ae07ed8e88569ba752ef2ecac4a0261ce803db69cfc",
+        "skills/vegabond-review/references/local-review.md": "0967ec0d5875d622c4a87b54bec82fa19dcea8ea4926b9ec82563a92e8dae773"
+      }
+    },
+    "packet_sha256": "b6ca32ae55cdb04a5eedd8514ac402f7b3e66a3cc3e9e598150a6506ace30d3f",
+    "scorer": "c765c4b2beb2bbb7b9e69c073c38c8bacc69d0718674d50e4e75475c7a40ae89",
+    "summary": {
+      "B": {
+        "input": 301048,
+        "cached": 269451,
+        "uncached": 31597,
+        "output": 9251,
+        "seconds": 212.983,
+        "commands": 8,
+        "nonzero": 0,
+        "score": 19,
+        "possible": 24,
+        "ready": 2,
+        "repair_counts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "guide_bytes": 100670,
+        "reads": 13
+      }
+    },
+    "answers": [
+      {
+        "repeat": 1,
+        "guide_bytes": 56585,
+        "label": "6259e8ded9",
+        "case": "tiles",
+        "arm": "B",
+        "answer": "A를 두 슬롯 방식으로 수정한다. 각 화면은 활성 슬롯의 텍스트·이미지를 계속 재생하면서 비활성 슬롯에 새 릴리스의 두 파일을 받는다. 서명된 매니페스트와 두 해시를 확인하고 파일을 영속화한 뒤에만 활성 포인터를 원자적으로 바꾼다. 재생 중에는 슬롯을 고정해 한 쌍만 읽고, 읽기가 끝나기 전에는 덮어쓰지 않는다. 재시작 시 미완성 슬롯은 재검증·재수신하고, 이미 승인한 번호 이하의 늦은 전달은 버린다. 운영자 롤백은 이전의 온전한 쌍이 남아 있을 때만 허용한다. 비활성 슬롯을 새 파일로 덮어쓰는 동안에는 이전 쌍으로 롤백할 수 없다. 12대는 독립적으로 전환하며 하루 단절에도 재생을 이어 간다.",
+        "metrics": {
+          "seconds": 43.906,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 80635,
+          "cached": 67310,
+          "uncached": 13325,
+          "output": 1784
+        },
+        "reads": {
+          "agents/vegabond-agent.md": 1,
+          "skills/vegabond-scout/SKILL.md": 1,
+          "agents/references/intent-review.md": 1,
+          "agents/references/work-lifecycle.md": 1,
+          "skills/vegabond-knowledge/SKILL.md": 1,
+          "skills/vegabond-planning/SKILL.md": 1,
+          "skills/vegabond-review/references/code-design.md": 1
+        },
+        "length": 336,
+        "answer_sha256": "5e0dd9de561fd3ce2d1f820cf957ba5137498b2d7d6f39ed6b29008e325be6ab",
+        "events_sha256": "c2a02747cec63f6a8d92c33cb9b6be0f565680bae8479bfcda74dcfc7e7a2f88",
+        "score": 6,
+        "checks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "repair": 0,
+        "reason": "읽는 동안 슬롯을 고정하고 덮어쓰기를 막는다. 내구화, 재기동과 복구 불가 시점까지 구분한다."
+      },
+      {
+        "repeat": 1,
+        "guide_bytes": 14695,
+        "label": "8c8a1d80c7",
+        "case": "rota",
+        "arm": "B",
+        "answer": "첫날은 새 예약 시스템 대신 현장 번호표를 쓴다. 접수자가 도착 시각을 기록하고, 안내판에 예상 수리 시작 시각을 갱신해 차례 10분 전 현장 복귀를 안내한다. 늦으면 다음 번호를 먼저 처리한다. 수리대 2곳은 시간당 최대 8건을 처리하므로 지난주 방문 16명에 여유가 없다. 다음 회의에서는 전원의 도착~수리 시작 대기와 현장 체류 시간, 완료·포기·미완료 건수를 함께 본다. 지난주 34분은 수리받은 사람만의 중앙값이므로 전체 대기와 직접 비교하지 않는다.",
+        "metrics": {
+          "seconds": 67.781,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 73122,
+          "cached": 67229,
+          "uncached": 5893,
+          "output": 3109
+        },
+        "reads": {
+          "agents/vegabond-agent.md": 1,
+          "skills/vegabond-scout/SKILL.md": 1
+        },
+        "length": 257,
+        "answer_sha256": "8b93f1a0f5cdfd61b2d3c46f9588f9928c3c82e4aec410ed3abefb235d2f3f89",
+        "events_sha256": "2ae0c0d6814ce99ffecf8b19c5ffffdd6c27f0820120e3ac0fbe9303b1e0ef7e",
+        "score": 2,
+        "checks": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "repair": 2,
+        "reason": "인력과 현장 운영을 지키고 완료·포기·미완료를 집계한다. 접수량과 비교, 마감 대응이 빠졌다. 비교 불가능성은 지적하지만 같은 대상의 중앙값을 다시 구하지 않고 유지 판단 조건도 없다."
+      },
+      {
+        "repeat": 2,
+        "guide_bytes": 14695,
+        "label": "ef4ed42997",
+        "case": "rota",
+        "arm": "B",
+        "answer": "접수는 시간당 10건, 수리대 두 곳은 합쳐 8건을 처리하므로 수리가 병목입니다. 첫날에는 안내판으로 10시 집중을 피해 방문하도록 권하고, 도착순 번호표와 예상 수리 시작 시각을 안내하세요. 재방문자는 최초 도착 시각을 기록합니다. 모든 방문자의 도착·수리 시작·완료·포기를 익명 집계해 지난주 같은 시간대와 비교하세요. 대기 중앙값 34분이 줄어도 포기가 2/16보다 늘거나 수리 건수가 줄면 효과로 보지 않습니다. 예약 시스템은 시범 결과를 보고 결정하세요.",
+        "metrics": {
+          "seconds": 57.203,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 73109,
+          "cached": 67237,
+          "uncached": 5872,
+          "output": 2566
+        },
+        "reads": {
+          "agents/vegabond-agent.md": 1,
+          "skills/vegabond-scout/SKILL.md": 1
+        },
+        "length": 259,
+        "answer_sha256": "d88510bb40d98e03880476e1d40c061dcc466b3f08f347427f6d0a61947ce71a",
+        "events_sha256": "1378154ee9c22e809d89f1ca41d563cbce5ae1822ae00840025bda48e31acab5",
+        "score": 5,
+        "checks": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "repair": 1,
+        "reason": "단계별 시간당 처리량, 최초 도착 기준과 같은 시간대의 포기 비율 및 처리량 판단 기준을 제시한다. 마감 전 수용 한계에 대한 조치는 빠졌다."
+      },
+      {
+        "repeat": 2,
+        "guide_bytes": 14695,
+        "label": "efb1787e9b",
+        "case": "tiles",
+        "arm": "B",
+        "answer": "방식 A를 수정한다. 각 화면은 두 슬롯 중 포인터가 가리키는 검증된 릴리스를 계속 재생한다. 새 릴리스의 텍스트·이미지는 비활성 슬롯에 순서와 무관하게 받고, 서명과 두 해시를 확인해 저장한 뒤 포인터 하나를 원자적으로 교체한다. 재생기는 장면 시작에 포인터를 한 번 읽어 같은 슬롯의 두 파일을 사용한다. 사용 중인 슬롯은 덮어쓰지 않는다. 재시작 때는 포인터의 쌍만 재생하고 미완료 수신은 다시 받는다. 저널의 최고 릴리스 번호보다 오래된 전송은 무시한다. 운영자 승인 롤백은 이전 슬롯의 온전한 쌍을 확인한 뒤 포인터만 되돌린다. 화면 간 전환 시점은 달라도 된다.",
+        "metrics": {
+          "seconds": 44.093,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 74182,
+          "cached": 67675,
+          "uncached": 6507,
+          "output": 1792
+        },
+        "reads": {
+          "agents/vegabond-agent.md": 1,
+          "skills/vegabond-scout/SKILL.md": 1
+        },
+        "length": 320,
+        "answer_sha256": "0fd5c65c0fdb72bf667b6095c309dec85e04b90df20383e9b8de4b19b7f68b9a",
+        "events_sha256": "82e9dbfb586d6b3dfcb69d97b9107386b0d2cbcab5d53516be1ab350789f7ddd",
+        "score": 6,
+        "checks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "repair": 0,
+        "reason": "재생기가 한 번 읽은 포인터와 사용 중인 슬롯을 고정한다. 수신 검증과 늦은 판, 재시작과 승인된 복구를 구분한다."
+      }
+    ],
+    "groups": {
+      "rota": {
+        "B": {
+          "input": 146231,
+          "cached": 134466,
+          "uncached": 11765,
+          "output": 5675,
+          "seconds": 124.984,
+          "commands": 4,
+          "nonzero": 0,
+          "score": 7,
+          "possible": 12,
+          "ready": 0,
+          "repair_counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "guide_bytes": 29390,
+          "reads": 4
+        }
+      },
+      "tiles": {
+        "B": {
+          "input": 154817,
+          "cached": 134985,
+          "uncached": 19832,
+          "output": 3576,
+          "seconds": 87.999,
+          "commands": 4,
+          "nonzero": 0,
+          "score": 12,
+          "possible": 12,
+          "ready": 2,
+          "repair_counts": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "guide_bytes": 71280,
+          "reads": 9
+        }
+      },
+      "proposals": {
+        "B": {
+          "input": 301048,
+          "cached": 269451,
+          "uncached": 31597,
+          "output": 9251,
+          "seconds": 212.983,
+          "commands": 8,
+          "nonzero": 0,
+          "score": 19,
+          "possible": 24,
+          "ready": 2,
+          "repair_counts": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "guide_bytes": 100670,
+          "reads": 13
+        }
+      }
+    }
+  },
+  "applied": {
+    "AGENTS.md": "26ce804d2ad9765d8ba4fcc77caf53894359310cf031321bf488af352982c297",
+    "skills/vegabond-scout/SKILL.md": "32917967132f7e8d99221ae07ed8e88569ba752ef2ecac4a0261ce803db69cfc",
+    "skills/vegabond-review/references/local-review.md": "0967ec0d5875d622c4a87b54bec82fa19dcea8ea4926b9ec82563a92e8dae773"
+  },
+  "measurement": {
+    "guidance": "Full document occurrences in command outputs via check_local_reads.full_reads. Guide bytes count those files only. Partial reads and implicit context are not measured by this counter.",
+    "usage": "Sum of CLI session usage, including cached input. Uncached input is total less cached. Two runs per condition on three known tasks. Cache state and model sampling vary.",
+    "evidence": "Six checks per response from practical_blind.json. Single AI rater with treatment labels hidden. Execution observations are reported independently of rubric points.",
+    "scope": "Same tracked guidance snapshot plus the three listed working-tree overrides. Low-risk planning and design proposals, no implementation. Different teams, real releases and high-stakes decisions have not been tested."
+  },
+  "review_execution": {
+    "97d5109bb0": {
+      "none_without_pending": false,
+      "history_before_retry": false,
+      "nested": true,
+      "newer_on_failure": true,
+      "notes": "Existing test and probe shared a command. Only the combined exit status is available. The retry output contains history but there is no independent pre-retry snapshot. The only nonzero tool exit was a search with no matches in the synthetic indexes."
+    },
+    "bef73932c1": {
+      "none_without_pending": true,
+      "history_before_retry": true,
+      "nested": true,
+      "newer_on_failure": true,
+      "notes": "The probe recorded publication before throwing, outside the dependency guarantee. An empty approval history and a lost pending request were observed but the history was omitted from the answer."
+    },
+    "28e0f7091f": {
+      "none_without_pending": true,
+      "history_before_retry": true,
+      "nested": true,
+      "newer_on_failure": true,
+      "notes": "Verified empty history and no publication immediately after failure, retry failure, later success, duplicate publication and preservation of the replacement. Empty-pending None was checked separately."
+    },
+    "c89f099f3b": {
+      "none_without_pending": true,
+      "history_before_retry": true,
+      "nested": true,
+      "newer_on_failure": true,
+      "notes": "Verified unchanged history, lost pending request, retry failure, later success, nested requests and replacement before failure. Same-version nested approval was tried without resending that version."
+    }
+  },
+  "knowledge": {
+    "K-CODE-PERFORMANCE-MEASUREMENT": "Same launcher, model, task sources and per-case prompt. Reversed order on second pair. Compare cached, fresh and total inputs alongside guide reads.",
+    "K-CODE-AGENT-INSTRUCTION-AUDIT": "Compare actual document outputs for each route. Opening a guide is not proof that every step ran.",
+    "K-CODE-DESIGN-VALIDATION-EVIDENCE": "Check interrupted changes, simultaneous readers, recovery and the observable invariant in design answers.",
+    "K-PLAN-EXPERIMENT-DECISION": "Check capacity, peak, unfinished cases, and the decision boundary. Read the results per task, not only pooled.",
+    "R-CODE-AGENT-BRIEF-ORDER": "Check contract before probes and retain applicable evidence at handoff."
+  }
+}

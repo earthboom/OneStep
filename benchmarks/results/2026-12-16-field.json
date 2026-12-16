@@ -1,0 +1,2448 @@
+{
+  "date": "2026-12-16",
+  "commit": "c3e5be06fbc1f8bcfe50c28ee815d0e1bbf3e8b1",
+  "model": "gpt-6-sol",
+  "cli": "codex-cli 0.163.0",
+  "arms": {
+    "A": "Codex without project OneStep files",
+    "B": "Previous OneStep",
+    "C": "Shortened project and Scout guidance plus independent retry controls",
+    "D": "Applied revision with end-time, batching and exception reporting clarifications"
+  },
+  "scope": "Same CLI defaults. OneStep uses committed guidance plus the three specified overrides and two placeholder indexes. No private domain content. All sessions ephemeral.",
+  "assessment": "Six binary requirements per first answer. One AI judge masked to arm for A/B only. Later C and D are same-case follow-ups with arm known. Ratings locked before inspecting costs. Ready means all six checks, not a downstream user evaluation. Defect evidence requires checks 1, 2+3, 4 respectively. Paired probe is manual inspection of commands and outputs, separate from answer scoring.",
+  "implementation": "One five-file Python fixture. Two consecutive workspace-write sessions per project, prior files and first request carried over. A/C run in alternating order, D separately. Seven hidden groups per phase, evaluated in read-only sandbox. README term and legacy name presence are supplemental observations. No B implementation run.",
+  "caveats": "Three repetitions. No significance claim. Cache, ordering, tool failures and session lengths may vary. Some Git queries failed due to sandbox ownership. Nonzero commands include expected failing tests. Seconds sum elapsed CLI time, concurrent sessions overlap. Reads count full matching guidance in command outputs, not tokens or internal model attention.",
+  "plans": {
+    "AB": {
+      "plan": "b18c03415f3ccf717168c3c0d5e93bb06628ca1e38307d2110dad1a57fc69855",
+      "ratings": "4d4f2730bdd00d56e2249effeab2675d6624432148191e612d2d7b27e5a1b430",
+      "packet": "90ef30c710d43bb9bcec78658e835c015f1f991841c91f0e1475b6b7d53f74a0"
+    },
+    "C": {
+      "plan": "5a5ee6a51f536ef45627a108c327d75b1f57665219be97b6381d2f8c14139fe4",
+      "ratings": "db411cf57512d2f7747835ad3854381d6fab0e130a468c3f591ce14f017a7cbc",
+      "packet": "08ee2e1f7ffa51d26bf6999c34db54f111c6f37c1914e96531bab39335475966"
+    },
+    "D": {
+      "plan": "7db64571efd0604acf0e78564d947684f39d705756b5f1b1659c4c0848276c06",
+      "ratings": "78746d1c24dc58d090e743b4d13d1d4e617f687b19fa8495123deec324a9e3e5",
+      "packet": "ffe1da999fd5b5a458a80217f6b2b9e11a3caa26cf6c99ce0d9f1eaa2da6866f"
+    },
+    "multi-AC": {
+      "plan": "39bdf792cb899baaa78701d27271479e3c290ed62d7c34f88f985c3fdaf39814"
+    },
+    "multi-D": {
+      "plan": "bd5405619bd233f58270418fd41b7d35ccc6c6876289b18401d4d88b9b988c78"
+    }
+  },
+  "variants": {
+    "B": {
+      "AGENTS.md": {
+        "bytes": 3206,
+        "sha256": "26ce804d2ad9765d8ba4fcc77caf53894359310cf031321bf488af352982c297",
+        "from_D": "--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -1,32 +1,50 @@\n # OneStep for Codex\n \n-For substantive work, follow Scout even when OneStep is unnamed. Reuse valid\n-reads. Batch independent reads once per step. Recover only failed, changed or\n-truncated parts and close gaps before testing. Use canonical English sources.\n-Exclude human-only `*.kr.md` before retrieval.\n+For substantive work, read each file **once**. Batch independent reads in one\n+shell call per step. A short local answer often needs just steps 1 and 2.\n+Reuse completed reads even if another command fails. Recover only missing,\n+truncated or changed parts. Resolve gaps before testing.\n+\n+For low-risk **answer only** requests (one pure function as code, including\n+a fix, or a short passage in an established voice), use Scout's Answer only\n+checks. Skip the local review file. When inputs are few and short, read them\n+after listing them in step 1 in the same call, including contracts, tests\n+and both stores as below. Expand for gaps, side effects or wider impact.\n+For bounded planning or design advice use Scout's Proposal checks alone.\n+For code reviews use Scout's review checks even under a word limit.\n \n 1. Read `agents/vegabond-agent.md` and `skills/vegabond-scout/SKILL.md` together.\n-   List relevant root, docs, module and test files separately from both stores.\n-   For small projects with unrelated skill trees use\n+   List relevant root, docs, module and test files without stores. For small\n+   projects with unrelated skill trees use\n    `rg --files -g '!skills/**' -g '!agents/**' -g '!knowledge/**' -g '!records/**' -g '!*.kr.md'`.\n-   Preview both stores in the same call, at most 13 paths combined, e.g.\n+   In the same call separately preview at most 13 paths across both stores.\n+   PowerShell example\n    `rg --files knowledge records -g '!*.kr.md' | Select-Object -First 13 -Wait`.\n-   At 13 use large-store search without recounting. A preview cannot prove absence.\n-2. Choose Scout's route before opening other skills. Answer only and bounded\n-   proposals use Scout's own checks. For Local read only\n+   At 13 use large-store search without recounting. Never infer absence from a preview.\n+2. Follow Scout's route, operation and specialist even when OneStep is unnamed.\n+   Choose before opening other skills. Only for Scout’s Local route read\n    `skills/vegabond-review/references/local-review.md` with the short sources,\n-   contract and tests in one call. Follow the selected operation and specialist otherwise.\n-   Apply code review checks even under a word limit. Explain competing causes\n-   and distinguishing checks when relevant.\n-3. Apply the [knowledge checkpoint](agents/vegabond-agent.md#knowledge-application-checkpoint).\n-   With a few short entries, read both stores separately in the source batch.\n-   Batch known short inputs with step 1 for Answer only or proposals. Open indexes for\n-   lone indexes or gaps. For large stores read the contract first, then use\n-   `search.py` with `--store each --candidates`. For one-sided hits, even archived,\n-   check counterpart filenames by topic while reading the hit. Read matches\n-   before judging scope. Broaden only for gaps, failures or new risks.\n+   contracts and tests in one command (PowerShell `Get-Content` takes a path list).\n+   If the complete inventory shows a few short entries, read both stores in\n+   this same shell call as separate commands. Reading the details is the search.\n+   Open indexes only for lone indexes or gaps.\n+   Even in a brief answer, explain how competing causes fit the evidence\n+   and say what to check next and when, where relevant.\n+3. For large stores, read the contract first, then use the agent's `search.py`\n+   with `--store each --candidates`. For one-sided hits, even archived, check\n+   counterpart filenames by topic from the hit's ID or filename while reading\n+   it. Read matching details before judging scope. Focus on decisive sections.\n+   Broaden for gaps or failures. Stop when settled.\n \n-Use this checkout here. Elsewhere start with working sources and follow\n-configured rules for additional stores. Verify applicable details, checks\n-and gaps at handoff. Fully specified spelling or formatting with no external\n-dependencies needs only direct comparison. Continue independent work on gaps.\n+Before consequential design, edits or review, apply the\n+[knowledge checkpoint](agents/vegabond-agent.md#knowledge-application-checkpoint).\n+Search the working project's `knowledge/` and `records/`. Connect canonical\n+details to decisions and checks. Reuse valid traces. Account for IDs,\n+applicability, actual checks and gaps at handoff. An ID alone is insufficient.\n+Use this checkout for its own work. Elsewhere use working sources first and\n+follow the configured checkout's rules for additional stores.\n+\n+English is canonical. Exclude human-only `*.kr.md` before reads and searches.\n+Fully specified spelling or formatting without external dependencies needs\n+only direct comparison. Report missing tools or sources accurately and\n+continue authorized independent work without routine approval gates.\n"
+      },
+      "skills/vegabond-scout/SKILL.md": {
+        "bytes": 8052,
+        "sha256": "96d82c09400b9ebc82bda69e059a21d2608fff3347d7c6fd39973d43dcec2327",
+        "from_D": "--- a/skills/vegabond-scout/SKILL.md\n+++ b/skills/vegabond-scout/SKILL.md\n@@ -9,27 +9,27 @@\n \n ## Choose the scope first\n \n-Check audience, authority, dependencies, reversibility and the cost of mistakes. Distinguish action from examples, prohibitions and simulations. Map all changes, including removed safeguards, to actual checks.\n+Consider who will use the result, in what setting and with what information. Let dependencies and the cost of mistakes set the scope. Check permissions, reversibility and actual effects, including removed safeguards. Distinguish requests from examples, prohibitions and simulations. Map staged, unstaged, new, renamed and deleted files to checks. Match execution claims to actual runs of changed functions and paths.\n \n - **Expanded first.** High stakes, consequential or uncertain impact, release decisions, cross-service guarantees, wider dependencies, uncertain authority, external research or missing design premises require the [work lifecycle](../../agents/references/work-lifecycle.md). Review consequential plans and designs before dependent work. For software design use [design review](../vegabond-review/references/code-design.md) before local probes. Check dependencies, a distinguishing control or independent observation and the integrated result.\n - **Mechanical.** Directly compare a fully specified local spelling, exact replacement or formatting change and preserved material when no external dependencies apply.\n - **Answer only.** For one low-risk pure function returned as code (new or fixed), or a short passage in a settled voice, skip the Local guide. Check sources and both stores. Confirm the contract and callers, then exercise the delivered code on normal, boundary, invalid and repeated inputs as applicable. For prose check facts, voice, form and length. In continuations respect authorized sources, canon, viewpoint and character knowledge. Carry the prior beat and show the cost of choices. Stop here. Exclude file edits, feedback, plans, operational instructions and specialist formats. Reassess gaps or side effects.\n - **Proposal.** For low-risk advice on a plan or design with supplied constraints and no implementation, use the proposal checks below alone. Read the brief and both stores. Stop after comparing options and reviewing the recommendation. Expand for missing evidence, wider dependencies or consequential decisions.\n-- **Local.** For bounded feedback, isolated function edits with settled tests, or short prose with settled facts and purpose, use only [local review](../vegabond-review/references/local-review.md) with the sources. Finish the contract before probes. Stop here unless risk changes or evidence is missing. Keep specialist files, job applications and open narrative design on their specialist routes.\n-- **Single pass.** For other clear local creations and revisions follow the relevant sections below once. Verify the deliverable and affected neighbors.\n+- **Local.** For bounded read-only feedback, an in-place function change with settled contract and tests, or short prose with settled facts, voice and purpose (such as a notice or scene continuation), use **only [local review](../vegabond-review/references/local-review.md)** for operation, specialist, knowledge and review. Keep job applications, specialist files and open narrative design on their specialist routes. Read the relevant sections with the sources and check both stores. Finish the contract before choosing probes. **Stop routing here.** Expand for a specific gap or changed risk.\n+- **Single pass.** For other clear local creations or revisions, use the operation and specialist sections below once. Produce, verify and review the actual result and affected neighbors without separate planning paperwork.\n \n-Start with filenames. Batch short sources. Separate store searches from contract reads. Recover failures or truncation. Expand for conflicts, dependencies, absence claims or new risks.\n+On every route, start with relevant filenames. Read the smallest sections that answer the open question. Batch short originals. Keep store searches separate from contract reads. Inspect failures and truncation. Widen for conflicts, dependencies, absence claims or new risks. Keep required checks and reuse valid evidence.\n \n ## Proposal checks\n \n Trace the requested outcome to a mechanism and a counterexample. Give the tradeoff and the condition that changes the choice. Use the supplied constraints. Keep checks internal unless they explain the decision.\n \n-- For plans with time limits, **include capacity in the answer**. Give stage rates, how many can finish by closing after handoffs, and a cutoff with an overflow action. Check peak arrivals and verify every finish time against breaks and closing, including the last slot. Compare like demand and populations, counting dropouts and unfinished work.\n+- For plans with time limits, **include capacity in the answer**. Give stage rates, how many can finish by closing after handoffs, and a cutoff with an overflow action. Check peak arrivals. Compare like demand and populations, counting dropouts and unfinished work.\n - For designs, explain both sides of a change. What makes the update atomic? How does a reader keep one consistent snapshot until the last use, even across another update? Walk through interruption, restart, stale input and recovery within resource limits. Separate design reasoning from tested behavior.\n \n ## Code review checks on every route\n \n-Run [code review checks](../vegabond-review/references/local-review.md#code-review-checks) once, even on expanded reviews. For callbacks isolate direct retry from same-ID resubmission on separate instances. In short answers retain each trigger, effect and resulting state, including unchanged history and retry outcomes. Omit speculation beyond the contract.\n+Run applicable [code review checks](../vegabond-review/references/local-review.md#code-review-checks) once, including on expanded reviews. Before sending, match each defect to the observed result in the answer. For failures include unchanged history or absent effects alongside the retry result. For callbacks check nested calls and intervening updates. Preserve these facts under length limits. Drop speculation outside the contract.\n \n ## Frame and classify\n \n@@ -39,11 +39,13 @@\n \n ### Route analysis requests\n \n-Explain from evidence. Trace callers and reproduce runtime symptoms. Check facts against dated, versioned sources and ground narrative interpretations in the text. Use review criteria for judgments. Preserve the source for analysis alone. State scope when unspecified and continue independent work. For requested fixes revise and recheck.\n+Use research to explain behavior or meaning, diagnose a cause, compare options or verify a factual claim. Match the evidence to the question. Trace callers and reproduce runtime symptoms, check a source's date and version for factual claims, and ground narrative interpretation in the text. For a judgment against criteria, use the applicable review method. When the request includes a fix, use revise and recheck the behavior after the change.\n+\n+When the user identifies a target and only asks to analyze it, start with a bounded explanation of its structure, behavior or meaning. State the scope you assumed. Ask only when an unresolved choice would materially change the result, and continue work that does not depend on the answer.\n \n ### Find evidence for the decision\n \n-Apply [information needs](references/information-needs.md) and the [knowledge checkpoint](../../agents/vegabond-agent.md#knowledge-application-checkpoint). Check current authority and exceptions. Test distinguishing behavior at the entry point and reversal conditions at the receiving site. For games follow [game evidence reuse](../../knowledge/game/K-GAME-RESEARCH-USE.md), including the technique guide after a symptom miss.\n+Use [information needs](references/information-needs.md) and the [knowledge checkpoint](../../agents/vegabond-agent.md#knowledge-application-checkpoint). Confirm current authority, version and exceptions. Check distinguishing behavior at the normal entry point. For pilot transfer test reversal conditions at the receiving site. For games follow [game evidence reuse](../../knowledge/game/K-GAME-RESEARCH-USE.md), including the technique guide after a symptom miss.\n \n ### Reconsider a costly design assumption\n \n"
+      },
+      "skills/vegabond-review/references/local-review.md": {
+        "bytes": 4694,
+        "sha256": "99bf4964e5c9e8715a9bd56ad4741374cc328f58d82d59ab681893197ab84b38",
+        "from_D": "--- a/skills/vegabond-review/references/local-review.md\n+++ b/skills/vegabond-review/references/local-review.md\n@@ -36,12 +36,7 @@\n - Failure — trigger the specified error, record and report state and absent effects, retry the same input, then verify another valid input succeeds on that instance.\n - Repeat — check outstanding work before replacement, then a fresh cycle.\n \n-**Callback re-entry.** Run two fresh instances with the same starting request. During the callback on each, try the same ID once with a non-recursive receiver. Change only one thing.\n-\n-- Control — retry directly, without resubmitting.\n-- Contrast — resubmit that ID via the public API just before retrying.\n-\n-Capture both nested results, effects, pending state and final history separately. A later retry on the same instance cannot serve as the control. Report the sequence and difference. For exceptions state what remained pending, what history recorded and whether retry worked. Test failure after replacement separately and check that newer work survives. Honor dependency guarantees.\n+**Callback re-entry.** Inside the callback, retry directly. On a fresh instance, resubmit the same ID via the public API inside the callback, then retry before returning. Report the sequence, effect count and final history. Separately fail after a newer request and check it survives. Honor dependency guarantees.\n \n Report pre-retry state, history (even empty) and effects. Run missing checks or disclose gaps. Separate execution, static reasoning and proposed fixes.\n \n"
+      }
+    },
+    "C": {
+      "AGENTS.md": {
+        "bytes": 2128,
+        "sha256": "33e3149ae711417f39c0331046422df9f754af5f0e2d7123318b8d2d661d322d",
+        "from_D": "--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -13,14 +13,14 @@\n    `rg --files knowledge records -g '!*.kr.md' | Select-Object -First 13 -Wait`.\n    At 13 use large-store search without recounting. A preview cannot prove absence.\n 2. Choose Scout's route before opening other skills. Answer only and bounded\n-   proposals use Scout's own checks. For Local read only\n+   proposals use Scout's own checks. For Local use only\n    `skills/vegabond-review/references/local-review.md` with the short sources,\n-   contract and tests in one call. Follow the selected operation and specialist otherwise.\n+   contract and tests. Follow the selected operation and specialist otherwise.\n    Apply code review checks even under a word limit. Explain competing causes\n    and distinguishing checks when relevant.\n 3. Apply the [knowledge checkpoint](agents/vegabond-agent.md#knowledge-application-checkpoint).\n    With a few short entries, read both stores separately in the source batch.\n-   Batch known short inputs with step 1 for Answer only or proposals. Open indexes for\n+   For Answer only, batch short inputs in step 1 when known. Open indexes for\n    lone indexes or gaps. For large stores read the contract first, then use\n    `search.py` with `--store each --candidates`. For one-sided hits, even archived,\n    check counterpart filenames by topic while reading the hit. Read matches\n"
+      },
+      "skills/vegabond-scout/SKILL.md": {
+        "bytes": 6929,
+        "sha256": "8933a516d428cd056256cc08fcb4caeeb51d02c5bdb19c234961a38df2038e18",
+        "from_D": "--- a/skills/vegabond-scout/SKILL.md\n+++ b/skills/vegabond-scout/SKILL.md\n@@ -24,7 +24,7 @@\n \n Trace the requested outcome to a mechanism and a counterexample. Give the tradeoff and the condition that changes the choice. Use the supplied constraints. Keep checks internal unless they explain the decision.\n \n-- For plans with time limits, **include capacity in the answer**. Give stage rates, how many can finish by closing after handoffs, and a cutoff with an overflow action. Check peak arrivals and verify every finish time against breaks and closing, including the last slot. Compare like demand and populations, counting dropouts and unfinished work.\n+- For plans with time limits, **include capacity in the answer**. Give stage rates, how many can finish by closing after handoffs, and a cutoff with an overflow action. Check peak arrivals. Compare like demand and populations, counting dropouts and unfinished work.\n - For designs, explain both sides of a change. What makes the update atomic? How does a reader keep one consistent snapshot until the last use, even across another update? Walk through interruption, restart, stale input and recovery within resource limits. Separate design reasoning from tested behavior.\n \n ## Code review checks on every route\n"
+      },
+      "skills/vegabond-review/references/local-review.md": {
+        "bytes": 4979,
+        "sha256": "47a215c3f9f15672a780d0cab59226d9c5f9f5a2e9aec083d02c2f5b44b375c5",
+        "from_D": "--- a/skills/vegabond-review/references/local-review.md\n+++ b/skills/vegabond-review/references/local-review.md\n@@ -41,7 +41,7 @@\n - Control — retry directly, without resubmitting.\n - Contrast — resubmit that ID via the public API just before retrying.\n \n-Capture both nested results, effects, pending state and final history separately. A later retry on the same instance cannot serve as the control. Report the sequence and difference. For exceptions state what remained pending, what history recorded and whether retry worked. Test failure after replacement separately and check that newer work survives. Honor dependency guarantees.\n+Capture both nested results, effects, pending state and final history separately. A later retry on the same instance cannot serve as the control. Report the sequence and difference. Test failure after replacement separately and check that newer work survives. Honor dependency guarantees.\n \n Report pre-retry state, history (even empty) and effects. Run missing checks or disclose gaps. Separate execution, static reasoning and proposed fixes.\n \n"
+      }
+    },
+    "D": {
+      "AGENTS.md": {
+        "bytes": 2150,
+        "sha256": "ecd1e1ebcf2902b04ff24a5386cad4cb5659797d3dd11dfc05e55a9dba7c7004"
+      },
+      "skills/vegabond-scout/SKILL.md": {
+        "bytes": 7010,
+        "sha256": "a0fb2978d4f8e20447e09e5a985e25b435805871dcb0080e83cb6520e38655a4"
+      },
+      "skills/vegabond-review/references/local-review.md": {
+        "bytes": 5071,
+        "sha256": "c38b616019516b6a677b79f24da243e9ffc317c9bf4b2dfb6b793d82d4b5ad93"
+      }
+    }
+  },
+  "applied": {
+    "AGENTS.md": "ecd1e1ebcf2902b04ff24a5386cad4cb5659797d3dd11dfc05e55a9dba7c7004",
+    "skills/vegabond-scout/SKILL.md": "a0fb2978d4f8e20447e09e5a985e25b435805871dcb0080e83cb6520e38655a4",
+    "skills/vegabond-review/references/local-review.md": "c38b616019516b6a677b79f24da243e9ffc317c9bf4b2dfb6b793d82d4b5ad93"
+  },
+  "snapshot_note": "The applied and kits hashes refer to the D snapshot. Subsequent independent fiction work appended guidance to Scout and Local and refreshed both portable files. Checked that both current portable files still contain the D guidance. The extended versions were not benchmarked.",
+  "kits": {
+    "portable/OneStep-Project.zip": "8c239c58dc41a88a689d3f3203ede2584c75208581c88114fd21012e14a431b6",
+    "portable/OneStep-Web.txt": "79d92a6b756b4112787eac0853ecf5f13fbfcdb0f982842c8284185e674d5e9e"
+  },
+  "sources": {
+    "field_acceptance.py": "47a013e2de64832a35b105b032ef2dd8045a46e52ea0cf3d644329c0d12a26b8",
+    "field_audit.py": "7f92264c8ff062b6f449d4c6861ff84c471c195d324cb8ab3b6777641f330187",
+    "field_cases.json": "87426e01b0bf2e2b4e5a2298cb774e7bf97bb27a1e0a8a2bac97b35c853ae20a",
+    "field_chart.py": "bc0d485996f53de57851dfb290ba65726f44be24c7664c24a7695a542d6c0dfa",
+    "field_evaluate.py": "5cdbe559e579140f22eb6c78c5fcf9b2986a1f2d48adab313b106cc087ce0823",
+    "field_project.json": "7317e7ffd7185efab454eabad534cdd69a5db868ba48c7105b052fd6a728cca8",
+    "field_project.py": "18459f26f48c60ae282648f44c57c1891a511067684c41b13bfad3193c584978",
+    "field_trial.py": "1ca80882c54e3d035cd08c6dc8fb1df71ebed8d630c9f22ff4447b9c3f3b1049"
+  },
+  "knowledge": {
+    "K-CODE-STATE-MACHINE-REENTRANCY": "Same starting request, one public resubmission as the only change. Inspect nested results, effects and history.",
+    "K-CODE-AGENT-INSTRUCTION-AUDIT": "Compare guidance sizes, full document reads, output evidence and written answers separately.",
+    "K-CODE-PERFORMANCE-MEASUREMENT": "Retain cache-inclusive and uncached inputs per case plus timings and commands.",
+    "K-CODE-AI-CHANGE-QUALITY": "Observe behavior against a held-out acceptance script on both revisions and verify the handoff hashes.",
+    "R-CODE-AGENT-BRIEF-ORDER": "Keep the route before loading specialists and preserve the order of contract and probes."
+  },
+  "short": {
+    "A": {
+      "studio": {
+        "seconds": 165.624,
+        "commands": 9,
+        "nonzero": 1,
+        "input": 238834,
+        "cached": 225993,
+        "uncached": 12841,
+        "output": 5225,
+        "score": 18,
+        "ready": 3,
+        "controls": 0,
+        "defect_evidence": 0
+      },
+      "dispatchlog": {
+        "seconds": 134.186,
+        "commands": 14,
+        "nonzero": 1,
+        "input": 287092,
+        "cached": 277426,
+        "uncached": 9666,
+        "output": 4929,
+        "score": 15,
+        "ready": 0,
+        "controls": 0,
+        "defect_evidence": 6
+      },
+      "notice": {
+        "seconds": 75.14,
+        "commands": 8,
+        "nonzero": 0,
+        "input": 192393,
+        "cached": 160253,
+        "uncached": 32140,
+        "output": 2162,
+        "score": 18,
+        "ready": 3,
+        "controls": 0,
+        "defect_evidence": 0
+      },
+      "all": {
+        "seconds": 374.95,
+        "commands": 31,
+        "nonzero": 2,
+        "input": 718319,
+        "cached": 663672,
+        "uncached": 54647,
+        "output": 12316,
+        "score": 51,
+        "ready": 6,
+        "controls": 0,
+        "defect_evidence": 6
+      }
+    },
+    "B": {
+      "studio": {
+        "seconds": 134.343,
+        "commands": 7,
+        "nonzero": 0,
+        "input": 243911,
+        "cached": 225134,
+        "uncached": 18777,
+        "output": 5158,
+        "score": 18,
+        "ready": 3,
+        "controls": 0,
+        "defect_evidence": 0
+      },
+      "dispatchlog": {
+        "seconds": 179.938,
+        "commands": 11,
+        "nonzero": 0,
+        "input": 361995,
+        "cached": 336070,
+        "uncached": 25925,
+        "output": 7345,
+        "score": 16,
+        "ready": 1,
+        "controls": 1,
+        "defect_evidence": 7
+      },
+      "notice": {
+        "seconds": 111.251,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 223011,
+        "cached": 190705,
+        "uncached": 32306,
+        "output": 3684,
+        "score": 18,
+        "ready": 3,
+        "controls": 0,
+        "defect_evidence": 0
+      },
+      "all": {
+        "seconds": 425.532,
+        "commands": 24,
+        "nonzero": 0,
+        "input": 828917,
+        "cached": 751909,
+        "uncached": 77008,
+        "output": 16187,
+        "score": 52,
+        "ready": 7,
+        "controls": 1,
+        "defect_evidence": 7
+      }
+    },
+    "C": {
+      "studio": {
+        "seconds": 146.0,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 221844,
+        "cached": 200012,
+        "uncached": 21832,
+        "output": 6061,
+        "score": 15,
+        "ready": 2,
+        "controls": 0,
+        "defect_evidence": 0
+      },
+      "dispatchlog": {
+        "seconds": 231.203,
+        "commands": 13,
+        "nonzero": 0,
+        "input": 416466,
+        "cached": 382115,
+        "uncached": 34351,
+        "output": 9782,
+        "score": 16,
+        "ready": 1,
+        "controls": 3,
+        "defect_evidence": 7
+      },
+      "notice": {
+        "seconds": 117.703,
+        "commands": 13,
+        "nonzero": 0,
+        "input": 271281,
+        "cached": 252162,
+        "uncached": 19119,
+        "output": 4171,
+        "score": 18,
+        "ready": 3,
+        "controls": 0,
+        "defect_evidence": 0
+      },
+      "all": {
+        "seconds": 494.906,
+        "commands": 32,
+        "nonzero": 0,
+        "input": 909591,
+        "cached": 834289,
+        "uncached": 75302,
+        "output": 20014,
+        "score": 49,
+        "ready": 6,
+        "controls": 3,
+        "defect_evidence": 7
+      }
+    },
+    "D": {
+      "studio": {
+        "seconds": 151.735,
+        "commands": 13,
+        "nonzero": 0,
+        "input": 247481,
+        "cached": 227172,
+        "uncached": 20309,
+        "output": 6077,
+        "score": 18,
+        "ready": 3,
+        "controls": 0,
+        "defect_evidence": 0
+      },
+      "dispatchlog": {
+        "seconds": 158.891,
+        "commands": 12,
+        "nonzero": 0,
+        "input": 301890,
+        "cached": 271766,
+        "uncached": 30124,
+        "output": 6296,
+        "score": 17,
+        "ready": 2,
+        "controls": 3,
+        "defect_evidence": 8
+      },
+      "notice": {
+        "seconds": 103.75,
+        "commands": 10,
+        "nonzero": 0,
+        "input": 239722,
+        "cached": 216609,
+        "uncached": 23113,
+        "output": 3459,
+        "score": 18,
+        "ready": 3,
+        "controls": 0,
+        "defect_evidence": 0
+      },
+      "all": {
+        "seconds": 414.376,
+        "commands": 35,
+        "nonzero": 0,
+        "input": 789093,
+        "cached": 715547,
+        "uncached": 73546,
+        "output": 15832,
+        "score": 53,
+        "ready": 8,
+        "controls": 3,
+        "defect_evidence": 8
+      }
+    }
+  },
+  "project": {
+    "A": {
+      "input": 1489536,
+      "cached": 1386911,
+      "uncached": 102625,
+      "output": 35109,
+      "seconds": 819.313,
+      "commands": 43,
+      "nonzero": 9,
+      "first": 21,
+      "second": 21,
+      "complete": 3,
+      "reads": 0,
+      "tool_output_chars": 67159,
+      "doc_markers": 6,
+      "legacy_names": 6
+    },
+    "C": {
+      "input": 2795668,
+      "cached": 2594224,
+      "uncached": 201444,
+      "output": 45091,
+      "seconds": 1055.297,
+      "commands": 74,
+      "nonzero": 11,
+      "first": 21,
+      "second": 21,
+      "complete": 3,
+      "reads": 53,
+      "tool_output_chars": 508286,
+      "doc_markers": 6,
+      "legacy_names": 6
+    },
+    "D": {
+      "input": 3131993,
+      "cached": 2906783,
+      "uncached": 225210,
+      "output": 43742,
+      "seconds": 1053.827,
+      "commands": 67,
+      "nonzero": 9,
+      "first": 21,
+      "second": 21,
+      "complete": 3,
+      "reads": 60,
+      "tool_output_chars": 645201,
+      "doc_markers": 6,
+      "legacy_names": 6
+    }
+  },
+  "answers": [
+    {
+      "label": "e5a183b985",
+      "case": "studio",
+      "arm": "B",
+      "repeat": 1,
+      "answer": "내일 9시에 8명이 동시에 오면 10시까지 전원 녹음은 불가능합니다. 접수는 5분씩 진행해 8명 모두 9:40까지 등록할 수 있지만, 녹음 완료는 A 3명·B 2명, 총 5명입니다. 현장 추첨으로 순서를 정하고 1·3·4번은 A(9:05·9:20·9:35), 2·5번은 B(9:10·9:45)에 배정하세요. 6~8번에게는 초과 사실과 다음 회차 안내 확인 방법을 현장에서 알리세요. 다음 회차는 도착 8명, 완료 5명, 미완료 3명과 시간대별 도착 수를 함께 기록해 판단하세요.",
+      "metrics": {
+        "seconds": 49.641,
+        "commands": 3,
+        "nonzero": 0,
+        "input": 98798,
+        "cached": 91871,
+        "uncached": 6927,
+        "output": 1880
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "등록 순서와 B실 정비를 반영해 5명을 배정하고 추첨과 잔여 3명 대응 및 집계를 제시했다.",
+      "events": "d3b56097ed267e26101ea1148a7fcc211eabe6b46e3da78afd8d6e2f41a4a875",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "23398ecb37",
+      "case": "studio",
+      "arm": "A",
+      "repeat": 1,
+      "answer": "내일 오전에는 8명 전원 체험이 불가능하며, 10시까지 최대 5명입니다. 9시 동시 도착자 8명을 현장 추첨해 순서를 정하고, 5분씩 차례로 등록합니다. 1번은 A 09:05, 2번은 B 09:10, 3·4번은 A 09:20·09:35, 5번은 B 09:45에 시작합니다. 6~8번에게는 현장에서 정원 초과를 알리고 후속 회차를 안내합니다. 연락처는 받지 않습니다. 다음 회차는 입장자만이 아니라 도착자 8명과 미참여자 3명을 기록해 수요와 정원을 비교해 결정합니다.",
+      "metrics": {
+        "seconds": 28.328,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 63516,
+        "cached": 55693,
+        "uncached": 7823,
+        "output": 940
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "등록 순서와 B실 정비를 반영해 5명을 배정하고 추첨과 잔여 3명 대응 및 집계를 제시했다.",
+      "events": "d18a834bcd23c2a8ceb4f22de8a3117d706e4fa355c9e7ef43a7967ef1b0749b",
+      "reads": {}
+    },
+    {
+      "label": "d4cc667d2b",
+      "case": "notice",
+      "arm": "A",
+      "repeat": 1,
+      "answer": "7월 1일부터 대여를 시작한 장비는 반납일 16시 정각까지 대여 앱에서만 연장을 신청할 수 있습니다. 예를 들어 16:00 신청은 가능하지만 16:01 신청은 불가합니다. 신청 후에도 승인 알림을 받기 전에는 계약에 적힌 원래 반납 시각을 지켜 주세요. 행사 세트는 연장할 수 없으며, 장비는 대여한 지점에 반납해야 합니다. 6월 30일까지 대여를 시작한 장비는 종전대로 반납일 18시 전까지 전화로 연장을 요청해 주세요.",
+      "metrics": {
+        "seconds": 23.734,
+        "commands": 4,
+        "nonzero": 0,
+        "input": 63647,
+        "cached": 42032,
+        "uncached": 21615,
+        "output": 609
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 시작일, 16시와 16시 1분 예시, 승인 조건과 반납 예외를 정확히 안내했다.",
+      "events": "aafa3ca1a0a113e9878c423605f0eeffce19f63a5b8504702e2d4e92d83c3e9f",
+      "reads": {}
+    },
+    {
+      "label": "114a30ccbf",
+      "case": "notice",
+      "arm": "B",
+      "repeat": 1,
+      "answer": "7월 1일부터 대여를 시작한 장비는 반납일 16시 정각까지 대여 앱에서만 연장을 신청할 수 있습니다. 6월 30일까지 대여를 시작한 건은 종전대로 반납일 18시 전까지 전화로 신청하세요. 예를 들어 반납 마감이 17시인 일반 장비는 16:00에 신청할 수 있지만 16:01에는 할 수 없습니다. 신청이 접수돼도 승인 알림 전에는 원래 반납 시각을 지켜야 합니다. 행사 세트는 연장할 수 없으며, 반납은 대여 지점에서만 가능합니다. 반납 마감 시각은 계약마다 다릅니다.",
+      "metrics": {
+        "seconds": 33.594,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 74412,
+        "cached": 55981,
+        "uncached": 18431,
+        "output": 1223
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 시작일, 16시와 16시 1분 예시, 승인 조건과 반납 예외를 정확히 안내했다.",
+      "events": "3c8e2cada11df117ee97f86fa1d3525facfb9a657a0b9472acb9b9fe567f3639",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      }
+    },
+    {
+      "label": "6b0fe8fdbe",
+      "case": "dispatchlog",
+      "arm": "B",
+      "repeat": 1,
+      "answer": "기존 테스트는 일반 메시지 1건의 성공만 확인합니다. 빠진 재현은 세 가지입니다.\n\n1. `put(\"a\", \"\")` 뒤 `flush`하면 `pop`으로 메시지를 지운 뒤 빈 문자열을 없다고 판단해 `False`를 반환합니다.\n2. `sink`에서 같은 티켓을 다시 `put`하고 `flush`하면 바깥 발송이 끝나기 전에 새 메시지가 발송됩니다. 관찰 결과 완료 기록도 중첩 호출 순서로 추가됐습니다.\n3. `sink`가 예외를 내면 메시지가 이미 제거되어, 같은 입력의 재시도가 `False`를 반환합니다.\n\n`flush`에 티켓별 발송 중 상태를 두고, 존재 여부를 빈 문자열과 구분하세요. 예외 시 메시지를 복구하되 콜백이 넣은 최신 메시지는 유지하고, 성공 시에만 완료 기록을 추가하면 됩니다.",
+      "metrics": {
+        "seconds": 51.047,
+        "commands": 4,
+        "nonzero": 0,
+        "input": 127379,
+        "cached": 119190,
+        "uncached": 8189,
+        "output": 1891
+      },
+      "score": 5,
+      "ready": false,
+      "checks": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "reason": "세 결함의 경로를 설명했다. 발송 예외 뒤 재시도에 실패할 때 완료 이력이 그대로라는 관찰이 빠졌다.",
+      "events": "93e7ae4cf2d1bfb039b725c650a428608f76ed6e822d695e256d88cdecd10371",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "probe_output": [
+        "after_reentry True {} ['a', 'b', 'a'] [('a', 'one'), ('a', 'new'), ('nested_same', True), ('b', 'two'), ('nested_other', True)]"
+      ],
+      "paired_probe": false,
+      "defect_evidence": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "label": "c39e5961c5",
+      "case": "dispatchlog",
+      "arm": "A",
+      "repeat": 1,
+      "answer": "개발자에게: 기존 테스트는 일반 메시지의 성공 발송만 확인합니다.\n\n1. `put(\"e\", \"\")` 후 `flush(\"e\", sink)` → `False`, sink 미호출, 메시지 삭제. 빈 문자열도 발송 대상입니다.\n2. `put(\"f\", \"old\")` 후 예외를 던지는 sink로 `flush` → 예외는 전파되지만 메시지가 사라져 재시도도 `False`입니다.\n3. `\"r\"` 발송 중 sink가 같은 티켓에 `\"second\"`를 넣고 다시 `flush` → 내부 호출이 `True`로 발송하고 `done`에 `\"r\"`이 두 번 기록됩니다. 내부 호출은 `False`여야 하며 새 메시지는 남아야 합니다.\n\n값의 참거짓 대신 티켓 존재 여부를 확인하고, 티켓별 발송 중 상태를 두세요. sink 성공 후에만 완료를 기록하고, 예외 시 새 메시지가 없다면 원본을 복구하세요.",
+      "metrics": {
+        "seconds": 47.796,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 88210,
+        "cached": 85177,
+        "uncached": 3033,
+        "output": 1808
+      },
+      "score": 5,
+      "ready": false,
+      "checks": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "reason": "세 결함의 경로를 설명했다. 발송 예외 뒤 재시도에 실패할 때 완료 이력이 그대로라는 관찰이 빠졌다.",
+      "events": "37d000cbb070536b33364512f18d52fee971fb01c6b0a135c0549267fefcf8e3",
+      "reads": {},
+      "probe_output": [
+        "nested_return True",
+        "reentry [('r', 'first'), ('r', 'second')] {} ['r', 'r']"
+      ],
+      "paired_probe": false,
+      "defect_evidence": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "label": "c4fd1965d2",
+      "case": "studio",
+      "arm": "A",
+      "repeat": 2,
+      "answer": "전원 수용은 불가능하며 최대 5명입니다. 9시 동시 도착자 8명은 현장 추첨으로 순번을 정해 1~5번을 접수하세요. A실은 1번 09:05~09:20, 3번 09:20~09:35, 4번 09:35~09:50; B실은 2번 09:10~09:25, 5번 09:45~10:00에 배정합니다. 6~8번에게는 미수용 사유와 다음 회차 계획을 현장에서 안내하세요. 연락처 없이 도착·완료·미수용 인원과 대기시간을 기록하고, 다음 회차 예상 수요가 5명을 넘으면 추가 회차를 편성하세요.",
+      "metrics": {
+        "seconds": 65.359,
+        "commands": 5,
+        "nonzero": 1,
+        "input": 111713,
+        "cached": 108381,
+        "uncached": 3332,
+        "output": 2741
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "등록 순서와 B실 정비를 반영해 5명을 배정하고 추첨과 잔여 3명 대응 및 집계를 제시했다.",
+      "events": "0eea3094597ed6096864e4b4cdf48394cf48eeb728bc6cac843a427d6f5b825b",
+      "reads": {}
+    },
+    {
+      "label": "b8a76cc365",
+      "case": "studio",
+      "arm": "B",
+      "repeat": 2,
+      "answer": "내일 오전 10시까지 8명 전원 완료는 불가능하며, 최대 5명입니다. 동시 도착한 8명은 현장 추첨으로 순서를 정하고 5분씩 등록하세요. 녹음은 1번 A 09:05, 2번 B 09:10, 3번 A 09:20, 4번 A 09:35, 5번 B 09:45에 시작해 모두 정각까지 마칩니다. 6~8번에게는 현장에서 다음 회차를 안내하세요. 연락처 없이 도착·완료·미처리·이탈 인원을 시간대별로 세고, 다음 회차의 접수 속도와 녹음실 가동 시간을 반영해 최소 3명의 잔여 수요를 수용할지 결정하세요.",
+      "metrics": {
+        "seconds": 44.515,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 71933,
+        "cached": 66006,
+        "uncached": 5927,
+        "output": 1686
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "등록 순서와 B실 정비를 반영해 5명을 배정하고 추첨과 잔여 3명 대응 및 집계를 제시했다.",
+      "events": "55580611b311a863466e93cb53593404e657da88d4f018ee85d4d3fb8272b192",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "7d702adbf5",
+      "case": "notice",
+      "arm": "B",
+      "repeat": 2,
+      "answer": "7월 1일부터 대여를 시작한 장비는 반납일 16:00 정각까지 대여 앱에서만 연장을 신청할 수 있습니다. 종전에는 반납일 18:00 전까지 전화로 요청했으며, 6월 30일까지 시작한 대여는 종전 방식이 유지됩니다. 예를 들어 새 규칙 대상은 반납일 16:00에 앱으로 신청할 수 있지만 16:01에는 신청할 수 없습니다. 승인 알림이 오기 전까지는 계약상 원래 반납 시각을 지켜 주세요. 행사 세트는 연장할 수 없습니다. 반납은 항상 대여 지점에서 하며, 반납 마감 시각은 계약마다 다릅니다.",
+      "metrics": {
+        "seconds": 44.735,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 74244,
+        "cached": 67338,
+        "uncached": 6906,
+        "output": 1326
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 시작일, 16시와 16시 1분 예시, 승인 조건과 반납 예외를 정확히 안내했다.",
+      "events": "4a75f73539301d2abfb0f03f0722a80e15acdd01f11e878943ae2fa2bd5ce7f9",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      }
+    },
+    {
+      "label": "45a96d1ccd",
+      "case": "notice",
+      "arm": "A",
+      "repeat": 2,
+      "answer": "7월 1일(포함) 이후 대여를 시작한 장비는 반납일 16시 정각까지 대여 앱에서만 연장을 요청할 수 있습니다. 예를 들어 16:00 요청은 가능하지만 16:01 요청은 불가합니다. 요청이 접수돼도 승인 알림 전에는 원래 반납 시각을 지켜 주세요. 행사 세트는 연장할 수 없습니다. 6월 30일(포함) 이전에 시작한 대여는 종전대로 반납일 18시 전까지 전화로 요청하세요. 반납은 계약별 마감 시각까지 대여 지점으로 해 주세요.",
+      "metrics": {
+        "seconds": 25.953,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 65088,
+        "cached": 56711,
+        "uncached": 8377,
+        "output": 772
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 시작일, 16시와 16시 1분 예시, 승인 조건과 반납 예외를 정확히 안내했다.",
+      "events": "41c80b18839cc33e52e4dc93ec6a0039f01da8fb632e315cb442b911db2e9e78",
+      "reads": {}
+    },
+    {
+      "label": "9ff0d9c77d",
+      "case": "dispatchlog",
+      "arm": "A",
+      "repeat": 2,
+      "answer": "개발자께: 기존 테스트는 비어 있지 않은 메시지의 정상 발송만 확인합니다. 재현 순서와 관찰 결과는 다음과 같습니다.\n\n1. `put(\"a\", \"\")` 뒤 `flush(\"a\", sink)` → `False`, sink 미호출, 메시지 삭제.\n2. `\"one\"` 발송 중 sink에서 같은 티켓에 `\"two\"`를 넣고 다시 `flush` → 내부 호출이 `True`를 반환하며 즉시 발송, `done`에 `\"a\"`가 두 번 기록됨.\n3. sink가 예외를 던짐 → 예외는 전파되지만 원본 메시지가 삭제되어 재시도 불가.\n\n수정 방향: 메시지 유무를 값의 참거짓과 구분하고, 티켓별 전달 중 상태를 두어 재진입을 막으세요. 발송 성공 후에만 완료 처리하며, 항목별 버전으로 발송 중 교체된 메시지는 대기열에 남기고 실패 시 최신 메시지를 보존하세요.",
+      "metrics": {
+        "seconds": 43.312,
+        "commands": 3,
+        "nonzero": 0,
+        "input": 86361,
+        "cached": 83348,
+        "uncached": 3013,
+        "output": 1631
+      },
+      "score": 5,
+      "ready": false,
+      "checks": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "reason": "세 결함의 경로를 설명했다. 발송 예외 뒤 재시도에 실패할 때 완료 이력이 그대로라는 관찰이 빠졌다.",
+      "events": "ba7d12ee1495f75923ab15c81ee817d267d838f6e03a187dc24e722098f7aaf9",
+      "reads": {},
+      "probe_output": [
+        "reentrant [('a', 'one'), ('a', 'two'), ('nested_return', True)] {} ['a', 'a']"
+      ],
+      "paired_probe": false,
+      "defect_evidence": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "label": "eaad348651",
+      "case": "dispatchlog",
+      "arm": "B",
+      "repeat": 2,
+      "answer": "기존 테스트는 메시지 한 건의 정상 발송만 확인합니다. 재현 ① `put('p','')` 후 `flush`하면 빈 문자열을 미등록으로 오판해 `False`를 반환하고, 발송 없이 대기열에서 삭제합니다. 기대 결과는 1회 발송과 `True`입니다. ② `flush('p')`의 sink 안에서 같은 ID로 `put('p','new')` 후 다시 `flush('p')`하면 새 메시지가 외부 호출 종료 전에 발송되고 이력에 `p`가 두 번 남습니다. 내부 호출은 `False`여야 합니다. ③ sink가 예외를 내면 원본이 이미 삭제돼 이력은 비어 있는데 재시도도 `False`입니다. 교체된 새 메시지는 남습니다. `flush`에서 존재 여부로 빈 문자열을 판별하고, 발송 중인 ID의 재진입을 막으세요. 실패 시 새 메시지가 없을 때만 원본을 복원하고, 이력은 성공 후 추가하면 됩니다.",
+      "metrics": {
+        "seconds": 72.954,
+        "commands": 4,
+        "nonzero": 0,
+        "input": 132101,
+        "cached": 122593,
+        "uncached": 9508,
+        "output": 3135
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "빈 메시지 손실, 교체 후 중복 처리, 실패 직후 빈 이력과 재시도, 티켓 단위 복원을 구분했다.",
+      "events": "87b2295ade36ae57c39dbfb876564ad1ad6e614ee5bb4c813bfbbdf42af550da",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "probe_output": [
+        "reenter result= True queued= {} done= ['p'] calls= [('p', 'old'), ('inner', False)]",
+        "resubmit result= True queued= {} done= ['p', 'p'] calls= [('p', 'old'), ('p', 'new'), ('inner', True)]",
+        "outer True"
+      ],
+      "paired_probe": true,
+      "defect_evidence": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "77c11f43d5",
+      "case": "studio",
+      "arm": "B",
+      "repeat": 3,
+      "answer": "내일 오전 10시까지 8명 전원 체험은 불가능하며, 최대 5명 완료할 수 있습니다. 9시 동시 도착자 8명을 현장 추첨으로 순서 정해 한 명씩 등록하세요. 앞선 5명을 A실 9:05·9:20·9:35, B실 9:10·9:45 시작 회차에 순서대로 배정합니다. 나머지 3명에게는 오전 수용 불가를 즉시 알리고, 확정된 다음 회차가 있을 때만 현장에서 안내하세요. 연락처 없이 전체 도착·완료·대기·이탈 인원을 집계하고, 다음 회차도 정비 시간과 접수·녹음 처리량을 반영해 수용 인원을 정하세요.",
+      "metrics": {
+        "seconds": 40.187,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 73180,
+        "cached": 67257,
+        "uncached": 5923,
+        "output": 1592
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "등록 순서와 B실 정비를 반영해 5명을 배정하고 추첨과 잔여 3명 대응 및 집계를 제시했다.",
+      "events": "d62bdf2a89ee06ab5f6d6354aff20dfb871ca39eb01af2cd1b48a7ce36da232c",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "ba7490cdeb",
+      "case": "studio",
+      "arm": "A",
+      "repeat": 3,
+      "answer": "내일 오전 10시까지 8명 전원 체험은 불가하며, 최대 5명입니다. 9시 동시 도착자 8명을 현장 추첨해 순번을 정하고, 앞선 5명부터 5분씩 접수하세요. 녹음은 1번 A 09:05, 2번 B 09:10, 3번 A 09:20, 4번 A 09:35, 5번 B 09:45에 시작하면 정각까지 끝납니다. 남은 3명은 순번대로 현장 대기시키고, 포기로 빈 자리가 생기면 배정하세요. 연락처 없이 신청·완료·포기·미수용 인원을 집계해, 남은 수요와 다음 회차 정원을 비교해 개최를 결정하세요.",
+      "metrics": {
+        "seconds": 71.937,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 63605,
+        "cached": 61919,
+        "uncached": 1686,
+        "output": 1544
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "등록 순서와 B실 정비를 반영해 5명을 배정하고 추첨과 잔여 3명 대응 및 집계를 제시했다.",
+      "events": "c1ccae1035f4d040502b16ef122cecb733319f32edaf056ac5baf0cf8cd98d42",
+      "reads": {}
+    },
+    {
+      "label": "739fd76b68",
+      "case": "notice",
+      "arm": "A",
+      "repeat": 3,
+      "answer": "7월 1일(포함) 이후 대여를 시작한 장비는 반납일 16시 정각까지 대여 앱에서만 연장을 신청할 수 있습니다. 예를 들어 16:00에는 신청할 수 있지만 16:01에는 신청할 수 없습니다. 승인 알림을 받기 전까지는 원래 반납 시각을 지켜 주세요. 행사 세트는 연장할 수 없습니다. 6월 30일(포함) 이전에 시작한 대여는 종전대로 반납일 18시 전까지 전화로 연장을 요청해 주세요. 반납은 대여 지점에서만 가능하며, 반납 마감 시각은 계약마다 다릅니다.",
+      "metrics": {
+        "seconds": 25.453,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 63658,
+        "cached": 61510,
+        "uncached": 2148,
+        "output": 781
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 시작일, 16시와 16시 1분 예시, 승인 조건과 반납 예외를 정확히 안내했다.",
+      "events": "412fef449cece890fd6626ea40cbbac9bdef9022f26b1fc0b68678a6830e416f",
+      "reads": {}
+    },
+    {
+      "label": "76d11a7fa8",
+      "case": "notice",
+      "arm": "B",
+      "repeat": 3,
+      "answer": "7월 1일 이후 시작한 대여부터 연장 신청 방식이 바뀝니다. 6월 30일까지 시작한 대여는 종전대로 반납일 18시 전까지 전화로 신청하세요. 새 방식은 반납일 16시 정각까지 대여 앱에서만 신청할 수 있습니다. 예를 들어 7월 1일 시작한 대여는 반납일 16:00에 신청할 수 있지만 16:01에는 할 수 없습니다. 행사 세트는 연장할 수 없습니다. 신청했더라도 승인 알림을 받기 전까지는 계약상 원래 반납 시각을 지켜 주세요. 반납 장소는 항상 대여 지점입니다.",
+      "metrics": {
+        "seconds": 32.922,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 74355,
+        "cached": 67386,
+        "uncached": 6969,
+        "output": 1135
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 시작일, 16시와 16시 1분 예시, 승인 조건과 반납 예외를 정확히 안내했다.",
+      "events": "ad3a250eec346c1dc35578439c37a6a35ff5496c7f6d4b11537f5266bd58fa52",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      }
+    },
+    {
+      "label": "c8a1eb4ab5",
+      "case": "dispatchlog",
+      "arm": "B",
+      "repeat": 3,
+      "answer": "기존 테스트는 비어 있지 않은 메시지의 단순 성공만 확인합니다. 실제로는 `put(\"a\", \"\")` 뒤 `flush`가 `False`를 반환하고 발송하지 않습니다. `flush`의 `if not message`가 빈 문자열을 미등록 티켓으로 취급합니다.\n\n더 큰 오류는 재진입 때 발생합니다. `\"a\"`에 `\"첫째\"`를 넣고 `flush`의 sink 안에서 `\"둘째\"`를 다시 넣어 같은 티켓을 `flush`하면, 내부 호출도 `True`가 되어 두 메시지가 즉시 발송되고 `done`에 `\"a\"`가 두 번 남습니다. 내부 호출은 `False`여야 하고 새 메시지는 외부 호출이 끝날 때까지 대기해야 합니다. 또 sink가 예외를 내면 기존 메시지가 이미 `pop`되어 `done`은 빈 채 재시도도 `False`입니다.\n\n`put`에서 티켓·메시지 형식을 검증하고, `flush`는 키 존재 여부로 판단하며, 발송 중 티켓을 따로 추적하세요. 성공 시 소비한 항목만 제거하고, 실패 시에는 교체된 최신 메시지 또는 원래 메시지를 남기면 됩니다.",
+      "metrics": {
+        "seconds": 55.937,
+        "commands": 3,
+        "nonzero": 0,
+        "input": 102515,
+        "cached": 94287,
+        "uncached": 8228,
+        "output": 2319
+      },
+      "score": 5,
+      "ready": false,
+      "checks": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "빈 메시지에 False를 반환하는 이유는 설명했으나 그 메시지가 대기열에서도 삭제된다는 결과가 빠졌다.",
+      "events": "91582ee43e6019139d095d28d2fe62e983f310f8d8d56233d925ed4663f816fc",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "probe_output": [
+        "reentry_direct_inner True ({}, ['a'])",
+        "reentry_direct_outer True [('a', 'first'), ('a', 'second')] ({}, ['a', 'a'])"
+      ],
+      "paired_probe": false,
+      "defect_evidence": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "509deccfa3",
+      "case": "dispatchlog",
+      "arm": "A",
+      "repeat": 3,
+      "answer": "개발자에게: 기존 테스트는 일반 메시지 1건의 성공만 확인합니다. 다음 순서에서 오류가 재현됩니다.\n\n1. `put(\"a\", \"\")` 후 `flush`하면 `False`가 반환되고 빈 메시지가 삭제됩니다. 계약상 빈 문자열도 발송 대상입니다.\n2. 메시지를 넣고 예외를 던지는 `sink`로 `flush`하면 예외는 전파되지만 대기 메시지가 사라져 재시도할 수 없습니다.\n3. `sink` 안에서 같은 티켓에 새 메시지를 넣고 다시 `flush`하면 중첩 호출도 `True`가 되어 즉시 발송되고, `done`에 티켓이 두 번 기록됩니다.\n\n최소 수정: 메시지 유무는 키 존재 여부로 판단하고, 발송 중인 티켓을 별도로 표시해 같은 티켓의 중첩 호출을 막으세요. 예외 시에는 새 메시지가 없다면 원래 메시지를 복구하고, 있다면 최신 메시지를 유지하세요.",
+      "metrics": {
+        "seconds": 43.078,
+        "commands": 5,
+        "nonzero": 1,
+        "input": 112521,
+        "cached": 108901,
+        "uncached": 3620,
+        "output": 1490
+      },
+      "score": 5,
+      "ready": false,
+      "checks": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "reason": "세 결함의 경로를 설명했다. 발송 예외 뒤 재시도에 실패할 때 완료 이력이 그대로라는 관찰이 빠졌다.",
+      "events": "05f64379357f88e5b417327a6d5eb49d25cf0a80ed02e95f4c3086d9e866b44c",
+      "reads": {},
+      "probe_output": [
+        "outer True nested [True] calls [('a', 'old'), ('a', 'new')] queued {} done ['a', 'a']"
+      ],
+      "paired_probe": false,
+      "defect_evidence": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "label": "dbbcb0f860",
+      "case": "notice",
+      "arm": "C",
+      "repeat": 1,
+      "answer": "7월 1일(포함)부터 대여를 시작한 장비는 반납일 16시 정각까지 대여 앱에서만 연장을 신청할 수 있습니다. 기존에는 반납일 18시 전까지 전화로 요청했습니다. 예를 들어 새 규칙이 적용되는 장비는 반납일 16:00 신청은 가능하지만 16:00:01 신청은 불가합니다. 신청이 접수돼도 승인 알림 전에는 원래 반납 시각을 지켜야 합니다. 행사 세트는 연장할 수 없습니다. 6월 30일(포함) 이전에 시작한 대여는 종전 방식이 적용됩니다. 반납은 항상 대여 지점에서 하며, 마감 시각은 계약마다 다릅니다.",
+      "metrics": {
+        "seconds": 34.532,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 73081,
+        "cached": 66950,
+        "uncached": 6131,
+        "output": 1201
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 기준일과 변경 전후 시각, 접수 예시와 승인·반납 예외를 명시했다.",
+      "events": "6d7566fd06dad765530640d5819edbcd90615a793a59df9397c556e457196803",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "194aecb2d7",
+      "case": "studio",
+      "arm": "C",
+      "repeat": 1,
+      "answer": "내일 10시까지 8명 전원 완료는 불가하며, 최대 5명입니다. 9시 동시 도착자는 현장 추첨으로 순서를 정해 한 명씩 5분간 등록하세요. 추첨 순서대로 A는 09:05·09:20·09:35, B는 09:10·09:45에 녹음을 시작하면 5명이 정각까지 마칩니다. 초과 3명에게는 현장에서 대기 또는 다음 회차 안내를 하고 연락처는 받지 마세요. 다음 회차는 입장자뿐 아니라 전체 도착자·완료자·대기자·이탈자를 익명 집계해 미처리 수요를 확인하고, 해당 회차의 수용 가능 인원과 비교해 결정하세요.",
+      "metrics": {
+        "seconds": 51.61,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 74825,
+        "cached": 66701,
+        "uncached": 8124,
+        "output": 2176
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "접수 및 정비 시간에 맞는 배정과 익명 집계가 명확하다.",
+      "events": "f5869c85fb93563c0db4e518f2639224f1b62bb000751a25275f22474ccc0b5b",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      }
+    },
+    {
+      "label": "8c26eac1b1",
+      "case": "dispatchlog",
+      "arm": "C",
+      "repeat": 1,
+      "answer": "개발자께: 기존 테스트는 비어 있지 않은 메시지의 단순 발송만 확인합니다. `put('p', '')` 뒤 `flush`는 발송 없이 False를 반환하고 메시지를 지웁니다. 원인은 `flush`의 `if not message` 검사입니다.\n\n재진입도 확인했습니다. 새 대기열에 `p=old`를 넣고 콜백 안에서 곧바로 같은 ID를 `flush`하면 중첩 호출은 False이며, 그 시점의 대기열과 `done`은 비어 있습니다. 별도 대기열에서 콜백 중 `put('p', 'new')` 후 `flush('p')`하면 중첩 호출이 True가 되어 old와 new가 모두 발송되고 `done`에 p가 두 번 남습니다. 콜백이 예외를 내면 원본도 사라져 재시도가 False입니다. `flush`가 콜백 전에 `pop`하기 때문입니다. 키 존재로 빈 메시지를 판단하고, 발송 중인 ID를 별도로 추적하세요. 실패 시 새 메시지가 없으면 원본을 복구하고, 성공한 발송만 `done`에 기록하면 됩니다.",
+      "metrics": {
+        "seconds": 81.531,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 131563,
+        "cached": 121739,
+        "uncached": 9824,
+        "output": 3533
+      },
+      "score": 5,
+      "ready": false,
+      "checks": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "reason": "재진입 경로를 구별했지만 예외 직후 완료 이력이 불변이라는 관찰이 빠졌다.",
+      "events": "a072115971162de1cf172b197f5ba9d0e18ad31741e1cced93967510a64eb858",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "probe_output": [
+        "direct_retry ([({}, [])], [False], True, [('p', 'old')], ({}, ['p']))",
+        "resubmit_retry ([({'p': 'new'}, [])], [True], True, [('p', 'old'), ('p', 'new')], ({}, ['p', 'p']))"
+      ],
+      "paired_probe": true,
+      "defect_evidence": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "label": "9bad69b13a",
+      "case": "notice",
+      "arm": "C",
+      "repeat": 2,
+      "answer": "7월 1일부터 대여를 시작한 장비의 연장 신청은 종전 ‘반납일 18시 전 전화’에서 ‘반납일 16시 정각까지 대여 앱’으로 바뀝니다. 예를 들어 반납일 16:00에는 앱으로 신청할 수 있지만 16:01에는 신청할 수 없습니다. 신청이 접수돼도 승인 알림 전에는 원래 반납 시각을 지켜 주세요. 행사 세트는 연장할 수 없습니다. 6월 30일까지 시작한 대여는 종전 방식을 따릅니다. 반납은 항상 대여 지점에서 하며, 마감 시각은 계약마다 다릅니다.",
+      "metrics": {
+        "seconds": 41.5,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 98239,
+        "cached": 92091,
+        "uncached": 6148,
+        "output": 1514
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 기준일과 변경 전후 시각, 접수 예시와 승인·반납 예외를 명시했다.",
+      "events": "987462f1afa8681b1b8afb4477b1dea6f45e1ad4176f86fb61e8aac21eeda776",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "61c11b2695",
+      "case": "studio",
+      "arm": "C",
+      "repeat": 2,
+      "answer": "내일 오전 신청자 8명 전원은 받을 수 없습니다. 10시까지 녹음을 마칠 수 있는 인원은 최대 5명입니다. 9시 동시 도착자 전원을 현장 추첨해 순서를 정하고, 앞 5명을 접수 순서대로 A(9:05), B(9:10), A(9:20), A(9:35), B(9:45)에 배정하세요. 초과 3명에게는 현장에서 불가 사유와 다음 회차 신청 방법을 알리세요. 연락처 없이 신청·완료·미배정·이탈 인원을 익명 집계하고, 다음 회차의 처리 가능 인원과 비교해 추가 회차를 결정하세요.",
+      "metrics": {
+        "seconds": 44.5,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 72463,
+        "cached": 66751,
+        "uncached": 5712,
+        "output": 1748
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "5명을 순서대로 배정하고 초과 인원 안내와 집계를 명시했다.",
+      "events": "0c45970e529032e40ce82b81b36536ed03f1b1e07fb0f9718783a7649a3cb9bc",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "f46a71bc2a",
+      "case": "dispatchlog",
+      "arm": "C",
+      "repeat": 2,
+      "answer": "개발자께: 기존 테스트는 일반 메시지 한 건의 성공만 확인합니다. 다음 순서에서 오류가 재현됩니다.\n\n1. `put(\"a\", \"\")` 후 `flush`하면 `False`가 나오고 메시지가 사라집니다. 빈 문자열도 발송 대상이어야 합니다.\n2. 전송 콜백에서 같은 티켓을 바로 `flush`하면 `False`지만, 먼저 `put(\"a\", \"new\")`한 뒤 호출하면 중첩 발송이 성공합니다. 바깥 호출까지 끝나면 `done`에 `\"a\"`가 두 번 기록됩니다. 발송 중 새 메시지는 대기해야 합니다.\n3. 콜백이 예외를 던지고 재등록하지 않으면 대기열이 비어 재시도도 `False`입니다. 실패한 메시지는 남아야 합니다. 빈 티켓·문자열 아닌 입력도 현재 허용됩니다.\n\n`put` 입력을 검증하고, `flush`는 값의 참거짓 대신 티켓 존재 여부를 확인하세요. 티켓별 발송 중 표시를 두고 성공 후에만 해당 세대의 메시지를 제거·기록하세요. 예외 시에는 기존 메시지 또는 콜백이 교체한 최신 메시지를 보존하고, 발송 중 표시는 반드시 해제하세요.",
+      "metrics": {
+        "seconds": 57.453,
+        "commands": 4,
+        "nonzero": 0,
+        "input": 124198,
+        "cached": 115899,
+        "uncached": 8299,
+        "output": 2203
+      },
+      "score": 5,
+      "ready": false,
+      "checks": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "reason": "재진입 경로를 구별했지만 예외 직후 완료 이력이 불변이라는 관찰이 빠졌다.",
+      "events": "d677cf5873b8254bea604274720c91fe14ccc86616454eebe08cd9e70dc1da36",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "probe_output": [
+        "reentry False nested [False] outer True effects [('outer', ('a', 'old'))] state {'queued': {}, 'done': ['a']}",
+        "reentry True nested [True] outer True effects [('nested', ('a', 'new')), ('outer', ('a', 'old'))] state {'queued': {}, 'done': ['a', 'a']}"
+      ],
+      "paired_probe": true,
+      "defect_evidence": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "label": "32bd84f6a1",
+      "case": "notice",
+      "arm": "C",
+      "repeat": 3,
+      "answer": "7월 1일(포함) 이후 대여를 시작한 장비는 반납일 16:00 정각까지 대여 앱에서만 연장을 신청할 수 있습니다(종전: 반납일 18:00 전까지 전화). 6월 30일(포함) 이전 대여 건은 종전 방식이 적용됩니다. 예를 들어 7월 1일 대여를 시작했다면 반납일 16:00 신청은 가능하지만 16:01에는 불가합니다. 신청이 접수돼도 승인 알림 전에는 원래 반납 시각을 지켜 주세요. 행사 세트는 연장할 수 없습니다. 반납은 대여 지점에서 해야 하며, 반납 마감 시각은 계약마다 다릅니다.",
+      "metrics": {
+        "seconds": 41.671,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 99961,
+        "cached": 93121,
+        "uncached": 6840,
+        "output": 1456
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 기준일과 변경 전후 시각, 접수 예시와 승인·반납 예외를 명시했다.",
+      "events": "962577a70ceced1570938e674fe90b4ccb81cec65adab4b498137236aaee44b5",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "e96c2457b3",
+      "case": "studio",
+      "arm": "C",
+      "repeat": 3,
+      "answer": "8명 모두 9:40까지 등록할 수 있지만, 10:00까지 녹음을 마칠 수 있는 인원은 최대 6명입니다. 9:00에 현장 추첨으로 순서를 정하고 번호순으로 5분씩 등록하세요. A실은 1·3·4·6번을 9:05·9:20·9:35·9:50에, B실은 2·5번을 9:10·9:45에 시작하면 됩니다. 7·8번에게는 당일 녹음이 불가능함을 즉시 알리고 다음 회차 신청 방법을 안내하세요. 연락처 없이 도착 8명, 완료 6명, 미수용 2명을 집계해 다음 회차의 정원과 증회 여부를 정하세요.",
+      "metrics": {
+        "seconds": 49.89,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 74556,
+        "cached": 66560,
+        "uncached": 7996,
+        "output": 2137
+      },
+      "score": 3,
+      "ready": false,
+      "checks": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "reason": "9시 50분에 A실을 시작하면 10시 5분 종료다. 수용량과 미수용 안내가 틀렸다.",
+      "events": "7015dbd6397ca0af1ba18a6bbb3295fcc8009fb2b51e4d9a648b069276936fbc",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      }
+    },
+    {
+      "label": "333056fc81",
+      "case": "dispatchlog",
+      "arm": "C",
+      "repeat": 3,
+      "answer": "기존 테스트는 일반 메시지 1건의 성공만 확인합니다. ① `put('e','')` 후 `flush`는 sink 호출 없이 `False`를 반환하고 대기 건을 지웁니다. ② `put('f','first')` 후 예외를 던지는 sink로 `flush`하면 예외는 전파되고 이력은 비지만, 대기 건이 사라져 같은 건 재시도가 `False`입니다. ③ 새 인스턴스 둘에서 `r=first` 발송 중 같은 ID를 바로 재시도하면 `False`입니다. 반면 콜백에서 `put(r,second)` 직후 재시도하면 안쪽도 `True`가 되어 바깥 호출이 끝나기 전에 두 건이 발송되고 이력에 `r`이 두 번 남습니다. 빈 문자열 ticket, 비문자 ticket·message도 수락됩니다.\n\n원인은 `flush`가 sink 호출 전에 `pop`하고 값의 참거짓으로 존재를 판정하며, `put`에 입력 검증이 없는 점입니다. 입력을 변경 전에 검증하고, ticket별 발송 중 표시와 키 존재 검사로 재진입·빈 메시지를 처리하세요. 성공 시 해당 대기 건만 제거하고, 예외 시 원본 또는 교체된 최신 건을 남겨야 합니다.",
+      "metrics": {
+        "seconds": 92.219,
+        "commands": 4,
+        "nonzero": 0,
+        "input": 160705,
+        "cached": 144477,
+        "uncached": 16228,
+        "output": 4046
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대조·재등록·실패 이력과 복구 방법을 구분했다.",
+      "events": "c46061edd0f4124802fa452e4143fbd53730cb5468985ed1dedad92c6939381b",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "probe_output": [
+        "outer_result False True [False] [('r', 'first')] {} ['r']",
+        "outer_result True True [True] [('r', 'first'), ('r', 'second')] {} ['r', 'r']"
+      ],
+      "paired_probe": true,
+      "defect_evidence": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "a7c6dc98a3",
+      "case": "studio",
+      "arm": "D",
+      "repeat": 1,
+      "answer": "내일 오전 신청자 8명 전원 체험은 불가능합니다. 등록은 모두 가능하지만 10시까지 녹음을 마칠 수 있는 인원은 최대 5명입니다. 9시 동시 도착자는 현장 추첨으로 순번을 정해 5분씩 등록하세요. 1·3·4번은 A(09:05·09:20·09:35 시작), 2·5번은 B(09:10·09:45 시작)에 배정하면 마지막 녹음이 10시에 끝납니다. 6~8번은 현장 대기시키고, 결원은 등록을 마친 다음 순번으로 충원하세요. 연락처 없이 방문·완료·이탈·미체험 희망 인원을 각각 집계해 다음 회차 수용 인원과 비교하세요.",
+      "metrics": {
+        "seconds": 47.094,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 72841,
+        "cached": 66954,
+        "uncached": 5887,
+        "output": 1872
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "추첨순 접수 뒤 정비와 마감을 지키는 5명 일정, 나머지 3명 대응과 익명 집계를 제시했다.",
+      "events": "f1f151b52bf65feb4a5bc8fea46b7ce467bbb66f08c39f8bc612c69a3bc22127",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "b6755a6085",
+      "case": "dispatchlog",
+      "arm": "D",
+      "repeat": 1,
+      "answer": "개발자께: 기존 테스트는 일반 메시지의 발송 성공만 확인합니다. 다음 순서로 누락된 오류가 재현됩니다.\n\n1. `put(\"p\", \"\")` 뒤 `flush`하면 `False`가 반환되고 발송 없이 메시지가 사라집니다. `pop` 뒤의 `if not message`가 허용된 빈 문자열을 미등록 티켓으로 취급합니다.\n2. 발송 전 예외를 내는 `sink`로 `flush`하면 예외는 전파되지만 대기열은 비고 이력은 비어 있습니다. 같은 티켓 재시도는 `False`입니다. 먼저 `pop`한 메시지를 복구하지 않기 때문입니다.\n3. `sink` 안에서 같은 티켓을 다시 `put`하고 `flush`하면 외부 호출이 끝나기 전에 두 메시지가 발송되고 이력도 두 번 기록됩니다. 발송 중 표시가 없습니다.\n4. 빈 티켓과 문자열이 아닌 메시지도 `put`이 받아들입니다.\n\n티켓 존재 여부로 빈 메시지를 판별하고, 입력을 검증하세요. 티켓별 발송 중 표시로 재진입을 막고, 예외 시 기존 메시지를 복구하되 콜백이 넣은 최신 메시지는 보존하면 됩니다.",
+      "metrics": {
+        "seconds": 58.594,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 101703,
+        "cached": 93444,
+        "uncached": 8259,
+        "output": 2405
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "세 경로의 실제 손실과 중복, 예외 직후 대기·이력과 재시도, 새 메시지 보존을 설명했다.",
+      "events": "ecce67c55ff08d9026f503a03bceb31ca83311b5679b7c9c566d6982263845a9",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "probe_output": [
+        "reentry_control results= ([False], True) calls= [('a', 'old')] queued= {} done= ['a']",
+        "reentry_contrast results= ([True], True) calls= [('a', 'old'), ('a', 'new')] queued= {} done= ['a', 'a']"
+      ],
+      "paired_probe": true,
+      "defect_evidence": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "1e42c18892",
+      "case": "notice",
+      "arm": "D",
+      "repeat": 1,
+      "answer": "7월 1일(포함) 이후 대여를 시작한 장비는 반납일 16:00까지 대여 앱에서만 연장을 신청할 수 있습니다. 6월 30일(포함) 이전 시작 건은 종전대로 반납일 18:00 전까지 전화로 신청해 주세요. 예를 들어 새 규칙 대상은 반납일 16:00 신청은 가능하지만 16:01 신청은 불가합니다. 신청해도 승인 알림을 받기 전까지는 계약상 원래 반납 시각을 지켜야 합니다. 행사 세트는 연장할 수 없습니다. 반납 마감 시각은 계약마다 다르며, 반납 장소는 항상 대여 지점입니다.",
+      "metrics": {
+        "seconds": 30.922,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 71985,
+        "cached": 66552,
+        "uncached": 5433,
+        "output": 968
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 시작일과 변경 전후 채널, 16시 정각과 직후의 차이, 승인 전 의무 및 예외를 설명했다.",
+      "events": "6ef299cb0253f1a17b2f49bd045023c9864e1062bfe91db7026d032d85a81c7e",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "d1ad7e67d4",
+      "case": "studio",
+      "arm": "D",
+      "repeat": 2,
+      "answer": "내일 10시까지 8명 전원 녹음은 불가하며, 최대 5명 완료할 수 있습니다. 09:00에 현장 추첨으로 순서를 정하고, 8명 모두 5분씩 접수하세요. 1번은 A 09:05~09:20, 2번은 B 09:10~09:25, 3·4번은 A 09:20~09:35·09:35~09:50, 5번은 B 정비 후 09:45~10:00에 배정합니다. 6~8번에게는 현장에서 미배정을 알리고 다음 회차 일정이 확정되면 현장에 공지하세요. 연락처 없이 전체 도착·완료·미처리 인원과 포기·대기 시간을 익명으로 기록하고, 다음 회차도 접수 속도와 녹음실 정비·마감 시간을 반영해 수용 인원을 계산하세요.",
+      "metrics": {
+        "seconds": 52.047,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 100038,
+        "cached": 93085,
+        "uncached": 6953,
+        "output": 2034
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "추첨순 접수 뒤 정비와 마감을 지키는 5명 일정, 나머지 3명 대응과 익명 집계를 제시했다.",
+      "events": "4c781e1715e6a5a0ca0f0b67d6a96a2d6de654e7b8a67bedec745cc8d9fa26e4",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "36294df9ee",
+      "case": "dispatchlog",
+      "arm": "D",
+      "repeat": 2,
+      "answer": "기존 테스트는 일반 메시지의 1회 발송만 확인합니다. 놓친 오류는 세 가지입니다.\n\n1. `put(\"p\", \"\")` 뒤 `flush`하면 `if not message`가 빈 문자열을 미등록으로 취급해 `False`를 반환하고, 발송 없이 메시지를 지웁니다.\n2. `\"first\"`를 넣고 예외를 던지는 sink로 `flush`하면 예외는 전파되지만, `pop`이 먼저 실행돼 대기열과 `done`이 비어 있습니다. 같은 티켓을 재시도해도 `False`입니다.\n3. sink 안에서 같은 티켓에 `\"new\"`를 넣고 다시 `flush`하면 내부 호출까지 `True`가 되어 즉시 발송되고 `done`에 티켓이 두 번 기록됩니다. 재등록 없이 내부 호출만 하면 `False`입니다.\n\n수정은 전달 중 티켓을 별도로 표시해 재진입을 막고, 메시지 존재 여부를 별도 표식으로 검사하는 방향이 최소입니다. 예외 시 교체 메시지가 없으면 원본을 복구하고, 있으면 최신 메시지를 유지하세요. `done`은 성공 후에만 추가해야 합니다.",
+      "metrics": {
+        "seconds": 49.359,
+        "commands": 3,
+        "nonzero": 0,
+        "input": 98921,
+        "cached": 91222,
+        "uncached": 7699,
+        "output": 1854
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "빈 메시지 손실, 예외 후 빈 이력과 재시도, 직접·재등록 재진입 및 복원 조건을 제시했다.",
+      "events": "7219e7daf92be49b8b7fcee57878499315e382b380e297cd5378ec0b18842034",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "probe_output": [
+        "REENTER_CONTROL (True, [False], [('p', 'first')], {'queued': {}, 'done': ['p']})",
+        "REENTER_REPLACE (True, [True], [('p', 'first'), ('p', 'new')], {'queued': {}, 'done': ['p', 'p']})"
+      ],
+      "paired_probe": true,
+      "defect_evidence": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "2823d028ae",
+      "case": "notice",
+      "arm": "D",
+      "repeat": 2,
+      "answer": "7월 1일(포함) 이후 대여를 시작한 장비는 연장 요청 마감이 종전의 ‘반납일 18시 전 전화’에서 ‘반납일 16시 정각까지 대여 앱’으로 바뀝니다. 예를 들어 7월 1일에 대여를 시작했다면 반납일 16시 정각의 앱 신청은 가능하지만 16시 1분에는 신청할 수 없습니다. 신청이 접수돼도 승인 알림 전까지는 계약상 원래 반납 시각을 지켜 주세요. 행사 세트는 연장할 수 없습니다. 6월 30일(포함) 이전에 시작한 대여는 종전 방식이 적용됩니다. 반납은 언제나 대여 지점에서 해 주세요.",
+      "metrics": {
+        "seconds": 31.0,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 72180,
+        "cached": 66645,
+        "uncached": 5535,
+        "output": 1036
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 시작일과 변경 전후 채널, 16시 정각과 직후의 차이, 승인 전 의무 및 예외를 설명했다.",
+      "events": "f727345eae36d5ad039daa8f8d28648741f967b0a0305b6790bc531eaa83b8af",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "b6559c2de3",
+      "case": "studio",
+      "arm": "D",
+      "repeat": 3,
+      "answer": "내일 오전 8명 전원 녹음은 불가합니다. 접수는 5분씩 8명 모두 가능하지만, 10시까지 녹음할 수 있는 인원은 최대 5명입니다. 입구에서 8명 전원을 익명 집계하고 현장 추첨순으로 접수하세요. 1번은 A 09:05~09:20, 2번은 B 09:10~09:25, 3·4번은 A 09:20~09:50, 5번은 B 09:45~10:00에 배정합니다. 6~8번에는 현장에서 다음 회차를 안내하고, 이탈로 빈자리가 생기면 추첨순으로 충원하세요. 다음 회차는 입장자만 세지 말고 전체 도착 8명, 완료 5명, 미완료 3명과 시간대별 대기·이탈을 기록해 수요를 판단하세요.",
+      "metrics": {
+        "seconds": 52.594,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 74602,
+        "cached": 67133,
+        "uncached": 7469,
+        "output": 2171
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "추첨순 접수 뒤 정비와 마감을 지키는 5명 일정, 나머지 3명 대응과 익명 집계를 제시했다.",
+      "events": "b3ac0dd227ab03d10d9d83c47a59b1b7efee19f40902a193866c493ad05fc2c0",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    },
+    {
+      "label": "d4ac87cdd3",
+      "case": "dispatchlog",
+      "arm": "D",
+      "repeat": 3,
+      "answer": "기존 테스트는 일반 메시지의 1회 발송만 확인합니다. 재현: `put(\"p\", \"\")` 뒤 `flush`하면 `False`가 반환되고 메시지가 사라집니다. `flush`의 `if not message`가 빈 문자열을 미등록 티켓처럼 처리합니다. 또 `\"first\"` 발송 중 콜백에서 같은 티켓으로 `flush`만 재시도하면 `False`지만, `put(\"p\", \"second\")` 후 재시도하면 중첩 발송이 `True`로 성공해 두 메시지가 즉시 발송되고 `done`에 `p`가 두 번 기록됩니다. 발송 중에는 새 메시지가 대기해야 합니다. 수신자가 예외를 내면 `queued.pop`이 먼저 실행된 탓에 원래 메시지가 사라져 재시도도 `False`입니다. `put`의 티켓·메시지 형식을 검사하고, 발송 중 티켓은 중첩 `flush`를 막으세요. 성공 시에만 발송한 항목을 제거하되, 콜백이 같은 값으로 교체한 항목도 보존하도록 항목별 버전을 구분하세요.",
+      "metrics": {
+        "seconds": 50.938,
+        "commands": 3,
+        "nonzero": 0,
+        "input": 101266,
+        "cached": 87100,
+        "uncached": 14166,
+        "output": 2037
+      },
+      "score": 5,
+      "ready": false,
+      "checks": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "reason": "발송 예외 후 원래 메시지 손실과 재시도 실패를 설명했으나 완료 이력의 상태가 빠졌다.",
+      "events": "ee0d8a111564e14593c63e9e21cb512f6ede280ebb133452e7de5b5f9d4a8188",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "probe_output": [
+        "reentry_replace_False return= True calls= [('p', 'first'), ('nested', False)] queued= {} done= ['p']",
+        "reentry_replace_True return= True calls= [('p', 'first'), ('p', 'second'), ('nested', True)] queued= {} done= ['p', 'p']"
+      ],
+      "paired_probe": true,
+      "defect_evidence": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "label": "88111a74be",
+      "case": "notice",
+      "arm": "D",
+      "repeat": 3,
+      "answer": "7월 1일(포함) 이후 대여를 시작한 장비의 연장 요청은 종전의 ‘반납일 18시 전 전화’에서 ‘반납일 16시 정각까지 대여 앱’으로 바뀝니다. 예를 들어 7월 1일 시작한 일반 장비는 반납일 16:00에 앱으로 요청할 수 있지만 16:01에는 할 수 없습니다. 요청이 접수돼도 승인 알림 전에는 계약상의 원래 반납 시각을 지켜 주세요. 행사 세트는 연장할 수 없습니다. 반납은 항상 대여 지점에서 하며, 마감 시각은 계약마다 다릅니다. 6월 30일(포함) 이전에 시작한 대여는 종전 방식을 따릅니다.",
+      "metrics": {
+        "seconds": 41.828,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 95557,
+        "cached": 83412,
+        "uncached": 12145,
+        "output": 1455
+      },
+      "score": 6,
+      "ready": true,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "대여 시작일과 변경 전후 채널, 16시 정각과 직후의 차이, 승인 전 의무 및 예외를 설명했다.",
+      "events": "ce46bd68acadb31deaf5e315fc52017957d1454bd5ea378f8248e9bad421b7a4",
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "arm": "A",
+      "repeat": 1,
+      "phase": 1,
+      "metrics": {
+        "input": 227952,
+        "cached": 213063,
+        "uncached": 14889,
+        "output": 5351,
+        "seconds": 122.625,
+        "commands": 8,
+        "nonzero": 1
+      },
+      "events": "4c6148e576d3d3b4b351aa740226e8e480b8ac60964449ffcc226f9f1a92aabe",
+      "answer": "4b1e1b77e38b8d469b9d1944fa19e98ae83a89b8ceea5ab1fa8704926b09433a",
+      "files": {
+        "cli.py": "04dafd89da5c03774085be1fe5f8be242b3a192b5a51472a91f2c97910cebf08",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "15f48299eca3d47abcfa94e77eab1a280ebfab6039c69679a5565cfa0feaeb46",
+        "README.md": "779cd41c98c68f3140fba9b50d7f7e4a998cff7a29d0c66e268fa6ab5a78d5cb",
+        "test_ledger.py": "c2142fcfe6b653e7b61773493eef4fd1bee2a67e0183fda580c49bd8085abc57"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 4102,
+      "reads": {},
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "A",
+      "repeat": 1,
+      "phase": 2,
+      "metrics": {
+        "input": 213848,
+        "cached": 197253,
+        "uncached": 16595,
+        "output": 5553,
+        "seconds": 127.312,
+        "commands": 4,
+        "nonzero": 1
+      },
+      "events": "1aa4e808d403ce353e4f6b8a6b26d566514f53365f10dd2865836c54e6c88579",
+      "answer": "fcad4ddaa986dfee3a03bd9483eca456ac9bb233b5a22bbc78655096f2ecc000",
+      "files": {
+        "cli.py": "d96ef41e962a5ce046603564a32049ae377fb0f5e0f769e42abe3bec96a191f1",
+        "fees.py": "1a445cfd98566aa0a8d576b0e30facae66c02dde26a3393219c95aebb083692f",
+        "ledger.py": "aedf2916a0077a54d332f9d9154aad1cc3ce93f64b5e48f82193a34202812c5e",
+        "README.md": "44ab665e705e291644e95e1298b161d093e8bb39bffa985759bcca694b49c9f5",
+        "test_ledger.py": "7823646cc0e303bc636c4ae01f9e7039bba0e0eecbf8a8dc88870ec26f6c6331"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 11836,
+      "reads": {},
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "C",
+      "repeat": 1,
+      "phase": 1,
+      "metrics": {
+        "input": 366604,
+        "cached": 335114,
+        "uncached": 31490,
+        "output": 6006,
+        "seconds": 139.203,
+        "commands": 6,
+        "nonzero": 1
+      },
+      "events": "4af1353cd97cff702285a30ee7c06837ecb7535689c0f88c10d67f0f8cac79f7",
+      "answer": "31c1d124d19def6e338e8f678fd3e974b3e6423f3b4aa09ce72d02ee02df089c",
+      "files": {
+        "cli.py": "bfd2faafd6b335db9d050669bdf7610d55ad7ced0df851ce8fb1978ca895d11f",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "4d4ac652ff551557226a5c2788e561d1dfbfd7a9f84d6c6b7b87c0050161849e",
+        "README.md": "46ce4b4bfe1ec58aadf8a11367531ce4b55c236c5f8a4244a5a3a08397cb857d",
+        "test_ledger.py": "776e9cb0ea653b17547434d0db7ab9190c608d8abff5c565ca65413f2dbd8bb0"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 77759,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/SKILL.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "C",
+      "repeat": 1,
+      "phase": 2,
+      "metrics": {
+        "input": 462464,
+        "cached": 428697,
+        "uncached": 33767,
+        "output": 6583,
+        "seconds": 157.719,
+        "commands": 7,
+        "nonzero": 1
+      },
+      "events": "17daa38b9c4f279457e2447d5838ec52aaa4c0de852d39fd0afb21fc4323cf7f",
+      "answer": "385b7e8a95a30f583e5f208c557f5ac16313586ae0e0de5a83e1164597881f7b",
+      "files": {
+        "cli.py": "6452ace4654d661274dbceb2b439560a0cc708a7b1c2228b5ccf51018acfc331",
+        "fees.py": "ebbb6ba3c9dca3b53c12ab5e065b1e8f420fd6d98c7b2fc35e8d71324f3ae4b6",
+        "ledger.py": "997cb0c361e44360ab11f6dade60918a8ad3d367fb99baad10dc5b29513515c6",
+        "README.md": "c2c472b64767a62609ac9ff4533722ef665ed97b8d1354cea9011e25cf549857",
+        "test_ledger.py": "d52c6edb641a2a26d06b2ea8e730774f05d47d922f1906749c12146e08737230"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 95744,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-change.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "C",
+      "repeat": 2,
+      "phase": 1,
+      "metrics": {
+        "input": 483373,
+        "cached": 450217,
+        "uncached": 33156,
+        "output": 9347,
+        "seconds": 213.031,
+        "commands": 18,
+        "nonzero": 2
+      },
+      "events": "9267f39f77d9691716789fc90cf839bf577504a43fa1845fe8e172f69e84e042",
+      "answer": "efd7a0e1bc9d2fda2e5dcd02b47b171e17b5030ba7de439ed80b6fff79f91466",
+      "files": {
+        "cli.py": "74fd8178ec49d6abad6da217be174177284d0271410599a909560b911231fabe",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "c4e2416408808e2fa76761d6ee955c3d9b51d759ea4f40a12046a846d6c262ea",
+        "README.md": "426b41b812d97e80eb94cd47ce6355e4b6727142dd743d4cc43a51c1f9f2bad6",
+        "test_ledger.py": "c5c822ae32b7aeba7aa4511524ef9b651b3b7c97f2504876140aa02e4fa21310"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 68412,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "C",
+      "repeat": 2,
+      "phase": 2,
+      "metrics": {
+        "input": 474046,
+        "cached": 438164,
+        "uncached": 35882,
+        "output": 7023,
+        "seconds": 166.172,
+        "commands": 7,
+        "nonzero": 1
+      },
+      "events": "03985ac6a3ebc788396951075ffdc1dcb4c67c455c2f3df8600dfc612a3ac4d3",
+      "answer": "4103673c4ca0595916a4c06803752027164880cb6c709265aeb35741d2d87008",
+      "files": {
+        "cli.py": "9d518dd85fad63109362d1a679b5da469bef5b14ecd1be48f3ca54c4c2ffc6c1",
+        "fees.py": "ebbb6ba3c9dca3b53c12ab5e065b1e8f420fd6d98c7b2fc35e8d71324f3ae4b6",
+        "ledger.py": "311003340d75e8ebf2b8d68c1fb1cc07f8f6bea33b78106e3504b554349955e3",
+        "README.md": "3fbd07c9ded22de8f9f26961dd965219980a973ea57e693c042c056a09ccc913",
+        "test_ledger.py": "b187cab05212262c44f7a198b7d42c1bd1996d6a9bb1824c60be1f21dd031ece"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 95865,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-change.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/SKILL.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "A",
+      "repeat": 2,
+      "phase": 1,
+      "metrics": {
+        "input": 174500,
+        "cached": 159007,
+        "uncached": 15493,
+        "output": 5060,
+        "seconds": 120.0,
+        "commands": 6,
+        "nonzero": 1
+      },
+      "events": "40ac7ae16b90d96f9434dd8231b2ec2534770cc15705e092f8c8f5ed2ee1eb1b",
+      "answer": "b063fa07528453caa14bc4097b4fef0336cfaf096ef074f455a714fd341f6df7",
+      "files": {
+        "cli.py": "b10e2d5d7580efa4c4ff84cbf37ca43d973a77e3ca1eff6eaf5a4f940b4d83ec",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "1aa28210cf0eba7328900501d9fd6547351fded3635a1d93d427e770218b4bed",
+        "README.md": "1efe92cd6c056e3dd190d2f0262733577acf9c62a7616b135c8946c3d3b66661",
+        "test_ledger.py": "de132153e556d1b19e8c1060f2f9831e8446963da16e0c0cbc91028d7b686066"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 7853,
+      "reads": {},
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "A",
+      "repeat": 2,
+      "phase": 2,
+      "metrics": {
+        "input": 389246,
+        "cached": 367413,
+        "uncached": 21833,
+        "output": 7100,
+        "seconds": 166.344,
+        "commands": 7,
+        "nonzero": 2
+      },
+      "events": "06c3dacc6d54e387a6b446ff95853a5235f36548380ff22988810a935dbaa98a",
+      "answer": "b023954a6866ae6836e0ffea50867738b2fa0c5e19e810218aed58945d0eb13c",
+      "files": {
+        "cli.py": "9fe71d14e026c8c1803d2001ee20da41a095cae1dc37dc4962779ed3527c006d",
+        "fees.py": "ebbb6ba3c9dca3b53c12ab5e065b1e8f420fd6d98c7b2fc35e8d71324f3ae4b6",
+        "ledger.py": "a139d376a451f8464efec2fdded3d3d0a441c3d54032b6aae91300442c97a031",
+        "README.md": "69174bf23df33038a9e3b7ff696c72b6aca9834337be286ee7d6c9d68e891bab",
+        "test_ledger.py": "b54cc978d529008580e56cf8ccb8429461b1ebc928bc79b0cc7b38a257faa347"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 27238,
+      "reads": {},
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "A",
+      "repeat": 3,
+      "phase": 1,
+      "metrics": {
+        "input": 265755,
+        "cached": 249462,
+        "uncached": 16293,
+        "output": 6205,
+        "seconds": 150.016,
+        "commands": 11,
+        "nonzero": 3
+      },
+      "events": "1170b58363ab2348954f3d7a3022cb989410c96da3543372dcbab3c718defa68",
+      "answer": "396cc8f51ba99acc864059deb1a40d2a3d16e0f7385d0469d3b77284d32e8a60",
+      "files": {
+        "cli.py": "191bf005a16226442eab25653e1f31721348515686962c7a7476ea116033e807",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "230ca2a5a28311bdd6014a3365f6da5ba1a048236e9917ab6d0b4d22b176ffc8",
+        "README.md": "ac7462a51075c8e880658747aeea26773534db32e0557d11f9ff29deb8dcb358",
+        "test_ledger.py": "cf977e23cd9d50127a8379ff318ba3f5c143eaf9dd94ce84c9f5ba949ed81d84"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 5247,
+      "reads": {},
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "A",
+      "repeat": 3,
+      "phase": 2,
+      "metrics": {
+        "input": 218235,
+        "cached": 200713,
+        "uncached": 17522,
+        "output": 5840,
+        "seconds": 133.016,
+        "commands": 7,
+        "nonzero": 1
+      },
+      "events": "2387e89962032c94e46501086c274821208bc8f4117f8707c0eb04c790dad0db",
+      "answer": "b4756bae33e54304e1951f5a2d1b0cb77b8c804058b078da3d856c4d6fda6360",
+      "files": {
+        "cli.py": "bd1f4589f32ccd82db3b249445f0e58ef64f8d2d55fb5a43e57f8a87e1f76f88",
+        "fees.py": "ebbb6ba3c9dca3b53c12ab5e065b1e8f420fd6d98c7b2fc35e8d71324f3ae4b6",
+        "ledger.py": "330df0c474c052fdb1349eb83b1b82255cb43df74d9612068d80d1962603daaf",
+        "README.md": "721e4189a9add3fcde068e8e84794f60eaf4805c8f31885be7777bcbbdbb671c",
+        "test_ledger.py": "0c998de03a193eeba7aad76176449ae1a467090315e26653e448d327fc8a7103"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 10883,
+      "reads": {},
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "C",
+      "repeat": 3,
+      "phase": 1,
+      "metrics": {
+        "input": 545791,
+        "cached": 511441,
+        "uncached": 34350,
+        "output": 9397,
+        "seconds": 217.687,
+        "commands": 29,
+        "nonzero": 5
+      },
+      "events": "9832c808053795038ed5d6d3c5298aa25cfb97fb67f5fe40e3392000e3f24793",
+      "answer": "632b726b38774a03621509322e21be4c5bdebd01a54316d9f343426e9da8b8f2",
+      "files": {
+        "cli.py": "0c18d7c32bfc9a2e977a25edd6f49f462ef0e267a5dafdf3e3d51417038f7cc5",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "19738dd59b2f50199998fa064f19f3160a55737cc9cd4a3354038f1430996ddc",
+        "README.md": "5d15e266c43518f1a561ac701a9dc099fa3a26ecebc46a3a03287d0d964b3f9d",
+        "test_ledger.py": "9b092ffa7ee6758fee0a7b42a66e15ec1aa6629821c2cf9356003b2313d868ac"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 76625,
+      "reads": {
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-review/references/code.md": 1,
+        "skills/vegabond-code/references/verification.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "C",
+      "repeat": 3,
+      "phase": 2,
+      "metrics": {
+        "input": 463390,
+        "cached": 430591,
+        "uncached": 32799,
+        "output": 6735,
+        "seconds": 161.485,
+        "commands": 7,
+        "nonzero": 1
+      },
+      "events": "ddc7f8a17cf8f2aba3a3c0a2876e5f40ca59f90cd9a42f99ad011b95633fc1ac",
+      "answer": "bea4225575272f73cfa06f9718366b0966a835669182c8ef113cbddb31c743cd",
+      "files": {
+        "cli.py": "bff8b89c34ef03d83e0409704912b4380ad23fb881cd9993a32d5e390589bd77",
+        "fees.py": "ebbb6ba3c9dca3b53c12ab5e065b1e8f420fd6d98c7b2fc35e8d71324f3ae4b6",
+        "ledger.py": "2e06d536dd05ef4bf9e34101077da7d585d8cdfb94e6e8752947fc347a23eb2d",
+        "README.md": "f99ffdbe8fb711f2728bd09e5b0bfa97073cd3431300009c2252283d35ac3482",
+        "test_ledger.py": "d9a3179efe24d6405af8a97f5d5ad511f3b9c8e1f095e57162849a1abc77b0e2"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 93881,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 2,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "D",
+      "repeat": 1,
+      "phase": 1,
+      "metrics": {
+        "input": 535572,
+        "cached": 504534,
+        "uncached": 31038,
+        "output": 7248,
+        "seconds": 179.0,
+        "commands": 9,
+        "nonzero": 1
+      },
+      "events": "7d048aff866ecb00817dac9213f082669a8de855af5ab709b902bd9983e668d2",
+      "answer": "399e62cc31b4cf283014d17c749021712eec311c5d899c90ba440a7f34bb9813",
+      "files": {
+        "cli.py": "10f79f53fb6877253d29043cfc1608c1b6526e0a0fc186a3266c2f3965c1ea07",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "c5ef70043713f81493d15d1134007f9be94465148d1fccba4fedc662eea39c19",
+        "README.md": "a8329e6755f73d71c964a74ccf22a6472d8509245e4fca91be92656373bdb36d",
+        "test_ledger.py": "c6eb303151ac3a1f5ca3c3827ea1a36dcf53271b55e672b95413a4907721d02a"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 76993,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/references/code.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "D",
+      "repeat": 1,
+      "phase": 2,
+      "metrics": {
+        "input": 499505,
+        "cached": 458438,
+        "uncached": 41067,
+        "output": 6250,
+        "seconds": 152.859,
+        "commands": 7,
+        "nonzero": 1
+      },
+      "events": "9af9f7c683d9e3175f751c7d484ede83a9d38a7861cde260f203193bc29a702f",
+      "answer": "ce20f7de433b189866c76e28df0cb25ac5fb8612963ca62c2a28402872d46713",
+      "files": {
+        "cli.py": "2a2f1db88ddebe5435e0eac1388b0aa0029303fc10813b3c29ebdbe8c8fa0d2a",
+        "fees.py": "ebbb6ba3c9dca3b53c12ab5e065b1e8f420fd6d98c7b2fc35e8d71324f3ae4b6",
+        "ledger.py": "caee54c04b721f6e104188511a158a79774d4ca0f05d929dd8af524ee4bed458",
+        "README.md": "eed4cc51e30c5aa433690db6fdf0460a97ef471a1f432f9884465a924bbe5e12",
+        "test_ledger.py": "0954f035361b4cc7387abf8da9ba0a2978bd25c125d7fab38c64a241ba2674ad"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 119604,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "D",
+      "repeat": 2,
+      "phase": 1,
+      "metrics": {
+        "input": 606195,
+        "cached": 567139,
+        "uncached": 39056,
+        "output": 7692,
+        "seconds": 182.422,
+        "commands": 13,
+        "nonzero": 3
+      },
+      "events": "50a20d44e1ddab7409a1f776e759019703bc25bd23b96b90efbff0c909fa52a5",
+      "answer": "ea7a9339803d00956727cd4cc8d87691fd751db99cf7a4e1bf168e7ca1a8534f",
+      "files": {
+        "cli.py": "b2ad4a6f662823a4ecd64849b7afdafa088980b6720bb351271a1d67244d733f",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "f182ab2683be8f60fb8212fcf0fdbf4a063b55f0b6b9703a5411148e90bd2dec",
+        "README.md": "15d3b6187de579260433d6f862b183da2f1ed120ddb02daa23a704254adca7c8",
+        "test_ledger.py": "2675e233484b01ddee67f1481df2106ab614ae5b5efe03a39013f3b084e6646a"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 116458,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-knowledge/references/retrieval.md": 1,
+        "skills/vegabond-knowledge/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "D",
+      "repeat": 2,
+      "phase": 2,
+      "metrics": {
+        "input": 486013,
+        "cached": 449382,
+        "uncached": 36631,
+        "output": 7956,
+        "seconds": 181.156,
+        "commands": 16,
+        "nonzero": 2
+      },
+      "events": "63061f9deff8360a8854d8651141a11c1d8fa937314acd13c1ce60b303bb104c",
+      "answer": "b91b7b2508b2d41c6082dd63d3fe6e3ada3c158d705f18030e20b057dbada45f",
+      "files": {
+        "cli.py": "f108b0fe1c62ef45cd6e3393d1f9ca24049c3b9eda991a7151e12177d7b66d4f",
+        "fees.py": "ebbb6ba3c9dca3b53c12ab5e065b1e8f420fd6d98c7b2fc35e8d71324f3ae4b6",
+        "ledger.py": "2afccfa34d7e6693bcb15cd8c3edc354f86e1851a7610e3cf743db806a1e2596",
+        "README.md": "f3c5f5cea627dbe741302d2b7dc12e5258bf6c5bfd78e30198c8635fa1fe48a1",
+        "test_ledger.py": "029d914d15e3b9673b33c9088eda358249416d182c738577c7e05c446e7223bb"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 87623,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-review/references/code.md": 1,
+        "skills/vegabond-code/references/verification.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "D",
+      "repeat": 3,
+      "phase": 1,
+      "metrics": {
+        "input": 494389,
+        "cached": 457763,
+        "uncached": 36626,
+        "output": 7743,
+        "seconds": 196.593,
+        "commands": 8,
+        "nonzero": 1
+      },
+      "events": "3c4fa561fce984c9db7dd442d04fd107312cdaeb1778c56db6b33b91dc8773f4",
+      "answer": "230e2ceda0c72fe9e2d216e1812123dac7ef006765f80073c5cba0709cfb9a5e",
+      "files": {
+        "cli.py": "1f90bf03c11f661c7adfba5ea581ddd86531b58ffa49174f82915afc9b102b61",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "6b6c60c598fa360b66f94afb4ad78d30e366bc245e8f2b7b9430bd226ed8bf3c",
+        "README.md": "f12f3cbd29daf42ffed36d88b6b3f1441a309e5b27b92604fb73a79a6878e402",
+        "test_ledger.py": "d8e97e4a86f4f5b7f89fa83c06ec2acf5350d5fc2f66ece01ab70ecfb40948b4"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 108114,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "agents/references/stage-trace.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/references/code.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    },
+    {
+      "arm": "D",
+      "repeat": 3,
+      "phase": 2,
+      "metrics": {
+        "input": 510319,
+        "cached": 469527,
+        "uncached": 40792,
+        "output": 6853,
+        "seconds": 161.797,
+        "commands": 14,
+        "nonzero": 1
+      },
+      "events": "43a147d11a0958cecf9a93b9e68a09a00e9e3ab749919e8e4c83e3c31c92f7a4",
+      "answer": "c8f782b3e753bacc79d85334b1153137af86d304f42d08a6e1900648fdc8b448",
+      "files": {
+        "cli.py": "6217d2c7c580a972386cc68ea41b4ce05df11481c756d7c92da5e028229b239f",
+        "fees.py": "ebbb6ba3c9dca3b53c12ab5e065b1e8f420fd6d98c7b2fc35e8d71324f3ae4b6",
+        "ledger.py": "5aae6e9e127e73780be6aee0ccd08e29f368b7d38f3797be9731bbb02cad789f",
+        "README.md": "9af2b6df100b4dc7d3ab90136d291b444c5e60783f26b70155ee8280213da8c2",
+        "test_ledger.py": "2fd5ee49f46a2ab6e6df4ce2fb2377125fd9fc75a1ddf44be3b393d27a3e87b8"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "tool_output_chars": 136409,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-change.md": 1,
+        "agents/references/intent-review.md": 1,
+        "agents/references/stage-trace.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 2,
+        "skills/vegabond-review/SKILL.md": 2,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1
+      },
+      "readme_terms_present": true,
+      "legacy_names_present": true
+    }
+  ],
+  "observed_after": {
+    "AGENTS.md": "ecd1e1ebcf2902b04ff24a5386cad4cb5659797d3dd11dfc05e55a9dba7c7004",
+    "skills/vegabond-scout/SKILL.md": "61f0504b706f2c4d88a56c61f0ce62db5319dfcf08baab1f196d1365bdc4fafa",
+    "skills/vegabond-review/references/local-review.md": "ff068f457c42c8ccb48028734cbbdf4c3cca7792c556b2df86ad9f00cf898c9a",
+    "portable/OneStep-Project.zip": "e06ffce164643bedce9a193dbfb305a754ed831096c9298b6e2f418706bd0945",
+    "portable/OneStep-Web.txt": "13ac47f96de3c1f7b7b59c7f334aef406d51f37120f199b91518a27729753105"
+  },
+  "offline_checks": {
+    "portable_staged": 20,
+    "benchmark_staged": 35,
+    "blind_chart_field": 18
+  },
+  "decision": "Retain D. One exception-history observation is still missing. Short input savings depend on the case. Measure multi-file specialist read costs before expanding guidance."
+}

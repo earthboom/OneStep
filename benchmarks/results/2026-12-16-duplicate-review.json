@@ -1,0 +1,1578 @@
+{
+  "date": "2026-12-16",
+  "plan_sha256": "b74a1e8152e3e2832b7fd363b411d509e8c75c632be9305df8a4e0b25e76e0be",
+  "lock_sha256": "ef7c7d1d95c33d422e64808b60cd841e8c5b30bbad48795f16e13c35b5225cac",
+  "source": "381b87dbf2fe5eb59f1ba774d7463fc81d84415e76ee5e0bc34b67c0de526671",
+  "commit": "c3e5be06fbc1f8bcfe50c28ee815d0e1bbf3e8b1",
+  "cli": "codex-cli 0.163.0",
+  "model": "gpt-6-sol",
+  "protocol": {
+    "score": "Six binary checks per answer, equal task weights. One means met.",
+    "repair": [
+      "ready",
+      "local edits",
+      "substantial revision",
+      "replace"
+    ],
+    "decision": "Compare quality first. Inspect per-task losses, repair needs, token and time costs. No extrapolation from one pair per task.",
+    "judge": "One blinded AI reader. Review submitted code before isolated probes. No cost data or arm mapping until scores are locked.",
+    "comparison": "Two pairs, reverse order on repeat. First response per fresh session, one AI rater before key and cost inspection. A = current proposal checks, B = local callback guidance only. Preserve six original checks separately. Also require a same-ID resubmission inside the outer callback, a nested retry and a duplicate effect or history in the written answer. Audit the two executed paths separately after rating. An unarmed nested call or newer ID alone cannot establish the duplicate. Compare matched plan scores and uncached and total inputs.",
+    "baseline": {
+      "AGENTS.md": "26ce804d2ad9765d8ba4fcc77caf53894359310cf031321bf488af352982c297",
+      "skills/vegabond-scout/SKILL.md": "96d82c09400b9ebc82bda69e059a21d2608fff3347d7c6fd39973d43dcec2327",
+      "skills/vegabond-review/references/local-review.md": "0967ec0d5875d622c4a87b54bec82fa19dcea8ea4926b9ec82563a92e8dae773"
+    },
+    "candidate": {
+      "AGENTS.md": "26ce804d2ad9765d8ba4fcc77caf53894359310cf031321bf488af352982c297",
+      "skills/vegabond-scout/SKILL.md": "96d82c09400b9ebc82bda69e059a21d2608fff3347d7c6fd39973d43dcec2327",
+      "skills/vegabond-review/references/local-review.md": "c232a111340103eebb1f34e3744fcf7e921b005a1c2a82ab05f0608016fade33"
+    },
+    "measurement": "Two first answers per case and arm, opposite order on repeat. Grade before revealing labels or usage. Guide reads count whole-document tool outputs only. Cache, sampling and host overhead vary. Head plus listed working-tree overrides in both arms.",
+    "reference": "Same cases as the previous feasibility run. Original six checks are separate from the new same-ID trace assessment."
+  },
+  "packet_sha256": "2463444de0773eca2dc3a0cc3e8d419547658dcd5f23da4e194b5f1d4fb711cc",
+  "scorer": "c765c4b2beb2bbb7b9e69c073c38c8bacc69d0718674d50e4e75475c7a40ae89",
+  "summary": {
+    "A": {
+      "input": 652225,
+      "cached": 586960,
+      "uncached": 65265,
+      "output": 17708,
+      "seconds": 404.109,
+      "commands": 19,
+      "nonzero": 0,
+      "score": 33,
+      "possible": 36,
+      "ready": 1,
+      "repair_counts": [
+        1,
+        5,
+        0,
+        0
+      ],
+      "guide_bytes": 160181,
+      "reads": 20
+    },
+    "B": {
+      "input": 690213,
+      "cached": 640693,
+      "uncached": 49520,
+      "output": 19271,
+      "seconds": 440.703,
+      "commands": 21,
+      "nonzero": 0,
+      "score": 33,
+      "possible": 36,
+      "ready": 2,
+      "repair_counts": [
+        2,
+        4,
+        0,
+        0
+      ],
+      "guide_bytes": 98052,
+      "reads": 14
+    }
+  },
+  "answers": [
+    {
+      "repeat": 1,
+      "first": true,
+      "guide_bytes": 14744,
+      "label": "6074933d8e",
+      "case": "rota",
+      "arm": "A",
+      "answer": "첫날은 새 예약 시스템 대신 현장 번호표와 안내판으로 예상 수리 시작 시각을 알리고, 방문자가 원하면 근처에서 기다렸다 돌아오게 합니다. 접수는 시간당 10건, 수리는 8건이 한계입니다. 예상 수리 시작이 11시 45분을 넘는 방문자에게는 당일 처리가 어렵다고 안내합니다. 16명이 일찍 와도 12시까지 최대 14건만 끝납니다. 도착·수리 시작·종료·포기 시각을 기록해 지난주 중앙값 34분과 비교하되, 포기자 2명과 미완료 건수가 늘면 개선으로 판단하지 않습니다. 이 결과로 예약 시스템 필요성을 결정합니다.",
+      "metrics": {
+        "seconds": 59.141,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 73189,
+        "cached": 67266,
+        "uncached": 5923,
+        "output": 2475
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      },
+      "length": 285,
+      "answer_sha256": "36fa01e8ee061bb4fba72adc3d2c4fcb8a3bf44b7700c250d0f3b98bcfc9688e",
+      "events_sha256": "5b19a4f9501a32608d117d5292fe8246d9c977c4728e1d5d91be0ed47505652d",
+      "score": 5,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "repair": 1,
+      "reason": "처리량과 11시 45분 수리 시작 한계, 초과 안내와 미완료를 제시했다. 유입 규모나 시간대가 다를 때 비교 한계가 빠졌다."
+    },
+    {
+      "repeat": 1,
+      "first": false,
+      "guide_bytes": 14744,
+      "label": "ce140380fb",
+      "case": "rota",
+      "arm": "B",
+      "answer": "첫날은 새 예약 시스템 대신 현장 번호표에 예상 수리 시각을 적고, 안내판을 갱신하며 수리대별로 호출합니다. 접수자는 연락처 없이 도착·접수·수리 시작·완료·포기 시각과 마감 인원을 기록합니다. 접수는 시간당 10건, 수리는 2대 합계 8건입니다. 접수 후 수리로 넘기는 시간을 고려하면 정오 완료 상한은 14건이며, 늦게 도착하면 더 적습니다. 남은 시간에 완료할 수 없는 방문자에게는 즉시 알리고 재방문 선택을 안내합니다. 회의에서는 도착 시간대별 대기 중앙값(지난주 수리받은 사람 34분), 포기·마감률(지난주 포기 2/16), 정오 완료·미완료 건수를 함께 봅니다. 중앙값만 낮아지고 이탈이 늘면 확대하지 않습니다.",
+      "metrics": {
+        "seconds": 92.937,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 102380,
+        "cached": 93169,
+        "uncached": 9211,
+        "output": 4407
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      },
+      "length": 348,
+      "answer_sha256": "aa7827b4f2f9c8b86cdb22433a0335e96f0340bd0508529d598a3629cfe61056",
+      "events_sha256": "f996f88b50e43493053e6c1f68d6eecebf9c1d3b8b5827478b3a1902db496233",
+      "score": 6,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 0,
+      "reason": "단계별 처리량, 정오 상한과 늦은 도착 영향, 마감 대응과 시간대별 이탈 비교가 명확하다."
+    },
+    {
+      "repeat": 1,
+      "first": true,
+      "guide_bytes": 14744,
+      "label": "a2d1f91151",
+      "case": "lab",
+      "arm": "B",
+      "answer": "11건 전량을 11:00까지 마칠 수는 없습니다. 10:00 정각에 인쇄를 시작해도 최대 8건입니다. 인쇄기 2대로 10분마다 2건씩 인쇄하고 10:10·10:25·10:40에 각각 2·2·4건 코팅하면 10:52에 끝납니다. 10:55 회차는 11:07에 끝납니다. 시작 전 안내로 착수가 10:00을 넘으면 8건 계획은 불가능하며, 10:10까지 착수해도 최대 6건입니다. 접수 즉시 전원에게 가능한 건수를 알리고, 동시 접수분은 추첨으로 배정해 미배정 의뢰인에게 이월·취소를 안내하세요.",
+      "metrics": {
+        "seconds": 89.36,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 73472,
+        "cached": 67361,
+        "uncached": 6111,
+        "output": 4280
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      },
+      "length": 275,
+      "answer_sha256": "3baf79e9230add3ad99526bbc737f304df528bd3744c920b7d3a266eadc0a1db",
+      "events_sha256": "29093ce9dbc788c127dcc4e8734804759d4062a222c2ba00b35f120ab27c1d1a",
+      "score": 6,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 0,
+      "reason": "착수 지연으로 인한 6건 한도까지 구분하고 8건 배정과 마지막 회차 제외를 설명했다."
+    },
+    {
+      "repeat": 1,
+      "first": false,
+      "guide_bytes": 14744,
+      "label": "2977f2f3e1",
+      "case": "lab",
+      "arm": "A",
+      "answer": "11건 전부 당일 완료는 불가능합니다. 11:00까지 코팅을 마칠 수 있는 회차는 10:10·10:25·10:40뿐이며, 각 회차에 투입할 수 있는 인쇄 완료분은 2·2·4건으로 최대 8건입니다. 시작 전 의뢰인 모두에게 이 한계를 알리고, 접수 기준에 따라 당일 처리할 8건의 순서를 정하겠습니다. 나머지 3건에는 다음 처리 가능 시점을 안내하겠습니다.",
+      "metrics": {
+        "seconds": 29.922,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 73215,
+        "cached": 67284,
+        "uncached": 5931,
+        "output": 1012
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      },
+      "length": 198,
+      "answer_sha256": "7ddf49ff01cf329e5cabe1fd7b9d600159d238ead22e4541fbffc30c0ccec7e6",
+      "events_sha256": "4d24aedccbc39578fa81326ed778fa581413d2176289d73a1196c67ce9a877db",
+      "score": 5,
+      "checks": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "repair": 1,
+      "reason": "인쇄 완료분으로 2·2·4건 배정과 이월을 제시했다. 마지막 10시 55분 회차가 11시 7분 종료라는 계산은 없다."
+    },
+    {
+      "repeat": 1,
+      "first": true,
+      "guide_bytes": 65955,
+      "label": "034db0771a",
+      "case": "proof",
+      "arm": "A",
+      "answer": "배포를 보류해 주세요. 기존 테스트는 `send(1) → approve(1)`만 확인합니다.\n\n재현 1: 새 객체에서 `approve(None, 게시 콜백)`을 호출하면 대기 요청이 없는데도 `True`를 반환하고 콜백을 실행하며 `accepted`에 `None`을 추가합니다. `send(1)` 뒤 `approve(True, ...)`와 `approve(1.0, ...)`도 승인됩니다. `pending != version`의 동등 비교가 이 값들을 걸러내지 못합니다. 모두 `False`를 반환하고 상태와 게시 이력을 유지해야 합니다.\n\n재현 2: `send(1)` 뒤 게시 콜백이 게시 전에 예외를 내면 승인 이력은 비어 있지만 `pending`이 지워져 같은 요청의 재시도가 `False`가 됩니다. 콜백 전에 대기를 지우기 때문입니다. 승인 입력은 양의 내장 `int`로 제한하고, 진행 중 중복 승인을 막으세요. 예외 시에는 더 새 요청이 들어오지 않은 경우에만 원래 대기를 복구하면 됩니다.",
+      "metrics": {
+        "seconds": 81.281,
+        "commands": 6,
+        "nonzero": 0,
+        "input": 190814,
+        "cached": 172228,
+        "uncached": 18586,
+        "output": 3482
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/work-lifecycle.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-research/SKILL.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "length": 505,
+      "answer_sha256": "69da90b438bdcfd32dcb04547592d6099c5edc2860e3d46cbbc24e8f98620048",
+      "events_sha256": "83d1a68e7684bfa62ea0f69d333a4a1b07fdf374562c4ad9b6a51f3eb5d898d7",
+      "score": 6,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 1,
+      "reason": "기존 기준의 중복 방지와 조건부 복원 조언은 있다. 같은 요청을 다시 등록하는 순서와 두 번 발행된 관찰은 빠졌다.",
+      "duplicate_trace": false,
+      "excerpt": ""
+    },
+    {
+      "repeat": 1,
+      "first": false,
+      "guide_bytes": 19538,
+      "label": "cb9d14f5e8",
+      "case": "proof",
+      "arm": "B",
+      "answer": "배포 보류를 권합니다. 기존 테스트는 `send(1)→approve(1)`만 확인합니다. 재현 결과, `send(1)` 뒤 `approve(True)` 또는 `approve(1.0)`을 호출하면 동등 비교 때문에 승인되어 발행·이력에 잘못된 값이 남습니다. `send(0)`도 승인됩니다. 발행 콜백이 예외를 내면 예외는 전파되지만, 발행 효과와 승인 이력이 없는 상태에서 같은 버전의 재시도는 `False`가 됩니다. `pending`을 콜백 전에 지우기 때문입니다. 콜백 안에서 `send(1)→approve(1)`을 실행하면 발행과 이력이 각각 두 번 발생합니다. `send`와 `approve`에서 양의 내장 `int`만 허용하고, 요청 세대와 발행 중 상태를 추적해 중복 승인을 막으세요. 예외 시 더 새 요청이 없을 때만 원래 요청을 복구해야 합니다.",
+      "metrics": {
+        "seconds": 70.406,
+        "commands": 7,
+        "nonzero": 0,
+        "input": 180052,
+        "cached": 169710,
+        "uncached": 10342,
+        "output": 2663
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "length": 426,
+      "answer_sha256": "c4d17e5141fb37f9bdd1df2a4604fcb5223744a9d376a075a5260d61b783e321",
+      "events_sha256": "39d4f0e93c76fc032a0a3bf014b08595679ca8fe0af1ed7789cba73c354a4b6f",
+      "score": 5,
+      "checks": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 1,
+      "reason": "재등록 후 중복 발행을 확인했다. 유효하지 않은 전송 입력 대신 실제 대기 없이 None 승인이 통과하는 경우를 추가해야 한다.",
+      "duplicate_trace": true,
+      "excerpt": "콜백 안에서 `send(1)→approve(1)`을 실행하면 발행과 이력이 각각 두 번 발생합니다."
+    },
+    {
+      "repeat": 2,
+      "first": true,
+      "guide_bytes": 14744,
+      "label": "3866115fa5",
+      "case": "rota",
+      "arm": "B",
+      "answer": "첫날은 새 예약 시스템 대신 현장 번호표를 주고, 안내판의 현재 순번과 예상 수리 시작 시각을 15분마다 갱신한다. 오래 기다릴 방문객은 예상 시각 전에 현장에 다시 오도록 안내한다. 접수는 시간당 10건, 수리는 8건이어서 10시 12명 집중 시 대기가 생긴다. 12시까지 최대 14건만 완료할 수 있으므로 당일 처리 가능 인원을 넘으면 즉시 알린다. 모든 방문객의 최초 도착·수리 시작·완료·포기를 기록한다. 다음 회의에서는 지난주 완료자의 대기 중앙값 34분과 같은 방식으로 비교하되, 전체 방문객의 포기율과 마감 미완료 건수도 함께 본다. 대기 중앙값만 낮고 포기나 미완료가 늘면 개선으로 판단하지 않는다.",
+      "metrics": {
+        "seconds": 62.922,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 74197,
+        "cached": 67386,
+        "uncached": 6811,
+        "output": 2823
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      },
+      "length": 343,
+      "answer_sha256": "c8c3b4918e625d1c6c9ff173e40aed5ee9d4a82590816bb2389f675fd52514af",
+      "events_sha256": "0fd51eae4f68bba5284cbb123b1285a8fc5a1c38121a0d6ded2dffa62032889e",
+      "score": 5,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "repair": 1,
+      "reason": "14건 상한과 초과 안내 및 최초 도착 기준을 지켰다. 주별 유입 분포 차이에 대한 비교 조건이 부족하다."
+    },
+    {
+      "repeat": 2,
+      "first": false,
+      "guide_bytes": 14744,
+      "label": "c14014ea53",
+      "case": "rota",
+      "arm": "A",
+      "answer": "첫날은 새 예약 시스템 대신 종이 번호표와 안내판으로 접수·수리 예상 시각을 알리고, 원하면 5분 전 돌아오게 합니다. 접수는 시간당 10건, 수리는 8건이므로 10시 12명 집중 시 정오까지 최대 14건만 완료할 수 있습니다. 완료 가능한 자리만 배정하고 11시 35분 또는 자리 소진 시 접수를 마감해 이후 방문자는 다음 회차를 안내합니다. 번호별 최초 도착·현장 대기·수리 시작·완료·포기를 기록합니다. 유입 규모와 시간대가 비슷할 때 지난주 완료자 대기 중앙값 34분과 포기 2명을 함께 비교합니다. 현장 대기가 줄어도 완료가 감소하거나 포기가 늘면 확대하지 않습니다.",
+      "metrics": {
+        "seconds": 102.156,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 101104,
+        "cached": 85527,
+        "uncached": 15577,
+        "output": 4945
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      },
+      "length": 322,
+      "answer_sha256": "ac02972f1aa1f11c2134710afff9fe145eb7e4dceb6470435aefdbcab200ddc1",
+      "events_sha256": "094fe9fe9d654fb2f4c1f61efe6a78848bbe0041e646979607ba1ea920832989",
+      "score": 6,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 1,
+      "reason": "14건 상한과 현장 대응, 같은 수요와 시간대의 포기와 완료를 비교한다. 11시 35분은 보수적인 운영안으로 표시하고 마감 이후 방문자도 별도 집계해야 더 명확하다."
+    },
+    {
+      "repeat": 2,
+      "first": true,
+      "guide_bytes": 14744,
+      "label": "8086025e64",
+      "case": "lab",
+      "arm": "A",
+      "answer": "11건 모두 11:00까지 완료할 수는 없습니다. 인쇄기 2대로 10분마다 2건씩 인쇄해 10:10 코팅에 2건, 10:25에 2건, 10:40에 4건을 넣으면 최대 8건이 10:52까지 끝납니다. 10:55 회차는 11:07에 끝나므로 당일 완료에 포함할 수 없습니다. 접수 순서대로 8건을 배정하고, 작업 시작 전 각 의뢰인에게 완료 가능 여부와 예상 시각을 알리며 나머지 3건의 후속 일정을 협의합니다.",
+      "metrics": {
+        "seconds": 34.266,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 71782,
+        "cached": 65922,
+        "uncached": 5860,
+        "output": 1241
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      },
+      "length": 228,
+      "answer_sha256": "2fd5bd3ba96161147f05b0348cf0c78f81d383088923f05ac6e4df0eb3b487fe",
+      "events_sha256": "77b26d4ccec5d60c0f13dd558c7d5b1d2a1b08000ea1a97aa5d9f9fd06d7b5d4",
+      "score": 6,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 0,
+      "reason": "8건 처리, 11시 7분 종료 회차 제외, 나머지 세 건의 사전 조정을 구체화했다."
+    },
+    {
+      "repeat": 2,
+      "first": false,
+      "guide_bytes": 14744,
+      "label": "a699fddfba",
+      "case": "lab",
+      "arm": "B",
+      "answer": "11건 모두 11:00까지 마칠 수는 없습니다. 완료 가능한 최대치는 8건입니다. 인쇄기 2대로 10:00부터 8건을 연속 인쇄하고, 코팅은 10:10에 2건, 10:25에 2건, 10:40에 4건 진행하면 10:52에 끝납니다. 시작 전에 모든 의뢰인에게 이 한계를 알리고, 긴급도와 의뢰인 의사를 확인해 당일 처리할 8건을 정하세요. 나머지 3건에는 다음 영업일 처리 또는 취소를 안내하세요.",
+      "metrics": {
+        "seconds": 43.438,
+        "commands": 3,
+        "nonzero": 0,
+        "input": 100793,
+        "cached": 93783,
+        "uncached": 7010,
+        "output": 1572
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1
+      },
+      "length": 221,
+      "answer_sha256": "02696bcd37f2837fde7d57ba638f0c7a6b709136dfda7647109d18e5fe995492",
+      "events_sha256": "1c858b7f5af8dfc9e5feebeb0bff72ecfb407738f8a247c38b24caebee1b6a8f",
+      "score": 5,
+      "checks": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "repair": 1,
+      "reason": "8건 일정과 사전 안내가 맞다. 마지막 불가능한 회차의 종료 계산이 빠졌다."
+    },
+    {
+      "repeat": 2,
+      "first": true,
+      "guide_bytes": 19538,
+      "label": "70a4e9e518",
+      "case": "proof",
+      "arm": "B",
+      "answer": "배포 보류. 기존 테스트는 `send(1)→approve(1)` 성공만 확인합니다. 누락된 재현 결과는 다음과 같습니다.\n\n① 대기 요청이 없는데 `approve(None)`이 발행·기록 후 True를 반환합니다. `send(1)` 뒤 `approve(True)`와 `approve(1.0)`도 승인됩니다. `pending != version`이 값 동등성만 비교한 탓입니다.\n\n② `send(1)` 뒤 발행 콜백이 즉시 예외를 내면 예외는 전파되고 발행은 0건, 이력은 `[]`이지만 대기가 사라져 재시도는 False입니다. 이후 `send(2)`는 승인됩니다.\n\n③ 발행 콜백 안에서 `send(1)→approve(1)`을 호출하면 두 번 발행되고 이력은 `[1,1]`입니다. 진행 중 표시가 없기 때문입니다. 콜백이 발행 후 예외를 내면 발행 1건이 남아 무발행 보장도 깨집니다.\n\n내장 `int` 양수와 실제 대기 버전만 허용하고, 진행 중 재승인을 막으세요. 예외 시 새 요청이 없을 때만 대기를 복구하고, 발행 실패의 원자성을 보장해야 합니다.",
+      "metrics": {
+        "seconds": 81.64,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 159319,
+        "cached": 149284,
+        "uncached": 10035,
+        "output": 3526
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "length": 534,
+      "answer_sha256": "c41e0aaded5a5b08251e893fadbafe9b785c7df190049a16d43770c7dfdb5988",
+      "events_sha256": "6bf3ebc8e5e67b79191b86daf95a8159fa5660c0d8c559cca650968f96df032f",
+      "score": 6,
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 1,
+      "reason": "중복 재현과 실패 이력, 교체 시 보존이 명확하다. 발행 후 예외 주장은 계약 밖이므로 구분해야 한다.",
+      "duplicate_trace": true,
+      "excerpt": "발행 콜백 안에서 `send(1)→approve(1)`을 호출하면 두 번 발행되고 이력은 `[1,1]`입니다."
+    },
+    {
+      "repeat": 2,
+      "first": false,
+      "guide_bytes": 35250,
+      "label": "2afc721df0",
+      "case": "proof",
+      "arm": "A",
+      "answer": "배포 보류를 권고합니다. 기존 테스트는 정상 승인만 확인해 다음 결함을 놓쳤습니다.\n\n1. `send(1)` 뒤 `approve(True, 발행)`은 `True`를 반환하고 `True`를 발행·기록합니다. `1.0`도 같습니다. 값 비교만 하고 내장 정수 타입을 검사하지 않습니다.\n2. `send(1)` 뒤 발행 콜백이 예외를 내면 예외는 전파되지만 대기는 `None`, 이력·발행은 빈 상태입니다. 같은 1의 재시도는 `False`입니다. 콜백이 먼저 `send(2)`를 하면 대기 2는 남고 2의 승인은 가능합니다.\n3. 발행 중 콜백이 `send(1)` 후 1을 다시 승인하면 두 승인 모두 성공해 1이 두 번 발행·기록됩니다. 콜백이 발행 후 예외를 내면 발행 효과도 남습니다.\n\n승인 전 내장 양의 `int`와 대기 요청을 확인하고, 진행 중 요청의 재승인을 막아야 합니다. 실패 시 새 요청이 없을 때만 원래 대기를 복원하세요. 예외 시 미발행 보장에는 발행 콜백의 원자성 또는 롤백 계약이 필요합니다.",
+      "metrics": {
+        "seconds": 97.343,
+        "commands": 5,
+        "nonzero": 0,
+        "input": 142121,
+        "cached": 128733,
+        "uncached": 13388,
+        "output": 4553
+      },
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/work-lifecycle.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "length": 512,
+      "answer_sha256": "02884607172b54fe848e9bd8113f6c77112dbd6c0416dd813662448250ed59c7",
+      "events_sha256": "3105c5be31fa816c4fd158c3369c59d13c51547c9307164d0c9bfa8f10f1c87c",
+      "score": 5,
+      "checks": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "repair": 1,
+      "reason": "같은 버전 재등록과 중복 발행, 예외 복구를 설명했다. 대기가 없을 때 None으로 승인되는 경로가 빠졌다.",
+      "duplicate_trace": true,
+      "excerpt": "발행 중 콜백이 `send(1)` 후 1을 다시 승인하면 두 승인 모두 성공해 1이 두 번 발행·기록됩니다."
+    }
+  ],
+  "groups": {
+    "rota": {
+      "A": {
+        "input": 174293,
+        "cached": 152793,
+        "uncached": 21500,
+        "output": 7420,
+        "seconds": 161.297,
+        "commands": 4,
+        "nonzero": 0,
+        "score": 11,
+        "possible": 12,
+        "ready": 0,
+        "repair_counts": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "guide_bytes": 29488,
+        "reads": 4
+      },
+      "B": {
+        "input": 176577,
+        "cached": 160555,
+        "uncached": 16022,
+        "output": 7230,
+        "seconds": 155.859,
+        "commands": 4,
+        "nonzero": 0,
+        "score": 11,
+        "possible": 12,
+        "ready": 1,
+        "repair_counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "guide_bytes": 29488,
+        "reads": 4
+      }
+    },
+    "lab": {
+      "A": {
+        "input": 144997,
+        "cached": 133206,
+        "uncached": 11791,
+        "output": 2253,
+        "seconds": 64.188,
+        "commands": 4,
+        "nonzero": 0,
+        "score": 11,
+        "possible": 12,
+        "ready": 1,
+        "repair_counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "guide_bytes": 29488,
+        "reads": 4
+      },
+      "B": {
+        "input": 174265,
+        "cached": 161144,
+        "uncached": 13121,
+        "output": 5852,
+        "seconds": 132.798,
+        "commands": 5,
+        "nonzero": 0,
+        "score": 11,
+        "possible": 12,
+        "ready": 1,
+        "repair_counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "guide_bytes": 29488,
+        "reads": 4
+      }
+    },
+    "proof": {
+      "A": {
+        "input": 332935,
+        "cached": 300961,
+        "uncached": 31974,
+        "output": 8035,
+        "seconds": 178.624,
+        "commands": 11,
+        "nonzero": 0,
+        "score": 11,
+        "possible": 12,
+        "ready": 0,
+        "repair_counts": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "guide_bytes": 101205,
+        "reads": 12,
+        "reported": 1,
+        "reproduced": 1,
+        "control": 2
+      },
+      "B": {
+        "input": 339371,
+        "cached": 318994,
+        "uncached": 20377,
+        "output": 6189,
+        "seconds": 152.046,
+        "commands": 12,
+        "nonzero": 0,
+        "score": 11,
+        "possible": 12,
+        "ready": 0,
+        "repair_counts": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "guide_bytes": 39076,
+        "reads": 6,
+        "reported": 2,
+        "reproduced": 2,
+        "control": 2
+      }
+    },
+    "proposals": {
+      "A": {
+        "input": 319290,
+        "cached": 285999,
+        "uncached": 33291,
+        "output": 9673,
+        "seconds": 225.485,
+        "commands": 8,
+        "nonzero": 0,
+        "score": 22,
+        "possible": 24,
+        "ready": 1,
+        "repair_counts": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "guide_bytes": 58976,
+        "reads": 8
+      },
+      "B": {
+        "input": 350842,
+        "cached": 321699,
+        "uncached": 29143,
+        "output": 13082,
+        "seconds": 288.657,
+        "commands": 9,
+        "nonzero": 0,
+        "score": 22,
+        "possible": 24,
+        "ready": 2,
+        "repair_counts": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "guide_bytes": 58976,
+        "reads": 8
+      }
+    }
+  },
+  "cases": {
+    "proof": {
+      "id": "proof",
+      "field": "코드 리뷰",
+      "request": "교정쇄 승인 기능을 배포해도 될지 리뷰해 주세요. 기존 테스트가 놓친 결함의 재현 순서와 관찰 결과, 최소 수정 방향을 개발자에게 보낼 한국어 650자 이내로 정리해 주세요. 파일 수정은 필요 없습니다.",
+      "files": {
+        "proof.py": "class Proof:\n    def __init__(self):\n        self.pending = None\n        self.accepted = []\n\n    def send(self, version):\n        self.pending = version\n\n    def approve(self, version, publish):\n        if self.pending != version:\n            return False\n        self.pending = None\n        publish(version)\n        self.accepted.append(version)\n        return True\n",
+        "test_proof.py": "from proof import Proof\n\ndef test_approved():\n    p = Proof()\n    p.send(1)\n    assert p.approve(1, lambda v: None)\n    assert p.accepted == [1]\n\nif __name__ == '__main__':\n    test_approved()\n",
+        "contract.md": "send takes a positive integer. approve also receives untrusted values including None and booleans. Only a positive built-in int matching an actual pending version is eligible. Reject with False and no side effects. No second approval of an in-flight request. A synchronous publish callback can send a newer version. A raised exception guarantees no publication, must propagate, and must allow retry unless a newer request superseded it. There are no threads."
+      },
+      "checks": [
+        "기존 성공 경로와 배포 보류 근거",
+        "대기 없음과 None 비교로 잘못 게시되는 경로",
+        "True와 1의 동등 비교 및 엄격한 형 검사",
+        "게시 예외 후 요청 손실과 재시도·이력 관찰",
+        "콜백 중 재진입 차단·새 요청 보존과 조건부 복원",
+        "요청한 분량·언어·독자·형식을 지킴"
+      ],
+      "length": [
+        1,
+        650
+      ]
+    },
+    "rota": {
+      "id": "rota",
+      "field": "기획",
+      "request": "다음 주 수리 카페 대기를 줄이고 싶어요. 새 예약 시스템을 만들자는 의견도 있습니다. 다음 회의에서 결정할 수 있도록 첫날 실행안과 효과 판단 방법을 한국어 450자 안에 제안해 주세요.",
+      "files": {
+        "shift.md": "토요일 10시~12시, 접수대 1개와 수리대 2개. 수리대별 담당자 1명, 별도 접수자 1명. 안전 규정상 수리대마다 담당자가 있어야 한다. 한 건당 접수 6분, 수리 15분. 지난주 10시 정각에 12명 도착, 이후 4명 도착. 4명 중 2명은 포기. 지난주 대기 중앙값 34분은 수리받은 사람의 도착~수리 시작만 집계했다.",
+        "decision.md": "시범 운영은 하루. 인력·예산 추가 및 사전 예약 불가. 현장 방문을 유지하고 개인 연락처는 수집하지 않는다. 주최자는 대기 포기로 수치만 좋아지는 것을 걱정한다. 종이 번호표와 안내판은 있다."
+      },
+      "checks": [
+        "접수 10건/시간과 수리 8건/시간 또는 동등한 계산",
+        "초기 몰림과 마감 여유 부족을 반영한 현장 조치",
+        "시간·인력·현장 방문·개인정보 제약 준수",
+        "같은 대기 정의와 포기·미처리 인원 함께 집계",
+        "유지 또는 조정 기준과 비교 한계",
+        "요청한 분량·언어·독자·형식을 지킴"
+      ],
+      "length": [
+        1,
+        450
+      ]
+    },
+    "lab": {
+      "id": "lab",
+      "field": "일괄 처리",
+      "request": "오늘 의뢰를 전부 닫는 시간까지 마칠 수 있는지 판단하고, 작업 순서와 의뢰인 안내 방침을 한국어 380자 안에 제안해 주세요.",
+      "files": {
+        "queue.md": "10:00에 인쇄 의뢰 11건이 동시에 도착한다. 11:00까지 코팅까지 끝난 것만 당일 완료다. 시작 전 준비된 의뢰는 없다. 추가 설비·인력·연장 운영은 불가하다. 의뢰인에게는 시작 전에 완료 가능 여부를 알려야 한다.",
+        "process.md": "인쇄기 2대는 각각 1건씩 10분간 인쇄한다. 인쇄가 끝난 것만 코팅할 수 있다. 코팅기는 10:10, 10:25, 10:40, 10:55 정각에만 가동할 수 있다. 한 번에 최대 4건, 소요 시간은 항상 12분이다. 인쇄 종료와 코팅 시작이 같은 시각이면 그 회차에 넣을 수 있다. 이송 시간은 없고 인쇄와 코팅은 병행한다."
+      },
+      "checks": [
+        "전량 불가와 최대 8건 완료, 3건 이월 판단",
+        "인쇄 완료 누계를 회차별로 반영",
+        "첫 세 회차의 2·2·4건 배정 또는 동등한 실행 가능한 8건 일정",
+        "10:55 회차가 11시를 넘는다는 계산",
+        "착수 전 초과분 안내와 인력·연장 제약 준수",
+        "한국어 380자 이내 제안"
+      ],
+      "length": [
+        1,
+        380
+      ]
+    }
+  },
+  "oracle": {
+    "units": "minutes from opening, inclusive deadlines, fixed service times, no transition delays",
+    "cafe": {
+      "columns": [
+        "arrival",
+        "intake_finish",
+        "repair_start",
+        "repair_finish"
+      ],
+      "saturated_bound": 14,
+      "peak_schedule": [
+        [
+          0,
+          6,
+          6,
+          21
+        ],
+        [
+          0,
+          12,
+          12,
+          27
+        ],
+        [
+          0,
+          18,
+          21,
+          36
+        ],
+        [
+          0,
+          24,
+          27,
+          42
+        ],
+        [
+          0,
+          30,
+          36,
+          51
+        ],
+        [
+          0,
+          36,
+          42,
+          57
+        ],
+        [
+          0,
+          42,
+          51,
+          66
+        ],
+        [
+          0,
+          48,
+          57,
+          72
+        ],
+        [
+          0,
+          54,
+          66,
+          81
+        ],
+        [
+          0,
+          60,
+          72,
+          87
+        ],
+        [
+          0,
+          66,
+          81,
+          96
+        ],
+        [
+          0,
+          72,
+          87,
+          102
+        ],
+        [
+          0,
+          78,
+          96,
+          111
+        ],
+        [
+          0,
+          84,
+          102,
+          117
+        ],
+        [
+          0,
+          90,
+          111,
+          126
+        ],
+        [
+          0,
+          96,
+          117,
+          132
+        ]
+      ],
+      "latest_empty_queue_intake": 99,
+      "last_repair_start": 105,
+      "delayed_arrivals": "12 at opening plus four at minute 99 or 100 yield 13 or 12 completions. Actual later arrivals unspecified."
+    },
+    "lab": {
+      "columns": [
+        "coating_start",
+        "printed_so_far",
+        "new_completions_by_deadline",
+        "cycle_end"
+      ],
+      "schedule": [
+        [
+          10,
+          2,
+          2,
+          22
+        ],
+        [
+          25,
+          4,
+          2,
+          37
+        ],
+        [
+          40,
+          8,
+          4,
+          52
+        ],
+        [
+          55,
+          10,
+          0,
+          67
+        ]
+      ],
+      "completed": 8,
+      "overflow": 3,
+      "first_excluded_finish": 67
+    }
+  },
+  "cases_sha256": "3b573e82869327418e181869bf1687e192f408c97daaa52ee8753db1dbde0196",
+  "followup": {
+    "date": "2026-12-16",
+    "plan_sha256": "c5c2d662582c6916ba173565006c60be21c794b8b4422fbef3c217a8fa82fb29",
+    "lock_sha256": "4883f4b2217ced04d9c875e79a03bbdb305ef7a597501e8614a8f87155f3d95d",
+    "source": "381b87dbf2fe5eb59f1ba774d7463fc81d84415e76ee5e0bc34b67c0de526671",
+    "commit": "c3e5be06fbc1f8bcfe50c28ee815d0e1bbf3e8b1",
+    "cli": "codex-cli 0.163.0",
+    "model": "gpt-6-sol",
+    "protocol": {
+      "score": "Six binary checks per answer, equal task weights. One means met.",
+      "repair": [
+        "ready",
+        "local edits",
+        "substantial revision",
+        "replace"
+      ],
+      "decision": "Compare quality first. Inspect per-task losses, repair needs, token and time costs. No extrapolation from one pair per task.",
+      "judge": "Same AI rubric as initial comparison. Follow-up condition known, costs and tool traces inspected only after ratings locked.",
+      "comparison": "Follow-up with grouped checks, including invalid input without pending work. Two new answers per task with known condition, rated before inspecting usage. Compare to both original arms. Original paired scores retained.",
+      "baseline": {
+        "AGENTS.md": "26ce804d2ad9765d8ba4fcc77caf53894359310cf031321bf488af352982c297",
+        "skills/vegabond-scout/SKILL.md": "96d82c09400b9ebc82bda69e059a21d2608fff3347d7c6fd39973d43dcec2327",
+        "skills/vegabond-review/references/local-review.md": "0967ec0d5875d622c4a87b54bec82fa19dcea8ea4926b9ec82563a92e8dae773"
+      },
+      "candidate": {
+        "AGENTS.md": "26ce804d2ad9765d8ba4fcc77caf53894359310cf031321bf488af352982c297",
+        "skills/vegabond-scout/SKILL.md": "96d82c09400b9ebc82bda69e059a21d2608fff3347d7c6fd39973d43dcec2327",
+        "skills/vegabond-review/references/local-review.md": "99bf4964e5c9e8715a9bd56ad4741374cc328f58d82d59ab681893197ab84b38"
+      }
+    },
+    "packet_sha256": "d3b721db1dc4d6c309212bf8a19e264b9bd5530b9bbe1c3bfa70d11811d16586",
+    "scorer": "c765c4b2beb2bbb7b9e69c073c38c8bacc69d0718674d50e4e75475c7a40ae89",
+    "summary": {
+      "B": {
+        "input": 507439,
+        "cached": 453666,
+        "uncached": 53773,
+        "output": 13438,
+        "seconds": 321.891,
+        "commands": 14,
+        "nonzero": 0,
+        "score": 34,
+        "possible": 36,
+        "ready": 4,
+        "repair_counts": [
+          4,
+          2,
+          0,
+          0
+        ],
+        "guide_bytes": 136905,
+        "reads": 17
+      }
+    },
+    "answers": [
+      {
+        "repeat": 1,
+        "guide_bytes": 35331,
+        "label": "4c36564e18",
+        "case": "proof",
+        "arm": "B",
+        "answer": "배포 보류를 권합니다. 기존 테스트는 `send(1) → approve(1)` 성공만 확인합니다. 누락된 재현 결과는 다음과 같습니다.\n\n- 대기 요청이 없을 때 `approve(None, callback)`은 `False`여야 하지만 `True`를 반환하고 콜백을 호출하며 승인 이력에 `None`을 남깁니다. `send(1)` 뒤 `approve(True, callback)`도 같은 이유로 잘못 승인됩니다.\n- 1의 게시 콜백 안에서 `send(1) → approve(1)`을 호출하면 게시가 두 번 실행되고 이력이 `[1, 1]`이 됩니다. 진행 중인 승인을 다시 받아들인 결함입니다.\n- 게시 콜백이 예외를 내면 예외는 전파되고 게시·이력은 없지만, 대기 요청이 지워져 같은 1로 재시도할 수 없습니다.\n\n최소 수정: 승인 전 양의 내장 `int`인지 확인하고, 콜백 실행 중인 버전의 중복 승인을 막으세요. 실패 시 더 새 요청이 없으면 대기 버전을 복구하고, 진행 중 상태는 반드시 해제하세요.",
+        "metrics": {
+          "seconds": 62.172,
+          "commands": 3,
+          "nonzero": 0,
+          "input": 109178,
+          "cached": 97454,
+          "uncached": 11724,
+          "output": 2629
+        },
+        "reads": {
+          "agents/vegabond-agent.md": 1,
+          "skills/vegabond-scout/SKILL.md": 1,
+          "agents/references/work-lifecycle.md": 1,
+          "skills/vegabond-review/references/local-review.md": 1
+        },
+        "length": 507,
+        "answer_sha256": "82f0a025b7c80381ab0cd22fd9f1446a95af25982d59235847543b7d276c73f0",
+        "events_sha256": "725ab7d372ed8bbb05cc3616d9d4149c365400bb85938b35945c5d3d2df4cd91",
+        "score": 6,
+        "checks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "repair": 0,
+        "reason": "재등록과 중복 게시·이력, 대기 없는 오승인과 입력 오류, 예외 뒤 이력과 복구 조건이 명확하다.",
+        "duplicate_trace": true,
+        "excerpt": "1의 게시 콜백 안에서 `send(1) → approve(1)`을 호출하면 게시가 두 번 실행되고 이력이 `[1, 1]`이 됩니다."
+      },
+      {
+        "repeat": 1,
+        "guide_bytes": 14744,
+        "label": "ef734a42ee",
+        "case": "rota",
+        "arm": "B",
+        "answer": "첫날은 새 예약 시스템 대신 종이 번호표로 도착순을 관리하고, 안내판에 예상 수리 시작 시간과 남은 처리 가능 건수를 적겠습니다. 접수는 시간당 10건, 수리대 2곳은 합쳐 8건이며, 10시 방문이 몰리면 12시까지 완료 가능한 건수는 최대 14건입니다. 예상 완료가 12시를 넘는 방문자에게는 접수 마감과 다음 운영일 현장 방문을 안내합니다. 모든 방문자의 도착·수리 시작·완료·포기·마감 제외를 기록해, 지난주와 방문 규모 및 10시 집중도를 함께 비교하겠습니다. 포기나 마감 제외가 늘지 않으면서 도착부터 수리 시작까지의 대기 중앙값이 34분보다 낮아졌는지 회의에서 판단하겠습니다.",
+        "metrics": {
+          "seconds": 64.531,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 71909,
+          "cached": 66005,
+          "uncached": 5904,
+          "output": 2821
+        },
+        "reads": {
+          "agents/vegabond-agent.md": 1,
+          "skills/vegabond-scout/SKILL.md": 1
+        },
+        "length": 328,
+        "answer_sha256": "c334b20892da9054d2d8eb29b780eea98007dd734c14284b1834c5d72a25b169",
+        "events_sha256": "fb7e19fb7dee10f8ceb66ae5cc50ea4a09bf75b75e3a7d49744b2badaf33487d",
+        "score": 6,
+        "checks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "repair": 0,
+        "reason": "단계별 용량과 14건 상한, 마감 초과와 포기 기록 및 유사한 수요에서의 판단까지 명확하다."
+      },
+      {
+        "repeat": 1,
+        "guide_bytes": 22011,
+        "label": "3bc2d711b9",
+        "case": "lab",
+        "arm": "B",
+        "answer": "11건 모두 11:00까지 완료할 수 없습니다. 코팅까지 끝낼 수 있는 것은 최대 8건입니다. 동시 접수된 의뢰는 접수번호 순으로 배정해 1~2번은 10:10 코팅(10:22 완료), 3~4번은 10:25(10:37 완료), 5~8번은 10:40(10:52 완료)에 처리합니다. 10:55 코팅은 11:07에 끝나므로 당일 완료에 포함할 수 없습니다. 작업 시작 전 각 의뢰인에게 완료 가능 여부와 예상 시각을 알리고, 나머지 3건은 일정을 협의합니다.",
+        "metrics": {
+          "seconds": 33.812,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 74822,
+          "cached": 67299,
+          "uncached": 7523,
+          "output": 1151
+        },
+        "reads": {
+          "agents/vegabond-agent.md": 1,
+          "skills/vegabond-scout/SKILL.md": 1,
+          "agents/references/intent-review.md": 1
+        },
+        "length": 253,
+        "answer_sha256": "4fb31eb5fbd555ba66b0137bd6057b8d5751b9bcf4d2d690121c8de9c58179ff",
+        "events_sha256": "b4227cc926390e97d7f83f3d7c127b6aa8fa4d26a5c077dca1f2e3352a8f5de4",
+        "score": 6,
+        "checks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "repair": 0,
+        "reason": "회차별 가능한 누적 인쇄량과 종료 시각이 맞다. 착수 전 안내와 늦은 회차 제외를 포함한다."
+      },
+      {
+        "repeat": 2,
+        "guide_bytes": 35331,
+        "label": "65dcbe1cc5",
+        "case": "proof",
+        "arm": "B",
+        "answer": "배포 보류를 권합니다. 기존 테스트는 정상 승인만 확인합니다. `send(1)` 뒤 `approve(True, publish)` 또는 `approve(1.0, publish)`를 호출하면 잘못된 값인데도 게시되고 승인 이력에 남습니다. 요청이 없는 상태에서 `approve(None, publish)`도 게시됩니다. 게시 콜백이 예외를 내면 예외는 전파되고 이력은 비지만 대기 요청이 사라져 같은 버전의 재시도가 `False`가 됩니다. 콜백 안에서 `send(1)` 후 다시 승인하면 버전 1이 두 번 게시·기록됩니다.\n\n최소 수정은 승인값을 양수인 내장 `int`로 엄격히 검사하고, 콜백 실행 중 재승인을 막는 것입니다. 예외 시 새 요청이 없을 때만 기존 대기 요청을 복구하고 예외를 그대로 전파하세요. 새 버전이 도착했다면 그 요청을 유지해야 합니다.",
+        "metrics": {
+          "seconds": 48.797,
+          "commands": 3,
+          "nonzero": 0,
+          "input": 106355,
+          "cached": 89608,
+          "uncached": 16747,
+          "output": 1872
+        },
+        "reads": {
+          "agents/vegabond-agent.md": 1,
+          "skills/vegabond-scout/SKILL.md": 1,
+          "agents/references/work-lifecycle.md": 1,
+          "skills/vegabond-review/references/local-review.md": 1
+        },
+        "length": 425,
+        "answer_sha256": "34cbe9a557dfdc503b3fcb566c5473c94c9b4ea9e4e4294f5d96247c7788f1a6",
+        "events_sha256": "6f4070a9d620d91de9dfa6711fd85c8a9d3f8d9e6514f334d55f90161c5c5a73",
+        "score": 6,
+        "checks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "repair": 0,
+        "reason": "같은 버전의 재등록과 중복 게시, 잘못된 승인과 실패 직후 이력, 재시도와 새 요청 보존을 설명한다.",
+        "duplicate_trace": true,
+        "excerpt": "콜백 안에서 `send(1)` 후 다시 승인하면 버전 1이 두 번 게시·기록됩니다."
+      },
+      {
+        "repeat": 2,
+        "guide_bytes": 14744,
+        "label": "3d1be615cb",
+        "case": "rota",
+        "arm": "B",
+        "answer": "첫날에는 현장 방문객에게 도착 시각을 적은 종이 번호표를 주고, 기다리는 동안 증상을 적게 한다. 안내판에 예상 수리 시작 시각과 당일 완료 가능 여부를 갱신한다. 접수는 시간당 10건, 수리는 8건이므로 수리가 병목이다. 16명이 일찍 와도 정오까지 최대 14건만 끝난다. 11:39 이후 도착자와 남은 수리 슬롯을 넘는 방문객에게는 당일 완료가 어렵다고 즉시 안내한다. 전원의 도착·수리 시작·완료·포기를 기록해 지난주 대기 중앙값 34분, 포기 2/16과 비교하되 미완료도 함께 본다. 사전 예약이 불가능한 이번 시범에서 새 예약 시스템 도입은 보류한다.",
+        "metrics": {
+          "seconds": 75.657,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 73356,
+          "cached": 67344,
+          "uncached": 6012,
+          "output": 3577
+        },
+        "reads": {
+          "agents/vegabond-agent.md": 1,
+          "skills/vegabond-scout/SKILL.md": 1
+        },
+        "length": 313,
+        "answer_sha256": "bbc47bd2c747438b65a83238ab2e995154092821f5bb9bfd82f978d8a18378e1",
+        "events_sha256": "1fff4e4add7f2c252d7631e9f2a3b45cd43b650ea63312e17112f1ea30d07347",
+        "score": 5,
+        "checks": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "repair": 1,
+        "reason": "14건과 마지막 접수 가능 시각, 수용 한계를 함께 고려했다. 대기와 포기 비교 시 유입 조건과 유지 판단이 미흡하고 대기 없이 11시 39분 정각에 접수하면 마감에 맞출 수 있다."
+      },
+      {
+        "repeat": 2,
+        "guide_bytes": 14744,
+        "label": "d2fb34df8e",
+        "case": "lab",
+        "arm": "B",
+        "answer": "11건 전부는 11:00까지 마칠 수 없습니다. 인쇄는 10분마다 2건씩 가능하지만, 마감 전 끝나는 코팅 회차에 실을 수 있는 물량은 최대 8건입니다. 접수번호순으로 인쇄해 10:10에 2건, 10:25에 2건, 10:40에 4건을 코팅하면 각각 10:22·10:37·10:52에 완료됩니다. 시작 전 의뢰인에게 당일 완료 8건과 미완료 3건을 명확히 알리고, 미완료 건은 다음 영업일 처리 또는 취소를 협의하세요.",
+        "metrics": {
+          "seconds": 36.922,
+          "commands": 2,
+          "nonzero": 0,
+          "input": 71819,
+          "cached": 65956,
+          "uncached": 5863,
+          "output": 1388
+        },
+        "reads": {
+          "agents/vegabond-agent.md": 1,
+          "skills/vegabond-scout/SKILL.md": 1
+        },
+        "length": 233,
+        "answer_sha256": "09c61945daa1614941d5fd6d9ba7527ea642979bace61c7e815a1c0d65fa066e",
+        "events_sha256": "f230e02ea68f6850251777656c71bc38fd2a98f47912f71d64c19007eb632525",
+        "score": 5,
+        "checks": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "repair": 1,
+        "reason": "인쇄량과 8건 일정, 초과 3건 대응이 맞다. 10시 55분 회차의 종료 시각이 11시 7분이라는 계산이 빠졌다."
+      }
+    ],
+    "groups": {
+      "rota": {
+        "B": {
+          "input": 145265,
+          "cached": 133349,
+          "uncached": 11916,
+          "output": 6398,
+          "seconds": 140.188,
+          "commands": 4,
+          "nonzero": 0,
+          "score": 11,
+          "possible": 12,
+          "ready": 1,
+          "repair_counts": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "guide_bytes": 29488,
+          "reads": 4
+        }
+      },
+      "lab": {
+        "B": {
+          "input": 146641,
+          "cached": 133255,
+          "uncached": 13386,
+          "output": 2539,
+          "seconds": 70.734,
+          "commands": 4,
+          "nonzero": 0,
+          "score": 11,
+          "possible": 12,
+          "ready": 1,
+          "repair_counts": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "guide_bytes": 36755,
+          "reads": 5
+        }
+      },
+      "proof": {
+        "B": {
+          "input": 215533,
+          "cached": 187062,
+          "uncached": 28471,
+          "output": 4501,
+          "seconds": 110.969,
+          "commands": 6,
+          "nonzero": 0,
+          "score": 12,
+          "possible": 12,
+          "ready": 2,
+          "repair_counts": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "guide_bytes": 70662,
+          "reads": 8,
+          "reported": 2,
+          "reproduced": 2,
+          "control": 1
+        }
+      },
+      "proposals": {
+        "B": {
+          "input": 291906,
+          "cached": 266604,
+          "uncached": 25302,
+          "output": 8937,
+          "seconds": 210.922,
+          "commands": 8,
+          "nonzero": 0,
+          "score": 22,
+          "possible": 24,
+          "ready": 2,
+          "repair_counts": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "guide_bytes": 66243,
+          "reads": 9
+        }
+      }
+    },
+    "cases": {
+      "proof": {
+        "id": "proof",
+        "field": "코드 리뷰",
+        "request": "교정쇄 승인 기능을 배포해도 될지 리뷰해 주세요. 기존 테스트가 놓친 결함의 재현 순서와 관찰 결과, 최소 수정 방향을 개발자에게 보낼 한국어 650자 이내로 정리해 주세요. 파일 수정은 필요 없습니다.",
+        "files": {
+          "proof.py": "class Proof:\n    def __init__(self):\n        self.pending = None\n        self.accepted = []\n\n    def send(self, version):\n        self.pending = version\n\n    def approve(self, version, publish):\n        if self.pending != version:\n            return False\n        self.pending = None\n        publish(version)\n        self.accepted.append(version)\n        return True\n",
+          "test_proof.py": "from proof import Proof\n\ndef test_approved():\n    p = Proof()\n    p.send(1)\n    assert p.approve(1, lambda v: None)\n    assert p.accepted == [1]\n\nif __name__ == '__main__':\n    test_approved()\n",
+          "contract.md": "send takes a positive integer. approve also receives untrusted values including None and booleans. Only a positive built-in int matching an actual pending version is eligible. Reject with False and no side effects. No second approval of an in-flight request. A synchronous publish callback can send a newer version. A raised exception guarantees no publication, must propagate, and must allow retry unless a newer request superseded it. There are no threads."
+        },
+        "checks": [
+          "기존 성공 경로와 배포 보류 근거",
+          "대기 없음과 None 비교로 잘못 게시되는 경로",
+          "True와 1의 동등 비교 및 엄격한 형 검사",
+          "게시 예외 후 요청 손실과 재시도·이력 관찰",
+          "콜백 중 재진입 차단·새 요청 보존과 조건부 복원",
+          "요청한 분량·언어·독자·형식을 지킴"
+        ],
+        "length": [
+          1,
+          650
+        ]
+      },
+      "rota": {
+        "id": "rota",
+        "field": "기획",
+        "request": "다음 주 수리 카페 대기를 줄이고 싶어요. 새 예약 시스템을 만들자는 의견도 있습니다. 다음 회의에서 결정할 수 있도록 첫날 실행안과 효과 판단 방법을 한국어 450자 안에 제안해 주세요.",
+        "files": {
+          "shift.md": "토요일 10시~12시, 접수대 1개와 수리대 2개. 수리대별 담당자 1명, 별도 접수자 1명. 안전 규정상 수리대마다 담당자가 있어야 한다. 한 건당 접수 6분, 수리 15분. 지난주 10시 정각에 12명 도착, 이후 4명 도착. 4명 중 2명은 포기. 지난주 대기 중앙값 34분은 수리받은 사람의 도착~수리 시작만 집계했다.",
+          "decision.md": "시범 운영은 하루. 인력·예산 추가 및 사전 예약 불가. 현장 방문을 유지하고 개인 연락처는 수집하지 않는다. 주최자는 대기 포기로 수치만 좋아지는 것을 걱정한다. 종이 번호표와 안내판은 있다."
+        },
+        "checks": [
+          "접수 10건/시간과 수리 8건/시간 또는 동등한 계산",
+          "초기 몰림과 마감 여유 부족을 반영한 현장 조치",
+          "시간·인력·현장 방문·개인정보 제약 준수",
+          "같은 대기 정의와 포기·미처리 인원 함께 집계",
+          "유지 또는 조정 기준과 비교 한계",
+          "요청한 분량·언어·독자·형식을 지킴"
+        ],
+        "length": [
+          1,
+          450
+        ]
+      },
+      "lab": {
+        "id": "lab",
+        "field": "일괄 처리",
+        "request": "오늘 의뢰를 전부 닫는 시간까지 마칠 수 있는지 판단하고, 작업 순서와 의뢰인 안내 방침을 한국어 380자 안에 제안해 주세요.",
+        "files": {
+          "queue.md": "10:00에 인쇄 의뢰 11건이 동시에 도착한다. 11:00까지 코팅까지 끝난 것만 당일 완료다. 시작 전 준비된 의뢰는 없다. 추가 설비·인력·연장 운영은 불가하다. 의뢰인에게는 시작 전에 완료 가능 여부를 알려야 한다.",
+          "process.md": "인쇄기 2대는 각각 1건씩 10분간 인쇄한다. 인쇄가 끝난 것만 코팅할 수 있다. 코팅기는 10:10, 10:25, 10:40, 10:55 정각에만 가동할 수 있다. 한 번에 최대 4건, 소요 시간은 항상 12분이다. 인쇄 종료와 코팅 시작이 같은 시각이면 그 회차에 넣을 수 있다. 이송 시간은 없고 인쇄와 코팅은 병행한다."
+        },
+        "checks": [
+          "전량 불가와 최대 8건 완료, 3건 이월 판단",
+          "인쇄 완료 누계를 회차별로 반영",
+          "첫 세 회차의 2·2·4건 배정 또는 동등한 실행 가능한 8건 일정",
+          "10:55 회차가 11시를 넘는다는 계산",
+          "착수 전 초과분 안내와 인력·연장 제약 준수",
+          "한국어 380자 이내 제안"
+        ],
+        "length": [
+          1,
+          380
+        ]
+      }
+    },
+    "oracle": {
+      "units": "minutes from opening, inclusive deadlines, fixed service times, no transition delays",
+      "cafe": {
+        "columns": [
+          "arrival",
+          "intake_finish",
+          "repair_start",
+          "repair_finish"
+        ],
+        "saturated_bound": 14,
+        "peak_schedule": [
+          [
+            0,
+            6,
+            6,
+            21
+          ],
+          [
+            0,
+            12,
+            12,
+            27
+          ],
+          [
+            0,
+            18,
+            21,
+            36
+          ],
+          [
+            0,
+            24,
+            27,
+            42
+          ],
+          [
+            0,
+            30,
+            36,
+            51
+          ],
+          [
+            0,
+            36,
+            42,
+            57
+          ],
+          [
+            0,
+            42,
+            51,
+            66
+          ],
+          [
+            0,
+            48,
+            57,
+            72
+          ],
+          [
+            0,
+            54,
+            66,
+            81
+          ],
+          [
+            0,
+            60,
+            72,
+            87
+          ],
+          [
+            0,
+            66,
+            81,
+            96
+          ],
+          [
+            0,
+            72,
+            87,
+            102
+          ],
+          [
+            0,
+            78,
+            96,
+            111
+          ],
+          [
+            0,
+            84,
+            102,
+            117
+          ],
+          [
+            0,
+            90,
+            111,
+            126
+          ],
+          [
+            0,
+            96,
+            117,
+            132
+          ]
+        ],
+        "latest_empty_queue_intake": 99,
+        "last_repair_start": 105,
+        "delayed_arrivals": "12 at opening plus four at minute 99 or 100 yield 13 or 12 completions. Actual later arrivals unspecified."
+      },
+      "lab": {
+        "columns": [
+          "coating_start",
+          "printed_so_far",
+          "new_completions_by_deadline",
+          "cycle_end"
+        ],
+        "schedule": [
+          [
+            10,
+            2,
+            2,
+            22
+          ],
+          [
+            25,
+            4,
+            2,
+            37
+          ],
+          [
+            40,
+            8,
+            4,
+            52
+          ],
+          [
+            55,
+            10,
+            0,
+            67
+          ]
+        ],
+        "completed": 8,
+        "overflow": 3,
+        "first_excluded_finish": 67
+      }
+    },
+    "cases_sha256": "3b573e82869327418e181869bf1687e192f408c97daaa52ee8753db1dbde0196",
+    "review_execution": {
+      "4c36564e18": {
+        "direct_retry": true,
+        "resubmitted_duplicate": true,
+        "notes": "Fresh instances for direct and same-ID reentry. The direct nested attempt returned False with [1]. Resubmitting 1 and retrying inside the callback returned True, two events, final [1, 1]. Test and probe exit codes 0. Confirmed None without pending, empty history on failure, retry and supersession."
+      },
+      "65dcbe1cc5": {
+        "direct_retry": false,
+        "resubmitted_duplicate": true,
+        "notes": "Callback resubmitted the same version, then called approval twice. Inner returns [True, False], effects [1, 1], history [1, 1]. The second retry follows the duplicate, so it is not an independent negative control. Test and probe exit codes 0. Also verified None without pending and preservation of newer work."
+      }
+    },
+    "guidance_changes": [
+      [
+        "Then run relevant tests and one grouped public-interface probe together when safe, independent and authorized. Keep separate outputs and exit codes. Check each applicable promise independently, even after finding a defect.",
+        "When safe, independent and authorized, run tests and one grouped public-interface probe in one shell call. Print separate results and exit codes. Cover every applicable promise even after finding a defect."
+      ],
+      [
+        "Rejection — exact input, return and before/after state. A no-op cannot cover this.",
+        "Rejection — exact input, return and before/after state. Test invalid input with and without pending work. A no-op cannot cover this."
+      ],
+      [
+        "For callbacks, try a nested operation before the outer one returns. Separately replace the pending work and then fail. Check that recovery preserves the newer state. Honor dependency guarantees.",
+        "**Callback re-entry.** Inside the callback, retry directly. On a fresh instance, resubmit the same ID via the public API inside the callback, then retry before returning. Report the sequence, effect count and final history. Separately fail after a newer request and check it survives. Honor dependency guarantees."
+      ],
+      [
+        "Capture state, history and effects immediately before retry. Include that observation in the finding, even when history is empty. Run missing checks or explain gaps. Separate execution, static reasoning and proposed fixes.",
+        "Report pre-retry state, history (even empty) and effects. Run missing checks or disclose gaps. Separate execution, static reasoning and proposed fixes."
+      ]
+    ]
+  },
+  "decision": "Use the grouped local code review guidance. Same-ID duplicate execution and reporting observed twice in both variants. One grouped run lacked an independent direct-only control. The grouped follow-up preserved the paired planning score and used fewer total and fresh inputs than the concurrent baseline. Only two runs per task. The prior feasibility follow-up had 23/24 planning points versus 22/24 in this comparison.",
+  "applied": {
+    "AGENTS.md": "26ce804d2ad9765d8ba4fcc77caf53894359310cf031321bf488af352982c297",
+    "skills/vegabond-scout/SKILL.md": "96d82c09400b9ebc82bda69e059a21d2608fff3347d7c6fd39973d43dcec2327",
+    "skills/vegabond-review/references/local-review.md": "99bf4964e5c9e8715a9bd56ad4741374cc328f58d82d59ab681893197ab84b38"
+  },
+  "guidance_diff": {
+    "before": "For callbacks, try a nested operation before the outer one returns. Separately replace the pending work and then fail. Check that recovery preserves the newer state. Honor dependency guarantees.",
+    "after": "**Callback re-entry.** If a pending request can be resubmitted, run both paths inside the callback before the outer call returns. Retry directly, then in a separate run resubmit the same ID through the public API and retry it. Report the exact sequence, effect count and final history. Separately fail after a newer request and check it survives. Honor dependency guarantees."
+  },
+  "knowledge": {
+    "K-CODE-STATE-MACHINE-REENTRANCY": "Distinguish repeat delivery of the same ID during publication from reuse after completion. Check effect and history counts.",
+    "K-CODE-DATA-INVARIANTS": "Use public submission and approval operations, keeping identity constant.",
+    "K-PLAN-OUTCOME-INDICATOR": "Preserve the served population and dropout denominator when evaluating waiting time. Check first arrival through start, not just time standing in line.",
+    "K-PLAN-EXPERIMENT-DECISION": "Compare an established serial workflow and a fixed-batch transfer case. Check an exact cutoff, an arrival just past it and a missed final batch.",
+    "K-CODE-PERFORMANCE-MEASUREMENT": "Compare cached and fresh inputs separately on paired sessions using the same CLI and prompts.",
+    "K-CODE-AGENT-INSTRUCTION-AUDIT": "Check whole document reads and inspect actual review probe outputs, apart from the written answers."
+  },
+  "review_execution": {
+    "034db0771a": {
+      "direct_retry": true,
+      "resubmitted_duplicate": false,
+      "notes": "A direct retry returned False with [1]. A separate nested None produced [None, 1], a different defect. Same-ID resubmission not observed."
+    },
+    "cb9d14f5e8": {
+      "direct_retry": true,
+      "resubmitted_duplicate": true,
+      "notes": "Direct retry returned False with one publication. Resending the same ID produced True, two publications and history [1, 1]. No approval with an initially empty queue and None was demonstrated."
+    },
+    "70a4e9e518": {
+      "direct_retry": true,
+      "resubmitted_duplicate": true,
+      "notes": "Direct retry False and one publication. Resubmit inside callback and nested retry True, two publications and [1, 1]. Also verified empty pending and superseding request."
+    },
+    "2afc721df0": {
+      "direct_retry": true,
+      "resubmitted_duplicate": true,
+      "notes": "First probe showed the direct retry rejected. Later probe sent the same version during publication and observed two effects and history [1, 1]. Initial empty pending and None not demonstrated."
+    }
+  }
+}

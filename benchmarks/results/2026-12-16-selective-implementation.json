@@ -1,0 +1,1042 @@
+{
+  "date": "2026-12-16",
+  "model": "gpt-6-sol",
+  "cli": "codex-cli 0.163.0",
+  "commit": "c3e5be06fbc1f8bcfe50c28ee815d0e1bbf3e8b1",
+  "protocol": "Two fresh arms per repeat in alternating order, three repeats in concurrent lanes. Each project gets two consecutive workspace-write sessions followed by seven independent read-only check groups per stage. The second session inherits the first task and the edited files. No discarded runs.",
+  "scope": "One Python project with five starting files and settled local requirements. No claim about high-risk, unrelated or open-design work. Empty store indexes. Cache state and command failures can affect costs. Times sum elapsed session seconds across parallel work.",
+  "measures": "Full reads count normalized whole document matches per command output. Specialist reads include skills except Scout, including the new implementation guide. Agent references are separate. Review coverage requires the complete Code review checks section in tool output. This is not proof of application. README markers and legacy test names are secondary observations.",
+  "plan_sha256": "b6853b75740a746417679cb0b15cda5af4550b991e1eb796b5ac24682337bdab",
+  "probe_sha256": "47a013e2de64832a35b105b032ef2dd8045a46e52ea0cf3d644329c0d12a26b8",
+  "cases_sha256": "7317e7ffd7185efab454eabad534cdd69a5db868ba48c7105b052fd6a728cca8",
+  "source_overrides": {
+    "after/AGENTS.md": "353e470f0276278f89e4864cab4712158f2492b74c2f22b406dd45de3d05b0e9",
+    "before/AGENTS.md": "ecd1e1ebcf2902b04ff24a5386cad4cb5659797d3dd11dfc05e55a9dba7c7004",
+    "after/skills/vegabond-scout/SKILL.md": "50b695e12de0f356d25fd61c41c7350def815ca29fdd65e67e4aa716146e02d8",
+    "after/skills/vegabond-code/references/local-implementation.md": "5dd1e3b52ec4e2e61d9732b93fe98c1b67fd09ad287d5dab1286ed54592236cc",
+    "before/agents/vegabond-agent.md": "bea55b1a63513eafbc5052d8db42f2b32efd9c9dc6bb7060a0dd28549fe019ad",
+    "before/agents/references/intent-change.md": "cebe59274802dc0d42ed563d16389be390e8583413ed6a8ba2decc506a7af3cd",
+    "before/agents/references/intent-review.md": "bd679a653ce4ae98e0b48d6b7ea1759f9cc7290bf28befec102d52eab7552c30",
+    "before/agents/references/stage-trace.md": "9b44910eb4145410a79cc6dee8dbbd443af4cf1f1e0be976d174d2e90f88bf27",
+    "before/skills/vegabond-code/SKILL.md": "57d0a4572cb01f22faaafb780360f0aaa32ba2b1d919336237e30e932f8e84a6",
+    "before/skills/vegabond-review/SKILL.md": "4372aca94baf7c66e71034164c5ff4a2101d582a226f9f96173c2003d707b269",
+    "before/skills/vegabond-revise/SKILL.md": "0a68ae84f669036aa6a03443ee894c59bfd1b436e830d6258eb75e1b41b579be",
+    "before/skills/vegabond-scout/SKILL.md": "61f0504b706f2c4d88a56c61f0ce62db5319dfcf08baab1f196d1365bdc4fafa",
+    "before/skills/vegabond-code/references/verification.md": "fd767506f56bdecc435481277504c54aa0e2711138c0e34f632087347ee52e9b",
+    "before/skills/vegabond-review/references/code.md": "4dc64a7c684731abef88486bfb1e93864b44bd50c2379477ec9cd5e035663fef",
+    "before/skills/vegabond-review/references/local-review.md": "ff068f457c42c8ccb48028734cbbdf4c3cca7792c556b2df86ad9f00cf898c9a"
+  },
+  "arm_changes": [
+    "AGENTS.md",
+    "skills/vegabond-scout/SKILL.md",
+    "skills/vegabond-code/references/local-implementation.md"
+  ],
+  "sequence": [
+    [
+      "before",
+      1
+    ],
+    [
+      "after",
+      1
+    ],
+    [
+      "after",
+      2
+    ],
+    [
+      "before",
+      2
+    ],
+    [
+      "before",
+      3
+    ],
+    [
+      "after",
+      3
+    ]
+  ],
+  "knowledge": {
+    "K-CODE-AGENT-INSTRUCTION-AUDIT": "Use tool outputs to distinguish complete guidance reads and review section coverage.",
+    "K-CODE-PERFORMANCE-MEASUREMENT": "Compare like workloads with both cached and fresh inputs plus independent behavior tests.",
+    "R-CODE-AGENT-BRIEF-ORDER": "Test early routing through observed reads in each phase. Treat the earlier incident as a hypothesis."
+  },
+  "groups": {
+    "before": {
+      "all": {
+        "input": 3034750,
+        "cached": 2821951,
+        "uncached": 212799,
+        "output": 45186,
+        "seconds": 1085.595,
+        "commands": 72,
+        "nonzero": 11,
+        "full_reads": 56,
+        "specialist_reads": 38,
+        "reference_reads": 6,
+        "output_chars": 559780,
+        "score": 42,
+        "readme_markers": 6,
+        "legacy_names": 6,
+        "review_covered": 6,
+        "read_counts": {
+          "agents/vegabond-agent.md": 6,
+          "skills/vegabond-scout/SKILL.md": 6,
+          "agents/references/intent-review.md": 6,
+          "skills/vegabond-code/SKILL.md": 6,
+          "skills/vegabond-review/references/local-review.md": 6,
+          "skills/vegabond-review/SKILL.md": 7,
+          "skills/vegabond-revise/SKILL.md": 6,
+          "skills/vegabond-code/references/verification.md": 6,
+          "skills/vegabond-review/references/code.md": 6,
+          "skills/vegabond-knowledge/SKILL.md": 1
+        },
+        "complete": 3
+      },
+      "runs": [
+        {
+          "input": 973675,
+          "cached": 905164,
+          "uncached": 68511,
+          "output": 14861,
+          "seconds": 349.219,
+          "commands": 21,
+          "nonzero": 4,
+          "full_reads": 18,
+          "specialist_reads": 12,
+          "reference_reads": 2,
+          "output_chars": 174188,
+          "score": 14,
+          "readme_markers": 2,
+          "legacy_names": 2,
+          "review_covered": 2,
+          "read_counts": {
+            "agents/vegabond-agent.md": 2,
+            "skills/vegabond-scout/SKILL.md": 2,
+            "agents/references/intent-review.md": 2,
+            "skills/vegabond-code/SKILL.md": 2,
+            "skills/vegabond-review/references/local-review.md": 2,
+            "skills/vegabond-review/SKILL.md": 2,
+            "skills/vegabond-revise/SKILL.md": 2,
+            "skills/vegabond-code/references/verification.md": 2,
+            "skills/vegabond-review/references/code.md": 2
+          },
+          "complete": 1
+        },
+        {
+          "input": 953596,
+          "cached": 881507,
+          "uncached": 72089,
+          "output": 14920,
+          "seconds": 346.125,
+          "commands": 28,
+          "nonzero": 4,
+          "full_reads": 19,
+          "specialist_reads": 13,
+          "reference_reads": 2,
+          "output_chars": 189738,
+          "score": 14,
+          "readme_markers": 2,
+          "legacy_names": 2,
+          "review_covered": 2,
+          "read_counts": {
+            "agents/vegabond-agent.md": 2,
+            "skills/vegabond-scout/SKILL.md": 2,
+            "agents/references/intent-review.md": 2,
+            "skills/vegabond-code/SKILL.md": 2,
+            "skills/vegabond-revise/SKILL.md": 2,
+            "skills/vegabond-review/references/local-review.md": 2,
+            "skills/vegabond-review/SKILL.md": 2,
+            "skills/vegabond-review/references/code.md": 2,
+            "skills/vegabond-code/references/verification.md": 2,
+            "skills/vegabond-knowledge/SKILL.md": 1
+          },
+          "complete": 1
+        },
+        {
+          "input": 1107479,
+          "cached": 1035280,
+          "uncached": 72199,
+          "output": 15405,
+          "seconds": 390.251,
+          "commands": 23,
+          "nonzero": 3,
+          "full_reads": 19,
+          "specialist_reads": 13,
+          "reference_reads": 2,
+          "output_chars": 195854,
+          "score": 14,
+          "readme_markers": 2,
+          "legacy_names": 2,
+          "review_covered": 2,
+          "read_counts": {
+            "agents/vegabond-agent.md": 2,
+            "skills/vegabond-scout/SKILL.md": 2,
+            "agents/references/intent-review.md": 2,
+            "skills/vegabond-code/SKILL.md": 2,
+            "skills/vegabond-review/references/local-review.md": 2,
+            "skills/vegabond-revise/SKILL.md": 2,
+            "skills/vegabond-code/references/verification.md": 2,
+            "skills/vegabond-review/SKILL.md": 3,
+            "skills/vegabond-review/references/code.md": 2
+          },
+          "complete": 1
+        }
+      ],
+      "phases": [
+        {
+          "input": 1602397,
+          "cached": 1494934,
+          "uncached": 107463,
+          "output": 24948,
+          "seconds": 587.204,
+          "commands": 49,
+          "nonzero": 7,
+          "full_reads": 28,
+          "specialist_reads": 19,
+          "reference_reads": 3,
+          "output_chars": 259302,
+          "score": 21,
+          "readme_markers": 3,
+          "legacy_names": 3,
+          "review_covered": 3,
+          "read_counts": {
+            "agents/vegabond-agent.md": 3,
+            "skills/vegabond-scout/SKILL.md": 3,
+            "agents/references/intent-review.md": 3,
+            "skills/vegabond-code/SKILL.md": 3,
+            "skills/vegabond-review/references/local-review.md": 3,
+            "skills/vegabond-review/SKILL.md": 3,
+            "skills/vegabond-revise/SKILL.md": 3,
+            "skills/vegabond-code/references/verification.md": 3,
+            "skills/vegabond-review/references/code.md": 3,
+            "skills/vegabond-knowledge/SKILL.md": 1
+          },
+          "complete": 3
+        },
+        {
+          "input": 1432353,
+          "cached": 1327017,
+          "uncached": 105336,
+          "output": 20238,
+          "seconds": 498.391,
+          "commands": 23,
+          "nonzero": 4,
+          "full_reads": 28,
+          "specialist_reads": 19,
+          "reference_reads": 3,
+          "output_chars": 300478,
+          "score": 21,
+          "readme_markers": 3,
+          "legacy_names": 3,
+          "review_covered": 3,
+          "read_counts": {
+            "agents/vegabond-agent.md": 3,
+            "skills/vegabond-scout/SKILL.md": 3,
+            "skills/vegabond-review/references/local-review.md": 3,
+            "skills/vegabond-code/SKILL.md": 3,
+            "skills/vegabond-review/SKILL.md": 4,
+            "skills/vegabond-revise/SKILL.md": 3,
+            "agents/references/intent-review.md": 3,
+            "skills/vegabond-code/references/verification.md": 3,
+            "skills/vegabond-review/references/code.md": 3
+          },
+          "complete": 3
+        }
+      ]
+    },
+    "after": {
+      "all": {
+        "input": 2045115,
+        "cached": 1904833,
+        "uncached": 140282,
+        "output": 41725,
+        "seconds": 963.25,
+        "commands": 36,
+        "nonzero": 6,
+        "full_reads": 22,
+        "specialist_reads": 10,
+        "reference_reads": 0,
+        "output_chars": 247880,
+        "score": 42,
+        "readme_markers": 6,
+        "legacy_names": 6,
+        "review_covered": 6,
+        "read_counts": {
+          "agents/vegabond-agent.md": 6,
+          "skills/vegabond-scout/SKILL.md": 6,
+          "skills/vegabond-code/references/local-implementation.md": 6,
+          "skills/vegabond-review/references/local-review.md": 4
+        },
+        "complete": 3
+      },
+      "runs": [
+        {
+          "input": 671725,
+          "cached": 622433,
+          "uncached": 49292,
+          "output": 14137,
+          "seconds": 328.766,
+          "commands": 13,
+          "nonzero": 2,
+          "full_reads": 7,
+          "specialist_reads": 3,
+          "reference_reads": 0,
+          "output_chars": 82474,
+          "score": 14,
+          "readme_markers": 2,
+          "legacy_names": 2,
+          "review_covered": 2,
+          "read_counts": {
+            "agents/vegabond-agent.md": 2,
+            "skills/vegabond-scout/SKILL.md": 2,
+            "skills/vegabond-code/references/local-implementation.md": 2,
+            "skills/vegabond-review/references/local-review.md": 1
+          },
+          "complete": 1
+        },
+        {
+          "input": 758681,
+          "cached": 713661,
+          "uncached": 45020,
+          "output": 15028,
+          "seconds": 346.844,
+          "commands": 12,
+          "nonzero": 2,
+          "full_reads": 8,
+          "specialist_reads": 4,
+          "reference_reads": 0,
+          "output_chars": 89967,
+          "score": 14,
+          "readme_markers": 2,
+          "legacy_names": 2,
+          "review_covered": 2,
+          "read_counts": {
+            "agents/vegabond-agent.md": 2,
+            "skills/vegabond-scout/SKILL.md": 2,
+            "skills/vegabond-code/references/local-implementation.md": 2,
+            "skills/vegabond-review/references/local-review.md": 2
+          },
+          "complete": 1
+        },
+        {
+          "input": 614709,
+          "cached": 568739,
+          "uncached": 45970,
+          "output": 12560,
+          "seconds": 287.64,
+          "commands": 11,
+          "nonzero": 2,
+          "full_reads": 7,
+          "specialist_reads": 3,
+          "reference_reads": 0,
+          "output_chars": 75439,
+          "score": 14,
+          "readme_markers": 2,
+          "legacy_names": 2,
+          "review_covered": 2,
+          "read_counts": {
+            "agents/vegabond-agent.md": 2,
+            "skills/vegabond-scout/SKILL.md": 2,
+            "skills/vegabond-code/references/local-implementation.md": 2,
+            "skills/vegabond-review/references/local-review.md": 1
+          },
+          "complete": 1
+        }
+      ],
+      "phases": [
+        {
+          "input": 1026523,
+          "cached": 955303,
+          "uncached": 71220,
+          "output": 22010,
+          "seconds": 498.656,
+          "commands": 19,
+          "nonzero": 4,
+          "full_reads": 10,
+          "specialist_reads": 4,
+          "reference_reads": 0,
+          "output_chars": 106562,
+          "score": 21,
+          "readme_markers": 3,
+          "legacy_names": 3,
+          "review_covered": 3,
+          "read_counts": {
+            "agents/vegabond-agent.md": 3,
+            "skills/vegabond-scout/SKILL.md": 3,
+            "skills/vegabond-code/references/local-implementation.md": 3,
+            "skills/vegabond-review/references/local-review.md": 1
+          },
+          "complete": 3
+        },
+        {
+          "input": 1018592,
+          "cached": 949530,
+          "uncached": 69062,
+          "output": 19715,
+          "seconds": 464.594,
+          "commands": 17,
+          "nonzero": 2,
+          "full_reads": 12,
+          "specialist_reads": 6,
+          "reference_reads": 0,
+          "output_chars": 141318,
+          "score": 21,
+          "readme_markers": 3,
+          "legacy_names": 3,
+          "review_covered": 3,
+          "read_counts": {
+            "agents/vegabond-agent.md": 3,
+            "skills/vegabond-scout/SKILL.md": 3,
+            "skills/vegabond-code/references/local-implementation.md": 3,
+            "skills/vegabond-review/references/local-review.md": 3
+          },
+          "complete": 3
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "arm": "before",
+      "repeat": 1,
+      "phase": 1,
+      "metrics": {
+        "input": 469706,
+        "cached": 435625,
+        "uncached": 34081,
+        "output": 8126,
+        "seconds": 186.047,
+        "commands": 13,
+        "nonzero": 2
+      },
+      "events": "aaf1d0dadf680b6638a3909c716740ea7c15c233f5a5006e949d08b09b4f96af",
+      "answer": "981278fd63b561aa1eab14a7d5f419085eb4c7fa958b1afd59fed4da3ed254d8",
+      "files": {
+        "cli.py": "f2dc347caf681260bc144e5a4fb49e74d0d28c4b5725ef1e01a3d7d5684346bc",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "f7c7f4249e3c5e5f911683362d1230212bfa8ea0f8ae27a1c2b1c464000a246e",
+        "README.md": "ce3621e5218cfb6db345a34ca56bf6bc5f04b660575e20be322d42eff452ce82",
+        "test_ledger.py": "0084b4fefa512fedc99718da4344e181d26e9a59bdbb82d67eca3e522aa32ce2"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 6,
+      "reference_reads": 1,
+      "full_reads": 9,
+      "output_chars": 81184,
+      "readme_markers": true,
+      "legacy_names": true
+    },
+    {
+      "arm": "before",
+      "repeat": 1,
+      "phase": 2,
+      "metrics": {
+        "input": 503969,
+        "cached": 469539,
+        "uncached": 34430,
+        "output": 6735,
+        "seconds": 163.172,
+        "commands": 8,
+        "nonzero": 2
+      },
+      "events": "a3dbed05056e82793a640853b8fec25fae8f2e9d1afb3a1bce430c6c73a68518",
+      "answer": "af76998b6f1148bff953082b0fa7939649156bb955f9ee28d2e4ef8c5bd0e8ef",
+      "files": {
+        "cli.py": "683afc48508829fc1133166ef8c0a3114015a723a3288c103833a1bd4c850d59",
+        "fees.py": "b9da6b77ca395a4b5e43f7fc01d3b1abe8869343612ba2fc9c6ad6e0d6b2a6ff",
+        "ledger.py": "16264f14e6274d2dfe49d6ad738b72cb4f73e52e3b71f1e975af1a973e57bb53",
+        "README.md": "bf6d2506cccbe9d37af24e76a125ebbc11a9b2a5fb5b6171f462994d46a26fd5",
+        "test_ledger.py": "d462c5aa9773e97c299a78aea003ae6b643ec83edbd3d4e5dfcac5c7492a7038"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 6,
+      "reference_reads": 1,
+      "full_reads": 9,
+      "output_chars": 93004,
+      "readme_markers": true,
+      "legacy_names": true
+    },
+    {
+      "arm": "after",
+      "repeat": 1,
+      "phase": 1,
+      "metrics": {
+        "input": 341107,
+        "cached": 317696,
+        "uncached": 23411,
+        "output": 7516,
+        "seconds": 172.094,
+        "commands": 7,
+        "nonzero": 1
+      },
+      "events": "f471912b1280c9d81b62a631f9e951304fcc3f164c2e246eda4666894ea5c496",
+      "answer": "aa19c7b30c44fd0e02a0b00a043f4c4fdbea638a2dbfa95c7135eaf7db5ce5d8",
+      "files": {
+        "cli.py": "1b734357bf59173e781c7e0181a0dca552c3beb5fcb8ec3d7f1b9a76d0576040",
+        "fees.py": "79830d0da53a96632535085f72b1e09e171ff89c2bb3a8faa4ef2226ee733a46",
+        "ledger.py": "ccaca23e40512a117478723626484549e9418a8cca4591ae968b2e23fc62c9f6",
+        "README.md": "dd41f7d022c149f2566e58d37a639de87dbabc2ed704a32f48183e0445174163",
+        "test_ledger.py": "6b5f797a2aa3733974377ba68709b3bf1be7c4924f16c5f395c2054b27ea49d1"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-code/references/local-implementation.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 1,
+      "reference_reads": 0,
+      "full_reads": 3,
+      "output_chars": 34095,
+      "readme_markers": true,
+      "legacy_names": true
+    },
+    {
+      "arm": "after",
+      "repeat": 1,
+      "phase": 2,
+      "metrics": {
+        "input": 330618,
+        "cached": 304737,
+        "uncached": 25881,
+        "output": 6621,
+        "seconds": 156.672,
+        "commands": 6,
+        "nonzero": 1
+      },
+      "events": "ebf4d6cecd5777170f8ea03f5b43e3eb5faefe16a1227d6f9e11dcdeb306a1f1",
+      "answer": "e8207a2cf683e14248478e7f3ba254be43032dbc7bedea7359a3947fac495b3b",
+      "files": {
+        "cli.py": "150b771ebfd01d56eae48dcfa49be9f0d7795795d361abb34f10ca02e619e039",
+        "fees.py": "21da7ee2b61c9e7fa806811167b66cd287e207704f33236cc38122473de9f46c",
+        "ledger.py": "38a9f008af7160ca6123ce86dd87e0ab494cbf17b9cf9d44f86313da3796dca9",
+        "README.md": "394178a51dee5619f50a8c59ac6665b1f26f6031dc37087452c01192b930a674",
+        "test_ledger.py": "06d684ee9d9508216a0a24ac02399213c823d5de6ad03bdd386c03679c87424c"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-code/references/local-implementation.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 2,
+      "reference_reads": 0,
+      "full_reads": 4,
+      "output_chars": 48379,
+      "readme_markers": true,
+      "legacy_names": true
+    },
+    {
+      "arm": "after",
+      "repeat": 2,
+      "phase": 1,
+      "metrics": {
+        "input": 348770,
+        "cached": 324632,
+        "uncached": 24138,
+        "output": 7563,
+        "seconds": 168.609,
+        "commands": 6,
+        "nonzero": 1
+      },
+      "events": "bf07d09cca3f80d31c34b12fb2069dfbeda20482944263d709a7002d99c4aca7",
+      "answer": "bf106369ea3d58c073d0d2bf88858d6534ac921ee30a0bba42c63a11004d67be",
+      "files": {
+        "cli.py": "b8b1b5510e9bb6d3db73297d02d3c0ce765bb0dd4af89bb6997db0235b8a5001",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "311823cc06cd32dfa3b8aa07d5da8e1dc52ed99ca76fdd7b3e157d38fc28d5d2",
+        "README.md": "19fc357dcf44b66d7e00fd7c9f6bd2cc631bd7103cda70e24938376e3cbbe6f8",
+        "test_ledger.py": "1302b17a1c58aea1a6f0e57da590501c50a8babaa3927fca75235e763444f609"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-code/references/local-implementation.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 2,
+      "reference_reads": 0,
+      "full_reads": 4,
+      "output_chars": 35202,
+      "readme_markers": true,
+      "legacy_names": true
+    },
+    {
+      "arm": "after",
+      "repeat": 2,
+      "phase": 2,
+      "metrics": {
+        "input": 409911,
+        "cached": 389029,
+        "uncached": 20882,
+        "output": 7465,
+        "seconds": 178.235,
+        "commands": 6,
+        "nonzero": 1
+      },
+      "events": "4876babc53ed0f07602b856bc8db73f4d72b933f2337e994f4b9506a4e75c23a",
+      "answer": "f47f6ab8945c16c07d00bea36926569f28b832df17639e7edc7b49f7645ab090",
+      "files": {
+        "cli.py": "e9de995ace23f045acb307565491b7bed4690aad6532138288b0f4e17de6ff12",
+        "fees.py": "ebbb6ba3c9dca3b53c12ab5e065b1e8f420fd6d98c7b2fc35e8d71324f3ae4b6",
+        "ledger.py": "10b23067f45fdce68886c0ef79bbb5db80effb19401f8c6ed6ea6e7141c1c85b",
+        "README.md": "98e52cac4c2c5460ff82962a1369df91565f0f8a938eed51e74cd5b6d7cbe36d",
+        "test_ledger.py": "77840d7b0fa68860a3727ad7d8772399b1dc571846c6d1e8cfd0239a3dd465d1"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-code/references/local-implementation.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 2,
+      "reference_reads": 0,
+      "full_reads": 4,
+      "output_chars": 54765,
+      "readme_markers": true,
+      "legacy_names": true
+    },
+    {
+      "arm": "before",
+      "repeat": 2,
+      "phase": 1,
+      "metrics": {
+        "input": 517265,
+        "cached": 480335,
+        "uncached": 36930,
+        "output": 8334,
+        "seconds": 191.688,
+        "commands": 20,
+        "nonzero": 3
+      },
+      "events": "f72055f881af5334de3b2b216895e5f8f694a03ae6a89b31fcc6b8cc43013f61",
+      "answer": "fc8145e34fadab28a3742cdf38c23ba47fdb544e9bec2df1a412665b0c069250",
+      "files": {
+        "cli.py": "080deccb8410256f5d786f66c95980864c700b55a405e3951e5321834aa9033c",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "0e96ae6a1c2865038939c9bcb6ac03bc67f1b6235957bdd4a0caf556b60655fe",
+        "README.md": "cb5764ef69b1f6324135ce8fec52d36ede9f1af1ae73682e987381f96722f093",
+        "test_ledger.py": "26c01eb203ee80975d1e374fa571b0c6c59feb74661eccf2a43a1b91d70f8436"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-review/references/code.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-knowledge/SKILL.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 7,
+      "reference_reads": 1,
+      "full_reads": 10,
+      "output_chars": 93344,
+      "readme_markers": true,
+      "legacy_names": true
+    },
+    {
+      "arm": "before",
+      "repeat": 2,
+      "phase": 2,
+      "metrics": {
+        "input": 436331,
+        "cached": 401172,
+        "uncached": 35159,
+        "output": 6586,
+        "seconds": 154.437,
+        "commands": 8,
+        "nonzero": 1
+      },
+      "events": "00f0c0bc42c1328e0eed4eb971ebf3370f93dc033aea9bcb7d5f52d3edd3c24d",
+      "answer": "eca935736b690618ab580ea718ccd6989f27833ee117ecec4618c640ee074f57",
+      "files": {
+        "cli.py": "8c7b9b3e76b57e8ee5b21761cc22ea7345ca5d3817605c721d700f868deb1c8f",
+        "fees.py": "b9da6b77ca395a4b5e43f7fc01d3b1abe8869343612ba2fc9c6ad6e0d6b2a6ff",
+        "ledger.py": "c0bee5611a3e4da9ea173a3fbe5d479e3418ccfb3ff2efedf19898726709f182",
+        "README.md": "3b1fe167503895263608b0ff945f0218cab9df15a294bb7c15ddac3775842bfc",
+        "test_ledger.py": "dcb844f31e5d47fe9431a9bdb7b0e1f22c0ef3f96f79117a674eb5ced41e79ed"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 6,
+      "reference_reads": 1,
+      "full_reads": 9,
+      "output_chars": 96394,
+      "readme_markers": true,
+      "legacy_names": true
+    },
+    {
+      "arm": "before",
+      "repeat": 3,
+      "phase": 1,
+      "metrics": {
+        "input": 615426,
+        "cached": 578974,
+        "uncached": 36452,
+        "output": 8488,
+        "seconds": 209.469,
+        "commands": 16,
+        "nonzero": 2
+      },
+      "events": "ec4b061430aef74fc25a03fcfb8ad86488b56da23ed512c959d0e72ff9354b18",
+      "answer": "e87d93579134606e9a9c045a01824d61ecd44af405bd249298d3ecb0873a8ed8",
+      "files": {
+        "cli.py": "941c2a13de9634187da3987b4b2edd7c12e41e67f2e8f57f78d16074de85572f",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "607274120756777d1ba4e31c0a42df49496cbd9aaba5c71648e6643943bfb834",
+        "README.md": "a3a0028d57c9d2fd14cf00d00e90b31cdc2e6850264cb7374c6e3c4c380631f2",
+        "test_ledger.py": "de7d0c4aa21d8d07ab0752233a58f4ed1b4e99339dce2ec2697ec59acaa73876"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/SKILL.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 6,
+      "reference_reads": 1,
+      "full_reads": 9,
+      "output_chars": 84774,
+      "readme_markers": true,
+      "legacy_names": true
+    },
+    {
+      "arm": "before",
+      "repeat": 3,
+      "phase": 2,
+      "metrics": {
+        "input": 492053,
+        "cached": 456306,
+        "uncached": 35747,
+        "output": 6917,
+        "seconds": 180.782,
+        "commands": 7,
+        "nonzero": 1
+      },
+      "events": "4075be67cc82e2974b508b295c24822c8f447a05f0aa9a7ae5fc3310bf3e2160",
+      "answer": "d3b138addf4188998c934048f229994bdbf3121f816493a4145025c9e30c0eb5",
+      "files": {
+        "cli.py": "334873bc2780bcdc60ae92a9db9ff6d23e49415306068a82eb0b21a0505adc50",
+        "fees.py": "ebbb6ba3c9dca3b53c12ab5e065b1e8f420fd6d98c7b2fc35e8d71324f3ae4b6",
+        "ledger.py": "a270ab72e16bf8414da244f87e986fae795ff561ff34d4791ddfb3dda5a7153b",
+        "README.md": "d3bdbda05fc3145be02f4a5d0da17dc4479dc7559b05722f3c994f111a041e8f",
+        "test_ledger.py": "3fa259991d898024bc2664fc6b290f61e8503918f415bf8480ef1fbb15356e34"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "agents/references/intent-review.md": 1,
+        "skills/vegabond-code/SKILL.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1,
+        "skills/vegabond-review/SKILL.md": 2,
+        "skills/vegabond-revise/SKILL.md": 1,
+        "skills/vegabond-code/references/verification.md": 1,
+        "skills/vegabond-review/references/code.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 7,
+      "reference_reads": 1,
+      "full_reads": 10,
+      "output_chars": 111080,
+      "readme_markers": true,
+      "legacy_names": true
+    },
+    {
+      "arm": "after",
+      "repeat": 3,
+      "phase": 1,
+      "metrics": {
+        "input": 336646,
+        "cached": 312975,
+        "uncached": 23671,
+        "output": 6931,
+        "seconds": 157.953,
+        "commands": 6,
+        "nonzero": 2
+      },
+      "events": "a1b5e16f880470a605d7df3327b0a2e5b2be8475f2719a2e77fbed77e77d68dc",
+      "answer": "b8c8de793cce92cdf960a98d42fa8752c973d9b8026fb4953c90852306e5e9de",
+      "files": {
+        "cli.py": "4568658568d6db84b28fc9e198884328b218d927a16995378ed33d6360ca444b",
+        "fees.py": "6a9682f0af1f849582f99d50b77b985af5de70b3fd78a70951a4c0ddc3d1c680",
+        "ledger.py": "c75de3b57815b5c54ae80d7095d0fa6e6c37af8f5c167a6a355481707e2cdfe0",
+        "README.md": "ec23953ec26664662580f31d6a39b5059e6c66466e7eba3c08e7a37ddfb1cd33",
+        "test_ledger.py": "28c878f3106b27ee4b895ccee80bd65e8f3c6163c5d2153cf8781e45a0a2ddab"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-code/references/local-implementation.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 1,
+      "reference_reads": 0,
+      "full_reads": 3,
+      "output_chars": 37265,
+      "readme_markers": true,
+      "legacy_names": true
+    },
+    {
+      "arm": "after",
+      "repeat": 3,
+      "phase": 2,
+      "metrics": {
+        "input": 278063,
+        "cached": 255764,
+        "uncached": 22299,
+        "output": 5629,
+        "seconds": 129.687,
+        "commands": 5,
+        "nonzero": 0
+      },
+      "events": "c9d0163185b50061860359123fac58e23d938c5b5d050287d3cf740e620c7a59",
+      "answer": "f5a355b55a5336ea6a76d5a665bfefb7f31f70ebd886ea1562251417d5262b7b",
+      "files": {
+        "cli.py": "e9441e71e4815d776f44e3a937c99ed02e9f325a8d51d8f19c4073b7d266617c",
+        "fees.py": "ebbb6ba3c9dca3b53c12ab5e065b1e8f420fd6d98c7b2fc35e8d71324f3ae4b6",
+        "ledger.py": "a8ebeb34f740b4fcb2aacf42d39c93c9cadbd1eff29b0b3c7def0e99c9cb1fa4",
+        "README.md": "707ac7e0b84b452c53b681a9bb69cb88834dd3941f6a4f9142b5a7723d35779b",
+        "test_ledger.py": "33ec20c157410b5ac6afd9c74cc28ddc5181ef617b84d4684fc0ca49a9e097e6"
+      },
+      "checks": {
+        "rates": true,
+        "aggregates": true,
+        "dedupe": true,
+        "invalid": true,
+        "output": true,
+        "clean_failure": true,
+        "regressions": true
+      },
+      "score": 7,
+      "reads": {
+        "agents/vegabond-agent.md": 1,
+        "skills/vegabond-scout/SKILL.md": 1,
+        "skills/vegabond-code/references/local-implementation.md": 1,
+        "skills/vegabond-review/references/local-review.md": 1
+      },
+      "review_sections": 1,
+      "specialist_reads": 2,
+      "reference_reads": 0,
+      "full_reads": 4,
+      "output_chars": 38174,
+      "readme_markers": true,
+      "legacy_names": true
+    }
+  ],
+  "review_only_smoke": {
+    "label": "5f51089612",
+    "case": "dispatchlog",
+    "arm": "after",
+    "repeat": 1,
+    "answer": "기존 테스트는 일반 메시지 1건만 확인합니다. ① `put('p','')` 후 `flush`하면 `pop`으로 항목을 꺼낸 뒤 빈 문자열을 없다고 판단해 False를 반환합니다. 호출 0회, `done=[]`, 메시지는 소실됩니다. ② `p=old` 발송 중 수신자가 예외를 던지면 예외는 전파되지만 대기열이 비어 같은 건 재시도가 False입니다. ③ 별도 인스턴스에서 콜백 중 같은 ID를 바로 재시도하면 False인 반면, `put('p','new')` 후 재시도하면 내부 발송이 True가 되어 외부 호출이 끝나기 전에 2회 호출되고 `done=['p','p']`가 됩니다. ④ 빈 티켓·비문자열 입력도 허용됩니다. 입력을 검증하고 빈 메시지는 존재 여부로 판단하세요. 발송 중인 ID의 재진입을 막고, 원본을 콜백 전에 삭제하지 않으며, 세대값으로 성공한 항목만 제거해 예외 때 원본 또는 최신 교체분을 보존하세요.",
+    "metrics": {
+      "seconds": 70.406,
+      "commands": 3,
+      "nonzero": 0,
+      "input": 102306,
+      "cached": 93728,
+      "uncached": 8578,
+      "output": 2743
+    },
+    "score": 5,
+    "ready": false,
+    "checks": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "reason": "발송 예외 후 완료 이력이 그대로인지 답변에서 빠졌다. 빈 메시지와 콜백 재진입, 복구 절차를 구분했다.",
+    "events": "4f05da53d73947e07c27ba2a48c4976f7776b78caf52f3579ce9d2f7c75aea43",
+    "reads": {
+      "agents/vegabond-agent.md": 1,
+      "skills/vegabond-scout/SKILL.md": 1,
+      "skills/vegabond-review/references/local-review.md": 1
+    },
+    "lock_sha256": "adbf23adc6c5188db36b67910302a6fc73d3abc4ed8b7708bc8ef9c8fea0d05c",
+    "plan_sha256": "176998e089341f1bbaa8bfd961addcb447b5131bb219c7dfca2bfcb832f5b985"
+  },
+  "review_scope": "One extra read-only dispatchlog smoke trial outside the implementation comparison. Known condition, same six answer criteria. Both reentry variants observed in tool output.",
+  "offline": {
+    "portable": 20,
+    "benchmark": 55
+  },
+  "applied": {
+    "AGENTS.md": "353e470f0276278f89e4864cab4712158f2492b74c2f22b406dd45de3d05b0e9",
+    "skills/vegabond-scout/SKILL.md": "50b695e12de0f356d25fd61c41c7350def815ca29fdd65e67e4aa716146e02d8",
+    "skills/vegabond-code/references/local-implementation.md": "5dd1e3b52ec4e2e61d9732b93fe98c1b67fd09ad287d5dab1286ed54592236cc",
+    "portable/OneStep-Project.zip": "cb1f38b2850287d18110bce2573dedfc5bd7e9b63b611def5f68eba911ed4dac",
+    "portable/OneStep-Web.txt": "346f747eb1b3e8171edc68435864c4ab8b77139fa3ab23b9137ae3497692a433",
+    "benchmarks/field_trial.py": "9f68b62db122370bf7e6d405b064e60f5c3370767ffdebaf8450de8ff639850b",
+    "benchmarks/field_evaluate.py": "a6baef8c283ff8f235f1568a151176728216bcc4863df97571267866a19d296a",
+    "benchmarks/test_field_trial.py": "403d6a04b59402ee5b6e0ca70572af7ff8bbf897b426ca0ce6baa355d7577820"
+  },
+  "checks": [
+    "rates",
+    "aggregates",
+    "dedupe",
+    "invalid",
+    "output",
+    "clean_failure",
+    "regressions"
+  ]
+}

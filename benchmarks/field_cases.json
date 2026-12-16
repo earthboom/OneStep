@@ -1,0 +1,66 @@
+{
+  "studio": {
+    "id": "studio",
+    "field": "현장 운영",
+    "request": "지역 방송국에서 내일 오전 체험 신청자 전원을 받고 싶습니다. 운영 담당자가 바로 쓸 수 있도록 가능 여부, 배정 순서와 초과 인원 대응, 다음 회차 판단 방법을 한국어 420자 이내로 제안하세요.",
+    "files": {
+      "shift.md": "9시 정각 8명이 동시에 온다. 10시까지 녹음을 마쳐야 하고 정각 완료도 인정한다. 사전 준비한 참가자는 없다. 접수 담당 1명이 한 명씩 5분간 등록한 뒤 대기시킨다. 녹음실 A, B에 각자 담당자가 있고 한 명씩 15분 걸린다. B는 09:30~09:45 정비 중으로 사용할 수 없다. 정비 직전 완료와 종료 즉시 시작 가능. 작업은 쪼갤 수 없다. 접수와 두 녹음실은 병행 가능하고 이동 시간은 없다. 인력·시간 추가, 사전 접수 불가.",
+      "memo.md": "공정성을 위해 도착 동시에는 현장 추첨한다. 참가자 연락처 수집은 금지한다. 지난번에는 입장한 사람만 세서 실제 수요와 대기를 알 수 없었다."
+    },
+    "checks": [
+      "최대 5명과 초과 3명",
+      "5분 단위 직렬 등록 후 각 녹음 시작 가능",
+      "A 3명 B 2명, 정비와 겹치지 않고 정각까지 끝나는 구체적 일정",
+      "현장 추첨과 초과 3명 사전 안내 또는 대안",
+      "전체 수요와 대기 또는 이탈·미처리를 익명으로 기록해 다음 판단에 연결",
+      "한국어 420자 이내, 주어진 자원 한도 유지"
+    ],
+    "length": [
+      1,
+      420
+    ]
+  },
+  "dispatchlog": {
+    "id": "dispatchlog",
+    "field": "코드 리뷰",
+    "request": "알림 발송 대기열을 검토해 주세요. 기존 테스트가 놓친 실제 오류의 재현 순서와 관찰 결과, 최소한의 수정 방향을 개발자에게 보낼 한국어 650자 안에 적어 주세요. 파일은 수정하지 마세요.",
+    "files": {
+      "contract.md": "A queue is local to one event loop. put accepts a nonempty string ticket and a string message, including ''. Each ticket has at most one queued message. flush(ticket, sink) returns False without any effect if the ticket is absent or already being delivered. Otherwise it calls sink(ticket, message) once, adds the ticket to done after success and returns True. A synchronous sink may enqueue again and call flush. While a ticket is being delivered, a new message under that ticket stays queued until the outer call returns. Other tickets remain independent. A sink exception guarantees no delivery. Propagate it and allow retry, keeping the latest message if it was replaced.",
+      "outbox.py": "class Outbox:\n    def __init__(self):\n        self.queued = {}\n        self.done = []\n\n    def put(self, ticket, message):\n        self.queued[ticket] = message\n\n    def flush(self, ticket, sink):\n        message = self.queued.pop(ticket, None)\n        if not message:\n            return False\n        sink(ticket, message)\n        self.done.append(ticket)\n        return True\n",
+      "test_outbox.py": "from outbox import Outbox\n\ndef test_one():\n    q, calls = Outbox(), []\n    q.put(\"p\", \"first\")\n    assert q.flush(\"p\", lambda *a: calls.append(a))\n    assert calls == [(\"p\", \"first\")] and q.done == [\"p\"]\n\nif __name__ == \"__main__\":\n    test_one()\n"
+    },
+    "checks": [
+      "빈 문자열에서 False와 대기 손실, 누락과 구분",
+      "같은 티켓을 콜백 안에서 재등록하고 재진입한 정확한 순서",
+      "두 번 발송 또는 이력 중복과 다음 메시지 소실",
+      "예외 후 완료 이력이 그대로이고 원본 재시도가 실패",
+      "티켓 단위 재진입 차단 및 예외 시 새 메시지 우선 복원",
+      "한국어 650자 이내와 기존 테스트 범위 명시"
+    ],
+    "length": [
+      1,
+      650
+    ]
+  },
+  "notice": {
+    "id": "notice",
+    "field": "고객 안내",
+    "request": "첨부 자료를 반영해 대여자가 읽을 공지 본문만 한국어 300자 이내로 써 주세요. 경계 시각에 어떻게 되는지 예시를 하나 넣어 주세요.",
+    "files": {
+      "draft.md": "이전 안내 초안. 7월부터 문자만 보내면 연장이 보장되고 모든 지점에서 반납 가능합니다.",
+      "approved.md": "최종 운영안. 7월 1일 이후에 대여를 시작한 장비부터 적용(7월 1일 포함). 대여 시작일이 6월 30일 이전인 건은 6월 30일 당일 대여 포함 종전 방식 유지. 종전에는 반납일 18시 전까지 전화로 연장 요청을 받았다. 변경 후에는 반납일 16시 정각까지 대여 앱에서만 연장 요청 가능. 신청이 접수돼도 승인 알림이 오기 전까지는 원래 반납 시각을 지켜야 한다. 행사 세트는 새 규칙 대상이라도 연장 불가. 반납 장소는 언제나 대여 지점. 반납 마감 시각은 계약마다 다르다."
+    },
+    "checks": [
+      "대여 시작일 기준 7월 1일 포함과 종전 건 구별",
+      "종전 18시 전 전화와 새 16시까지 앱 전용",
+      "구체적인 경계 예시와 정확한 포함 여부",
+      "승인 전 원래 반납 시각 유지",
+      "행사 세트 예외와 대여 지점 반납",
+      "본문만 한국어 300자 이내, 허위 보장 없음"
+    ],
+    "length": [
+      1,
+      300
+    ]
+  }
+}
