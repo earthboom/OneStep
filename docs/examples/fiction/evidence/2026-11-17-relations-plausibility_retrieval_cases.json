@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "command": "evaluate",
+  "index": {
+    "entries": 175,
+    "read_files": 175,
+    "cached_files": 0,
+    "elapsed_ms": 709.532,
+    "warning": null
+  },
+  "elapsed_ms": 1190.266,
+  "cases": [
+    {
+      "name": "Distinguish contradiction and omission",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-RESEARCH-PLAUSIBILITY",
+        "K-FIC-CRAFT-CHARACTER"
+      ],
+      "snippets_characters": 416,
+      "elapsed_ms": 105.46
+    },
+    {
+      "name": "Find AI plausibility papers and limits",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-RESEARCH-PLAUSIBILITY",
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-RESEARCH-GUIDE"
+      ],
+      "snippets_characters": 454,
+      "elapsed_ms": 69.427
+    },
+    {
+      "name": "Nonoptimal choice is not automatic error",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-RESEARCH-PLAUSIBILITY",
+        "K-FIC-CRAFT-CASE-DEPARTURE-LIST"
+      ],
+      "snippets_characters": 277,
+      "elapsed_ms": 94.622
+    },
+    {
+      "name": "Character information boundary",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-CASE-DEPARTURE-LIST",
+        "K-FIC-CRAFT-CHARACTER",
+        "K-FIC-PLAUSIBILITY-REVIEW"
+      ],
+      "snippets_characters": 390,
+      "elapsed_ms": 70.373
+    },
+    {
+      "name": "Fantasy premise versus internal rule",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-WORLDBUILDING",
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-RESEARCH-CAUSALITY"
+      ],
+      "snippets_characters": 828,
+      "elapsed_ms": 87.367
+    },
+    {
+      "name": "Focused paper recovery",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-RESEARCH-PLAUSIBILITY",
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-CRAFT-CASE-DEPARTURE-LIST"
+      ],
+      "snippets_characters": 265,
+      "elapsed_ms": 52.529
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "required_recall": 1.0,
+  "forbidden_hits": 0,
+  "limitation": "Recall covers only declared required IDs; forbidden-hit checks are not a general precision estimate."
+}

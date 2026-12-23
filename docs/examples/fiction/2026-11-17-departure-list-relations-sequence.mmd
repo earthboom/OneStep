@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant N as 화자
+  participant C as 강 선장
+  participant J as 진우
+  Note over N,J: P0 조회 전 / 공개 미합의
+  J->>N: 회사 회수와 지급 약속 전달 [R04]
+  C->>N: 원본 인계 요구 [R05]
+  C->>J: 선은 빼놓고 조회만 [R07]
+  Note over N,J: P1 기록 확인 후에도 공개 미합의
+  J->>N: 개별 사본과 내부 회수 제안 [R08]
+  N->>J: 공개 접수 전 인계 거절 [R09]
+  C->>N: 이름 가리기 제안 [R10]
+  Note over N,J: P2 범위와 조건을 확인한 뒤 공개 동의
+  N->>J: 자기 출입 포함 / 접수 후 인계 [R11]
+  C->>N: 승인과 회사 지시 함께 / 수신 사본 [R12]
+  J->>N: 당일 범위와 수신 시각 포함 [R13]
+  J->>J: 목록 확인 후 보내죠 [R14]
+  Note over N,J: P3 연결과 전송 / 접수 뒤 출항
+  J->>J: 공개 전송 실행 / 수신 번호 표시 [R15]
+  C->>C: 번호 촬영 뒤 계류줄 해제 [R16]

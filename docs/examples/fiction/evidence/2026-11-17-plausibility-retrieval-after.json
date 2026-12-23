@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "command": "evaluate",
+  "index": {
+    "entries": 173,
+    "read_files": 173,
+    "cached_files": 0,
+    "elapsed_ms": 521.096,
+    "warning": null
+  },
+  "elapsed_ms": 940.018,
+  "cases": [
+    {
+      "name": "Distinguish contradiction and omission",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-RESEARCH-PLAUSIBILITY",
+        "K-FIC-CRAFT-CHARACTER"
+      ],
+      "snippets_characters": 416,
+      "elapsed_ms": 86.854
+    },
+    {
+      "name": "Find AI plausibility papers and limits",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-RESEARCH-PLAUSIBILITY",
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-RESEARCH-GUIDE"
+      ],
+      "snippets_characters": 454,
+      "elapsed_ms": 60.136
+    },
+    {
+      "name": "Nonoptimal choice is not automatic error",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-RESEARCH-PLAUSIBILITY",
+        "K-FIC-CRAFT-GUIDE"
+      ],
+      "snippets_characters": 186,
+      "elapsed_ms": 88.488
+    },
+    {
+      "name": "Character information boundary",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-CHARACTER",
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-RESEARCH-PLAUSIBILITY"
+      ],
+      "snippets_characters": 567,
+      "elapsed_ms": 62.615
+    },
+    {
+      "name": "Fantasy premise versus internal rule",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-WORLDBUILDING",
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-RESEARCH-CAUSALITY"
+      ],
+      "snippets_characters": 828,
+      "elapsed_ms": 74.777
+    },
+    {
+      "name": "Focused paper recovery",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-RESEARCH-PLAUSIBILITY",
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-CRAFT-GUIDE"
+      ],
+      "snippets_characters": 186,
+      "elapsed_ms": 45.527
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "required_recall": 1.0,
+  "forbidden_hits": 0,
+  "limitation": "Recall covers only declared required IDs; forbidden-hit checks are not a general precision estimate."
+}

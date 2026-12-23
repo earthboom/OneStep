@@ -1,0 +1,840 @@
+{
+  "head": "c3e5be06fbc1f8bcfe50c28ee815d0e1bbf3e8b1",
+  "method": "search.py search --project . --store each --domain fiction --no-cache --limit 3, repeated --query in listed order. Empty results are lexical misses. Tests use evaluate --project . --no-cache --cases for the listed suites where present. Counts cover direct K-FIC-/R-FIC- English Markdown detail files.",
+  "local": {
+    "counts": {
+      "knowledge/fiction": 78,
+      "records/fiction": 8
+    },
+    "tests": {
+      "fiction_retrieval_cases.json": {
+        "passed": 26,
+        "total": 26,
+        "forbidden_hits": 0
+      },
+      "plausibility_retrieval_cases.json": {
+        "passed": 6,
+        "total": 6,
+        "forbidden_hits": 0
+      },
+      "relation_map_retrieval_cases.json": {
+        "passed": 3,
+        "total": 3,
+        "forbidden_hits": 0
+      }
+    },
+    "queries": {
+      "마법을 쓰면 기억을 잃는 판타지 모험의 첫 장을 써 줘": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "무협에서 사문을 떠난 제자가 은원을 갚고 새로운 경지에 이르는 장면": {
+        "knowledge": {
+          "total": 2,
+          "top": [
+            "K-FIC-REF-MARTIAL-TAXONOMY",
+            "K-FIC-REF-COMBAT-MANUALS"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "SF에서 통신 지연 때문에 이주선과 지구가 다른 결정을 내리는 장면": {
+        "knowledge": {
+          "total": 6,
+          "top": [
+            "K-FIC-CRAFT-CASE-NIGHT-COUNTER",
+            "K-FIC-REF-MARTIAL-TAXONOMY",
+            "K-FIC-REF-SCENE-STAGING"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "추리소설에서 같은 단서로 두 가지 해석이 가능한 장면": {
+        "knowledge": {
+          "total": 31,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL",
+            "K-FIC-RESEARCH-AI-NOVEL-OUTLINE"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "마법 판타지 세계관 대가": {
+        "knowledge": {
+          "total": 1,
+          "top": [
+            "K-FIC-CRAFT-WORLDBUILDING"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "무협 문파 강호 사승": {
+        "knowledge": {
+          "total": 3,
+          "top": [
+            "K-FIC-METHOD-PHILOSOPHY-WORLDBUILDING",
+            "K-FIC-REF-WUXIA-FRAMEWORK",
+            "K-FIC-REF-ZHONGNAN-GEOGRAPHY"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "SF 과학소설 우주선 통신 지연": {
+        "knowledge": {
+          "total": 3,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-RESEARCH-NARRATIVE-NECESSITY",
+            "K-FIC-RESEARCH-PLAUSIBILITY"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "추리 단서 공정성": {
+        "knowledge": {
+          "total": 9,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL",
+            "K-FIC-CRAFT-BUILDUP"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "세계관 설정 인과관계": {
+        "knowledge": {
+          "total": 5,
+          "top": [
+            "K-FIC-CRAFT-WORLDBUILDING",
+            "K-FIC-METHOD-PHILOSOPHY-WORLDBUILDING",
+            "K-FIC-RESEARCH-CAUSALITY"
+          ]
+        },
+        "records": {
+          "total": 1,
+          "top": [
+            "R-FIC-N2-PLOT-FIRST-PROFILE-20261122"
+          ]
+        }
+      },
+      "연재 장편 초반 목표 회수": {
+        "knowledge": {
+          "total": 3,
+          "top": [
+            "K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL",
+            "K-FIC-CRAFT-SERIAL-ARC-BUDGET",
+            "K-FIC-CRAFT-GUIDE"
+          ]
+        },
+        "records": {
+          "total": 1,
+          "top": [
+            "R-FIC-N2-EARLY-GOAL-20261117"
+          ]
+        }
+      },
+      "장르 소설 긴장 몰입 독자 기대": {
+        "knowledge": {
+          "total": 8,
+          "top": [
+            "K-FIC-CRAFT-TENSION-PACING",
+            "K-FIC-EVALUATION",
+            "K-FIC-RESEARCH-ENGAGEMENT"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "무협 경지 돌파 깨달음": {
+        "knowledge": {
+          "total": 3,
+          "top": [
+            "K-FIC-REF-BREAKTHROUGH-CASES",
+            "K-FIC-REF-MARTIAL-TAXONOMY",
+            "K-FIC-REF-ATTAINMENT-LANGUAGE"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "마법 대가 한계": {
+        "knowledge": {
+          "total": 7,
+          "top": [
+            "K-FIC-CRAFT-WORLDBUILDING",
+            "K-FIC-REF-DIALOGUE-BLOOD-OIL-FLAME",
+            "K-FIC-REF-DIALOGUE-DEFERRED-SALVATION"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "통신 지연 과학적 가정": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "SF": {
+        "knowledge": {
+          "total": 3,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-RESEARCH-NARRATIVE-NECESSITY",
+            "K-FIC-RESEARCH-PLAUSIBILITY"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "판타지": {
+        "knowledge": {
+          "total": 1,
+          "top": [
+            "K-FIC-REF-BODY-MOTION"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "무협": {
+        "knowledge": {
+          "total": 7,
+          "top": [
+            "K-FIC-METHOD-PHILOSOPHY-WORLDBUILDING",
+            "K-FIC-REF-WUXIA-FRAMEWORK",
+            "K-FIC-REF-BODY-MOTION"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "추리": {
+        "knowledge": {
+          "total": 9,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL",
+            "K-FIC-CRAFT-BUILDUP"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "대체역사": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "로맨스": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "공포": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "문파 규율 신뢰 명분": {
+        "knowledge": {
+          "total": 1,
+          "top": [
+            "K-FIC-METHOD-PHILOSOPHY-WORLDBUILDING"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "과학적 가정 사회 변화": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "장편 연재 분량 배분": {
+        "knowledge": {
+          "total": 1,
+          "top": [
+            "K-FIC-CRAFT-SERIAL-ARC-BUDGET"
+          ]
+        },
+        "records": {
+          "total": 1,
+          "top": [
+            "R-FIC-N2-ARC-SCOPE-20261120"
+          ]
+        }
+      },
+      "정보 전달 시점 인과": {
+        "knowledge": {
+          "total": 9,
+          "top": [
+            "K-FIC-CRAFT-GUIDE",
+            "K-FIC-CRAFT-PLOT",
+            "K-FIC-CRAFT-POV"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "성장 라이벌 경쟁 세력": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "독자 기대 회수": {
+        "knowledge": {
+          "total": 11,
+          "top": [
+            "K-FIC-CRAFT-BUILDUP",
+            "K-FIC-CRAFT-GUIDE",
+            "K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "우주 항해 자원 제약": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "모험 탐험 경이감": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "추리 과정 단서": {
+        "knowledge": {
+          "total": 10,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL",
+            "K-FIC-CRAFT-BUILDUP"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "장르소설 초고 평가": {
+        "knowledge": {
+          "total": 2,
+          "top": [
+            "K-FIC-EVALUATION",
+            "K-FIC-CRAFT-REVISION"
+          ]
+        },
+        "records": {
+          "total": 1,
+          "top": [
+            "R-FIC-REVISION-DRIFT-20261216"
+          ]
+        }
+      }
+    }
+  },
+  "committed": {
+    "counts": {
+      "knowledge/fiction": 63,
+      "records/fiction": 8
+    },
+    "tests": {
+      "fiction_retrieval_cases.json": {
+        "passed": 6,
+        "total": 6,
+        "forbidden_hits": 0
+      },
+      "plausibility_retrieval_cases.json": {
+        "passed": 6,
+        "total": 6,
+        "forbidden_hits": 0
+      }
+    },
+    "queries": {
+      "마법을 쓰면 기억을 잃는 판타지 모험의 첫 장을 써 줘": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "무협에서 사문을 떠난 제자가 은원을 갚고 새로운 경지에 이르는 장면": {
+        "knowledge": {
+          "total": 2,
+          "top": [
+            "K-FIC-REF-MARTIAL-TAXONOMY",
+            "K-FIC-REF-COMBAT-MANUALS"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "SF에서 통신 지연 때문에 이주선과 지구가 다른 결정을 내리는 장면": {
+        "knowledge": {
+          "total": 5,
+          "top": [
+            "K-FIC-REF-MARTIAL-TAXONOMY",
+            "K-FIC-REF-SCENE-STAGING",
+            "K-FIC-REF-KNOX-FAIR-PLAY"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "추리소설에서 같은 단서로 두 가지 해석이 가능한 장면": {
+        "knowledge": {
+          "total": 18,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-RESEARCH-AI-NOVEL-OUTLINE",
+            "K-FIC-CRAFT-BUILDUP"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "마법 판타지 세계관 대가": {
+        "knowledge": {
+          "total": 1,
+          "top": [
+            "K-FIC-CRAFT-WORLDBUILDING"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "무협 문파 강호 사승": {
+        "knowledge": {
+          "total": 3,
+          "top": [
+            "K-FIC-METHOD-PHILOSOPHY-WORLDBUILDING",
+            "K-FIC-REF-WUXIA-FRAMEWORK",
+            "K-FIC-REF-ZHONGNAN-GEOGRAPHY"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "SF 과학소설 우주선 통신 지연": {
+        "knowledge": {
+          "total": 3,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-RESEARCH-NARRATIVE-NECESSITY",
+            "K-FIC-RESEARCH-PLAUSIBILITY"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "추리 단서 공정성": {
+        "knowledge": {
+          "total": 8,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP",
+            "K-FIC-PLAUSIBILITY-REVIEW"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "세계관 설정 인과관계": {
+        "knowledge": {
+          "total": 5,
+          "top": [
+            "K-FIC-CRAFT-WORLDBUILDING",
+            "K-FIC-METHOD-PHILOSOPHY-WORLDBUILDING",
+            "K-FIC-RESEARCH-CAUSALITY"
+          ]
+        },
+        "records": {
+          "total": 1,
+          "top": [
+            "R-FIC-N2-PLOT-FIRST-PROFILE-20261122"
+          ]
+        }
+      },
+      "연재 장편 초반 목표 회수": {
+        "knowledge": {
+          "total": 2,
+          "top": [
+            "K-FIC-CRAFT-SERIAL-ARC-BUDGET",
+            "K-FIC-CRAFT-GUIDE"
+          ]
+        },
+        "records": {
+          "total": 1,
+          "top": [
+            "R-FIC-N2-EARLY-GOAL-20261117"
+          ]
+        }
+      },
+      "장르 소설 긴장 몰입 독자 기대": {
+        "knowledge": {
+          "total": 8,
+          "top": [
+            "K-FIC-CRAFT-TENSION-PACING",
+            "K-FIC-EVALUATION",
+            "K-FIC-RESEARCH-ENGAGEMENT"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "무협 경지 돌파 깨달음": {
+        "knowledge": {
+          "total": 3,
+          "top": [
+            "K-FIC-REF-BREAKTHROUGH-CASES",
+            "K-FIC-REF-MARTIAL-TAXONOMY",
+            "K-FIC-REF-ATTAINMENT-LANGUAGE"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "마법 대가 한계": {
+        "knowledge": {
+          "total": 5,
+          "top": [
+            "K-FIC-CRAFT-WORLDBUILDING",
+            "K-FIC-REF-SECT-COMPARISON",
+            "K-FIC-REF-SPATIAL-BLOCKING"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "통신 지연 과학적 가정": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "SF": {
+        "knowledge": {
+          "total": 3,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-RESEARCH-NARRATIVE-NECESSITY",
+            "K-FIC-RESEARCH-PLAUSIBILITY"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "판타지": {
+        "knowledge": {
+          "total": 1,
+          "top": [
+            "K-FIC-REF-BODY-MOTION"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "무협": {
+        "knowledge": {
+          "total": 7,
+          "top": [
+            "K-FIC-METHOD-PHILOSOPHY-WORLDBUILDING",
+            "K-FIC-REF-WUXIA-FRAMEWORK",
+            "K-FIC-REF-BODY-MOTION"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "추리": {
+        "knowledge": {
+          "total": 8,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP",
+            "K-FIC-PLAUSIBILITY-REVIEW"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "대체역사": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "로맨스": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "공포": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "문파 규율 신뢰 명분": {
+        "knowledge": {
+          "total": 1,
+          "top": [
+            "K-FIC-METHOD-PHILOSOPHY-WORLDBUILDING"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "과학적 가정 사회 변화": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "장편 연재 분량 배분": {
+        "knowledge": {
+          "total": 1,
+          "top": [
+            "K-FIC-CRAFT-SERIAL-ARC-BUDGET"
+          ]
+        },
+        "records": {
+          "total": 1,
+          "top": [
+            "R-FIC-N2-ARC-SCOPE-20261120"
+          ]
+        }
+      },
+      "정보 전달 시점 인과": {
+        "knowledge": {
+          "total": 9,
+          "top": [
+            "K-FIC-CRAFT-GUIDE",
+            "K-FIC-CRAFT-PLOT",
+            "K-FIC-CRAFT-POV"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "성장 라이벌 경쟁 세력": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "독자 기대 회수": {
+        "knowledge": {
+          "total": 10,
+          "top": [
+            "K-FIC-CRAFT-BUILDUP",
+            "K-FIC-CRAFT-GUIDE",
+            "K-FIC-CRAFT-REVISION"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "우주 항해 자원 제약": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "모험 탐험 경이감": {
+        "knowledge": {
+          "total": 0,
+          "top": []
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "추리 과정 단서": {
+        "knowledge": {
+          "total": 8,
+          "top": [
+            "K-FIC-REF-KNOX-FAIR-PLAY",
+            "K-FIC-CRAFT-BUILDUP",
+            "K-FIC-PLAUSIBILITY-REVIEW"
+          ]
+        },
+        "records": {
+          "total": 0,
+          "top": []
+        }
+      },
+      "장르소설 초고 평가": {
+        "knowledge": {
+          "total": 2,
+          "top": [
+            "K-FIC-EVALUATION",
+            "K-FIC-CRAFT-REVISION"
+          ]
+        },
+        "records": {
+          "total": 1,
+          "top": [
+            "R-FIC-REVISION-DRIFT-20261216"
+          ]
+        }
+      }
+    }
+  }
+}

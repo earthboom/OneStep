@@ -35,6 +35,7 @@ Use this map when planning, drafting or revising fiction and a concrete craft de
 | Build a scene around its purpose, immediate aim and consequential change | [K-FIC-CRAFT-SCENE](K-FIC-CRAFT-SCENE.md) | 장면구성 목표 전환 반응 |
 | Turn character knowledge into distinctive desire and consequential action | [K-FIC-CRAFT-CHARACTER](K-FIC-CRAFT-CHARACTER.md) | 매력적인캐릭터 욕망 입체성 선택 |
 | Design relationships as directional beliefs, needs, power and changing choices | [K-FIC-CRAFT-RELATIONSHIPS](K-FIC-CRAFT-RELATIONSHIPS.md) | 인물관계 설계 신뢰 권력 |
+| Preserve a specific bond after a plot repair | [K-FIC-CRAFT-BOND-REVISION](K-FIC-CRAFT-BOND-REVISION.md) | 관계의 매력 보존 애틋함 숙명성 |
 | Draw a readable character map and preserve direction, phase and evidence for AI | [K-FIC-CRAFT-RELATION-MAP](K-FIC-CRAFT-RELATION-MAP.md) | 캐릭터관계도 인물관계도 관계망 정보차이 근거구절 |
 | Build anticipation through changing information, costs and earned payoff | [K-FIC-CRAFT-BUILDUP](K-FIC-CRAFT-BUILDUP.md) | 빌드업 복선 회수 진전 |
 | Modulate meaningful anticipation separately from narrative speed | [K-FIC-CRAFT-TENSION-PACING](K-FIC-CRAFT-TENSION-PACING.md) | 긴장 고조 완급 속도 |

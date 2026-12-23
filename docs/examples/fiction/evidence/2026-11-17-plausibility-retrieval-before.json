@@ -1,0 +1,98 @@
+{
+  "ok": false,
+  "command": "evaluate",
+  "index": {
+    "entries": 173,
+    "read_files": 173,
+    "cached_files": 0,
+    "elapsed_ms": 545.024,
+    "warning": null
+  },
+  "elapsed_ms": 866.544,
+  "cases": [
+    {
+      "name": "Distinguish contradiction and omission",
+      "passed": false,
+      "missing": [
+        "K-FIC-PLAUSIBILITY-REVIEW"
+      ],
+      "forbidden_hits": [],
+      "returned": [],
+      "snippets_characters": 0,
+      "elapsed_ms": 56.993
+    },
+    {
+      "name": "Find AI plausibility papers and limits",
+      "passed": false,
+      "missing": [
+        "K-FIC-RESEARCH-PLAUSIBILITY"
+      ],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-CASE-NIGHT-COUNTER",
+        "K-FIC-REF-DIALOGUE-BLOOD-ALLIANCE",
+        "K-FIC-REF-DIALOGUE-COLD-FIRE-MOON"
+      ],
+      "snippets_characters": 688,
+      "elapsed_ms": 46.31
+    },
+    {
+      "name": "Nonoptimal choice is not automatic error",
+      "passed": false,
+      "missing": [
+        "K-FIC-PLAUSIBILITY-REVIEW"
+      ],
+      "forbidden_hits": [],
+      "returned": [],
+      "snippets_characters": 0,
+      "elapsed_ms": 56.769
+    },
+    {
+      "name": "Character information boundary",
+      "passed": false,
+      "missing": [
+        "K-FIC-PLAUSIBILITY-REVIEW"
+      ],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-CASE-NIGHT-COUNTER",
+        "K-FIC-REF-DIALOGUE-BLOOD-ALLIANCE",
+        "K-FIC-REF-DIALOGUE-COLD-FIRE-MOON"
+      ],
+      "snippets_characters": 688,
+      "elapsed_ms": 62.022
+    },
+    {
+      "name": "Fantasy premise versus internal rule",
+      "passed": false,
+      "missing": [
+        "K-FIC-PLAUSIBILITY-REVIEW"
+      ],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-WORLDBUILDING",
+        "K-FIC-RESEARCH-CAUSALITY",
+        "K-FIC-CRAFT-CASE-NIGHT-COUNTER"
+      ],
+      "snippets_characters": 656,
+      "elapsed_ms": 64.239
+    },
+    {
+      "name": "Focused paper recovery",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-RESEARCH-PLAUSIBILITY",
+        "K-FIC-PLAUSIBILITY-REVIEW"
+      ],
+      "snippets_characters": 600,
+      "elapsed_ms": 29.247
+    }
+  ],
+  "passed": 1,
+  "total": 6,
+  "required_recall": 0.1667,
+  "forbidden_hits": 0,
+  "limitation": "Recall covers only declared required IDs; forbidden-hit checks are not a general precision estimate."
+}

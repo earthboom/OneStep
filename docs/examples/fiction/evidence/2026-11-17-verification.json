@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-11-17",
+  "local_sha256": {
+    "skills/vegabond-knowledge/scripts/search.py": "bb32204159b5e5faa0d6e584a9dd535a4aa178adfde549f251c8b0628b9a9833",
+    "skills/vegabond-knowledge/scripts/search_terms.json": "55f65a580a07a6b16fb48f9527fdebce546c23431ac6769034fd0e0650f553b4",
+    "skills/vegabond-knowledge/tests/fiction_retrieval_cases.json": "f65df3efbe35f2f0684a7f084589e9abf38af1b0904ff1969693c604ff2ccbe6",
+    "docs/examples/fiction/2026-11-17-lost-property.md": "cfd63f9cb29831a069bd58b94f453a061c44d76626f1ff71915252a72c48aa7b",
+    "knowledge/fiction/K-FIC-CRAFT-CASE-LOST-PROPERTY.md": "5827eba9e9e720ffc2636512c7b760ac3e1d3ac92ce515c00f84b77b70fe0b96"
+  },
+  "checks": {
+    "new_retrieval_cases": {
+      "passed": 20,
+      "total": 20,
+      "forbidden_hits": 0
+    },
+    "existing_retrieval_cases": {
+      "passed": 23,
+      "total": 23
+    },
+    "unit_tests": {
+      "initial_passed": 81,
+      "total": 82,
+      "initial_environment_failure": "Windows sandbox denied symlink/junction creation",
+      "exact_failed_test_rerun": "passed outside sandbox with project-local temporary root",
+      "affected_memory_consumer_after_final_edit": "passed"
+    },
+    "skill_frontmatter": {
+      "passed": 3,
+      "total": 3
+    },
+    "night_counter_preservation": "All three SHA-256 values unchanged",
+    "catalog": {
+      "structured_entries": 65,
+      "errors": 0,
+      "existing_unbound_provenance_warnings": 30
+    },
+    "canonical_links_and_anchors": {
+      "checked_before_final_evidence_links": 229,
+      "errors": 0,
+      "translation_pairs": "present; contents not read"
+    },
+    "primary_manuscript_review": {
+      "body_characters_with_spaces_and_LF": 828,
+      "spoken_lines": 7,
+      "scope": "complete saved scene, source comparison, register, viewpoint, physical continuity, early-object consequence"
+    }
+  },
+  "limits": [
+    "Judgments cover declared cases, not general precision or universal recall",
+    "Writer probe is qualitative, not a reader experiment",
+    "Local hashes are not checks of external originals",
+    "Author acceptance pending"
+  ],
+  "consulted_routing_snapshots_changed_after_writer": [
+    "knowledge/fiction/K-FIC-CRAFT-GUIDE.md",
+    "knowledge/fiction/index.md"
+  ]
+}

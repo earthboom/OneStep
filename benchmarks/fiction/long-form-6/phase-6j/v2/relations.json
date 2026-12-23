@@ -1,0 +1,569 @@
+{
+  "source": "outline.md",
+  "revision": "6J-2",
+  "normalization": "UTF-8 LF, trim outer whitespace",
+  "sha256": "e10e83a2d03f3521b6bd7c9f14c209d4f55a1800cf4f07a5c4adbf23465bc5ef",
+  "scope": "Planned changes only. Chapter IDs locate the supporting rows. Missing links leave the relationship unspecified.",
+  "entities": {
+    "S": "윤서하",
+    "H": "한려",
+    "W": "위소명",
+    "F": "윤정후",
+    "B": "백륜",
+    "G": "위강",
+    "M": "석진",
+    "C": "곽찬",
+    "Y": "유복",
+    "D": "정단",
+    "T": "맹도진",
+    "E": "동봉",
+    "V": "서곡",
+    "K": "교군 선봉"
+  },
+  "events": [
+    {
+      "id": "J20",
+      "participants": [
+        "S",
+        "W"
+      ],
+      "label": "소명이 장문 선출권을 지키고 서하는 검 한 자루를 약속한다"
+    },
+    {
+      "id": "J30",
+      "participants": [
+        "S",
+        "W",
+        "V"
+      ],
+      "label": "소명이 징발 면제와 사승 인정을 약속하고 서하만 철수 호송 의무에 응한다"
+    },
+    {
+      "id": "J34",
+      "participants": [
+        "H",
+        "S",
+        "D"
+      ],
+      "label": "서하가 길목에 남기로 한다. 정단은 수레를 맡는다"
+    },
+    {
+      "id": "J48",
+      "participants": [
+        "E",
+        "V",
+        "H"
+      ],
+      "label": "양측 장문을 하나로 잇고 한려가 첫 기수를 받는다"
+    },
+    {
+      "id": "J33",
+      "participants": [
+        "S",
+        "W"
+      ],
+      "label": "소명이 가르친 한 걸음을 다른 사람에게 전하지 않기로 함"
+    },
+    {
+      "id": "J47",
+      "participants": [
+        "S",
+        "W",
+        "D"
+      ],
+      "label": "승부 뒤의 복기에서 정단이 소명 뒤에 섬. 해법은 J48에서 공개"
+    }
+  ],
+  "relations": [
+    {
+      "id": "R1",
+      "phase": "J02",
+      "from_id": "H",
+      "to_id": "T",
+      "predicate": "kills",
+      "status": "performed",
+      "label": "도진을 찌름",
+      "evidence": "J02"
+    },
+    {
+      "id": "R2",
+      "phase": "J05",
+      "from_id": "S",
+      "to_id": "Y",
+      "predicate": "releases",
+      "status": "performed",
+      "label": "포획 기회를 포기함",
+      "evidence": "J05"
+    },
+    {
+      "id": "R3",
+      "phase": "J09",
+      "from_id": "Y",
+      "to_id": "C",
+      "predicate": "injures",
+      "status": "performed",
+      "label": "오른손을 벰",
+      "evidence": "J09"
+    },
+    {
+      "id": "R4",
+      "phase": "J12",
+      "from_id": "S",
+      "to_id": "F",
+      "predicate": "declares",
+      "status": "proposed",
+      "label": "장문 경쟁과 통합 의사를 밝힘",
+      "evidence": "J12"
+    },
+    {
+      "id": "R5",
+      "phase": "J16",
+      "from_id": "C",
+      "to_id": "D",
+      "predicate": "teaches",
+      "status": "performed",
+      "label": "왼손 검",
+      "evidence": "J16"
+    },
+    {
+      "id": "R6",
+      "phase": "J16",
+      "from_id": "Y",
+      "to_id": "D",
+      "predicate": "teaches",
+      "status": "performed",
+      "label": "오른손 검",
+      "evidence": "J16"
+    },
+    {
+      "id": "R7",
+      "phase": "J18",
+      "from_id": "H",
+      "to_id": "S",
+      "predicate": "declines",
+      "status": "refused",
+      "label": "동봉 교두직",
+      "evidence": "J18"
+    },
+    {
+      "id": "R8",
+      "phase": "J20",
+      "from_id": "W",
+      "to_id": "S",
+      "predicate": "supports",
+      "status": "performed",
+      "label": "산문의 장문 선출권을 지킴",
+      "evidence": "J20"
+    },
+    {
+      "id": "R9",
+      "phase": "J20",
+      "from_id": "S",
+      "to_id": "W",
+      "predicate": "pledges",
+      "status": "promised",
+      "label": "한 번 검 한 자루를 들고 가기로 함",
+      "evidence": "J20"
+    },
+    {
+      "id": "R10",
+      "phase": "J21",
+      "from_id": "S",
+      "to_id": "H",
+      "predicate": "claims",
+      "status": "belief",
+      "label": "장문이 되면 사승 조건을 바꿀 수 있다고 믿음",
+      "evidence": "J21"
+    },
+    {
+      "id": "R11",
+      "phase": "J24",
+      "from_id": "E",
+      "to_id": "S",
+      "predicate": "appoints",
+      "status": "performed",
+      "label": "동봉의 장문을 이음",
+      "evidence": "J24"
+    },
+    {
+      "id": "R12",
+      "phase": "J25",
+      "from_id": "H",
+      "to_id": "V",
+      "predicate": "organizes",
+      "status": "performed",
+      "label": "마을들이 서로의 제자를 인정함",
+      "evidence": "J25"
+    },
+    {
+      "id": "R13",
+      "phase": "J27",
+      "from_id": "W",
+      "to_id": "S",
+      "predicate": "requests",
+      "status": "requested",
+      "label": "제자 삼십 명까지 청함",
+      "evidence": "J27"
+    },
+    {
+      "id": "R14",
+      "phase": "J27",
+      "from_id": "S",
+      "to_id": "W",
+      "predicate": "declines",
+      "status": "refused",
+      "label": "제자 동원은 거절",
+      "evidence": "J27"
+    },
+    {
+      "id": "R15",
+      "phase": "J28",
+      "from_id": "S",
+      "to_id": "W",
+      "predicate": "fulfills",
+      "status": "performed",
+      "label": "개인의 검으로 길을 엶",
+      "evidence": "J28"
+    },
+    {
+      "id": "R16",
+      "phase": "J29",
+      "from_id": "W",
+      "to_id": "G",
+      "predicate": "spares",
+      "status": "performed",
+      "label": "위강의 퇴장을 허락",
+      "evidence": "J29"
+    },
+    {
+      "id": "R17",
+      "phase": "J30",
+      "from_id": "W",
+      "to_id": "V",
+      "predicate": "recognizes",
+      "status": "granted",
+      "label": "서쪽 스승에게 배운 죄를 묻지 않음",
+      "evidence": "J30"
+    },
+    {
+      "id": "R18",
+      "phase": "J30",
+      "from_id": "S",
+      "to_id": "W",
+      "predicate": "accepts",
+      "status": "agreed",
+      "label": "교군과 가족 철수 호송",
+      "evidence": "J30"
+    },
+    {
+      "id": "R19",
+      "phase": "J33",
+      "from_id": "W",
+      "to_id": "K",
+      "predicate": "orders",
+      "status": "ordered",
+      "label": "잔류병의 통로 확보",
+      "evidence": "J33"
+    },
+    {
+      "id": "R20",
+      "phase": "J34",
+      "from_id": "S",
+      "to_id": "H",
+      "predicate": "pledges",
+      "status": "promised",
+      "label": "길목에 남아 군사를 막기로 함",
+      "evidence": "J34"
+    },
+    {
+      "id": "R21",
+      "phase": "J35",
+      "from_id": "S",
+      "to_id": "H",
+      "predicate": "breaches",
+      "status": "performed",
+      "label": "아이를 구하려 찬에게 길을 맡김",
+      "evidence": "J35"
+    },
+    {
+      "id": "R22",
+      "phase": "J36",
+      "from_id": "C",
+      "to_id": "S",
+      "predicate": "withdraws",
+      "status": "performed",
+      "label": "대행의 검을 반환",
+      "evidence": "J36"
+    },
+    {
+      "id": "R23",
+      "phase": "J38",
+      "from_id": "H",
+      "to_id": "B",
+      "predicate": "declines",
+      "status": "refused",
+      "label": "맹 휘하 후계 거절",
+      "evidence": "J38"
+    },
+    {
+      "id": "R24",
+      "phase": "J39",
+      "from_id": "S",
+      "to_id": "E",
+      "predicate": "resigns",
+      "status": "performed",
+      "label": "동봉 장문 사임",
+      "evidence": "J39"
+    },
+    {
+      "id": "R25",
+      "phase": "J39",
+      "from_id": "D",
+      "to_id": "S",
+      "predicate": "proposes",
+      "status": "proposed",
+      "label": "병사의 퇴로를 시험하겠다고 함",
+      "evidence": "J39"
+    },
+    {
+      "id": "R26",
+      "phase": "J43",
+      "from_id": "D",
+      "to_id": "E",
+      "predicate": "requests",
+      "status": "requested",
+      "label": "동봉에 참전을 청함",
+      "evidence": "J43"
+    },
+    {
+      "id": "R27",
+      "phase": "J44",
+      "from_id": "B",
+      "to_id": "M",
+      "predicate": "refuses",
+      "status": "refused",
+      "label": "마을을 치라는 명을 거부",
+      "evidence": "J44"
+    },
+    {
+      "id": "R28",
+      "phase": "J46",
+      "from_id": "S",
+      "to_id": "W",
+      "predicate": "defeats",
+      "status": "performed",
+      "label": "계단에서 검을 먼저 댐",
+      "evidence": "J46"
+    },
+    {
+      "id": "R29",
+      "phase": "J47",
+      "from_id": "W",
+      "to_id": "K",
+      "predicate": "withdraws",
+      "status": "performed",
+      "label": "주둔군을 포함해 철군",
+      "evidence": "J47"
+    },
+    {
+      "id": "R30",
+      "phase": "J48",
+      "from_id": "S",
+      "to_id": "H",
+      "predicate": "nominates",
+      "status": "proposed",
+      "label": "한려를 천거",
+      "evidence": "J48"
+    },
+    {
+      "id": "R31",
+      "phase": "J48",
+      "from_id": "E",
+      "to_id": "H",
+      "predicate": "accepts",
+      "status": "performed",
+      "label": "장문 추대",
+      "evidence": "J48"
+    },
+    {
+      "id": "R32",
+      "phase": "J48",
+      "from_id": "V",
+      "to_id": "H",
+      "predicate": "accepts",
+      "status": "performed",
+      "label": "장문 이양",
+      "evidence": "J48"
+    },
+    {
+      "id": "R33",
+      "phase": "J01",
+      "from_id": "T",
+      "to_id": "S",
+      "predicate": "teaches",
+      "status": "performed",
+      "label": "이긴 쪽이 해법을 알려 주는 놀이",
+      "evidence": "J01"
+    },
+    {
+      "id": "R34",
+      "phase": "J32",
+      "from_id": "W",
+      "to_id": "S",
+      "predicate": "defeats",
+      "status": "performed",
+      "label": "나무칼로 먼저 먹을 찍음",
+      "evidence": "J32"
+    },
+    {
+      "id": "R35",
+      "phase": "J33",
+      "from_id": "W",
+      "to_id": "S",
+      "predicate": "teaches",
+      "status": "performed",
+      "label": "압도를 깨는 한 걸음",
+      "evidence": "J33"
+    },
+    {
+      "id": "R36",
+      "phase": "J33",
+      "from_id": "S",
+      "to_id": "W",
+      "predicate": "pledges",
+      "status": "promised",
+      "label": "둘만의 수를 남에게 가르치지 않기로 함",
+      "evidence": "J33"
+    },
+    {
+      "id": "R37",
+      "phase": "J36",
+      "from_id": "D",
+      "to_id": "S",
+      "predicate": "questions",
+      "status": "performed",
+      "label": "제자들이 배우지 못한 까닭을 물음",
+      "evidence": "J36"
+    },
+    {
+      "id": "R38",
+      "phase": "J37",
+      "from_id": "S",
+      "to_id": "W",
+      "predicate": "requests",
+      "status": "requested",
+      "label": "한 걸음 전수를 허락해 달라고 청함",
+      "evidence": "J37"
+    },
+    {
+      "id": "R39",
+      "phase": "J37",
+      "from_id": "W",
+      "to_id": "S",
+      "predicate": "declines",
+      "status": "refused",
+      "label": "교군의 위험 때문에 거절",
+      "evidence": "J37"
+    },
+    {
+      "id": "R40",
+      "phase": "J40",
+      "from_id": "H",
+      "to_id": "S",
+      "predicate": "replays",
+      "status": "performed",
+      "label": "도진을 찌른 검을 다시 겨룸",
+      "evidence": "J40"
+    },
+    {
+      "id": "R41",
+      "phase": "J41",
+      "from_id": "B",
+      "to_id": "S",
+      "predicate": "teaches",
+      "status": "performed",
+      "label": "자기 발로 다음 자리를 잇는 법",
+      "evidence": "J41"
+    },
+    {
+      "id": "R42",
+      "phase": "J42",
+      "from_id": "W",
+      "to_id": "S",
+      "predicate": "counters",
+      "status": "prepared",
+      "label": "공개된 걸음에 응수할 칼을 연습",
+      "evidence": "J42"
+    },
+    {
+      "id": "R43",
+      "phase": "J47",
+      "from_id": "S",
+      "to_id": "W",
+      "predicate": "teaches",
+      "status": "performed",
+      "label": "정단과 함께 새 답을 찾음",
+      "evidence": "J47"
+    },
+    {
+      "id": "R44",
+      "phase": "J48",
+      "from_id": "W",
+      "to_id": "S",
+      "predicate": "permits",
+      "status": "granted",
+      "label": "새 답을 가르쳐도 좋다고 한 사실이 독자에게 드러남",
+      "evidence": "J48"
+    }
+  ],
+  "information": [
+    {
+      "fact": "교군이 마지막 수레 뒤에도 통로를 확보하라는 명을 받음",
+      "known": {
+        "W": "J33",
+        "K": "J33",
+        "reader": "J33",
+        "S": "J37"
+      },
+      "observes_consequence_only": {
+        "D": "J36",
+        "S": "J35"
+      }
+    },
+    {
+      "fact": "도진 사망 당시 유복이 본 서하의 발 위치",
+      "known": {
+        "Y": "J02",
+        "S": "J05",
+        "reader": "J05"
+      }
+    },
+    {
+      "fact": "한려가 앞선 대련에서 서하의 다음 걸음을 피할 수 있었음",
+      "known": {
+        "H": "J41",
+        "S": "J41",
+        "reader": "J41"
+      }
+    },
+    {
+      "fact": "서하가 소명에게 한 걸음을 배우며 비밀을 약속함",
+      "known": {
+        "W": "J33",
+        "S": "J33",
+        "reader": "J33"
+      },
+      "observes_consequence_only": {
+        "D": "J36"
+      }
+    },
+    {
+      "fact": "공개된 발 바꾸기에 소명이 대응할 수 있음",
+      "known": {
+        "W": "J42",
+        "reader": "J42",
+        "S": "J45"
+      }
+    }
+  ]
+}

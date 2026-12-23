@@ -61,12 +61,17 @@ class SearchTests(unittest.TestCase):
     def test_body_only_korean_expansion_and_line_locator(self):
         p = self.detail("K-POOL", title="Cost measurement", body="Measure allocation churn before introducing pooling.")
         self.detail("K-MEMORY", title="Memory ownership", keywords=["memory"])
-        result = self.cli("search", "--query", "메모리 풀링")
-        self.assertEqual(result["results"][0]["id"], "K-POOL")
-        hit = result["results"][0]
-        self.assertIn("pooling", hit["snippet"]["text"])
-        self.assertIn("pooling", p.read_text(encoding="utf-8").splitlines()[hit["snippet"]["line"] - 1])
-        self.assertIn("body", hit["matched_fields"])
+        for query in ("메모리 풀링", "메모리풀링"):
+            with self.subTest(query=query):
+                result = self.cli("search", "--query", query)
+                if query == "메모리 풀링":
+                    self.assertEqual(result["results"][0]["id"], "K-POOL")
+                # Compact spelling must retain the candidate; its overlapping
+                # memory alias does not promise the spaced phrase's ordering.
+                hit = next(h for h in result["results"] if h["id"] == "K-POOL")
+                self.assertIn("pooling", hit["snippet"]["text"])
+                self.assertIn("pooling", p.read_text(encoding="utf-8").splitlines()[hit["snippet"]["line"] - 1])
+                self.assertIn("body", hit["matched_fields"])
 
     def test_both_stores_include_resolved_incidents_and_rank_specific_match(self):
         self.detail("K-RESOURCE")
@@ -207,6 +212,36 @@ class SearchTests(unittest.TestCase):
             with self.subTest(query=query):
                 result = self.cli("search", "--query", query, "--domain", "game")
                 self.assertIn("K-BLEND", [h["id"] for h in result["results"]])
+
+    def test_fiction_register_and_payoff_requests_find_english_guidance(self):
+        self.detail("K-VOICE", domain="fiction", title="Relational stance in dialogue",
+                    keywords=["honorific", "종결어미"], body="Read speech levels in the exchange.")
+        self.detail("K-PAYOFF", domain="fiction", title="Earn the final choice",
+                    keywords=["foreshadowing", "buildup"], body="Connect earlier material to a later decision.")
+        self.detail("K-NOISE", domain="fiction", body="같은 동작을 반복한다.")
+        for query, required in (
+            ("같은 높임말인데도 서먹함이나 친밀함이 느껴지도록 어미와 말투를 다듬고 싶어.", "K-VOICE"),
+            ("존댓말을 유지하면서 예전 친구에게 선을 긋는 대화를 쓰고 싶어요.", "K-VOICE"),
+            ("인물이 상대에게 말을 건네는 문장 끝을 고쳐서 두 사람 사이의 거리를 드러내고 싶어.", "K-VOICE"),
+            ("앞부분에 심은 복선이 마지막 선택에서 자연스럽게 회수되도록 사건을 연결해 줘.", "K-PAYOFF"),
+            ("초반에 보여 준 작은 물건이 결말에서 인물의 결심을 바꾸게 사건을 엮고 싶어.", "K-PAYOFF"),
+        ):
+            with self.subTest(query=query):
+                result = self.cli("search", "--query", query, "--domain", "fiction", "--no-cache")
+                self.assertTrue(result["results"], query)
+                self.assertEqual(required, result["results"][0]["id"])
+                self.assertNotIn("K-NOISE", [h["id"] for h in result["results"]])
+
+    def test_ambiguous_korean_fragments_do_not_imply_fiction_concepts(self):
+        self.detail("K-VOICE", domain="fiction", keywords=["honorific"])
+        self.detail("K-PAYOFF", domain="fiction", keywords=["foreshadowing"])
+        self.detail("K-RHYTHM", domain="fiction", keywords=["prose rhythm"])
+        for query in ("어미 고양이가 새끼에게 다가가는 장면", "달리다가 호흡이 가빠진 사람",
+                      "보관소에서 물건을 회수하는 절차", "두 도시 사이의 거리를 확인하는 방법"):
+            with self.subTest(query=query):
+                result = self.cli("search", "--query", query, "--domain", "fiction", "--no-cache")
+                self.assertFalse(result["inferred_concepts"])
+                self.assertEqual(result["results"], [])
 
     def duplicate_candidates(self):
         body = "UObject GC determines reachability, not deterministic resource cleanup."

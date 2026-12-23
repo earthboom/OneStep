@@ -1,11 +1,36 @@
 {
   "description": "Observed fiction requests, focused recovery queries, composition variants and nearby negatives. Required IDs are declared before repair; top-three inclusion is not general relevance or writing quality.",
   "cases": [
+    {"name":"Named wuxia reference","query":"무당마검 같은 무협소설을 쓰고 싶다","domains":["fiction"],"required":["K-FIC-CRAFT-WUXIA-ARC"],"limit":3},
+    {"name":"Wuxia title without a drafting request","query":"무당마검","domains":["fiction"],"required":["K-FIC-CRAFT-WUXIA-ARC"],"limit":1},
+    {"name":"Wuxia ensemble without a title","query":"장편 무협 성장 서사 군상극 무공 돌파","domains":["fiction"],"required":["K-FIC-CRAFT-WUXIA-ARC"],"limit":3},
+    {"name":"Attainment remains a distinct lookup","query":"무공 경지 실력 승패","domains":["fiction"],"required":["K-FIC-REF-MARTIAL-TAXONOMY"],"limit":1},
+    {"name":"Historical war and homecoming without a genre","query":"전쟁 이후 귀환한 가족의 생활비","domains":["fiction"],"forbidden":["K-FIC-CRAFT-WUXIA-ARC"],"limit":3},
     {"name":"Alternative story consequences","query":"창의성 발상 독창성 다각화","domains":["fiction"],"required":["K-FIC-CRAFT-WORLDBUILDING"],"limit":3},
     {"name":"Character excuse under pressure","query":"자기합리화 자기기만 첫 거짓말","domains":["fiction"],"required":["K-FIC-RESEARCH-CHARACTER"],"limit":3},
     {"name":"Cut or keep an emotional ending","query":"마지막 동작 삭제 감정 퇴고","domains":["fiction"],"required":["K-FIC-CRAFT-REVISION"],"limit":3},
     {"name":"Judgment versus preference","query":"초고 평가 첫 독해 예측 독자 반응 비교","domains":["fiction"],"required":["K-FIC-EVALUATION"],"limit":3},
     {"name":"Revisions move doubt to the speaker","query":"대사와 행동을 계속 고쳤더니 단장의 판단력이 의심스럽고 대면이 회상에 묻혔다","domains":["fiction"],"required":["R-FIC-REVISION-DRIFT-20261216"],"limit":3},
-    {"name":"Restoring a deleted file is not a narrative repair","query":"삭제된 녹음 파일을 복원하는 방법","domains":["fiction"],"forbidden":["R-FIC-REVISION-DRIFT-20261216","K-FIC-CRAFT-REVISION"],"limit":3}
+    {"name":"Restoring a deleted file is not a narrative repair","query":"삭제된 녹음 파일을 복원하는 방법","domains":["fiction"],"forbidden":["R-FIC-REVISION-DRIFT-20261216","K-FIC-CRAFT-REVISION"],"limit":3},
+    {"name":"Observed alliance request","query":"서로 믿지 못하는 두 인물이 동맹을 맺는 장면에서 안쪽의 불안과 바깥으로 향하는 위협을 함께 보여 줘.","domains":["fiction"],"required":["K-FIC-REF-DIALOGUE-BLOOD-ALLIANCE"],"limit":3},
+    {"name":"Observed Korean prose request","query":"슬픈 장면을 한국어의 비유와 문장 호흡으로 절제해서 쓰고 인물의 목소리도 지켜 줘.","domains":["fiction"],"required":["K-FIC-KO-EXPRESSION-GUIDE"],"limit":3},
+    {"name":"Observed evaluation request","query":"이 소설이 재미있고 의미 있는지 실제 구절을 근거로 평가하고 독자 반응과 AI 판단을 구분해 줘.","domains":["fiction"],"required":["K-FIC-EVALUATION"],"limit":3},
+    {"name":"Observed register request","query":"같은 높임말인데도 서먹함이나 친밀함이 느껴지도록 어미와 말투를 다듬고 싶어.","domains":["fiction"],"required":["K-FIC-KO-VOICE"],"forbidden":["K-FIC-REF-BODY-MOTION","K-FIC-REF-BREAKTHROUGH-CASES"],"limit":3},
+    {"name":"Observed setup request","query":"앞부분에 심은 복선이 마지막 선택에서 자연스럽게 회수되도록 사건을 연결해 줘.","domains":["fiction"],"required":["K-FIC-CRAFT-BUILDUP"],"limit":3},
+    {"name":"Observed pen revision request","query":"펜을 주고받는 동작이 어색한 부분을 압축하되 기존 야간 창구의 긴장을 유지하고 싶어.","domains":["fiction"],"required":["K-FIC-CRAFT-CASE-NIGHT-COUNTER"],"limit":3},
+    {"name":"Focused alliance recovery","query":"동맹 불안 위협 화자","domains":["fiction"],"required":["K-FIC-REF-DIALOGUE-BLOOD-ALLIANCE"],"limit":3},
+    {"name":"Focused figuration recovery","query":"한국어 비유 은유 환유 공감각","domains":["fiction"],"required":["K-FIC-KO-FIGURATION"],"limit":3},
+    {"name":"Focused evaluation recovery","query":"원고평가 평가기준 독자반응","domains":["fiction"],"required":["K-FIC-EVALUATION"],"limit":3},
+    {"name":"Focused register recovery","query":"종결어미 높임법 거리감","domains":["fiction"],"required":["K-FIC-KO-VOICE"],"limit":3},
+    {"name":"Focused setup recovery","query":"빌드업 복선 회수 진전","domains":["fiction"],"required":["K-FIC-CRAFT-BUILDUP"],"limit":3},
+    {"name":"Focused revision recovery","query":"야간창구 서명 압축","domains":["fiction"],"required":["K-FIC-CRAFT-CASE-NIGHT-COUNTER"],"limit":3},
+    {"name":"Register composition variant","query":"존댓말을 유지하면서 예전 친구에게 선을 긋는 대화를 쓰고 싶어요.","domains":["fiction"],"required":["K-FIC-KO-VOICE"],"limit":3},
+    {"name":"Ending composition variant","query":"인물이 상대에게 말을 건네는 문장 끝을 고쳐서 두 사람 사이의 거리를 드러내고 싶어.","domains":["fiction"],"required":["K-FIC-KO-VOICE"],"limit":3},
+    {"name":"Payoff composition variant","query":"초반에 보여 준 작은 물건이 결말에서 인물의 결심을 바꾸게 사건을 엮고 싶어.","domains":["fiction"],"required":["K-FIC-CRAFT-BUILDUP"],"limit":3},
+    {"name":"Korean metaphor composition variant","query":"한글로 쓰는 소설에서 은유를 쓰되 슬픔을 직접 해설하지 않는 표현을 찾아 줘.","domains":["fiction"],"required":["K-FIC-KO-FIGURATION"],"limit":3},
+    {"name":"Breathing is not prose rhythm","query":"달리다가 호흡이 가빠진 사람의 상태","domains":["fiction"],"forbidden":["K-FIC-KO-RHYTHM"],"limit":3},
+    {"name":"Animal mother is not an ending","query":"어미 고양이가 새끼에게 다가가는 장면","domains":["fiction"],"forbidden":["K-FIC-KO-VOICE"],"limit":3},
+    {"name":"Retrieving an item is not literary payoff","query":"보관소에서 잃어버린 물건을 회수하는 절차","domains":["fiction"],"forbidden":["K-FIC-CRAFT-BUILDUP"],"limit":3},
+    {"name":"Physical distance is not speech level","query":"두 도시 사이의 거리를 지도에서 확인하는 방법","domains":["fiction"],"forbidden":["K-FIC-KO-VOICE"],"limit":3}
   ]
 }

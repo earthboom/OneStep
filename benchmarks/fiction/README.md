@@ -39,3 +39,7 @@ Only release individual numbered texts under pack/<pair>/1 or the reverse order 
 ## Check that the conditions differ
 
 Before distributing prompts, compare the instructions each writer will actually see, including loaded skills. For example, Fiction Design already asks what happens if a collaborator declines. To test that cue, freeze one shared baseline without it and add it once to the variant. Keep the working checkout intact. If both writers already received or used the cue, record no demonstrated contrast in the private deviation field. Retain the attempts as exploratory and defer attribution.
+
+## Learn from published work
+
+Use the [wuxia reception exercise](learning/README.md) to register predictions before reading reviews and to carry one tentative lesson into a fresh work or a paired writing trial.

@@ -1,0 +1,198 @@
+{
+  "description": "Korean planning questions and controls, specified before adding the Phase 6 entries. A hit measures retrieval only.",
+  "cases": [
+    {
+      "name": "Long-form planning in Korean",
+      "query": "흥미로운 장편 장르소설을 기획하고 설계하고 싶다",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-SERIAL-PREMISE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Select a wuxia premise",
+      "query": "무협 장편소설의 기획안을 여러 개 비교해 가장 매력적인 소재를 골라 줘",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-SERIAL-PREMISE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Fantasy second order",
+      "query": "판타지 장편에서 마법과 대가가 사회를 바꾸고 후반의 선택을 바꾸게 하고 싶다",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-SPECULATIVE-CHANGE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "SF cascade",
+      "query": "SF 장편소설의 핵심 가정이 인물과 사회에 일으킬 연쇄적인 변화",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-SPECULATIVE-CHANGE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Lead and rival",
+      "query": "주인공의 매력과 라이벌의 성장 동료의 독립적인 목표",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-RIVALRY"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Repetitive middle",
+      "query": "장편 중반부에 비슷한 사건이 반복되고 늘어진다",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-SERIAL-ARC-BUDGET"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Chapter synopsis",
+      "query": "장편소설 결말까지 시놉시스와 회차별 개요를 설계해 줘",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-RESEARCH-AI-NOVEL-OUTLINE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Continuation and interest",
+      "query": "장편 연재 독자의 흥미와 다음 화 기대를 검증하려면",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-SERIAL-PREMISE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Magic institutions",
+      "query": "마법 체계가 경제와 사회에 미치는 영향",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-SPECULATIVE-CHANGE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "SF invention",
+      "query": "과학소설의 기술 가정과 미래사회 사고실험",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-SPECULATIVE-CHANGE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Documentary planning",
+      "query": "이번 여행 장편 다큐멘터리 영상 촬영 기획안",
+      "domains": [
+        "fiction"
+      ],
+      "forbidden": [
+        "K-FIC-CRAFT-SERIAL-PREMISE",
+        "K-FIC-CRAFT-RIVALRY",
+        "K-FIC-CRAFT-SPECULATIVE-CHANGE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Competitor pricing",
+      "query": "신제품의 매력과 라이벌 기업의 가격 비교",
+      "domains": [
+        "fiction"
+      ],
+      "forbidden": [
+        "K-FIC-CRAFT-SERIAL-PREMISE",
+        "K-FIC-CRAFT-RIVALRY",
+        "K-FIC-CRAFT-SPECULATIVE-CHANGE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Baseball programming",
+      "query": "SF 구단의 다음 경기 중계 편성",
+      "domains": [
+        "fiction"
+      ],
+      "forbidden": [
+        "K-FIC-CRAFT-SERIAL-PREMISE",
+        "K-FIC-CRAFT-RIVALRY",
+        "K-FIC-CRAFT-SPECULATIVE-CHANGE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Wuxia title stays specific",
+      "query": "무당마검 같은 무협소설을 쓰고 싶다",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-WUXIA-ARC"
+      ],
+      "limit": 1
+    },
+    {
+      "name": "Develop existing magic",
+      "query": "마법의 대가를 정하고 장편 판타지의 중반부를 확장해 줘",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-SPECULATIVE-CHANGE"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Antagonist gets ahead",
+      "query": "장편 연재에서 적대자가 주인공보다 먼저 성공하는 경쟁 구도를 만들고 싶다",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-RIVALRY"
+      ],
+      "limit": 3
+    },
+    {
+      "name": "Choose durable concept",
+      "query": "긴 연재를 버틸 소재를 선별하고 싶어",
+      "domains": [
+        "fiction"
+      ],
+      "required": [
+        "K-FIC-CRAFT-SERIAL-PREMISE"
+      ],
+      "limit": 3
+    }
+  ]
+}

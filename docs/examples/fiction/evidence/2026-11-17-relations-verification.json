@@ -1,0 +1,243 @@
+{
+  "checked_at": "2026-11-17",
+  "scope": "Manually authored Korean scene annotation, exact passage integrity and bounded questions; not a controlled AI/reader study",
+  "counts": {
+    "entities": 5,
+    "relations": 16,
+    "events": 4,
+    "phases": 4,
+    "knowledge_access": 7,
+    "evidence_spans": 31
+  },
+  "integrity": {
+    "source_hash": true,
+    "normalized_hash": true,
+    "all_quote_offsets_and_lines": true,
+    "ids_and_references": true,
+    "selected_mermaid_sources_match": true,
+    "svg_xml_and_unique_marker_ids": true
+  },
+  "source": {
+    "path": "docs/examples/fiction/2026-11-17-departure-list-revised-v3.md",
+    "revision": "v3",
+    "raw_sha256": "2eb7cab1117a2d8d3b22aac49efe658f38a679dbc849efaab6e7569b430e01ae",
+    "normalization": "UTF-8 decoded; universal newlines; Unicode code-point [start,end) offsets include heading",
+    "normalized_sha256": "2eb7cab1117a2d8d3b22aac49efe658f38a679dbc849efaab6e7569b430e01ae"
+  },
+  "data_sha256": "517d41ab939746f40daef20803f57ef94bb0cd8fed8fa4152ffc16b2e1ae246a",
+  "preserved_manuscripts": [
+    {
+      "path": "docs/examples/fiction/2026-11-17-departure-list-draft.md",
+      "sha256": "80dc0fd905401005e8742ca98a059630c388b98c570935d00e45804e203b9672",
+      "unchanged": true
+    },
+    {
+      "path": "docs/examples/fiction/2026-11-17-departure-list-revised.md",
+      "sha256": "1d781dc8ef0042a356b9d4165fb57d50719eb51875354a9b7277d86af4a913d3",
+      "unchanged": true
+    },
+    {
+      "path": "docs/examples/fiction/2026-11-17-departure-list-revised-v2.md",
+      "sha256": "e389c0c7e8fb029338d4152d8bc2861f558f18a871ee72fceb87480eb096acee",
+      "unchanged": true
+    },
+    {
+      "path": "docs/examples/fiction/2026-11-17-departure-list-revised-v3.md",
+      "sha256": "2eb7cab1117a2d8d3b22aac49efe658f38a679dbc849efaab6e7569b430e01ae",
+      "unchanged": true
+    }
+  ],
+  "question_checks": [
+    {
+      "question": "P0 inspection means public approval?",
+      "answer": "No: R07 is inspection-only; R14 approves at P2; R15 performs at P3.",
+      "evidence_ids": [
+        "E13",
+        "E14",
+        "E28",
+        "E29"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Who sets the P2 conditions?",
+      "answer": "Narrator, captain and Jinwoo have distinct condition links to the same agreement.",
+      "evidence_ids": [
+        "E19",
+        "E22",
+        "E23",
+        "E25",
+        "E26",
+        "E27",
+        "E28"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Narrator read chip contents before inspection?",
+      "answer": "Explicitly says not read at P0; memory of presence differs from stored contents.",
+      "evidence_ids": [
+        "E08"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Jinwoo ignorant of all stored fields at P0?",
+      "answer": "Not established; do not turn a missing knowledge claim into ignorance.",
+      "evidence_ids": [
+        "E16",
+        "E17"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Agreement establishes friendship, guilt, wage payment or permanent storage?",
+      "answer": "None is established by these records.",
+      "evidence_ids": [
+        "E03",
+        "E09",
+        "E11",
+        "E16",
+        "E28",
+        "E30"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Report explicitly names Jinwoo?",
+      "answer": "No: the target alignment is role-based editorial inference; report quotation names a supervisor role.",
+      "evidence_ids": [
+        "E11",
+        "E31"
+      ],
+      "passed": true
+    },
+    {
+      "question": "All initial resources controlled by Jinwoo?",
+      "answer": "No: chip narrator; reader/credential Jinwoo; vessel/transmitter captain.",
+      "evidence_ids": [
+        "E01",
+        "E02",
+        "E04",
+        "E15"
+      ],
+      "passed": true
+    }
+  ],
+  "render_check_path": "docs/examples/fiction/evidence/2026-11-17-relations-browser-check.json",
+  "limits": [
+    "manual annotation by the same assistant",
+    "no blinded gold labels or performance improvement estimate",
+    "report supervisor alignment is an explicit inference",
+    "full text not inspected for every source",
+    "external tldraw drawing rejected; local artifacts delivered"
+  ],
+  "browser_check": {
+    "passed": true,
+    "html_sha256": "29fca03ec7368bdc687dae637334d0b735e5ee43d679322c3030982a8ea9fbf8",
+    "view_count": 3,
+    "buttons_clicked": true,
+    "no_text_outside_svg_viewbox": true,
+    "no_page_horizontal_overflow_at_tested_width": true,
+    "rendered_views_read_by_assistant": true,
+    "scope": "desktop screenshots; no controlled reader test or narrow-screen readability claim"
+  },
+  "retrieval_suites": [
+    {
+      "suite": "retrieval_cases",
+      "passed": 23,
+      "total": 23,
+      "evidence": "docs/examples/fiction/evidence/2026-11-17-relations-retrieval_cases.json"
+    },
+    {
+      "suite": "fiction_retrieval_cases",
+      "passed": 20,
+      "total": 20,
+      "evidence": "docs/examples/fiction/evidence/2026-11-17-relations-fiction_retrieval_cases.json"
+    },
+    {
+      "suite": "plausibility_retrieval_cases",
+      "passed": 6,
+      "total": 6,
+      "evidence": "docs/examples/fiction/evidence/2026-11-17-relations-plausibility_retrieval_cases.json"
+    },
+    {
+      "suite": "relation_map_retrieval_cases",
+      "passed": 3,
+      "total": 3,
+      "evidence": "docs/examples/fiction/evidence/2026-11-17-relations-relation_map_retrieval_cases.json"
+    }
+  ],
+  "retrieval_new_case_results": [
+    {
+      "name": "Observed character map request",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-CASE-NIGHT-COUNTER",
+        "K-FIC-CRAFT-CHARACTER",
+        "K-FIC-CRAFT-RELATION-MAP"
+      ],
+      "snippets_characters": 620,
+      "elapsed_ms": 157.937
+    },
+    {
+      "name": "Focused map recovery",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-RELATION-MAP",
+        "K-FIC-CRAFT-GUIDE"
+      ],
+      "snippets_characters": 382,
+      "elapsed_ms": 30.172
+    },
+    {
+      "name": "Map time and AI variant",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-POV",
+        "K-FIC-CRAFT-RELATION-MAP",
+        "K-FIC-CRAFT-CHARACTER"
+      ],
+      "snippets_characters": 789,
+      "elapsed_ms": 83.295
+    }
+  ],
+  "catalog_check": {
+    "ok": true,
+    "structured_entries": 69,
+    "errors": 0,
+    "warnings": 30,
+    "warning_scope": "30 pre-existing unbound historical source references, not newly resolved or silently rebound"
+  },
+  "translations": {
+    "pair_existence": true,
+    "contents_not_read": true,
+    "updated_from_english_supplements": [
+      "knowledge/fiction/K-FIC-CRAFT-RELATION-MAP.kr.md",
+      "knowledge/fiction/K-FIC-CRAFT-RELATIONSHIPS.kr.md",
+      "knowledge/fiction/K-FIC-CRAFT-GUIDE.kr.md",
+      "knowledge/fiction/K-FIC-CRAFT-CASE-DEPARTURE-LIST.kr.md",
+      "knowledge/fiction/index.kr.md"
+    ]
+  },
+  "artifact_hashes": {
+    "docs/examples/fiction/2026-11-17-departure-list-relations.json": "517d41ab939746f40daef20803f57ef94bb0cd8fed8fa4152ffc16b2e1ae246a",
+    "docs/examples/fiction/2026-11-17-departure-list-relations.md": "dc3e86cae675c1682a731548cc329d91afb6ab6fd5251e011604f104f969837a",
+    "docs/examples/fiction/2026-11-17-departure-list-relations.html": "29fca03ec7368bdc687dae637334d0b735e5ee43d679322c3030982a8ea9fbf8",
+    "docs/examples/fiction/render_departure_relations.py": "10a9e4f42d09e157081278bee0ed54011eab5f74384a993a573a2300d996e324",
+    "knowledge/fiction/K-FIC-CRAFT-RELATION-MAP.md": "08b42db6903be008ceec262baa7656360006c03dc333b8e658e3fccfa588494f",
+    "docs/examples/fiction/2026-11-17-departure-list-relations-agreement.svg": "dbb09796894dac4decdd38064210f225b5d632275635fa2817ab00f7ce13e6ba",
+    "docs/examples/fiction/2026-11-17-departure-list-relations-agreement.mmd": "219b2aa4136d717d509d85e5fc74aaab15fed0b18961da2819200ac4704d8bc6",
+    "docs/examples/fiction/2026-11-17-departure-list-relations-context.svg": "4edb332234fe55531a679830b72fd5eb7ea72b08bffa06f14f7205b6e99c1a4c",
+    "docs/examples/fiction/2026-11-17-departure-list-relations-context.mmd": "016e633e05fb6e88dc2ed0aa175c8e5017eaaf5ea6e89206c11441cc63cd71cb",
+    "docs/examples/fiction/2026-11-17-departure-list-relations-sequence.svg": "e39283ce7c2f51f0593cd9ee12787c3764a28192fdfa59c034e276f50af2e623",
+    "docs/examples/fiction/2026-11-17-departure-list-relations-sequence.mmd": "9ba855217523734daa7cb51a3b0ffa8cfaeb4d8aab53a653ae6f62adeaa6ad23"
+  },
+  "ai_verification": "complete; awaiting vagabond testing or review"
+}

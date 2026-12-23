@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-19",
+  "scope": "complete planned structure for an 18-chapter novel, with design review and file verification",
+  "source_identity": {
+    "docs/examples/fiction/2026-11-17-departure-list-revised-v3.md": "2eb7cab1117a2d8d3b22aac49efe658f38a679dbc849efaab6e7569b430e01ae",
+    "docs/examples/fiction/2026-11-17-departure-list-relations.json": "517d41ab939746f40daef20803f57ef94bb0cd8fed8fa4152ffc16b2e1ae246a"
+  },
+  "artifact_hashes": {
+    "docs/examples/fiction/2026-11-19-departure-list-novel-outline-v0.md": "fcc8ad1d483802ac8ca7fb5d352a20ef00e97c43e7e463efe18969936a01367e",
+    "docs/examples/fiction/2026-11-19-departure-list-novel-outline-v1.md": "1662af184f2cbb10158ee03d0784c4481a9ea6d56389332cbbd8ffa532da45fa",
+    "docs/examples/fiction/2026-11-19-departure-list-novel-outline-review.md": "8406d7e48b4ea81f938cb75c6d2be5393f03d8965638999562e2d82b4ba3eb9b",
+    "skills/vegabond-fiction-design/SKILL.md": "dc1c525581c80a68c7de2b8e793a92ff3aa71f13d24b26ddb361d975b9464dfa",
+    "skills/vegabond-fiction-design/references/review.md": "fa7f20d7f461c2f5f2be57499aa9d7c0ca10fc50f4f7a8570b77777c356db3a9",
+    "agents/vegabond-agent.md": "14d540f51848e3afdc33af4125ef61001c5e0210321bb0c6fed4e465b8be5727",
+    "knowledge/fiction/K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL.md": "362b57e6451e161cfa27ad89659f4d6d3fc6ee34e0e08a1651f5815abbdd81a1"
+  },
+  "structural_checks": {
+    "draft_chapters": 18,
+    "revised_chapters": 18,
+    "timeline_ordered": true,
+    "recorded_findings": 5,
+    "setup_payoff_traces": 6,
+    "local_links_checked": true
+  },
+  "queries": [
+    {
+      "query": "AI로 소설 전체 시나리오를 설계하고 서브플롯과 장별 개요를 짜는 방법",
+      "required": "K-FIC-RESEARCH-AI-NOVEL-OUTLINE",
+      "ids": [
+        "K-FIC-RESEARCH-AI-NOVEL-OUTLINE",
+        "K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL",
+        "K-FIC-CRAFT-GUIDE"
+      ],
+      "found": true
+    },
+    {
+      "query": "인물관계도 정보차이 근거구절",
+      "required": "K-FIC-CRAFT-RELATION-MAP",
+      "ids": [
+        "K-FIC-CRAFT-RELATION-MAP",
+        "K-FIC-CRAFT-GUIDE",
+        "K-FIC-CRAFT-CASE-DEPARTURE-LIST"
+      ],
+      "found": true
+    },
+    {
+      "query": "출항 명단 판독기 협상 공개동의",
+      "required": "K-FIC-CRAFT-CASE-DEPARTURE-LIST",
+      "ids": [
+        "K-FIC-CRAFT-CASE-DEPARTURE-LIST",
+        "K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL",
+        "K-FIC-CRAFT-GUIDE"
+      ],
+      "found": true
+    },
+    {
+      "query": "개연성 인물 선택 정보접근 인과 판정",
+      "required": "K-FIC-PLAUSIBILITY-REVIEW",
+      "ids": [
+        "K-FIC-PLAUSIBILITY-REVIEW",
+        "K-FIC-CRAFT-GUIDE",
+        "K-FIC-CRAFT-POV"
+      ],
+      "found": true
+    },
+    {
+      "query": "빌드업 복선 회수 진전",
+      "required": "K-FIC-CRAFT-BUILDUP",
+      "ids": [
+        "K-FIC-CRAFT-BUILDUP",
+        "K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL",
+        "K-FIC-CRAFT-GUIDE"
+      ],
+      "found": true
+    },
+    {
+      "query": "출항 명단 장편설계 사례 서브플롯 교차와 복선 회수",
+      "required": "K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL",
+      "ids": [
+        "K-FIC-CRAFT-CASE-DEPARTURE-LIST-NOVEL",
+        "K-FIC-CRAFT-BUILDUP",
+        "K-FIC-CRAFT-CASE-DEPARTURE-LIST"
+      ],
+      "found": true
+    }
+  ],
+  "skill_pressure_check": {
+    "same_agent_same_constructed_scenario": true,
+    "baseline": "Existing skill could identify the three issues but lacked an explicit whole-novel research route, ID-based deliverables and a whole-work audit.",
+    "updated": "Located the direct research route and specified repairs and rechecks for premature knowledge, dropped wages subplot and late-only clue.",
+    "limits": "Same agent reran the scenario with both versions. This checks instruction usability on one probe."
+  },
+  "remaining_evidence": [
+    "finished prose of the new chapters",
+    "reader inference and response",
+    "real-world plausibility if fictional procedures are changed to actual institutions"
+  ],
+  "final_project_checks": {
+    "skill_validator": "valid",
+    "catalog_strict": {
+      "entries": 71,
+      "errors": 0,
+      "preexisting_historical_source_warnings": 30
+    },
+    "existing_retrieval_fixtures": {
+      "passed": 52,
+      "total": 52
+    },
+    "targeted_queries": {
+      "passed": 6,
+      "total": 6
+    }
+  },
+  "status": "AI verification complete; awaiting user review"
+}

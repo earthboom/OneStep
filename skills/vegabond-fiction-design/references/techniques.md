@@ -21,6 +21,14 @@ If readers remember a character waiting but lose the reason, place the concrete 
 
 When readers solve a puzzle but call it an episode, try retelling the work with the teller's questions removed. If the same tale still unfolds, give the listener a question whose answer orders the telling. Plan when a candidate can first be ruled out and what the existing final action contributes to the answer. A riddle tale can settle a debt in words and leave the human meaning to a gesture. For a blind check, collect an uninterrupted whole-work genre description from one group and a reasoned answer before the reveal from another.
 
+### Design a relationship across meetings
+
+Give an equally capable substitute the same practical knowledge and authority. What can only this person ask, risk or recognize because of their history? Follow both people's independent successes into the next meeting. If they collide, try honest disclosure and the easiest compromise. If they stay allies, let their history change how they work together. Use the reader's chosen effect and see [preserving a bond](../../../knowledge/fiction/K-FIC-CRAFT-BOND-REVISION.md) where available.
+
+### When a motif drives several turns
+
+Ask what each person already wanted before the reminder or request. Keep the relationship and let the easiest credible response happen, even a generous yes. Follow what remains hard through the ending. Preserve a central vow when the story explores its hold. Let a subplot or a shared pleasure end on its own terms. For a convenient meeting, trace both paths there and who chooses what happens next. See [the comparison method](../../../knowledge/fiction/K-FIC-CRAFT-CONTRIVANCE.md) where available.
+
 ### Design choices that reveal character
 
 When a scene is meant to reveal or change a character's disposition, carry one short chain in the existing brief: what the character notices or assumes, what they prioritize, what they do or leave undone, and what the reader can see of the choice and its consequence. If two plausible options compete, identify what the chosen option protects and what it costs. Use the character's actual knowledge and relationship at that moment.
@@ -70,6 +78,12 @@ Separate source-confirmed continuity constraints, reasoned editorial choices and
 
 Before returning the design or advancing dependent writing, apply [the shared review checkpoints](../../vegabond-review/SKILL.md#review-checkpoints) with fiction-design criteria. Incorporate the evidence-based narrative/whole-work review above into this same pass, reusing canon, retrieved craft references and valid checks. For design-only work this is also the final artifact review. Keep planned prose/audience effects unverified until their evidence exists; review does not authorize drafting or require routine author approval.
 
+## Check a long serial across arcs
+
+For long serials, use [Sustaining a long serial](../../vegabond-fiction/references/serial-fiction.md) where the middle repeats, a thread disappears or an ending depends on a distant choice. Try an earlier solution under current conditions. Trace who can act differently because it worked. Keep story events distinct from installment estimates and mark which expectations still need evidence on the page.
+
+For a long genre arc, compare what the characters would still want to do together during a truce with what the next conflict requires of them. Deliver a local pleasure before the finale. In wuxia, let a friend, teacher or rival develop their own answer to an earlier encounter. Show why the familiar solution has become risky. Where the reader values fellowship, protect time spent enjoying the art together. See K-FIC-CRAFT-WUXIA-ARC when available.
+
 ## Choose what makes this story worth telling
 
 When shaping an open premise or consequential turn, first locate the reader's pleasure and one quality that must survive. Sketch the obvious direction and a materially different one in the existing brief. Change who wants something, what a rule costs or when the reader gets to know. A fixed plot may leave room only in distance, sound or timing. Skip this comparison for settled choices and bounded corrections. Draft only the selected direction unless asked for alternatives.
@@ -77,3 +91,19 @@ When shaping an open premise or consequential turn, first locate the reader's pl
 Compare a specific consequence. Tomorrow's lost umbrella arrives today. A mystery gives the clerk until the last train to identify its owner. A comedy lets the owner arrive holding that umbrella, eager to lend tomorrow's one to her soaked husband. Which later action depends on the premise? What would disappear if it were an ordinary found object? Prefer the distinctive route that serves this request. Keep the simpler or established choice on a tie.
 
 For a turn that needs another person's cooperation, try a short version in which that person pursues their own goal and declines. Account for their cheapest credible option, including waiting. Preserve their agency even if the ending is fixed. Carry the selected choice, what each party can know and the first visible consequence into the draft. Reopen the premise if a new obstacle merely transfers improbable behavior to the other person.
+
+## When a reader names a wuxia novel
+
+Preserve the requested operation. A favorite title can answer a question about taste without requesting a sample. Separate the reader's stated preference from your guess about its cause. Search by title, then by the actual pleasure at stake. For martial growth across an ensemble, use [the arc study](../../../knowledge/fiction/K-FIC-CRAFT-WUXIA-ARC.md) when available. For other works, respect their own premise and evidence.
+
+In the existing outline, contrast two ways the lead's prior success could matter later. Let a rival or ally pursue a plausible plan while the lead is absent. Choose the version where the reader can anticipate a particular encounter and still be surprised by a decision. Keep the cost of introducing names low. If the appeal is constancy or a self-contained encounter, preserve it. Do not add a war or a return to satisfy the example.
+
+## Choose and develop a long-form genre premise
+
+For competing pitches, look up K-FIC-CRAFT-SERIAL-PREMISE when available. Vary what readers get to enjoy, who acts first and what a successful first story makes possible. Compare equally concrete versions without proper names. If the same plan survives each substitution, change the underlying desire, relationship or rule. For a blind trial, record a prediction, its strongest objection and a reason to change it before showing comparable pitches without scores. Preserve an existing choice.
+
+Try changing where the story starts. If the pitch skips years the reader might enjoy spending with the cast, test an earlier point. If the reunion is the attraction, let the past surface later. Vary the experience as well as the event. A journey, an apprenticeship and an aftermath can all become the same riddle if each pitch stops at a surprise.
+
+Before ranking, consider each reader-facing pitch alone. Predict open or pass, cite the visible attraction and name something worth following after the first answer. Keep undisclosed outline material separate. If all depend on private notes, revisit the ideas before shortlisting. A request for raw alternatives can include weak ones with their limits.
+
+For the selected direction, follow one early gain into a later difficulty, a changed relationship and a final decision. Allow practice, mistakes and recognition to take time. Run the middle once with the lead absent. Who succeeds, and why might a reader cheer? Use K-FIC-CRAFT-RIVALRY for this pass. Test the genre by changing one premise. Trace who inherits authority in wuxia, who bears the cost of wonder in fantasy or who revises a belief on new evidence in science fiction. See K-FIC-CRAFT-WUXIA-ARC and K-FIC-CRAFT-SPECULATIVE-CHANGE when relevant. Keep unrelated threads stable. Report only decisions needed at the requested scale.

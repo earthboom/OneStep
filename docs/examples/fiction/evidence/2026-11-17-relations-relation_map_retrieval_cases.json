@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "command": "evaluate",
+  "index": {
+    "entries": 175,
+    "read_files": 175,
+    "cached_files": 0,
+    "elapsed_ms": 694.229,
+    "warning": null
+  },
+  "elapsed_ms": 976.113,
+  "cases": [
+    {
+      "name": "Observed character map request",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-CASE-NIGHT-COUNTER",
+        "K-FIC-CRAFT-CHARACTER",
+        "K-FIC-CRAFT-RELATION-MAP"
+      ],
+      "snippets_characters": 620,
+      "elapsed_ms": 157.937
+    },
+    {
+      "name": "Focused map recovery",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-RELATION-MAP",
+        "K-FIC-CRAFT-GUIDE"
+      ],
+      "snippets_characters": 382,
+      "elapsed_ms": 30.172
+    },
+    {
+      "name": "Map time and AI variant",
+      "passed": true,
+      "missing": [],
+      "forbidden_hits": [],
+      "returned": [
+        "K-FIC-CRAFT-POV",
+        "K-FIC-CRAFT-RELATION-MAP",
+        "K-FIC-CRAFT-CHARACTER"
+      ],
+      "snippets_characters": 789,
+      "elapsed_ms": 83.295
+    }
+  ],
+  "passed": 3,
+  "total": 3,
+  "required_recall": 1.0,
+  "forbidden_hits": 0,
+  "limitation": "Recall covers only declared required IDs; forbidden-hit checks are not a general precision estimate."
+}

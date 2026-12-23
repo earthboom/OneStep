@@ -2155,6 +2155,12 @@ When introducing a new language feature or ownership model, designing a public A
    - **When to apply** — Base Blueprint exposure on actual Blueprint callers. Route state changes from C++ and Blueprint through the same validation and explain any wider exposure in the change summary.
    - **Unreal C++ example** — Expose the validated reward grant function to Blueprint and keep the stack array `private`.
 
+3. **Author editable settings in Blueprints or Data Assets.**
+   - **When to apply** — Before adding or changing a setting, trace the active class, inherited defaults, placed instance overrides and data references to the runtime consumer. Reuse the project's existing source of truth. Choose Blueprint defaults or components for per-class settings such as camera offsets, the Widget Blueprint Designer for layout and styling, and Data Assets or Data Tables for shared balance, waves and content references. Use the project's dedicated assets for input mappings and material parameters.
+   - **C++ responsibilities** — Keep types, algorithms, runtime state, validation and genuine implementation invariants in C++. Expose only the required properties or references. Keep content-specific literals, asset paths and duplicate fallback values out of native initializers, lookup tables and setup code. Preserve authored overrides through construction, initialization and updates. Validate missing references and invalid ranges with actionable diagnostics.
+   - **Unreal C++ example** — Save a wave's spawn interval in its Data Asset and assign the asset to the active spawner Blueprint. Let C++ validate the interval and schedule the timer. A native constant copied into an editable property or written by a generator on each run still hardcodes the setting.
+   - **Review and verification** — Check the saved asset and its actual binding. In a test copy, change a representative value, save, reload and verify the result in Play In Editor without recompiling C++. Check cooked references when packaging is affected. Report the asset and field, justify any unavoidable native constraint and identify any check that could not run. An exposed property alone does not complete the change.
+
 ===== skills/vegabond-code/references/local-implementation.md =====
 
 # Local software implementation
@@ -2492,6 +2498,115 @@ A five-person customer support team piloted a revised routing checklist for one 
 - **Experience statement.** “I drafted the checklist and logged incomplete handoffs during the team's one-week pilot. The team recorded 6 incomplete handoffs out of 60 during the pilot, compared with 12 out of 60 the week before.” The observed change is from 20% to 10%, a decrease of 10 percentage points. Keep the comparison scoped to those weeks. The records establish the difference, and the pilot by itself leaves the cause uncertain.
 - **Motivation.** “I want to help new staff learn support procedures. Having drafted a handoff checklist and tracked missed handoffs during a team pilot, I can bring that approach to the process documentation this role calls for.” An organization-specific reason would need its own evidence.
 
+===== skills/vegabond-fiction/references/author-style.md =====
+
+# Learning a writer's style from revisions
+
+Use this when a revision may guide another passage. Work within the [voice baseline](../SKILL.md#gather-the-relevant-story-context) and the existing review. A short comparison usually suffices.
+
+## Find the choice the author made
+
+Match the same incident, speaker, listener and surrounding response across drafts. Check that one passage actually revises the other. A replacement opening can reuse a chapter number. If the pair is gone, cite the surviving instruction or editorial account for what it establishes. Leave missing wording unknown. Keep the author's decision, your reading of its effect and any new experiment separate.
+
+First account for changes to facts, who knows them, grammar and speaker identification. For instance, specifying what a school can still teach may resolve a contradiction. That edit alone tells us little about a preference for explicit narration. When several edits overlap, isolate the smallest remaining choice about voice. A rejected dialogue merge can establish two things independently. The speaker must be clear and the author wants only one of the two sentiments here.
+
+In the existing brief, describe **when this narrator or speaker has a reason to do this, what it lets us hear and when to stop**. Keep the source and scope attached. Apply an explicit preference within its stated reach. Treat a pattern in an unapproved draft as a hypothesis. Try a fresh situation before proposing wider use and leave broader adoption to the author.
+
+## Test what the next sentence adds
+
+Read the passage through the next action with and without the disputed words. Hold the event, viewpoint, relationship and known facts steady. Look for a change the reader can point to.
+
+| Choice in Korean first-person prose | Try it when | Stop or change course when |
+| --- | --- | --- |
+| Name an emotion or give a judgment after an action | The narrator admits a private motive, a debt or a distinction the gesture alone leaves open. Give the judgment the narrator's ordinary vocabulary. | A second explanation only paraphrases the first, or the pause costs the listener a needed reply. |
+| Linger over a reaction | A hand moves first, a voice holds steady, then a word fails. Each detail changes what the witness can reasonably think. | The details all signal the same feeling. A witness can describe a smile without deciding what the other person secretly felt. |
+| Revise a thought midstream | A particular sight or memory makes the first estimate inadequate. Make it possible to tell which part changed. | The correction merely adds a habitual “아니”. If the narrator still lacks an answer, let the question stand and resume the action. |
+| Change the register of a line | Identify whom the speaker addresses, whom they honor and who else is listening. A familiar joke may become a formal request in company. | Rank alone cannot explain the change. Read the reply against the pair's established private and public speech. |
+
+For a retrospective voice, locate the judgment in time. If the older narrator now knows something the younger self could only guess, give the later insight its occasion when it matters. Preserve an unresolved motive when it is still unknowable.
+
+## One choice in a wuxia scene
+
+These are new examples. The younger disciple narrates. Only one pupil will receive the teaching. The aim is to hear what he wanted from his rival in the instant he won.
+
+> 사부님은 우리 둘 중 한 사람에게만 매화심법을 전하겠다고 하셨다.
+>
+> “우진아. 내일 새벽에 오너라. 구결을 일러 주마.”
+>
+> “예, 사부님.”
+>
+> 나는 사형을 돌아보았다. 사형이 빙긋 웃기에 나도 따라 웃었다.
+
+**First ending**
+
+> 그제야 기뻤다.
+
+**Change only the ending**
+
+> 기쁘기야 사부님 입에서 ‘우’ 소리가 나올 때부터 기뻤다.
+>
+> 다만 좀 웃어도 되겠느냐고, 나는 하필 사형한테 허락을 구하고 있었다.
+
+The first ending makes the smile the start of his joy. The second separates feeling it from daring to show it. “하필” puts the burden of that permission on the one person who lost out. Cut the last sentence and we know when he was happy but lose his judgment of his own request. Neither ending establishes what the elder disciple felt.
+
+**Change the purpose.** If the next beat belongs to the elder disciple and the reader should wonder whether he will stay, try cutting directly from the two smiles to his line.
+
+> “사부님. 그럼 저는 산을 내려가도 되겠습니까?”
+
+Here the pause for self-examination would delay the first question about the cost of the choice. Return to the younger disciple's thought later only if it still changes how he responds. Compare the result with the [linked-scene timing checks](linked-scenes.md#decide-whether-to-repeat-it-now) when the earlier action returns.
+
+===== skills/vegabond-fiction/references/character-evidence.md =====
+
+# Evidence for writing character responses
+
+Checked 2026-12-15. Use [the drafting exercises](character-response.md) directly during ordinary work. Consult one topic here when the basis or scope matters. The studies inform questions about people or reading. The scene tests are editorial inferences, with no demonstrated improvement in reader response. Academic entries use abstracts unless a section is named. Teaching materials, interviews and transcripts convey practice. No audio or video viewing is claimed.
+
+## Cognition and the limits of a witness
+
+[Johnson, Hashtroudi & Lindsay](https://pubmed.ncbi.nlm.nih.gov/8346328/) describe judgments of where a memory came from and how they can fail. A familiar detail can have a different source from the event under investigation. Preserve the distinction between “I recognize that voice” and “I heard her say it today.” If an error matters, supply a plausible competing source. This framework cannot establish that any one memory is false.
+
+In two referential tasks [Keysar and colleagues](https://journals.sagepub.com/doi/10.1111/1467-9280.00211) found looks to objects hidden from the speaker. In a [modified director task](https://pubmed.ncbi.nlm.nih.gov/27822775/), selective attention could support standard performance measures while other measures showed perspective use. A glance admits competing explanations. Test a consequential inference by tracing what the person does with the information when the listener changes.
+
+[Wood & Rünger](https://pubmed.ncbi.nlm.nih.gov/26361052/) review habits as responses learned in recurring contexts that can work alongside deliberate goals. Give an automatic start a recognizable cue. Look for the point at which this occasion diverges. Habit does not imply compulsion or require a narrated decision.
+
+## Social psychology, values and emotion
+
+[Mischel & Shoda](https://pubmed.ncbi.nlm.nih.gov/7740090/) model stable patterns in responses to psychologically meaningful differences between situations. [Andersen & Chen](https://pubmed.ncbi.nlm.nih.gov/12374322/) theorize links between representations of oneself and significant others. Test a trait against a relationship-specific expectation. What does a reprimand from this teacher mean that the same words from a rival would not? These theories leave the individual's response open. A social role alone cannot answer.
+
+[Hart and colleagues](https://pubmed.ncbi.nlm.nih.gov/19586162/) found an average preference for congenial information across studies of information selection. Evidence challenging a belief could become preferable when it served an immediate task. Distinguish choosing which report to open from deciding what to believe after reading it. Reverse the immediate stakes before writing a stubborn character as impervious to evidence.
+
+[Lerner & Keltner](https://pubmed.ncbi.nlm.nih.gov/11474720/) link fear, anger and risk judgments with appraisals of certainty and control. [Lu and colleagues' registered replication](https://pubmed.ncbi.nlm.nih.gov/41396496/) with 780 US online participants supported some optimism outcomes but failed to support the predictions for risk preference or optimism about negative events. Ask what feels controllable. Never deduce a particular gamble from an emotion or infer anger merely because a character gambles.
+
+## Pragmatics and commitment
+
+In [a study of 32 triads](https://pubmed.ncbi.nlm.nih.gov/34274558/), the way partners had shared a picture affected later descriptions to each partner. [Research on coordination](https://pubmed.ncbi.nlm.nih.gov/31253709/) distinguishes private or shared knowledge from common knowledge. In a scene, try separately informing two people and then letting both hear the same announcement together. Only the latter gives each a public cue to the other's receipt. Neither establishes agreement.
+
+The [Stanford discussion of implicature and cancellation](https://plato.stanford.edu/entries/implicature/) explains how context can remove a conversational inference. [Lee & Pinker](https://pubmed.ncbi.nlm.nih.gov/20658853/) study indirectness, relationship risks and deniability through judgments of scenarios. Write the blunt version privately. Ask who could quote it later, then let the listener draw an inference the speaker could still contest. A literal request may be best where ambiguity costs more than candor.
+
+[A Korean refusal study](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002917067) compared Korean speakers and Vietnamese learners in university discourse-completion scenarios varying register, intimacy and status. Both groups favored indirect strategies, with differences in combinations. Look at apology, explanation, alternatives and apparent promises separately. This elicited modern sample cannot dictate an individual Korean voice or reconstruct historical Chinese etiquette.
+
+## Playwriting and the next move
+
+[Duncan Macmillan](https://www.writeaplay.co.uk/resource/a-scenic-checklist/) proposes immediate, concrete objectives and asks what happens when a tactic fails or succeeds. [Ben Musgrave](https://www.writeaplay.co.uk/resource/on-scene-and-action/) experiments with improvising action before analyzing it. Compare both directions. Plan the hoped-for answer, then write the reply freely from the second person's unfinished business. If the second version changes the scene, trace that consequence back to an existing motive. A quiet scene can succeed without frequent reversals.
+
+In [Royal Court exercises](https://royalcourttheatre.com/write-and-create/writers/writer-resources/school-packs/), Leo Butler starts with expectations between acquaintances. Stef Smith varies silence across versions. Try removing a reply, then inspect what the partner now has grounds to do. In prose, viewpoint or narration may already carry information a stage audience would need to see.
+
+## An actor's rehearsal
+
+[Out of Joint](https://www.outofjoint.co.uk/education/actioning.html) assigns a transitive verb to a line or thought. [Lloyd Hutchinson and Bella Merlin](https://www.outofjoint.co.uk/wp-content/uploads/2010/09/Max-Stafford-Clark-Workpack.pdf#page=16) describe rehearsing it with attention to a partner and precision of choice. These are related accounts of one practice. Try two intentions on a single difficult line and imagine the reply that would let each succeed. The verb is an experiment. Remove it from the final prose.
+
+The [Royal Shakespeare Company language guide](https://www.rsc.org.uk/shakespeare-learning-zone/as-you-like-it/language/analysis) asks what words do to those present. The [acting and characters chapter](https://acd.pressbooks.pub/a-collection-of-literature-for-composition-ii/chapter/performance-and-style/) compares speech with physical direction. Check the audience of the utterance and any disparity with action. A private thought may contradict a line, but an observer cannot read that thought on demand. Retain deliberate stillness.
+
+## Fiction, including the choice to stay
+
+The [Open University exercises](https://www.open.edu/openlearn/history-the-arts/creative-writing/start-writing-fiction/content-section-1.3/?printable=1) build dilemmas from contradictions. In [a Korean interview](https://ch.yes24.com/article/details/83380), novelist 성해나 describes occupational research and discoveries that depart from an initial idea. Find a constraint a practitioner would notice. Try it before reaching for an extraordinary backstory. Verify any adopted factual detail separately and preserve the author's fixed events.
+
+Writing Excuses discusses [conversational agendas](https://writingexcuses.com/17-31-everyone-has-an-agenda/), [motives that outlast goals](https://writingexcuses.com/20-07-lens-3-identity-2-motivation-goals/) and [choices under constraint](https://writingexcuses.com/19-30-a-close-reading-on-character-agency-vs-choices/). These transcripts are three craft discussions from one series. Test a supporting character's independent concern against the lead's request. When a plan fails, ask if the same value supports a different plan, deliberate inaction or simply enduring an imposed result. Do not presume everyone has a secret design.
+
+## What the manuscript can establish
+
+[A story reading study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4266429/) used verification probes after goal changes and reminders. Earlier goals could become less accessible. [Riedl & Young, opening discussion](https://jair.org/index.php/jair/article/download/10669/25501#page=3) model a distinction between causal plot links and intentions that make actions intelligible. A reading experiment and a planning algorithm answer different questions. Track both what the character still intends and what evidence a reader can retrieve. Restore one relevant cue only if needed. Neither source sets a reminder interval or measures the quality of this skill.
+
 ===== skills/vegabond-fiction/references/character-response.md =====
 
 # Character responses
@@ -2550,6 +2665,38 @@ Cover the explanatory sentence and reread in order. What can a reader infer now,
 At the next affected moment, follow the change to its actual recipient. A tentative offer, accepted responsibility and completed act have different consequences. An abandoned request may simply lapse. A later return to it may need one concrete reminder. When testing a revision, reverse only the crucial input, keep other facts fixed and read the next move again. An unchanged action can be valid if another established reason survives or the actor never received the news.
 
 Use [scene revision](scene-revision.md) for speaker handoffs and cuts. Use the existing [characterization review](review.md#review-characterization) for the final reading. Keep tests outside the story and respect a narrow edit or feedback-only request.
+
+===== skills/vegabond-fiction/references/continuity-evidence.md =====
+
+# Evidence for causal and spatial continuity
+
+Checked 2026-12-15. Start with [the scene tests](scene-continuity.md). These notes explain when one of those tests may mislead. Research concerns particular texts, tasks or other media. Transferring it to a novel is an editorial proposal. Academic links below identify the inspected abstract unless a passage is specified. Writing Excuses references use the published page or transcript. Repeated installments constitute one practitioner series.
+
+## What connects the events?
+
+[Trabasso and van den Broek, opening and abstract](https://cs.uky.edu/~sgware/reading/papers/trabassovandenbroek1985causal.pdf#page=1) reanalyzed existing story data. Participation in a causal chain and the number of causal connections helped account for recall, summaries and importance judgments. [A Korean study of three story structures](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002987189) found that the balance of forward and backward inferences varied with structure. Try predicting what a reader awaits after a choice, then rebuilding the choice from its consequence. A dense network or a particular structure is no guarantee of literary value.
+
+[Connecting goals and actions during reading](https://pubmed.ncbi.nlm.nih.gov/8409848/) reports that an action could reactivate a prior goal even after intervening material. [A study of temporally distant side plots, abstract and results summary](https://pmc.ncbi.nlm.nih.gov/articles/mid/NIHMS1719628/) found a recall advantage for coherent events under most tested delays. Look for an earlier, still binding commitment before adding a recap. A later act can make the initial promise relevant again. Test whether a first-time reader can find the link. The delay conditions do not prescribe an interval between serial installments.
+
+[Updating during reading comprehension](https://pubmed.ncbi.nlm.nih.gov/22845069/) distinguishes apparent disruption while reading from later reactivation of superseded information. When a previously true assumption changes, look for a cause that actually replaces it. Test a stale reply as well as the correction itself. This refutation research supplies no fixed number of sentences for a repair.
+
+## Where does a reader need a cue?
+
+In [Segmentation in Reading and Film Comprehension, experiment 1 discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC8710938/), changes in several aspects of a situation together increased the likelihood of readers or listeners marking a boundary. [A study comparing reading times and memory probes](https://pubmed.ncbi.nlm.nih.gov/20053056/) reports spatial updating even when reading time did not show it. An intended new scene can feel like a break. Test whether a person can locate the next relevant action instead of equating a pause with failure or fluent reading with correct understanding.
+
+[Five spatial tracking experiments](https://pubmed.ncbi.nlm.nih.gov/22415470/) found different effects depending on textual cues and perspective instructions. [Room-distance studies](https://pubmed.ncbi.nlm.nih.gov/9165708/) found categorical distance effects in two tasks and use of metric distance when a further task required it. Try the threshold, shared courtyard or intervening room first. Check actual travel bounds when the result turns on distance. Neither study says readers automatically maintain a precise map.
+
+Writing Excuses on [blocking](https://writingexcuses.com/writing-excuses-8-18-blocking/) and [combining description and dialogue](https://writingexcuses.com/writing-excuses-8-31-combining-dialogue-blocking-and-description/) treats placement as a resource for action and conversation. Try putting the needed feature into what someone is already doing. A separate tour of the room can shift attention to scenery that never matters. A deliberate descriptive pause may be exactly what the passage needs.
+
+## How much time passed?
+
+[Prose Fiction, chapter 2, operations of emplotment](https://books.openbookpublishers.com/10.11647/obp.0187.02.pdf#page=7) distinguishes arrangement and duration. Compare Writing Excuses on [summary](https://writingexcuses.com/when-to-tell/), [chapter pacing](https://writingexcuses.com/12-15-pacing-with-chapters/) and [parallel flashback structure](https://writingexcuses.com/21-22-the-order-of-the-telling/). The first distinction lets us reconstruct the calendar. Practitioner examples suggest when to compress, pause or mirror two moments. A repeated image can connect two eras without making them simultaneous. A date may orient a jump without accounting for the work done between scenes.
+
+## What survives an edit?
+
+[ScreenSkills on script supervision](https://www.screenskills.com/skills-checklists/scripted-film-and-tv/script-supervisor-department/script-supervisor-skills/) includes timing, physical continuity and emotional continuity across production. The [Chartered Institute of Editing and Proofreading](https://www.ciep.uk/resource/fiction-style-sheets.html) recommends fiction timeline and chapter notes, especially for nonlinear work. Borrow the comparison across takes to compare passages around a revision. Keep only consequential facts in the current project's existing records. Prose can omit routine gestures that a camera would record.
+
+[Feldman and Pentland, opening theoretical argument](https://socialecology.uci.edu/sites/socialecology.uci.edu/files/users/feldmanm/Feldman_and_Pentland_2003.pdf#page=1) distinguish a routine as people understand it from specific performances that may reproduce or change it. The [Writing Excuses discussion of magic's costs and ramifications](https://writingexcuses.com/writing-excuses-episode-15-costs-and-ramifications-of-magic/) extends attention beyond the immediate user. Ask who repeatedly pays, what they learn and which practice they can alter. An isolated incident does not establish a new policy. These sources cannot predict the institutions of an invented society.
 
 ===== skills/vegabond-fiction/references/genre.md =====
 
@@ -2737,6 +2884,120 @@ When the words already fit the speaker, hold the events and final exchange fixed
 
 Read through the line each time. Whom do you picture afterward, and what feels settled or still in doubt? Keep the version that serves the intended ending. The mother's invitation can carry the reader's worry even if she knows nothing of the calculation. If the speaker's words themselves conflict with their knowledge or intent, revise the dialogue within scope.
 
+===== skills/vegabond-fiction/references/prose-and-atmosphere.md =====
+
+# Prose and atmosphere
+
+Use one exercise where the passage loses its effect. Read a little before and after it. Start with [the author's choices](author-style.md) and the current point of view. Keep a deliberate rough edge, warmth, exuberance or stillness. All examples here are invented practice material.
+
+## Before drafting, hear where the scene turns
+
+Imagine someone reading the page with no genre label. What would occupy them at the start? What could they hear or notice a little later that would have meant less at the start? Choose a detail the viewpoint can reach. Let the scene stay on one emotional note if that is the design. A routine can become more intimate simply by continuing after the urgent business is over.
+
+**A coat in winter.** Munsu has pawned his coat at a friend's shop. He pays the full interest and finds a tear mended. He has no evidence about who sewed it. The passage can hold both an exact account and a kindness.
+
+> 첫눈이 오고 열흘이 지나서야 문수는 봄에 맡긴 솜옷을 찾으러 갔다. 친구는 이자를 한 푼도 깎아 주지 않았다.
+>
+> 팔을 꿰는데 늘 안감에 걸리던 새끼손가락이 쑥 빠져나왔다. 소맷부리를 뒤집어 보니 터진 데가 촘촘히 기워져 있었다.
+
+Try moving only the interest sentence to the end. The reader encounters the same transactions in a different order. The first ending leaves the eye on the stitches. The second gives the full interest charge the last word and can leave a sting. Neither establishes who did the sewing. “His friend had stayed up all night” invents the worker and the time spent. Keep the first order when the small surprise should last. Prefer the other if the cost should follow him out.
+
+## Find the stress in a Korean paragraph
+
+Try these readings of the same action. The first divides the instant. The second carries the ordinary motion into the surprise. A third puts the finger first and delays the movement of the arm. Read the sentence preceding each version as well.
+
+> 문수는 소매에 팔을 꿰었다. 늘 안감에 걸리던 새끼손가락이 쑥 빠져나왔다.
+>
+> 소매에 팔을 꿰자 늘 안감에 걸리던 새끼손가락이 쑥 빠져나왔다.
+>
+> 늘 안감에 걸리던 새끼손가락이 이번에는 팔을 꿰자마자 쑥 빠져나왔다.
+
+Listen for where the verb resolves, which word receives weight before a pause and how long a subject must wait for its predicate. The third delays the surprise but the finger can briefly seem to be putting the arm through. If the context already supplies the motion, try “늘 안감에 걸리던 새끼손가락이 이번엔 쑥 빠져나왔다.” Otherwise return to the second. In the original, “꿰는데” lets the discovery interrupt the movement. A connective can also add a sequence, contrast or cause that the facts do not warrant. Verify it.
+
+Read for sound, then read silently for agency. When several clauses start alike, ask what each adds. Accumulation can carry grief, insistence or comedy. If each sentence merely moves a different limb, join the continuous perception and name the actor where control changes. A paragraph break can give an answer room or announce a joke too early. Protect the author's paragraph practice. Never prescribe a sentence length, a pattern of endings or a quota for fragments.
+
+## Move nearer without losing the narrator
+
+Keep the same fact and observer. Compare an outward account, a sensation available to the observer and an inward interpretation. These can coexist in a paragraph. They have different evidence requirements.
+
+> 문수는 소맷부리를 뒤집어 보았다.
+>
+> 이번에는 새끼손가락이 걸리지 않았다.
+>
+> 그깟 이자 몇 푼이 뭐라고, 아까는 그렇게 서운했을까.
+
+The third gives him hurt feelings and a later change of heart. Use it only if both belong to him and his idiom may enter the narration. If the author wants a separate narrator, the sensation can bring the reader close on its own. If his hurt matters and remains invisible, a direct “문수는 한 푼도 깎아 주지 않은 게 서운했다” can establish it. Preserve the difference between a thought the text permits and a thought an editor finds attractive.
+
+## Choose a word, then earn an image
+
+- Try the exact literal verb first. “He returned it” and “he shoved it back” can give someone different conduct. Do not intensify an adverb by inventing a gesture. In Korean, compare the force and duration of sound words against the object and room. “쑥” belongs to the remembered snag. Remove it to hear what the release loses.
+
+- For a comparison, ask what two things actually share and why this observer would link them now. A ferryman on a tidal river might hear a roomful of people falling silent as “썰물이 지듯 말소리가 잦아들었다.” It suggests gradual retreat. If everyone stops at a single knock, the same image changes the timing. The plain “한꺼번에 말이 끊겼다” may be sharper.
+
+- Let one perception sharpen the next. In the coat passage, touch leads to a look. A second metaphor about debt might pull the eye away from the stitches. In a more lyrical voice, an extended image can be central. Trace how its meaning develops rather than counting ornaments. Keep physical events legible.
+
+## Let tension rise, break or subside
+
+Locate what the reader hopes will happen or dreads having confirmed. A known outcome can still leave a question about how someone will bear it. In a delay, keep what changes the forecast or the cost of waiting. If the reader is still trying to find the speaker, restore orientation before trying to sustain suspense.
+
+For a peak, find the established way the person has managed to keep going. What finally defeats it? Try the exact sentence they can now say, or a break in the routine. Let the response be loud when warranted. Compare the next quieter sentence with no explanation, with a direct feeling and with a consequence. Keep the one that changes the reading. Do not force every loss into a whisper or every homecoming into tears.
+
+> 큰물이 난 뒤 사흘 동안, 나루지기는 배가 닿을 때마다 같은 말을 외쳤다.
+>
+> “한 집에 한 분씩만 잔교로 나오시오!”
+>
+> 나흘째 아침, 뱃전에서 딸아이가 고개를 내밀었다.
+>
+> “순아!”
+>
+> 잔교를 절반쯤 달려가서야 아내도 제 옆에서 뛰고 있는 걸 알았다.
+
+Keep both shouts for the first reading. One belongs to the job, the other to the father. Without the rule, the sight of two parents running can still move a reader. With it, the last sentence catches the father breaking his own rule before he realizes it. Try a version without the name if restraint is important. If the full voice is the release this scene needs, keep it. Do not invent a rule or a reunion during a prose-only pass.
+
+## Keep two tones alive
+
+In a story of martial loyalties with a noir atmosphere, ask which courtesy is genuine and which cost persists after it. In the coat scene, the debt is paid in full even if the mending moves the reader. The scene alone establishes neither a martial tradition nor organized crime. Use the actual world's institutions and obligations where established. A greeting may carry rank, a joke may restore equality for a moment, and a bill may still come due. Let a safe room be safe. Preserve a joke that only these people could afford to make.
+
+Cover the genre label and any newly added weather, threat or verdict. What pressure still reaches the reader? If the revision promises an encounter or betrayal too early, restore the earlier limit on knowledge. Check the scene before and after for a change in emotional intensity. Use [genre guidance](genre.md) if the problem is the underlying situation. For an exact polish, stay inside the authorized lines.
+
+===== skills/vegabond-fiction/references/prose-evidence.md =====
+
+# Evidence for prose and atmosphere
+
+Checked 2026-12-15. Use the [passage exercises](prose-and-atmosphere.md) for drafting. These notes distinguish observed patterns, literary interpretations and craft advice. The proposed comparisons are editorial trials. None of these sources tested this skill or establishes what an individual reader will feel. Academic sources use the abstract unless a specific passage is identified. Interviews and podcast pages use the available text, including transcripts and episode notes. Repeated episodes belong to the same series.
+
+## Rhythm across sentences
+
+[Ursula K. Le Guin, question 1](https://www.ursulakleguin.com/bvc-navigating-the-ocean-of-story-session-2-round-1) describes listening for places where the flow catches and for passages that move too quickly or slowly. [Writing Excuses on structure](https://writingexcuses.com/12-14-controlling-pacing-with-structure/) discusses the timing of paragraphs, dialogue and intervening action. Read into the next line before blaming an awkward sentence. Sometimes the extra pause comes from a gesture between replies. Preserve an audible snag if it belongs to the speaker and the reader can follow.
+
+In a [Korean public conversation with 황정은](https://munjang.or.kr/board.es?act=view&bid=0005&c_page=&c_type=A&list_no=3297&mid=a21400000000&nPage=1&ord=B), the interviewer hears a particular rhythm in seemingly inward exchanges. The novelist complicates that account with her own experience of self-questioning and actual conversation. A [lexical study of three Korean novelists of the 1930s](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001873138) illustrates a different approach to stylistic variation. Use counts to locate candidates. Test who is talking, who answers and whether the repeated turn does different work. An interviewer's reading, a writer's practice and a corpus pattern answer different questions.
+
+[Research comparing direct and indirect reports of speech](https://pubmed.ncbi.nlm.nih.gov/21906731/) found an effect of prior speaking-speed context on reading rates for direct quotations in two tasks. Try direct quotation where the particular voice matters and summary where elapsed time or repetition matters. The study does not establish a preference for quoted dialogue, a rule for Korean punctuation or a fixed pace.
+
+## Distance and sensory selection
+
+The [opening of a Korean translation study](https://journal.kci.go.kr/kats/archive/articlePdf?artiId=ART003249322#page=1) discusses free indirect style, subjectivity and the uncertain boundary between a third-person narrator and a character. Writing Excuses on [third-person description](https://writingexcuses.com/12-7-description-through-the-third-person-lens/) and [narrative distance](https://writingexcuses.com/21-34-knowing-the-distance/) offers ways to move attention. Alter what the viewpoint notices while leaving the narrator's idiom intact, then compare a version that admits an evaluative word from the character. Respect an author who keeps these voices distinct. Translation questions are useful diagnostics for original writing, with no binding answer.
+
+In [an Open University interview transcript](https://www.open.edu/openlearn/mod/oucontent/view.php?id=101090&section=_unit2.2), Michèle Roberts describes attending to sensory particulars to slow her writing. [A literary reading study using questionnaires and eye tracking](https://pmc.ncbi.nlm.nih.gov/articles/PMC7886417/) compared passages dominated by action with objects and passages dominated by environmental description. Readers reported greater imagery difficulty for the latter, while the former had longer word fixations. The eye-tracking comparison used two texts. Try letting a familiar object resist or yield under a hand. A still landscape can sustain a different purpose. Longer fixation alone does not establish a defect.
+
+## Figurative language and sound
+
+[Miall and Kuiken, abstract and analyses](https://sites.ualberta.ca/~dmiall/reading/foregrd.htm) found associations between stylistically marked segments, reading time, strikingness and affect. Results differed by component and measure. [A Korean study of predicative metaphor](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002130078) compared literal, conventional, novel and anomalous expressions with behavioral tasks and electrical brain responses. These measures cannot rank sentences for beauty. Ask whether dwelling on an image makes a distinction easier to feel, or leaves the reader reconstructing a basic fact.
+
+[The Academy of Korean Studies on sound symbolism](https://encykorea.aks.ac.kr/Article/E0078798) describes imitative and mimetic forms and sound alternation. [A Korean ideophone survey](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002810538) tested 54 participants and discusses the role of sound and prior semantic knowledge. [A stylistic reading of 김정한](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001688428) considers similes, sound words and rhythm in one novelist's work. Test the word against material, scale and voice. Do not assign fixed emotions to a vowel or transplant a writer's recurring signature.
+
+## Anticipation, expression and release
+
+[A psychological model of tension, discussion around figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC4324075/) proposes future-directed prediction and anticipation after an initiating event. It also considers tension on repeated exposure. [Writing Excuses on anticipation](https://writingexcuses.com/18-10-anticipation-is-more-than-just-making-us-wait/) discusses delayed answers and humor. Identify the pending question. Test what the intervening sentence makes the reader want, fear or reconsider. The model leaves room for uncertainty about timing even with a known outcome. It offers no countdown formula.
+
+In [a discussion with Fonda Lee](https://writingexcuses.com/19-04-live-recording-pacing-with-guest-fonda-lee/), quiet intervals give characters and readers time to process what happened. Compare [avoiding melodrama](https://writingexcuses.com/writing-excuses-5-7-avoiding-melodrama/) and [shaping tone](https://writingexcuses.com/20-30-using-why-to-shape-tone/). Try altering the scale of the response and listening for contrast with the preceding routine. An uncharacteristic shout may fit a break in control. Sustained exuberance, comic excess and explicit feeling can be integral to the voice.
+
+## Combining martial fiction and noir
+
+[A study of Korean martial-fiction conventions](https://www.kci.go.kr/kciportal/mobile/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003161253) examines inheritance and adaptation. [An analysis of a web novel's opening](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003115995) discusses how new readers learn genre conventions and the role of chivalry. Ask what a newcomer can understand from who is owed respect and who must honor a promise. The second paper concerns one specific work. Neither licenses copying its plot, diction or conventions wholesale.
+
+[BFI on French noir](https://www.bfi.org.uk/features/what-makes-french-film-noir) considers fatalism and codes of conduct. [John Woo on Le cercle rouge](https://www.criterion.com/current/posts/1816-honor-loyalty-and-friendship-john-woo-on-le-cercle-rouge) emphasizes friendship and honor. [Criticism of Last Hurrah for Chivalry](https://www.criterion.com/current/posts/8095-last-hurrah-for-chivalry-long-live-chivalric-brotherhood) connects friendship and chivalry with Woo's early martial cinema. Compare the cost that survives with the tenderness a relationship genuinely affords. These are readings of particular films and traditions. Translate a relation into the work's own vocabulary and social world. Lighting, modern institutions, plot events and inevitable betrayal do not follow.
+
 ===== skills/vegabond-fiction/references/review.md =====
 
 # Manuscript review and correction
@@ -2825,6 +3086,12 @@ For critique-only or research work, verify and correct the findings rather than 
 When an editorial choice depends on likely reception, locate the strongest cue, a plausible competing reading and the earliest point of divergence. Read only up to that point before using the ending to evaluate it. Distinguish following someone's reasoning, sharing their wish and approving their act. Compare the target effect and the protected strength separately. If neither candidate works, say so. A surprising choice can be intelligible without being admirable.
 
 For an evaluation trial, fix those forecasts privately before feedback. Collect an unprompted account before naming an emotion or pointing at a line. Count a miss only against an observed reaction, and a false alarm only where a reader addressed it. Keep silence unknown. Compare the reason as well as preference. Preserve the uncoached first output separately from later revisions. Use [evaluation](../../../knowledge/fiction/K-FIC-EVALUATION.md) for limits and [revision](../../../knowledge/fiction/K-FIC-CRAFT-REVISION.md) for the reuse decision. These comparisons do not make a human review mandatory for ordinary drafting.
+
+## Compare consequential choices
+
+When choosing a passage or an edit depends on reader response, compare the strongest two candidates on **one question at a time**. First say what a reader can infer up to the decision. Check that the cue exists before the action it should motivate. For each candidate, remove or exchange an earlier cue in thought and identify what meaning or pleasure would disappear. A memorable moment can differ from the reason to keep reading. Do not favor a late gesture, relationship or twist by default.
+
+Keep the unchanged draft in contention. If clarity improves but the payoff weakens, locate the smallest change responsible and test it alone before adopting the full edit. Keep a mixed result visible even if one version wins. If no credible tradeoff exists, skip the comparison. This is a provisional editorial aid, not a required form or a predictor of agreement.
 
 ===== skills/vegabond-fiction/references/scene-continuity.md =====
 
@@ -3076,6 +3343,8 @@ Return the scene-relevant facts with source locations, applicability, and gaps i
 
 Use those references to keep a short voice baseline in the existing brief: what the narrator notices or omits, degree of emotional explanation, dialogue/action/description balance, diction and imagery, rhythm, and room for reader inference. Distinguish observed patterns from author-confirmed preferences. If no baseline exists, derive a provisional direction from the request and a short sample within the current work; refine it through available author feedback without adding a routine approval gate. A baseline guides choices, not identical sentence patterns in every scene.
 
+When learning a writer's style from revisions or carrying a correction into a new scene, [compare the author's choices in context](author-style.md). Identify what the reader gains or loses at that beat, then test where the same choice would fail. For first-person Korean wuxia, see the [matched passage and alternate ending](author-style.md#one-choice-in-a-wuxia-scene).
+
 Verify consequential summaries against their original passages. Follow explicit author decisions and declared source authority; do not resolve a disagreement merely by choosing the newest file. Distinguish established canon, provisional plans/new inventions, in-world beliefs or rumors, and unknowns. A future event or relationship must not be applied to an earlier scene, and author knowledge must not silently become character or reader knowledge. Mark conflicting sources with the affected fact and scene; investigate, or clarify material unresolved intent before dependent writing while continuing independent work.
 
 Reuse an existing story bible rather than creating a competing copy. When authorized knowledge storage is useful, use the existing fiction domain and storage format: put the work boundary in `scope`, names/aliases in `keywords`, and relevant revision/time conditions in `context` or the body. Link original sources instead of copying entire profiles; an `active` knowledge entry is not by itself author-confirmed canon. Do not fabricate setting entries when no story material is supplied.
@@ -3109,6 +3378,8 @@ Design returns choices and intended effects within this workflow, not a second e
 
 ## Draft or revise
 
+For a serial continuation, a restarted draft, or a wuxia scene where allegiance, skill or obligation shapes a choice, use [Writing linked scenes](linked-scenes.md). Start from the active passage and follow the relevant question through drafting and review. Check what the character wants now, what the viewpoint can establish, and what remains undone when the scene ends.
+
 When genre shapes the scene or the author asks for a genre shift, use [From genre to scene](genre.md). Carry the design's rule, cost and consequence into what the viewpoint character notices, then choose words, clause rhythm and atmosphere in that character's established voice. For a fusion, show where the two logics affect the same action. Scale this to the requested passage and check it in the manuscript review.
 
 When the author fixes the cast, events and ending, use the [prose-only blend procedure](genre.md#blend-genres-with-the-events-held-fixed). Give an existing detail a recognizable function in both genres through wording, rhythm and viewpoint. Preserve the difference between what the narrator imagines and what actually happens.
@@ -3129,6 +3400,10 @@ Establish genre, audience, realism, viewpoint, tense, narrator reliability and i
 
 Use the design's [five narrative judgments](../../../knowledge/fiction/K-FIC-RESEARCH-NARRATIVE-NECESSITY.md) at a consequential choice or reveal. Let an existing action, work habit, object or line of dialogue carry the pressure that makes the choice plausible and its world lived-in. Put a competing wish within reach of the character who owes something. Keep a duty distinct from the decision to fulfil it.
 
+When one person's wish comes true, consider [shifting concern to someone else](linked-scenes.md#when-one-persons-wish-comes-true). Let the reader feel the gain. What does that same outcome change or reveal for the other person? Follow the viewpoint character's attention to the first sign that matters. Leave room for relief when the scene calls for it.
+
+To show a change of heart, [reuse a familiar way of judging](linked-scenes.md#reuse-a-familiar-way-of-judging) and let the reader see whose interests matter now. If a closing line suits the speaker but leaves the wrong impression, [try changing the moment before it](linked-scenes.md#keep-the-last-line-and-change-what-precedes-it).
+
 On rereading, locate the words that show what caused the event, what let the character recognize it and which consequences now follow under the established rule. If a clue seems to create the very thing it reveals, adjust the timing, subject or verb. Preserve any unresolved feeling and the ending's image or cadence. With fixed events, try moving emphasis within the existing beats before adding explanation. In a requested blind read, ask for the reason for the choice and the cause separately, then collect the ending impression and spontaneous genre reading before showing the brief.
 
 At the point of hesitation, let the character name or notice what each outcome would leave in their hands. In a riddle, let the listener try the ambiguous clue, then give the discriminating clue a payoff in the storyteller's voice; leave the final gesture room to resonate. In workplace fiction, put two views of the same work close together, such as a shift sheet and the words that reach the air. Read back the last image: can a reader still tell whose contribution became visible and who bore the cost, while remaining free to interpret the feeling?
@@ -3136,6 +3411,8 @@ At the point of hesitation, let the character name or notice what each outcome w
 For a riddle that should carry the whole tale, shape the telling around a challenge the listener can take up. Let each candidate answer earn its place through an existing beat. Give the decisive observation a breath before the teller explains it. Try letting the final gesture answer a remaining part of the opening question in its own words or rhythm. Keep the child's or other viewpoint character's stake beside their choice. A genre label in the prose or extra questions with immediate answers can mask whether the form itself is recognizable.
 
 ### Show character through the scene
+
+When a familiar gesture could return, [decide whether to repeat it now](linked-scenes.md#decide-whether-to-repeat-it-now). What should the reader feel here, and what should they still be waiting to find out? For suspense, [test the expectation the gesture creates](linked-scenes.md#when-the-reader-is-watching-for-a-sign). Can a newly revealed cost make the reader dread the very sign they wanted? If you omit it, what might the reader infer from the silence?
 
 When the passage should reveal a character, reuse the [designed choice](../../vegabond-fiction-design/references/techniques.md#design-choices-that-reveal-character) or identify it inline for a local passage. Choose the cue that fits the scene and its viewpoint: what the person does first or leaves undone, what response they seek in dialogue, or what they notice and how they interpret it in narration. A direct statement can also serve the voice or pace. Check whether nearby explanation adds something the cue leaves open.
 
@@ -3149,11 +3426,57 @@ Return the requested text or analysis, important choices, review/correction evid
 
 Apply [the shared review checkpoints](../../vegabond-review/SKILL.md#review-checkpoints). Review new or changed narrative choices with fiction-design criteria before dependent drafting; reuse a still-valid design review. Before handoff, use fiction criteria on the actual final prose and incorporate the manuscript review above into the same pass. Carry canon, knowledge/problem IDs and evidence forward; return structural defects to design and recheck only affected passages and dependencies.
 
+## Keep a scene intact through revision
+
+For a reunion, farewell, group conversation or a chapter cut, use [scene revision](scene-revision.md) when focus, speaker clarity, viewpoint or the emotional effect is at risk. Before drafting, decide what changes for these people today and where to stop. Pick the relevant test. In the final reading, hide the plan, locate the clue a reader actually has at the disputed line and follow its consequence into the next affected passage.
+
+When a fix produces the opposite complaint, keep both constraints. For example, restore the missing speaker cue at the handoff while preserving the unbroken replies around it. Compare the revised passage with a nearby case where the same edit would hurt. Keep this within the current brief and the author's edit scope.
+
+## Let the other person answer
+
+When drafting or revising a consequential response, pause before the planned result. Using the [character choice already designed](../../vegabond-fiction-design/references/techniques.md#design-choices-that-reveal-character), ask what the other person was about to do and what they actually took from the last exchange. Let that answer, even a refusal or a misunderstanding, constrain the next move. If the scene still runs on cue after a crucial answer is reversed, find the independent reason or repair the dependence.
+
+Use [Character responses](character-response.md) for a forced decision, a passive supporting character, a confidence, a habit or a change of mind. Use the [research notes](character-evidence.md) only to resolve a specific question about a method or its limits. Keep any reasoning in the existing brief. No added dossier, compulsory conflict or explanation in the prose is required.
+
+## Preserve what matters between two people
+
+After a plot repair, find one liberty, refusal or act of trust the reader could see before. Check whether the same person still has a reason to attempt it and what the other person can know. Try restoring the personal exchange alone. Follow the first witness and the last consequence. A private pleasure can end in the scene. See [preserving a bond](../../../knowledge/fiction/K-FIC-CRAFT-BOND-REVISION.md) where available.
+
+## When the reader feels the author's hand
+
+Try the scene without the line explaining an echo. Keep the cue the reader needs to understand the action. Separately, release the obligation and keep the shared history. See what the other person would actually do, then follow the effects on witnesses and later choices. Restore the echo if the pleasure of recognition was lost. See [worked checks](../../../knowledge/fiction/K-FIC-CRAFT-CONTRIVANCE.md) where available.
+
+## Check what crosses a scene boundary
+
+When a cut, a return to the present or an offstage event affects a later choice, use [scene continuity](scene-continuity.md). Locate the first action that needs the missing step. Reconstruct what could happen in story time, then check what the reader has been shown by that line. Keep an inferable gap. If the edit changes a cause, follow its consequences through the next affected decision, including any delay, cost or response elsewhere. Consult the [research notes](continuity-evidence.md) for disputed assumptions only.
+
+## Shape the sound and mood of a passage
+
+For literary prose, tonal drift or a scene that feels flat, use [Prose and atmosphere](prose-and-atmosphere.md) with the author's voice baseline. Hear the paragraph on either side. Choose where attention should linger and what the next line should let through. Try a small change in phrasing, distance or timing while holding the facts steady. Keep the version that earns its effect in context, including the original. Use the [evidence notes](prose-evidence.md) only for questions about transfer or limits.
+
+## Sustain a long serial
+
+When deciding where to end an installment, bringing back a dormant thread, revising a running serial or testing a payoff, use [Sustaining a long serial](serial-fiction.md). Check what earlier pages let the reader expect. Read the return after a gap and beside its last appearance. Protect a satisfying quiet close. Use the [evidence notes](serial-evidence.md) for contested assumptions about audience response.
+
 ## Carry the choice into the first delivery
 
 For an open scene use the [selected direction](../../vegabond-fiction-design/references/techniques.md#choose-what-makes-this-story-worth-telling) inline or reuse the existing design. Give the reader access to the pressure behind the action while another course is still possible. Test it from the listener's last available cue. For Korean prose, try the line in the narrator's plain language, let an ordinary detail carry it, or cut it. Hear the surrounding exchange. Protect distinctive diction, social distance and the requested effect. Use direct feeling words when they earn their place and the task allows them.
 
 Before delivery, reread the requested unit from its first line, including the first consequence of any edit. Verify that the promised event still gets its scene, the other person can act on what they know, and the ending adds something worth keeping. If an improvement shifts the problem elsewhere, restore the stronger passage or reopen the shared cause. After two failed corrections under one premise use [Scout's reassessment](../../vegabond-scout/SKILL.md#reconsider-a-costly-design-assumption). Keep the user's scope. Deliver the requested form without a routine survey, working notes or unsolicited variants.
+
+## Carry a wuxia promise into the prose
+
+For a named reference, keep its proposed effect and the author's own setting distinct. In a growth story, retrieve [martial growth and the next choice](../../../knowledge/fiction/K-FIC-CRAFT-WUXIA-ARC.md) when available. Give the earlier limit a recognizable detail. Let the reader discover a change by what the viewpoint character now notices or dares, and allow another person to act on the result. Keep space for delight in the art itself. A rank label alone cannot carry a change.
+
+On review, locate where the reader first wanted to see the next encounter and where that interest could fade. Check whether the narration lets them experience the decisive moment before explaining it. Compare voice and event structure separately. Preserve a satisfying local payoff and a companion's independent motive through revision. If the requested unit ends here, do not manufacture a hook.
+
+## From a pitch to a sustained reading sample
+
+Treat an interest in a pitch, a preference for voice and a request to draft as separate signals. When drafting is in scope, give the reader time to see someone attempt something, live with the result and encounter another person's response. Preserve the particular pleasure promised by the pitch. A complete event can span several installments. At the next encounter, let an earned ability, a changed opinion or another person's initiative affect what happens. Keep benchmark notes outside the story.
+
+## Learn from public reader reactions
+
+For an explicit request to train or calibrate fiction judgment against actual readers, follow the [reception exercise](../../../benchmarks/fiction/learning/README.md). Start wuxia continuations with the last verified round and a new work. Keep its hypotheses provisional and local to experiments. Return to ordinary drafting and review for manuscript work.
 
 ===== skills/vegabond-fiction-design/references/review.md =====
 
@@ -3199,6 +3522,12 @@ For a material intended effect, name what the writer should inspect in actual pr
 
 Before handoff, read the final design against its cited sources and preservation conditions. Distinguish supported design decisions, provisional additions, unresolved premises blocking named dependent writing, and effects still to assess in manuscript or audience feedback. A completed twenty-element table is not evidence that these checks happened. Return a useful bounded proposal when possible, with those limits visible; do not claim full-work or reader validation from a partial outline. This is a document review, not proof of literary quality or automatic enforcement.
 
+## Choose between promising designs
+
+When the choice matters, separate the work worth developing, the reader’s relative favorite and whether they would open any volume. If the first two differ, identify the visible event that shifts the order. Allow ties and declining all. Apply the [same-question comparison](../../vegabond-fiction/references/review.md#compare-consequential-choices) to genuine rivals. Withhold the designer’s explanation on a first pass where possible. Mark a reread when the ending is already known.
+
+Trace one genre expectation from its cue to an event on the page and the next choice it changes. A contest can change how someone trains, a discovery how people live, or an inference what they try next. Use the experience this work promises. Keep a future payoff open if only its premise exists. On a serial, check a middle turn against the ending. In a trial, preserve the original prediction and compare recall, reason and continuation separately. Agreement between reviewers does not establish a reader response.
+
 ===== skills/vegabond-fiction-design/references/techniques.md =====
 
 # Narrative design questions
@@ -3223,6 +3552,14 @@ Trace what creates the situation, what reveals it, and what the character then d
 If readers remember a character waiting but lose the reason, place the concrete stake at the moment when two answers are still possible. For a riddle, decide which observation fits both answers, which one rules an answer out, and where the telling will return to the opening question before the final gesture. For a workplace story, trace whose work gets done, where credit is recorded, and what reaches the audience or customer. Choose an existing object or deadline where the worker's personal loss and the allocation of credit become visible together.
 
 When readers solve a puzzle but call it an episode, try retelling the work with the teller's questions removed. If the same tale still unfolds, give the listener a question whose answer orders the telling. Plan when a candidate can first be ruled out and what the existing final action contributes to the answer. A riddle tale can settle a debt in words and leave the human meaning to a gesture. For a blind check, collect an uninterrupted whole-work genre description from one group and a reasoned answer before the reveal from another.
+
+### Design a relationship across meetings
+
+Give an equally capable substitute the same practical knowledge and authority. What can only this person ask, risk or recognize because of their history? Follow both people's independent successes into the next meeting. If they collide, try honest disclosure and the easiest compromise. If they stay allies, let their history change how they work together. Use the reader's chosen effect and see [preserving a bond](../../../knowledge/fiction/K-FIC-CRAFT-BOND-REVISION.md) where available.
+
+### When a motif drives several turns
+
+Ask what each person already wanted before the reminder or request. Keep the relationship and let the easiest credible response happen, even a generous yes. Follow what remains hard through the ending. Preserve a central vow when the story explores its hold. Let a subplot or a shared pleasure end on its own terms. For a convenient meeting, trace both paths there and who chooses what happens next. See [the comparison method](../../../knowledge/fiction/K-FIC-CRAFT-CONTRIVANCE.md) where available.
 
 ### Design choices that reveal character
 
@@ -3273,6 +3610,12 @@ Separate source-confirmed continuity constraints, reasoned editorial choices and
 
 Before returning the design or advancing dependent writing, apply [the shared review checkpoints](../../vegabond-review/SKILL.md#review-checkpoints) with fiction-design criteria. Incorporate the evidence-based narrative/whole-work review above into this same pass, reusing canon, retrieved craft references and valid checks. For design-only work this is also the final artifact review. Keep planned prose/audience effects unverified until their evidence exists; review does not authorize drafting or require routine author approval.
 
+## Check a long serial across arcs
+
+For long serials, use [Sustaining a long serial](../../vegabond-fiction/references/serial-fiction.md) where the middle repeats, a thread disappears or an ending depends on a distant choice. Try an earlier solution under current conditions. Trace who can act differently because it worked. Keep story events distinct from installment estimates and mark which expectations still need evidence on the page.
+
+For a long genre arc, compare what the characters would still want to do together during a truce with what the next conflict requires of them. Deliver a local pleasure before the finale. In wuxia, let a friend, teacher or rival develop their own answer to an earlier encounter. Show why the familiar solution has become risky. Where the reader values fellowship, protect time spent enjoying the art together. See K-FIC-CRAFT-WUXIA-ARC when available.
+
 ## Choose what makes this story worth telling
 
 When shaping an open premise or consequential turn, first locate the reader's pleasure and one quality that must survive. Sketch the obvious direction and a materially different one in the existing brief. Change who wants something, what a rule costs or when the reader gets to know. A fixed plot may leave room only in distance, sound or timing. Skip this comparison for settled choices and bounded corrections. Draft only the selected direction unless asked for alternatives.
@@ -3280,6 +3623,22 @@ When shaping an open premise or consequential turn, first locate the reader's pl
 Compare a specific consequence. Tomorrow's lost umbrella arrives today. A mystery gives the clerk until the last train to identify its owner. A comedy lets the owner arrive holding that umbrella, eager to lend tomorrow's one to her soaked husband. Which later action depends on the premise? What would disappear if it were an ordinary found object? Prefer the distinctive route that serves this request. Keep the simpler or established choice on a tie.
 
 For a turn that needs another person's cooperation, try a short version in which that person pursues their own goal and declines. Account for their cheapest credible option, including waiting. Preserve their agency even if the ending is fixed. Carry the selected choice, what each party can know and the first visible consequence into the draft. Reopen the premise if a new obstacle merely transfers improbable behavior to the other person.
+
+## When a reader names a wuxia novel
+
+Preserve the requested operation. A favorite title can answer a question about taste without requesting a sample. Separate the reader's stated preference from your guess about its cause. Search by title, then by the actual pleasure at stake. For martial growth across an ensemble, use [the arc study](../../../knowledge/fiction/K-FIC-CRAFT-WUXIA-ARC.md) when available. For other works, respect their own premise and evidence.
+
+In the existing outline, contrast two ways the lead's prior success could matter later. Let a rival or ally pursue a plausible plan while the lead is absent. Choose the version where the reader can anticipate a particular encounter and still be surprised by a decision. Keep the cost of introducing names low. If the appeal is constancy or a self-contained encounter, preserve it. Do not add a war or a return to satisfy the example.
+
+## Choose and develop a long-form genre premise
+
+For competing pitches, look up K-FIC-CRAFT-SERIAL-PREMISE when available. Vary what readers get to enjoy, who acts first and what a successful first story makes possible. Compare equally concrete versions without proper names. If the same plan survives each substitution, change the underlying desire, relationship or rule. For a blind trial, record a prediction, its strongest objection and a reason to change it before showing comparable pitches without scores. Preserve an existing choice.
+
+Try changing where the story starts. If the pitch skips years the reader might enjoy spending with the cast, test an earlier point. If the reunion is the attraction, let the past surface later. Vary the experience as well as the event. A journey, an apprenticeship and an aftermath can all become the same riddle if each pitch stops at a surprise.
+
+Before ranking, consider each reader-facing pitch alone. Predict open or pass, cite the visible attraction and name something worth following after the first answer. Keep undisclosed outline material separate. If all depend on private notes, revisit the ideas before shortlisting. A request for raw alternatives can include weak ones with their limits.
+
+For the selected direction, follow one early gain into a later difficulty, a changed relationship and a final decision. Allow practice, mistakes and recognition to take time. Run the middle once with the lead absent. Who succeeds, and why might a reader cheer? Use K-FIC-CRAFT-RIVALRY for this pass. Test the genre by changing one premise. Trace who inherits authority in wuxia, who bears the cost of wonder in fantasy or who revises a belief on new evidence in science fiction. See K-FIC-CRAFT-WUXIA-ARC and K-FIC-CRAFT-SPECULATIVE-CHANGE when relevant. Keep unrelated threads stable. Report only decisions needed at the requested scale.
 
 ===== skills/vegabond-image/references/2d-effects-and-motion.md =====
 
@@ -4349,6 +4708,22 @@ Report passage/scene, evidence, intended reader effect and tradeoff. Separate de
 ## Local wuxia feedback
 
 Respect the requested span. When a reader names a reference, keep the title and their actual response separate from an inferred reason. Test a voice concern against a second possibility, such as what the ending rewards. For a change in mastery, compare the earlier limit with what a witness could see now. Leave future growth unknown if it falls outside the passage.
+
+## Reviewing a wuxia manuscript
+
+Use the reader's brief and the fiction criteria. For a reference-led review, distinguish a mismatch in narrative distance from a mismatch in what the story rewards. For a growth arc, compare an earlier limit with the later choice and the first response it earns. A vivid contest may succeed even when interest in the protagonist's future is unknown. Check [the arc study](../../../knowledge/fiction/K-FIC-CRAFT-WUXIA-ARC.md) where available. State one rival explanation, cite the passage that distinguishes it and protect what already works. Keep predicted reactions apart from first readings.
+
+## Reviewing long-form fiction
+
+When plausibility improves but a relationship loses appeal, hold the repaired events fixed. Exchange one participant for an equally capable peer without the shared history. Name the earliest lost choice and test restoring just its personal meaning. Compare the gain, the bond and overall appeal separately. Ask for an unprompted response before offering reasons. See [preserving a bond](../../../knowledge/fiction/K-FIC-CRAFT-BOND-REVISION.md) where available.
+
+For a suspected contrivance, compare two changes separately. Hide the reminder while keeping events fixed. Then restore the telling and lift the obligation while preserving the relationship. Identify the first decision that changes and what survives in the ending. A refrain or a tragedy may depend on repetition. Check the intended effect and show the reader the alternative before giving the diagnosis. See [the comparison method](../../../knowledge/fiction/K-FIC-CRAFT-CONTRIVANCE.md) where available.
+
+Check the intervening chapters as well as the finale. Name an experience particular to this genre that the reader can enjoy now and one later choice it changes. Compare a shorter political sequence with a change in what the protagonists pursue. In wuxia, track how each fighter responds to a shared encounter and who recognizes the difference. Preserve strong relationships and intentional pauses. Counting fights cannot establish reader interest.
+
+Match the verdict to the material. A pitch can support a prediction about opening the book. An outline can show what enables a later choice. A reader can report enjoyment, attachment and desire to continue separately after a coherent event. For a blind comparison preserve the forecast before collecting preferences, including ties or rejection. Compare the reasons as well as the choice. Retest a suspected repetition by removing or exchanging two events and checking what changes in skill, affection, knowledge or expectations. Keep the strongest alternative explanation and leave unobserved effects open.
+
+For a series pitch, hide the planning notes. Test whether interest rests on one withheld fact and whether an ongoing pleasure is visible in the actual offer. A recurring voice, discovery or friendship can qualify. A relative favorite can still be a pass. Record both judgments separately. After rejection distinguish a weak premise from incomplete presentation and avoid inferring preferred themes without reader evidence.
 
 ===== skills/vegabond-review/references/image.md =====
 
