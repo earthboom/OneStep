@@ -33,7 +33,7 @@
 
 방송 두 판본은 별도 집필 세션에 같은 장면 지시를 주고 두 스킬의 당시 내용을 읽게 해 처음부터 썼다. 두 글 모두 선우 크레디트의 인쇄 누락, 유리의 첫 자기 이름 끝인사, 조정석 작업표, 정시까지 남은 세 초, 선우 호명, 끝인사 첫 음절을 덮는 자동 전환, 원고 접기를 순서대로 담았다. 신호 뒤에 유리가 이름을 말하거나 선우가 응답하는 장면은 없다. 손가락과 종이, 신호음을 묘사하는 방식은 달라진다.
 
-[설계 스킬](../../../../skills/vegabond-fiction-design/SKILL.md#design-a-consequential-turn)과 [집필 스킬](../../../../skills/vegabond-fiction/SKILL.md#write-the-reason-a-turn-holds)의 해당 절에서 선택지, 생활의 제약, 의무, 사건과 증거의 구분, 조건부 귀결과 열린 감정을 다룬다. 비교 당시 스킬 SHA-256 앞 16자(설계·집필 순)는 적용 전 `aafac32ea3ab4788`·`168d1652c3374391`, 적용 후 `8780529eed8bfbc0`·`6a2dcae008394abe`다.
+[설계 스킬](../../../../skills/vegabond-fiction-design/references/techniques.md#design-a-consequential-turn)과 [집필 스킬](../../../../skills/vegabond-fiction/references/techniques.md#write-the-reason-a-turn-holds)의 해당 절에서 선택지, 생활의 제약, 의무, 사건과 증거의 구분, 조건부 귀결과 열린 감정을 다룬다. 비교 당시 스킬 SHA-256 앞 16자(설계·집필 순)는 적용 전 `aafac32ea3ab4788`·`168d1652c3374391`, 적용 후 `8780529eed8bfbc0`·`6a2dcae008394abe`다.
 
 ## 실험을 읽는 방법
 

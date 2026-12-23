@@ -1,5 +1,7 @@
 # OneStep performance benchmark
 
+For the compact entry comparison see [the four-condition pilot](reform.md). Its A–D labels are specific to that experiment. The historical three-condition protocol follows.
+
 Measure whether the project guidance and a small set of prior lessons improve a first answer enough to justify their cost. The [pilot](pilot.md) records the first observation. Run from the checkout root with Git, Python 3.10+ and PyYAML. Live trials also require an authenticated [npm Codex launcher](../tools/codex_cli.md).
 
 ## Run

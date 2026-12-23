@@ -5,7 +5,7 @@ description: Use when implementing software or gameplay content, repairing defec
 
 # Vegabond Code
 
-Execute software work within the active operation. Reuse its brief and profile; follow the [agent instructions](../../agents/vegabond-agent.md) for common boundaries and completion. If invoked directly, use [scout's shared setup](../vegabond-scout/SKILL.md#frame-and-classify) and its linked operation without restarting classification.
+Execute software work within the active operation. Reuse its brief and profile; follow the [agent instructions](../../agents/vegabond-agent.md) for common boundaries and completion. If invoked directly, use [scout's shared setup](../vegabond-scout/SKILL.md#frame-and-classify).
 
 Proceed directly when the requested behavior and its pass condition are clear. Consult the working project's glossary only if two plausible readings of a term would give the same test case opposite verdicts. Before changing the code or test, read just the matching entry and check the linked contract. In OneStep's `docs/development-glossary.md`, locate the term in the first column and read that row only. Reuse a definition and boundary case already verified in the design handoff. If the entry is missing or conflicts with the caller or test, use the governing project evidence to settle the boundary before reporting a pass.
 
@@ -17,9 +17,9 @@ Classify the actual component, not its extension or the repository's main techno
 
 For C++ components, read the [C++ project guidelines](references/cpp-project-guidelines.md) before implementation. Apply the common rules to C++ and the additional rules to Unreal C++. The working project's instructions and conventions take precedence. When introducing a language feature or ownership model, designing a public API, choosing a design pattern, or tuning performance, consult only the relevant section of the [C++ implementation guide](references/cpp-implementation.md). Reuse guidance already loaded for the task.
 
-Request relevant contracts, version-specific sources, and prior failure/prevention checks through [vegabond-knowledge](../vegabond-knowledge/SKILL.md), reusing the existing information brief. Select available environment skills or direct tools through scout's mapping.
+For gaps in current evidence or known recurrence risks, request version-specific sources or prevention checks through [vegabond-knowledge](../vegabond-knowledge/SKILL.md), reusing the existing information brief. Select available environment skills or direct tools through scout's mapping.
 
-Apply the shared [information-needs judgment](../vegabond-scout/references/information-needs.md) after inspecting the component and callers: refine questions about affected state, ownership, lifecycle, failure and verification as relevant. Check actual version and mechanism before applying a retrieved API guarantee or incident fix.
+Apply the [project evidence rule](../../agents/vegabond-agent.md#knowledge-application-checkpoint) after inspecting the component and callers: refine questions about affected state, ownership, lifecycle, failure and verification as relevant. Check actual version and mechanism before applying a retrieved API guarantee or incident fix.
 
 For game implementation, debugging or optimization, apply the [game evidence reuse convention](../../knowledge/game/K-GAME-RESEARCH-USE.md), reusing scout's lookup when valid. Retrieve from the concrete feature or reproduced symptom, check engine/platform and state-authority conditions, and connect the selected technique to a code change and observable check. Preserve rejection reasons and feed measured outcomes back through knowledge; a source-game example is not proof of this implementation.
 
@@ -51,7 +51,7 @@ When changing input response, impact feedback, or the presentation of a gameplay
 
 For game data changes, streamed, cached or pooled content, rendering budgets, or NPC behavior across lifetime and visibility changes, apply the relevant [game runtime checks](references/world-lifecycle-verification.md) alongside the general verification procedure. Use the actual integration boundary for each claim, including existing data bytes, engine residency, and observable state where applicable.
 
-- **Create:** Follow the selected design or existing local pattern and implement a complete usable path. Resolve a load-bearing assumption with a small integration slice before dependent implementation, using scout's existing scale decision.
+- **Create:** Follow the selected design or existing local pattern and implement a complete usable path. Resolve a load-bearing assumption with a small integration slice before dependent implementation, when a wrong decision would invalidate later work.
 - **Revise:** Reproduce a defect and trace its cause before repair. For intentional restructuring, preserve the established behavior and public contracts while changing coherent units. Keep unrelated cleanup outside scope.
 - **Research:** Trace code, data flow, and runtime evidence; compare options against the question and cite files, symbols, logs, and applicable sources. Leave investigated code unchanged; use an isolated harness for experiments.
 

@@ -58,7 +58,7 @@ Original research remains authoritative for its citations and verification limit
 
 - The user requested transfer of existing research and future knowledge-driven writing on 2026-11-05.
 - [Research routing source](../sources.md#src-novel0-research-index), [project instructions](../sources.md#src-novel0-project-instructions), [author style source](../sources.md#src-novel0-style).
-- OneStep methods: [Scout](../../skills/vegabond-scout/SKILL.md), [Create](../../skills/vegabond-create/SKILL.md), [Revise](../../skills/vegabond-revise/SKILL.md), [Fiction](../../skills/vegabond-fiction/SKILL.md), [Knowledge](../../skills/vegabond-knowledge/SKILL.md). These paths apply in the destination OneStep store.
+- OneStep methods: [Scout](../../skills/vegabond-scout/SKILL.md), [Creation and revision](../../agents/vegabond-agent.md#scope), [Fiction](../../skills/vegabond-fiction/SKILL.md), [Knowledge](../../skills/vegabond-knowledge/SKILL.md). These paths apply in the destination OneStep store.
 - Coverage: 16 research reports plus the existing research routing README. The following entries retain historical source IDs, dates, SHA-256 fingerprints, section locators and verification limits; no original project locations are retained here.
 
 - [K-FIC-REF-COMBAT-MANUALS: Choose combat references by situation](K-FIC-REF-COMBAT-MANUALS.md)

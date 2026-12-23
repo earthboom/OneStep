@@ -5,11 +5,11 @@ description: Use when creating or revising slide presentations, developing a dec
 
 # Vegabond Presentation
 
-Provide presentation methods for the active operation. Reuse its brief and task profile; follow the [agent instructions](../../agents/vegabond-agent.md) for common boundaries and completion. If invoked directly, use [scout's shared setup](../vegabond-scout/SKILL.md#frame-and-classify) and its linked operation skill, then continue here without restarting classification.
+Provide presentation methods for the active operation. Reuse its brief and task profile; follow the [agent instructions](../../agents/vegabond-agent.md) for common boundaries and completion. If invoked directly, use [scout's shared setup](../vegabond-scout/SKILL.md#frame-and-classify).
 
 ## Execute
 
-Apply the shared [information-needs judgment](../vegabond-scout/references/information-needs.md) to audience decisions, source claims, comparable populations/units and actual output requirements. Expose missing evidence before turning a retrieved assertion into a slide or treating a content-only request as full artifact production.
+Apply the [project evidence rule](../../agents/vegabond-agent.md#knowledge-application-checkpoint) to audience decisions, source claims, comparable populations/units and actual output requirements. Expose missing evidence before turning a retrieved assertion into a slide or treating a content-only request as full artifact production.
 
 Establish what the audience should understand or decide and how the presentation will be used. Inspect supplied sources, existing slides, template, and relevant speaker notes. Distinguish a requested outline or script from a finished editable deck. For artifact production or editing, load an available presentation skill suited to the requested format and follow its authoring and export procedure.
 

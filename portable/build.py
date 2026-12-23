@@ -15,7 +15,7 @@ LIBRARY_DOMAINS = ("knowledge/game", "knowledge/code", "records/code")
 LIBRARY_USE = """## Finding game-development knowledge and incident records
 
 For game work, search the working project's instructions and sources first.
-Then use the bundled reference library. Start with knowledge/game/index.md for
+For relevant gaps use the bundled library. Start with knowledge/game/index.md for
 game design and techniques, knowledge/code/index.md for engineering and Unreal
 APIs, or records/code/index.md for symptoms, causes and prevention. Look up the
 exact API symbol, its English or Korean aliases, or the observed symptom. Compare
@@ -44,9 +44,9 @@ required checks you cannot perform.
 """
 WEB = """Use OneStep-Web.txt for each new substantive task. Start with the sections
 agents/vegabond-agent.md and skills/vegabond-scout/SKILL.md, then use the
-operation and specialist sections Scout selects. Use this project's instructions,
+specialist sections only when relevant. Use this project's instructions,
 files and user request first. Resolve OneStep paths as section names in this
-document. For game tasks consult the keyword indexes in knowledge/game/index.md,
+document. For game-specific questions consult the keyword indexes in knowledge/game/index.md,
 knowledge/code/index.md and records/code/index.md. Retrieve the matching detail
 by ID and use its Evidence and applicability conditions. Report missing
 sources or tools and distinguish performed checks from checks needing access."""
@@ -158,8 +158,9 @@ def runtime_helpers():
 def build():
     sections = dict(sources())
     sections.update(game_library())
-    for required in (ENTRY, SCOUT, "skills/vegabond-create/SKILL.md",
-                     "skills/vegabond-revise/SKILL.md", "skills/vegabond-research/SKILL.md"):
+    for required in (ENTRY, SCOUT, "skills/vegabond-knowledge/SKILL.md",
+                     "skills/vegabond-review/SKILL.md", "skills/vegabond-code/SKILL.md",
+                     "skills/vegabond-fiction/SKILL.md"):
         if required not in sections:
             raise ValueError(f"Missing entry point: {required}")
     web = WEB + "\n\nProject stores, external evidence and executable helpers are supplied by the working environment.\n"

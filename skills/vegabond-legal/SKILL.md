@@ -5,7 +5,7 @@ description: Use when a question or document review turns on Republic of Korea l
 
 # Vegabond Legal
 
-Answer questions about Republic of Korea law with official sources retrieved for the question. Reuse the working brief and follow the [shared agent instructions](../../agents/vegabond-agent.md). For a question or read-only review, apply this method within [vegabond-research](../vegabond-research/SKILL.md).
+Answer questions about Republic of Korea law with official sources retrieved for the question. Reuse the working brief and follow the [shared agent instructions](../../agents/vegabond-agent.md). For a question or read-only review, preserve the [research boundary](../../agents/vegabond-agent.md#scope).
 
 ## Identify what governs the question
 

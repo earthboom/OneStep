@@ -41,10 +41,8 @@ on ties, mixed rounds or impaired final quality. Budget: 54 calls, no retries or
 
 
 def guides():
-    text = (run.ROOT / baseline.GUIDE).read_text(encoding="utf8").splitlines()
-    before, handoff, after = (next(line for line in text if line.startswith(prefix))
-                              for prefix in ("Before planning,", "At each [handoff]", "Compare the final deliverable"))
-    return {"old": "\n\n".join([before, after]), "new": "\n\n".join([before, handoff, after])}
+    # Replay the isolated paragraph experiment after the live entry point changed.
+    return report.read(run.HERE / "results/2026-12-15-retention.json")["guides"]
 
 
 def prompt(case, guide, stage, previous):

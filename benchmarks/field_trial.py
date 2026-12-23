@@ -12,7 +12,8 @@ import run
 
 
 CASES = Path(__file__).with_name("field_cases.json")
-OVERRIDES = ("AGENTS.md", "skills/vegabond-scout/SKILL.md",
+OVERRIDES = ("AGENTS.md", "agents/vegabond-agent.md", "skills/vegabond-scout/SKILL.md",
+             "skills/vegabond-review/references/code.md",
              "skills/vegabond-review/references/local-review.md")
 
 

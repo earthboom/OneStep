@@ -1,41 +1,35 @@
-# 다른 게임 프로젝트에서 OneStep 사용하기
+# 다른 프로젝트에서 OneStep 사용
 
 ## 로컬 프로젝트
 
-1. [OneStep-Project.zip](OneStep-Project.zip)을 별도 폴더에 풉니다.
-2. 게임 프로젝트 최상위 폴더에 `onestep-strategy` 폴더와 사용할 AI의 지침 파일을 함께 복사합니다. Claude Code는 `CLAUDE.md`, Codex는 `AGENTS.md`, Gemini CLI는 `GEMINI.md`를 사용합니다. 기존 지침이 있으면 배포본의 문구를 끝에 추가합니다. 사용자 지정 지침이나 `AGENTS.override.md`를 쓰면 실제 활성 파일에 추가합니다.
-3. 게임 프로젝트에서 새 AI 세션을 엽니다. “OneStep에서 `TVector::Equals` 관련 문제 기록을 찾아줘. 보간 계산은 끝났는데 컴포넌트 위치가 목표와 조금 다른 이유와 우리 게임에서 확인할 검사를 기록 ID와 함께 설명해줘”라고 요청해 적용 여부를 확인할 수 있습니다.
+[ZIP](OneStep-Project.zip)을 별도 폴더에 푼다. 대상 프로젝트 루트에 onestep-strategy를 복사하고 Codex는 AGENTS.md, Claude Code는 CLAUDE.md, Gemini CLI는 GEMINI.md의 해당 항목을 기존 지침 뒤에 추가한다. 별도 지침 파일을 쓰는 경우 실제 활성 파일에 추가한다. 새 세션에서 변경을 지배하는 프로젝트 원문과 확인할 동작, 전문 자료가 필요한지 질문하고 실제 파일 읽기와 대조한다.
 
-압축 해제와 복사에는 프로젝트 쓰기 권한이 필요합니다. 지침 파일과 전략 폴더를 함께 이동하거나 버전 관리하면 다른 PC에서도 같은 상대 경로를 씁니다.
-
-세 기본 지침을 자동으로 병합하려면 압축을 푼 폴더에서 Python 3.8 이상으로 실행합니다. 따옴표 안은 실제 대상 폴더로 바꿉니다.
-
-```powershell
-py -3 install.py "D:\Work\내 프로젝트"
-```
+Python 3.8 이상으로 압축을 푼 위치에서 다음처럼 설치할 수도 있다.
 
 ```sh
-python3 install.py "$HOME/Work/내 프로젝트"
+python install.py "D:/Work/My Project"
 ```
 
-같은 버전은 다시 설치해도 UTF-8 지침을 중복 추가하지 않습니다. 기존 배포본을 교체할 때는 먼저 이전 `onestep-strategy` 폴더를 별도로 옮기고 새 버전을 설치한 다음, 자신의 수정 사항을 확인합니다. 다른 인코딩을 쓰는 지침은 편집기로 문구를 추가합니다.
+같은 버전의 재설치는 같은 항목을 건너뛴다. 새 버전 설치 전 이전 폴더를 따로 보존하고 수정사항을 검토한다. UTF-8이 아닌 지침은 편집기에서 병합한다. 비공개 프로젝트 기록과 연결은 배포본에 포함되지 않는다.
 
-## ChatGPT 프로젝트와 Gemini Gem
+## ChatGPT 프로젝트와 Gemini Gems
 
-[OneStep-Web.txt](OneStep-Web.txt)를 ChatGPT의 프로젝트 자료 또는 Gemini Gem의 Knowledge에 올립니다. 이전 파일을 올려 둔 프로젝트에서는 새 파일로 교체합니다. 프로젝트나 Gem의 지침에 다음 문구를 넣습니다.
+[웹 파일](OneStep-Web.txt)을 프로젝트 자료 또는 Gem 지식으로 올린다. 실질적인 작업에서는 해당 파일의 Agent와 Scout부터 확인하고 프로젝트 자료를 우선하며 필요한 절만 사용하라고 지정한다. 제공한 문서에서 확인 가능한 지적이나 교정을 받아 점검한다. 빌드와 실행은 세션의 도구에 따라 달라진다. 새 버전은 파일을 교체한다.
 
-> 새 작업마다 OneStep-Web.txt의 agents/vegabond-agent.md와 skills/vegabond-scout/SKILL.md부터 적용한다. 게임 작업은 현재 프로젝트의 자료를 우선하고, 배포본의 게임·코드·문제 기록 색인에서 키워드로 찾아 해당 ID의 상세 본문과 근거를 확인한다. 실행하지 못한 검사는 따로 밝힌다.
+## 게임 개발 자료
 
-## 키워드로 찾기
+작업 프로젝트의 원문에서 부족한 부분이 있으면 game, code, records의 색인을 API와 증상으로 찾고 적용 조건과 근거를 읽는다. 현재 동작은 현 프로젝트에서 검증한다. 작업 프로젝트 루트에서 Python 3.9 이상으로 기본 검색이 가능하다.
 
-게임 기법과 장르 설계는 `knowledge/game/index.md`, 언리얼·C++와 도구 사용은 `knowledge/code/index.md`, 증상·원인·재발 방지는 `records/code/index.md`에서 시작합니다. 로컬에서는 `onestep-strategy/` 안의 파일이고, 웹에서는 같은 이름의 섹션입니다. 정식 API 이름, 영어·한국어 용어 또는 증상을 검색한 다음 상세 항목의 적용 범위, 검사와 Evidence를 확인합니다. 색인에 없는 표현은 본문이나 동의어로도 찾을 수 있습니다. 과거 실험의 상세 파일은 원래 프로젝트에 있으며 배포본에는 출처 식별자와 검증 범위가 있습니다.
+```sh
+python onestep-strategy/skills/vegabond-knowledge/scripts/search.py find --project onestep-strategy --store records --query "duplicate stop"
+```
 
-파일을 직접 읽는 데 추가 도구는 필요 없습니다. Python 3.9 이상과 PyYAML이 있으면 게임 프로젝트 최상위 폴더에서 다음 명령으로 배포본의 지식과 문제 기록을 함께 검색할 수 있습니다.
+한국어 동의어와 순위에는 PyYAML을 추가한다.
 
-```text
+```sh
 python onestep-strategy/skills/vegabond-knowledge/scripts/search.py search --project onestep-strategy --query "메모리 풀링" --portable-library
 ```
 
-## 배포본 갱신
+## 배포 갱신
 
-배포할 원문 목록은 `portable/game-library.txt`에서 관리합니다. 항목이 바뀌면 영문 카탈로그를 갱신한 뒤 Python과 PyYAML이 있는 환경에서 `python portable/build.py`, `python portable/test_portable.py`를 차례로 실행합니다. 생성된 ZIP과 웹용 텍스트 파일을 배포합니다.
+game-library.txt에서 포함 범위를 확인한다. 항목이 바뀌면 카탈로그를 먼저 갱신한다. OneStep에서 Python과 PyYAML로 `python portable/build.py` 후 `python portable/test_portable.py`를 실행한다. 생성한 두 파일을 사용한다.

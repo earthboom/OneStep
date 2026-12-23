@@ -35,7 +35,7 @@
 
 **방송.** 두 판본에서 인쇄 원고에는 선우가 빠지고 유리의 첫 끝인사가 남는다. 유리는 조정석의 작업표에서 선우의 이름을 본다. 남은 세 초를 선우에게 쓰고 정시 자동 신호가 끝인사의 첫 음절을 덮으면 자기 이름이 안으로 가게 원고를 접는다. 대조군의 손톱과 신호음은 유리의 아쉬움에 독자의 귀를 기울이게 했다. 개고본은 같은 조정석·작업표·마이크·인쇄 원고를 따라가며 일한 사람의 이름과 청취자에게 들리는 이름이 달라질 수 있음을 보여 준다. 유리가 자기 이름을 읽고 싶었던 마음은 마지막 종이를 접는 손에 남겼다.
 
-위의 원인 설명은 직전 응답과 문장 배치에서 세운 집필 가설이다. 문구가 여러 곳에서 함께 달라졌으므로 어떤 한 문장이 반응 차이를 일으켰는지 분리할 수 없다. [설계 지침](../../../../skills/vegabond-fiction-design/SKILL.md#design-a-consequential-turn) · [집필 지침](../../../../skills/vegabond-fiction/SKILL.md#write-the-reason-a-turn-holds)
+위의 원인 설명은 직전 응답과 문장 배치에서 세운 집필 가설이다. 문구가 여러 곳에서 함께 달라졌으므로 어떤 한 문장이 반응 차이를 일으켰는지 분리할 수 없다. [설계 지침](../../../../skills/vegabond-fiction-design/references/techniques.md#design-a-consequential-turn) · [집필 지침](../../../../skills/vegabond-fiction/references/techniques.md#write-the-reason-a-turn-holds)
 
 ## 비교 자료
 

@@ -5,8 +5,8 @@ Use this guide alone unless the user names other skills. Apply their relevant se
 ## Evidence before judgment
 
 1. Identify the intended effect and what to preserve. Reuse the inventory. Even for one code file, check root and module docs, contracts and tests.
-2. Apply the agent's knowledge checkpoint once. Read the contract before choosing search terms. Pair stores per topic. Batch short originals and check counterpart filenames for one-sided hits. Verify version, scope, cause and prevention. Reuse evidence. Search again only for gaps.
-3. Test likely failure and preserved behavior. Fix defects, recheck affected parts and honor the format.
+2. Apply the agent's knowledge checkpoint once. Read the contract before choosing search terms. Search only for relevant decisions or recurrence risks. Verify version, scope, cause and prevention. Reuse evidence. Search again only for gaps.
+3. Test likely failure and preserved behavior. When authorized, fix defects, recheck affected parts and honor the format.
 
 **Keep the cause in the answer, even under a length limit.** Explain how the operation produces the symptom. If two causes look alike, explain both paths and what distinguishes them. Mark uncertainty. For changed rules, show both computed boundaries (old → new) separately from the observable result.
 
@@ -36,7 +36,7 @@ When safe, independent and authorized, run tests and one grouped public-interfac
 - Failure — trigger the specified error, record and report state and absent effects, retry the same input, then verify another valid input succeeds on that instance.
 - Repeat — check outstanding work before replacement, then a fresh cycle.
 
-**Callback re-entry.** Run two fresh instances with the same starting request. During the callback on each, try the same ID once with a non-recursive receiver. Change only one thing.
+**Only for callback re-entry.** Run two fresh instances with the same starting request. During the callback on each, try the same ID once with a non-recursive receiver. Change only one thing.
 
 - Control — retry directly, without resubmitting.
 - Contrast — resubmit that ID via the public API just before retrying.
@@ -50,7 +50,3 @@ Report pre-retry state, history (even empty) and effects. Run missing checks or 
 ## Self-contained function changes only
 
 Establish behavior, callers, environment and expectations first. Expand before editing if design or integration is needed. Make the smallest authorized change. Keep the rule together where practical. Build as applicable. Test the delivered function for normal, boundary, error and preserved behavior as above. Add useful regressions. Review against the request and affected callers. Report checks and gaps in the requested format.
-
-## Local wuxia feedback
-
-Respect the requested span. When a reader names a reference, keep the title and their actual response separate from an inferred reason. Test a voice concern against a second possibility, such as what the ending rewards. For a change in mastery, compare the earlier limit with what a witness could see now. Leave future growth unknown if it falls outside the passage.

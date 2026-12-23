@@ -5,7 +5,7 @@ description: Use when drafting, revising, or evaluating planning and proposal do
 
 # Vegabond Planning
 
-Provide planning-document methods for the active operation. Reuse its brief and task profile; follow the [agent instructions](../../agents/vegabond-agent.md) for common boundaries and completion. If invoked directly, use [scout's shared setup](../vegabond-scout/SKILL.md#frame-and-classify) and its linked operation skill, then continue here without restarting classification.
+Provide planning-document methods for the active operation. Reuse its brief and task profile; follow the [agent instructions](../../agents/vegabond-agent.md) for common boundaries and completion. If invoked directly, use [scout's shared setup](../vegabond-scout/SKILL.md#frame-and-classify).
 
 For game planning, apply the [game evidence reuse convention](../../knowledge/game/K-GAME-RESEARCH-USE.md), including on direct invocation. Retrieve by the intended experience and concrete design uncertainty; connect genre methods and technical feasibility only where the decision needs them. Carry selected IDs, conditions, adoption decisions and prototype/playtest checks into the existing plan.
 
@@ -13,7 +13,7 @@ For game planning, apply the [game evidence reuse convention](../../knowledge/ga
 
 For a development plan whose scope depends on a software contract, player experience or production feasibility, use the [scope and delivery criteria](../vegabond-code-design/references/scope-and-delivery.md). Identify the beneficiary's observable outcome and which technical or playtest result could change the commitment. Return that dependency to the implementing specialist in the existing brief.
 
-Use the shared [information-needs judgment](../vegabond-scout/references/information-needs.md) to derive questions from the decision, beneficiaries, assumptions and shared dependencies. Refine them after inspecting sources; distinguish evidence needed to commit now from later outcome measurement and optional refinement.
+Use the [project evidence rule](../../agents/vegabond-agent.md#knowledge-application-checkpoint) to derive questions from the decision, beneficiaries, assumptions and shared dependencies. Refine them after inspecting sources; distinguish evidence needed to commit now from later outcome measurement and optional refinement.
 
 Ground the decision in who experiences the problem, when it occurs, its significance, and the available evidence. Distinguish beneficiary needs, stakeholder preferences, and a requested solution. Reuse the brief's goals, scope, constraints, and information from [knowledge](../vegabond-knowledge/SKILL.md); choose sections that support the decision.
 
@@ -26,6 +26,8 @@ For linked subplans sharing goals, resources, dependencies, or changing decision
 Before relying on a consequential choice or handing back the result, apply relevant [planning review](references/review.md) checks. Small, well-supported changes need only affected checks in the existing brief or document.
 
 ## Verify and return
+
+For time-limited work, give stage rates and the number that can finish after handoffs. Check peak demand, breaks, the last slot and closing. State a cutoff and what happens to overflow. Compare equivalent populations including dropouts and unfinished work.
 
 Read the final plan against its evidence and preservation conditions. Recalculate material estimates and check that scope, capacity, responsibilities, dependencies, and timing agree. Mark estimated costs, suggested owners, targets, and commitments as proposals when unconfirmed. Distinguish document consistency from demonstrated feasibility and measured outcomes; keep unresolved premises attached to dependent decisions.
 

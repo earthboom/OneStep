@@ -7,7 +7,7 @@ description: Use when creating, editing, or producing a consistent series of ras
 
 Use this specialist within OneStep create or revise. In Codex, use the available built-in `imagegen` skill and its execution instructions for image generation and edits. Use the [style and review examples](references/style-and-review.md) when the medium, composition, series consistency, typography, or output constraints warrant more detail.
 
-When invoked directly for work that depends on an existing character or production specification, use [Scout's shared setup](../vegabond-scout/SKILL.md#frame-and-classify). Reuse the brief, or consult [knowledge](../vegabond-knowledge/SKILL.md) for the project's identity and review criteria. Verify supplier-specific dimensions against the applicable approved sheet. If a consequential specification is still missing, use the [research step](../vegabond-research/SKILL.md) within the available source scope and leave the dependent production check open. Self-contained visual requests can proceed directly.
+When invoked directly for work that depends on an existing character or production specification, use [Scout's shared setup](../vegabond-scout/SKILL.md#frame-and-classify). Reuse the brief, or consult [knowledge](../vegabond-knowledge/SKILL.md) for the project's identity and review criteria. Verify supplier-specific dimensions against the applicable approved sheet. If a consequential specification is still missing, check [primary evidence](../../agents/vegabond-agent.md#scope) within the available source scope and leave the dependent production check open. Self-contained visual requests can proceed directly.
 
 ## Define what the image must show
 

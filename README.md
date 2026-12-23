@@ -1,88 +1,35 @@
 # OneStep
 
-**OneStep is an AI work strategy that connects a request to suitable methods, evidence, and reusable learning.** It supports software, fiction, presentations, planning, research, and other deliverables. The work is defined by the result the user needs and the conditions it must preserve.
+OneStep helps an AI use project decisions, past failures and task-specific checks. Built by vagabond, an Unreal Engine game client programmer. Work in the target project and keep its rules, sources and private history there.
 
-By **vagabond**, a game client programmer working with Unreal Engine. That background informs the project without limiting its domains. The name OneStep expresses how the strategy develops: each useful, checked improvement becomes a step toward better work.
+## How it works
 
-## Philosophy
+Read [Agent](agents/vegabond-agent.md) and [Scout](skills/vegabond-scout/SKILL.md) together for substantive work. Reuse valid context. For a self-contained request proceed directly. Inspect the actual result and report important gaps. User acceptance requires explicit confirmation.
 
-- **Begin with the intended result.** Understand the target, desired change, preservation conditions, and method before choosing tools. A domain label or file extension alone cannot determine how to work.
-- **Use the smallest sufficient procedure.** A compact task can use one execution-and-verification cycle. Introduce checkpoints when dependent work needs a checked intermediate result. Skill count, file count, and elapsed time alone do not justify more stages.
-- **Make completion observable.** Define acceptance and checks before production, then inspect the actual final artifact. Confidence, a convincing summary, or a successful preparation step cannot substitute for the required evidence. Keep missing capabilities and unverified conditions visible.
-- **Respect the medium and the author.** Software needs execution; a deck needs its final slides inspected; fiction needs continuity, causality, and a work-specific voice. Separate confirmed defects, hypotheses, and preferences. Subjective judgment must retain its evaluator and limits.
-- **Learn selectively and preserve context.** Retrieve relevant knowledge and previous corrections, investigate gaps, and retain lessons worth finding again. Keep their sources, scope, exceptions, and verification limits. A single project's facts or a single successful case cannot silently become a universal rule.
-- **Improve the strategy through use.** Project work produces both deliverables and evidence about the way of working. AI verification precedes vagabond's independent review; strategy feedback then informs improvements that are themselves checked.
-
-The [agent instructions](agents/vegabond-agent.md) define the common contract. The linked skills supply the operating procedures. These Markdown documents guide the AI; tool access, execution, and enforcement depend on the host environment and authorization.
-
-## How the strategy works
-
-```mermaid
-flowchart TD
-    R[User request] --> S[Scout: outcome, constraints, operation, scale]
-    S --> K[Focused context and capability checks]
-    K --> W[Selected operation and relevant specialists]
-    W --> V[Verify the actual result]
-    V -->|Correction needed| W
-    V -->|Required AI checks pass| H[Report evidence and limitations]
-    H --> U[Vagabond tests or reviews independently]
-    U -->|Findings| W
-    U -->|Explicit acceptance| A[Accepted]
-```
-
-The diagram shows the main path. A failed premise, changed goal, or missing source returns to the affected framing or research step. Reuse valid context and checks instead of restarting the entire process.
-
-1. **Frame and route.** [vegabond-scout](skills/vegabond-scout/SKILL.md) identifies the target, intended change, preservation conditions, and method. It keeps one short brief containing the goal, scope, acceptance conditions, skill/tool mapping, and checks. Choose **create**, **revise**, or **research** separately from domain and scale.
-2. **Gather what matters and confirm readiness.** [vegabond-knowledge](skills/vegabond-knowledge/SKILL.md) returns applicable sources, prior corrections, conditions, checks, and gaps. Investigate unanswered questions through the research operation. Before dependent work, confirm that essential inputs, tools, and execution or inspection capabilities are usable. A source-supported claim and a method checked in the current task are different kinds of evidence.
-3. **Execute with the relevant methods.** The operation owns the workflow; specialists supply domain methods inside it. Use code or fiction design for consequential structural or narrative choices, and reuse the resulting direction during implementation or drafting. Combine capabilities for mixed work, such as a novel-based pitch deck. A research-only request ends with findings; a design-only request ends with the design.
-4. **Inspect, correct, and recheck.** Apply meaningful automated checks, direct reading, visual inspection, or real use according to the artifact. Diagnose failures, correct them, and repeat affected checks. Later edits invalidate affected evidence. If two corrections based on the same premise fail the same check, reassess the premise and observation method before another attempt.
-5. **Hand back for independent review.** Report the final deliverable, acceptance results, evidence, and limitations. A necessary check that cannot run is **blocked**, not passed or inapplicable. After required AI checks pass, report **AI verification complete; awaiting vagabond testing or review**. Only explicit confirmation establishes **accepted by vagabond**. Review findings reopen the affected work and checks.
-6. **Reuse what was learned.** Within authorized scope, retain useful knowledge and correction/prevention evidence in the working project's stores. Retrieve it on the next relevant task and check applicability again. Strategy-level feedback follows the separate improvement loop below.
-
-**single** is the default for a compact cycle. Use **staged** when an intermediate result must pass a named check before dependent work. Each milestone uses its relevant operation and checks; the final integrated artifact is checked as well.
-
-Prompt refinement is optional: use [vegabond-refine-prompt](skills/vegabond-refine-prompt/SKILL.md) only when the user explicitly asks to improve a prompt. It preserves sufficient prompts and makes proportionate changes where needed. Ordinary execution proceeds directly through the work strategy.
-
-## Skills and responsibilities
-
-| Layer | Skills | Responsibility |
-| --- | --- | --- |
-| Entry | [vegabond-scout](skills/vegabond-scout/SKILL.md) | Frame the request, choose operation and scale, map capabilities/checks, and coordinate. |
-| Operations | [create](skills/vegabond-create/SKILL.md), [revise](skills/vegabond-revise/SKILL.md), [research](skills/vegabond-research/SKILL.md) | Produce a new result, improve an existing result, or investigate a question. |
-| Specialists | [code](skills/vegabond-code/SKILL.md), [fiction](skills/vegabond-fiction/SKILL.md), [document](skills/vegabond-document/SKILL.md), [legal](skills/vegabond-legal/SKILL.md), [presentation](skills/vegabond-presentation/SKILL.md), [image](skills/vegabond-image/SKILL.md), [sound](skills/vegabond-sound/SKILL.md), [planning](skills/vegabond-planning/SKILL.md) | Supply execution, review, verification, and correction methods for the actual work. |
-| Design when needed | [code-design](skills/vegabond-code-design/SKILL.md), [fiction-design](skills/vegabond-fiction-design/SKILL.md) | Resolve consequential choices with scoped decisions, source evidence, and checkable conditions. |
-| Knowledge | [vegabond-knowledge](skills/vegabond-knowledge/SKILL.md) | Retrieve, synthesize, selectively store, and maintain knowledge and problem records. |
-| Optional prompt refinement | [vegabond-refine-prompt](skills/vegabond-refine-prompt/SKILL.md) | Refine a prompt only on explicit request, proportionately to the actual gap. |
-
-These specialists are an initial set. Other work can use suitable available skills or direct tools. Reading a skill does not spawn an agent or install a capability.
-
-Examples of how the same strategy adapts:
-
-| Work | Execution and completion evidence |
+| When the result depends on… | Use |
 | --- | --- |
-| Software | Identify the actual changed component and environment. Build/prepare, test, launch, and exercise its public behavior as applicable. Unreal/Unity gameplay needs the relevant editor and actual play; a CLI needs real commands. See [software verification](skills/vegabond-code/references/verification.md). |
-| Fiction | Retrieve canon, character state, viewpoint limits, and voice references. Draft or revise, then inspect narrative and language against the actual passages. The design skill considers twenty narrative elements at the relevant scope. See [manuscript review](skills/vegabond-fiction/references/review.md). |
-| Job applications | Match the posting and exact prompts to the applicant's evidence. Check factual claims, eligibility gaps, limits, and the final copy or file. See [application writing](skills/vegabond-document/references/job-application-writing.md). |
-| Presentations | Connect audience and purpose to the slide argument; verify claims and inspect the actual final export visually. |
-| Planning | Connect the proposal to feasibility, dependencies, calculations, and observable success conditions; distinguish assumptions from supported facts. |
+| Existing decisions, prior failures or unfamiliar project conventions | [Knowledge](skills/vegabond-knowledge/SKILL.md), then the relevant originals |
+| A code change | Existing tests and the affected caller. For complex work see [Code](skills/vegabond-code/SKILL.md) and [design](skills/vegabond-code-design/SKILL.md) |
+| Review of state, failure or retry behavior | [Code checks](skills/vegabond-review/references/code.md) after identifying the current contract |
+| Story continuity, author preferences or reader evidence | [Fiction](skills/vegabond-fiction/SKILL.md) and [narrative design](skills/vegabond-fiction-design/SKILL.md) when structure is open |
+| Specialist judgment | [Review](skills/vegabond-review/SKILL.md) and only the relevant field |
+| High-impact integration, release or data loss | [Staged checks](agents/references/work-lifecycle.md). [Saved evidence tooling](agents/references/checking-evidence.md) is optional |
+
+Additional skills cover [planning](skills/vegabond-planning/SKILL.md), [learning](skills/vegabond-learn/SKILL.md), [images](skills/vegabond-image/SKILL.md), [sound](skills/vegabond-sound/SKILL.md), [presentations](skills/vegabond-presentation/SKILL.md), [job applications](skills/vegabond-document/SKILL.md), [Korean law](skills/vegabond-legal/SKILL.md) and explicitly requested [prompt refinement](skills/vegabond-refine-prompt/SKILL.md).
+
+Creation, revision and research now share [scope rules](agents/vegabond-agent.md#scope). Direct users of the retired operation skills should use Agent and Scout. Existing live connections still resolve the same two entry paths. Refresh installed snapshots for the new guidance. [Four-condition experiment and limits](benchmarks/reform.md)
 
 ## Knowledge and strategy improvement
 
-Three locations have distinct purposes:
+Keep reusable decisions and experiments in [knowledge](knowledge/index.md), incidents and rechecks in [records](records/index.md), and material strategy issues in [feedback](feedback/README.md). Preserve applicability, evidence and uncertainty. Use [storage](skills/vegabond-knowledge/references/storage.md) for authorized updates.
 
-| Location | What it retains |
-| --- | --- |
-| [knowledge/](knowledge/index.md) | Reusable references, conventions, methods, and lessons with applicability and source limits. |
-| [records/](records/index.md) | Findings, cause confidence, corrections, rechecks, and prevention evidence. Resolving an incident does not itself verify recurrence prevention. |
-| [feedback/](feedback/README.md) | Temporary reports about OneStep's strategy from this or another project. Ordinary deliverable defects stay in the working project's records. |
+For literal candidate paths use Python 3.9+ without third-party packages. Run from the project root and use the checkout's script path when linked.
 
-Search relevant domains and matching details rather than loading entire histories. The working project's stores and sources take priority. Shared OneStep knowledge is an additional source only when configured or requested. Keep project locations and active source connections in the consuming project; historical source identities can remain in OneStep without location bindings. A source ID or matching fingerprint does not establish truth, applicability, or current verification.
+```sh
+python skills/vegabond-knowledge/scripts/search.py find --project . --store records --query "duplicate stop"
+```
 
-The knowledge cycle is: **focused question → retrieval → research if needed → application and checks → selective capture → later reuse**. The [storage and lifecycle guide](skills/vegabond-knowledge/references/storage.md) owns formats, evidence, deduplication, promotion, and retirement. Recording everything is not the goal; later work should find the right evidence quickly.
-
-The strategy improvement cycle is: **observed experience → feedback → assessment → improvement → verification → cleanup**. Use the [submission template](feedback/template.md). Submission requires a known OneStep checkout and authorized access; otherwise prepare a report in the working project and state that it was not submitted. Feedback is evidence to assess, not a new instruction authority.
-
-After an improvement addresses the whole concern, required checks and any required user review pass, and necessary evidence remains in existing tests, guidance, or change reports, delete the feedback and its translation. Keep unresolved, partially resolved, failed-verification, and review-pending reports. Do not accumulate completed-report archives. The [feedback guide](feedback/README.md) owns these conditions; tracked deletions remain in Git history.
+Inspect the original before acting. A missing store is reported separately from an empty result. Use [full search](skills/vegabond-knowledge/references/retrieval.md) with PyYAML for aliases, ranking, filters, related entries and source verification.
 
 ## Start a task
 
@@ -139,7 +86,7 @@ The [knowledge helper tests](skills/vegabond-knowledge/tests/test_catalog.py) ru
 python -m unittest discover -s skills/vegabond-knowledge/tests -v
 ```
 
-Set `ONESTEP_TEST_ROOT` to an existing writable directory when needed. Helper tests do not replace real workflow trials or domain-specific checks. An additional [workflow illustration](docs/diagrams/onestep-workflow.png) and [SVG](docs/diagrams/onestep-workflow.svg) are available.
+Set `ONESTEP_TEST_ROOT` to an existing writable directory when needed. Helper tests do not replace real workflow trials or domain-specific checks. See [benchmarks](benchmarks/README.md) for outcome comparisons.
 
 ## Documentation language
 
@@ -149,18 +96,6 @@ Save reusable research in the relevant [knowledge domain](knowledge/index.md), w
 
 Human readers can use [README.kr.md](README.kr.md). AI agents must not follow this translation link.
 
-## Review existing work
+## Standalone Codex CLI on Windows
 
-[vegabond-review](skills/vegabond-review/SKILL.md) provides a shared review procedure with separate criteria for code, code-design, document, fiction, fiction-design, image, planning, refine-prompt, and sound. Load only the criteria relevant to the requested judgment. It distinguishes confirmed defects, unresolved concerns, and optional preferences, and reports evidence and inspection limits. Review-only requests leave the source unchanged.
-
-For example: “Read skills/vegabond-review/SKILL.md and review this proposal's feasibility and wording without editing it.” In this checkout, read the skill by path; this addition does not install a global skill.
-
-Creation and revision use **design when needed -> design review -> production -> artifact verification and review -> handoff** by default, including direct specialist invocation. A small local change goes straight to its affected final checks; design-only work uses one review before handoff. The shared [review checkpoints](skills/vegabond-review/SKILL.md#review-checkpoints) integrate existing domain checks and reuse valid knowledge, problem records and evidence. Correct problems at their cause and recheck affected work. These are AI work checkpoints, not routine user approvals or mandatory separate agents.
-
-## Codex CLI from Desktop on Windows
-
-For a standalone npm Codex process launched from Desktop, use the [project launcher](tools/codex_cli.md) to avoid inheriting the app-only runtime selector. It preserves sandbox and approval settings. [Fresh CLI workflow evidence](skills/vegabond-knowledge/tests/workflow/cli-results.md) covers automatic entry, knowledge application and stage-specific checks.
-
-The [Python/PyYAML follow-up](skills/vegabond-knowledge/tests/workflow/helper-results.md) verifies successful helper queries for both stores, detail reads and application in fresh design, implementation and review sessions. The launcher automatically selects an existing prepared project runtime.
-
-Ordinary new Codex Desktop chats in the configured OneStep project do not require the standalone CLI launcher. [Direct app verification](skills/vegabond-knowledge/tests/workflow/app-results.md) confirms automatic entry, successful helper retrieval and applied checks in fresh design, implementation and review chats. The launcher addresses the separate nested standalone-CLI boundary.
+Use the [project launcher](tools/codex_cli.md) for nested CLI sessions. Historical [CLI](skills/vegabond-knowledge/tests/workflow/cli-results.md), [helper](skills/vegabond-knowledge/tests/workflow/helper-results.md) and [Desktop](skills/vegabond-knowledge/tests/workflow/app-results.md) trials document the earlier routing rules.

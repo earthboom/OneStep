@@ -24,8 +24,12 @@ from urllib.parse import unquote, urlsplit
 # A read-only CLI must not create local/dependency bytecode on first import.
 sys.dont_write_bytecode = True
 
-from catalog import Catalogs, human_file, yaml, LINK, visible_markdown
-from relations import relation_edges, validate_relations
+# The literal CLI needs only the standard library, even in isolated mode.
+yaml = None
+if __name__ != "__main__" or sys.argv[1:2] != ["find"]:
+    from catalog import Catalogs, human_file, yaml, LINK, visible_markdown
+    from relations import relation_edges, validate_relations
+
 try:
     import sqlite3
 except ImportError:
@@ -89,6 +93,11 @@ def analyze_query(query):
             inferred.append(dict(id=rule["id"], matched_fragments=matches, expanded_terms=rule["expand"]))
             hinted.update(normalized(term) for term in rule["expand"])
     tokens = TOKEN.findall(text)
+    # Keep the original identifier and expose its words to ordinary prose.
+    for name in TOKEN.findall(query):
+        parts = re.split(r"(?<=[a-z])(?=[A-Z])", name)
+        if len(tokens) > 1 and name.isalnum() and len(parts) > 1:
+            tokens.extend(normalized(part) for part in parts if len(part) >= 3)
     for aliases in config["groups"]:
         aliases = [normalized(a) for a in aliases]
         found = [a for a in aliases if contains(text, a)]
@@ -145,7 +154,7 @@ def safe_path(project, path):
         raise ValueError(f"linked or outside-project path: {path}")
 
 
-def canonical_files(project):
+def canonical_files(project, stores=("knowledge", "records")):
     def walk(folder, prefix, store, domain=None):
         directories, details = [], []
         with os.scandir(folder) as stream:
@@ -178,7 +187,7 @@ def canonical_files(project):
         for path, relative, child_domain in sorted(directories):
             yield from walk(path, relative, store, child_domain)
 
-    for store in ("knowledge", "records"):
+    for store in stores:
         base = project / store
         if not base.exists():
             continue
@@ -603,6 +612,9 @@ def search(documents, query, *, domains=(), store="both", statuses=(), scope=Non
         # Coverage dominates repeated boilerplate; timestamps are not relevance.
         if meta["status"] == "unknown":
             caveats.append("Legacy metadata is unknown; inspect the original before applying")
+        # Reward verbatim phrases over incidental matches of separate aliases.
+        if any(" " in term and term in literal for term in matched_terms):
+            score += 2 * WEIGHTS["title"]
         hit = compact(doc, caveats)
         hit.update(score=lexical_score(score, covered_weight, sum(importance)),
                    matched_fields=sorted(matched_fields), matched_terms=sorted(matched_terms),
@@ -791,7 +803,7 @@ def execute(args):
             if (checkout / "tools/codex_cli.md").is_file():
                 runtime["setup"] = str(checkout / "tools/codex_cli.md")
             return dict(ok=False, retrieval_ok=False, error="PyYAML is required for this helper.",
-                        runtime=runtime, fallback="Search knowledge/ and records/ in the working project "
+                        runtime=runtime, fallback="Use find --project . --query TERM for literal candidates, or search in the working project "
                         "with rg -g '!*.kr.md' -e '<term>' knowledge records or read their English "
                         "indexes and matching details. No lookup was performed."), 2
         if args.view == "candidates" and args.verify_sources:
@@ -892,8 +904,56 @@ def search_session(defaults):
     return 0
 
 
+def find_paths(argv):
+    """Read only the requested canonical trees. Never infer metadata from raw text."""
+    parser = argparse.ArgumentParser(description="Find a literal phrase or ID without PyYAML.")
+    parser.add_argument("--project", type=Path, required=True)
+    parser.add_argument("--store", choices=("knowledge", "records", "both"), default="both")
+    parser.add_argument("--domain", action="append")
+    parser.add_argument("--query", required=True)
+    parser.add_argument("--limit", type=int, default=5)
+    args = parser.parse_args(argv)
+    query = normalized(args.query.strip())
+    if not query or not 1 <= args.limit <= 100:
+        parser.error("supply a nonempty query and a limit of 1..100")
+    project = args.project.resolve()
+    stores = ("knowledge", "records") if args.store == "both" else (args.store,)
+    try:
+        if not project.is_dir():
+            raise ValueError("missing project")
+        pages = []
+        for store in stores:
+            paths = []
+            base = project / store
+            safe_path(project, base)
+            try:
+                base.stat()
+            except FileNotFoundError:
+                pages.append(dict(store=store, missing=True, paths=[]))
+                continue
+            for relative, (_, domain, _) in canonical_files(project, (store,)):
+                if args.domain and domain not in args.domain:
+                    continue
+                path = project / relative
+                if query in normalized(path.stem) or query in normalized(path.read_text(encoding="utf-8")):
+                    paths.append(relative)
+            paths.sort(key=lambda name: (query != normalized(Path(name).stem), name))
+            pages.append(dict(store=store, missing=False, total=len(paths), paths=paths[:args.limit]))
+        print(json.dumps(dict(ok=True, command="find", candidates_only=True, stores=pages)))
+        return 0
+    except (OSError, ValueError) as exc:
+        print(json.dumps(dict(ok=False, command="find", error=str(exc))))
+        return 2
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, epilog="session reads one search at a time from standard input.")
+    if sys.argv[1:2] == ["find"]:
+        return find_paths(sys.argv[2:])
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Use find --help for dependency-free literal lookup. "
+               "session reads one search at a time from standard input.",
+    )
     parser.add_argument("command", choices=("search", "related", "evaluate", "session"))
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--id", action="append", default=[])

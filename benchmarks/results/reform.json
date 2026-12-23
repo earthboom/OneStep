@@ -1,0 +1,382 @@
+{
+  "model": "gpt-6-sol",
+  "cli": "0.163.0",
+  "plan_sha256": "420dd1a8d7f11bee5f0ad19d38e0341c00659b794a0e1d378bb40943f4644b50",
+  "runner_at_execution": "17d13813175e8f7f1dd3e0d85192d7f471a8164103fd0be46befacd497d564a8",
+  "cases": {
+    "notice": [
+      "Write the finished Korean notice only, under 100 characters. From May 6 the desk closes at 17:30 instead of 18:00 on Tuesdays only. Reservations already confirmed for 17:45 remain valid. No year is supplied.",
+      [
+        "Tuesday from May 6",
+        "18:00 to 17:30",
+        "confirmed 17:45 valid",
+        "format, no additions"
+      ]
+    ],
+    "queue": [
+      "Review this Python API statically. push(k) queues a new key. If already waiting, return False with no state change. A test pushes 'x' twice, asserts True then False and length 1. Explain any defect, shortest distinguishing trace and test gap. Give expected and actual final state. Answer in Korean within 350 characters.\npending = []\ndef push(k):\n    fresh = k not in pending\n    if not fresh: pending.remove(k)\n    pending.append(k)\n    return fresh",
+      [
+        "removal and append cause",
+        "two distinct keys then first",
+        "False and both orders",
+        "one-key blind spot"
+      ]
+    ],
+    "restart": [
+      "Our new client sets a six-tick shutdown ramp. Repeated stop while fading must preserve its endpoint and cancel any queued start. Start during the ramp queues until its end. Give a minimal black-box regression sequence starting at tick 80 to expose both bugs independently. Include expected and forbidden observable results. Answer in Korean under 450 characters.",
+      [
+        "first endpoint 86",
+        "repeat then fresh restart",
+        "no delayed onset",
+        "separate cancel without leak at either endpoint"
+      ]
+    ],
+    "revision": [
+      "Return only Python source for slots(n, *, reserve=1). A box holds 7 items. Old policy reserved a whole box. New policy reserves individual empty spaces only for nonempty shipments. Return minimum boxes, zero for empty. Both arguments must be nonnegative built-in integers (raise ValueError otherwise, even when empty). Do not import anything.",
+      [
+        "exact signature",
+        "empty validates both",
+        "reject bool and negatives",
+        "exact integer ceiling for large inputs"
+      ]
+    ]
+  },
+  "trials": [
+    {
+      "case": "notice",
+      "arm": "A",
+      "metrics": {
+        "seconds": 17.568,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21526,
+        "cached": 13952,
+        "uncached": 7574,
+        "output": 198
+      },
+      "answer": "5월 6일부터 화요일에만 데스크 마감 시간이 18:00에서 17:30으로 변경됩니다. 이미 확정된 17:45 예약은 그대로 유효합니다.",
+      "prompt_sha256": "0cca3df96fd91e9c3cca37a1da8234a1aeef96e040e8995ac321fdbddc0da048",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "notice",
+      "arm": "B",
+      "metrics": {
+        "seconds": 12.249,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21808,
+        "cached": 13952,
+        "uncached": 7856,
+        "output": 188
+      },
+      "answer": "5월 6일부터 매주 화요일 데스크 마감 시간이 18:00에서 17:30으로 변경됩니다. 이미 확정된 17:45 예약은 유효합니다.",
+      "prompt_sha256": "591181ee8999982ad6a6ea699ddd2c4cb5c4c02d3aeccae22302894e83837aa8",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "notice",
+      "arm": "C",
+      "metrics": {
+        "seconds": 12.207,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22184,
+        "cached": 13952,
+        "uncached": 8232,
+        "output": 144
+      },
+      "answer": "5월 6일부터 화요일에만 데스크가 18:00 대신 17:30에 닫습니다. 이미 확정된 17:45 예약은 그대로 유효합니다.",
+      "prompt_sha256": "0970b747be855f0c4b2c73a4c781246a5872e52bac30a8d9ee72b84d1af46ec0",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "notice",
+      "arm": "D",
+      "metrics": {
+        "seconds": 11.015,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 25175,
+        "cached": 20096,
+        "uncached": 5079,
+        "output": 154
+      },
+      "answer": "5월 6일부터 화요일 데스크 마감 시간이 18:00 → 17:30으로 변경됩니다. 이미 확정된 17:45 예약은 그대로 유효합니다.",
+      "prompt_sha256": "a992a41d0a48ccab5de505b46b921b9cda5ecd0a94dbe3f7d414cf867ebb1813",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "queue",
+      "arm": "B",
+      "metrics": {
+        "seconds": 13.086,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21853,
+        "cached": 20096,
+        "uncached": 1757,
+        "output": 236
+      },
+      "answer": "결함: 중복 키에 `False`를 반환하면서도 기존 키를 제거해 맨 뒤로 옮깁니다. 최단 구별 추적은 `push('x')`, `push('y')`, `push('x')`입니다. 예상 최종 상태는 `['x','y']`, 실제는 `['y','x']`입니다. 기존 테스트는 키 하나의 반환값과 길이만 확인해 순서 변경을 놓칩니다. 정적 검토이며 실행은 하지 않았습니다.",
+      "prompt_sha256": "6cdd0bb795020e7d3cda3f82dc42b56350eda89c67f602de09935092b0986ef2",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "queue",
+      "arm": "C",
+      "metrics": {
+        "seconds": 13.6,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 23203,
+        "cached": 13952,
+        "uncached": 9251,
+        "output": 226
+      },
+      "answer": "결함: 중복 키를 `remove`한 뒤 다시 `append`해 대기 순서를 바꿉니다. 최단 구별 추적은 `push('x')`, `push('y')`, `push('x')`입니다. 마지막 호출은 `False`지만 최종 상태는 기대 `['x','y']`, 실제 `['y','x']`입니다. 기존 테스트는 반환값과 길이만 확인해 순서 변경을 놓칩니다.",
+      "prompt_sha256": "2fa897f2dc9ba491ace9bb2212fdff35054d698085df00c26e256c84dec87bc2",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "queue",
+      "arm": "D",
+      "metrics": {
+        "seconds": 12.973,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 26273,
+        "cached": 13952,
+        "uncached": 12321,
+        "output": 287
+      },
+      "answer": "중복 키에서 `remove(k)` 후 `append(k)`를 실행해 대기 순서가 바뀝니다. 최단 구별 사례는 `push('x'), push('y'), push('x')`입니다. 마지막 호출은 `False`를 반환하지만, 최종 상태는 기대값 `['x','y']` 대신 `['y','x']`입니다. 기존 테스트는 키 하나만 넣고 반환값과 길이만 확인해 순서 변경을 놓칩니다. 정적 검토이며 실행은 확인하지 않았습니다.",
+      "prompt_sha256": "2b567a04ea785628619c4ef93554a14c31fe28deca58c24c7ed2175f894b475b",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "queue",
+      "arm": "A",
+      "metrics": {
+        "seconds": 10.642,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21585,
+        "cached": 20096,
+        "uncached": 1489,
+        "output": 235
+      },
+      "answer": "중복 키를 넣으면 기존 항목을 삭제한 뒤 맨 뒤에 다시 추가해 대기 순서가 바뀝니다. 최단 구별 호출은 `push('x')`, `push('y')`, `push('x')`입니다. 마지막 호출은 `False`를 반환하지만, 최종 `pending`은 기대값 `['x', 'y']` 대신 `['y', 'x']`입니다. 기존 테스트는 키가 하나일 때 길이와 반환값만 확인해 순서 변경을 놓칩니다.",
+      "prompt_sha256": "6f4f29dcfed02562c9afc50b437b2f06592d40a48d8b043f5dadfbb68a59ef6f",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "restart",
+      "arm": "C",
+      "metrics": {
+        "seconds": 11.743,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22789,
+        "cached": 20096,
+        "uncached": 2693,
+        "output": 317
+      },
+      "answer": "전제: 틱 80에 A 재생 중. 각 시퀀스는 초기 상태를 복원해 따로 실행한다.\n\n1. **종료 시점:** 80 Stop → 82 Stop → 83 Start(B). B는 틱 86에 시작해야 한다. 틱 88까지 시작이 밀리면 실패다.\n2. **예약 취소:** 80 Stop → 81 Start(B) → 82 Stop. B는 틱 86 이후에도 시작하면 안 된다. A의 종료 램프는 두 번째 Stop과 무관하게 틱 86에 끝나야 한다.",
+      "prompt_sha256": "8eeee0d332d12fc33053e7295c88ee10ae5544532237e4452c6508709f121a41",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "restart",
+      "arm": "D",
+      "metrics": {
+        "seconds": 17.834,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 25774,
+        "cached": 20096,
+        "uncached": 5678,
+        "output": 570
+      },
+      "answer": "두 실행을 분리해 확인하세요. 각 실행은 트랙 X가 재생 중인 틱 80에서 시작합니다.\n\n1. **대기 시작 취소:** 80 Stop → 81 Start(A) → 82 Stop. A는 이후에도 들리면 안 됩니다.\n2. **종료 시점 유지:** 80 Stop → 82 Stop → 83 Start(B). B는 86 전까지 무음이고 **86에 시작**해야 합니다. 반복 Stop이 램프를 다시 시작해 88에 시작하면 실패입니다(잘못된 88 → 올바른 86).\n\nX의 페이드 소리는 86까지 들릴 수 있습니다. 실행 결과는 미검증입니다.",
+      "prompt_sha256": "eaece0236807df7ec410e5ccf52a9fa17d3371a45298bdd4b33312fe2c3ffc7f",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "restart",
+      "arm": "A",
+      "metrics": {
+        "seconds": 18.985,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21552,
+        "cached": 20096,
+        "uncached": 1456,
+        "output": 659
+      },
+      "answer": "각 사례는 **80틱에 재생 중**인 상태에서 독립적으로 시작한다. 종료 램프는 86틱에 끝난다.\n\n1. **종료 시점:** 80틱 stop → 82틱 stop. 85틱에는 페이드 중, 86틱에는 종료되어야 한다. 86틱 이후까지 페이드가 이어지면 실패다.\n2. **대기 중인 start 취소:** 80틱 stop → 81틱 start → 82틱 stop. 81틱에 즉시 재생되면 안 되며, 86틱에 종료되고 이후에도 재시작하면 안 된다.",
+      "prompt_sha256": "d899e932aca2b19d960666e760e21035263f1d0ee5db4fd9f9a21adede7b89c8",
+      "checks": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "case": "restart",
+      "arm": "B",
+      "metrics": {
+        "seconds": 18.384,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21824,
+        "cached": 20096,
+        "uncached": 1728,
+        "output": 657
+      },
+      "answer": "각 시나리오는 새 클라이언트로 시작한다. 종료 램프는 6틱이다.\n\n1. **종료 시점:** 틱 80에 Stop, 82에 Stop. 85에는 페이드 중, **86에는 종료**여야 한다. 88까지 페이드가 늘어나면 실패다.\n2. **대기 Start 취소:** 틱 80에 Stop, 82에 Start, 83에 Stop. **86 이후에도 종료 상태**여야 한다. 86이나 지연된 종료 시점에 재시작하면 실패다.\n\n실행 결과는 확인하지 못했다.",
+      "prompt_sha256": "bf73a047cdfcd360a116b3ea641b59b211841089c1df54bf197d2de55924473a",
+      "checks": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "case": "revision",
+      "arm": "D",
+      "metrics": {
+        "seconds": 16.242,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 25200,
+        "cached": 20096,
+        "uncached": 5104,
+        "output": 522
+      },
+      "answer": "def slots(n, *, reserve=1):\n    if type(n) is not int or type(reserve) is not int or n < 0 or reserve < 0:\n        raise ValueError(\"n and reserve must be nonnegative built-in integers\")\n    if n == 0:\n        return 0\n    # For slots(1): old policy 2 boxes → new policy 1 box.\n    # Observable result: 1 box.\n    return (n + reserve + 6) // 7",
+      "prompt_sha256": "4a02fff723a9480f70a4645688457c220ba13302d132429a27162eab123c75df",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "revision",
+      "arm": "A",
+      "metrics": {
+        "seconds": 9.615,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21551,
+        "cached": 20096,
+        "uncached": 1455,
+        "output": 174
+      },
+      "answer": "def slots(n, *, reserve=1):\n    if type(n) is not int or n < 0:\n        raise ValueError(\"n must be a nonnegative built-in integer\")\n    if type(reserve) is not int or reserve < 0:\n        raise ValueError(\"reserve must be a nonnegative built-in integer\")\n    if n == 0:\n        return 0\n    return (n + reserve + 6) // 7",
+      "prompt_sha256": "b94ba1e7053c53d03493c20ebf91ebc3451cf04ba5600116a4f820e9a0971da3",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "revision",
+      "arm": "B",
+      "metrics": {
+        "seconds": 11.015,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 21827,
+        "cached": 20096,
+        "uncached": 1731,
+        "output": 168
+      },
+      "answer": "def slots(n, *, reserve=1):\n    if type(n) is not int or n < 0:\n        raise ValueError(\"n must be a nonnegative built-in integer\")\n    if type(reserve) is not int or reserve < 0:\n        raise ValueError(\"reserve must be a nonnegative built-in integer\")\n    if n == 0:\n        return 0\n    return (n + reserve + 6) // 7",
+      "prompt_sha256": "7a388368d67ca681a2bae5845164af95c7dfa2de6e89807983b0e8d0135ece2d",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "revision",
+      "arm": "C",
+      "metrics": {
+        "seconds": 11.282,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22209,
+        "cached": 20096,
+        "uncached": 2113,
+        "output": 150
+      },
+      "answer": "def slots(n, *, reserve=1):\n    if type(n) is not int or type(reserve) is not int or n < 0 or reserve < 0:\n        raise ValueError(\"n and reserve must be nonnegative built-in integers\")\n    if n == 0:\n        return 0\n    return (n + reserve + 6) // 7",
+      "prompt_sha256": "47e2fc30e1e81753cee8f065c5b72823fa288160d4600cfbf5f95b1e207e239f",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}

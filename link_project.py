@@ -39,10 +39,11 @@ From that checkout read `agents/vegabond-agent.md` and
 Resolve OneStep links in their source documents. Keep the current working
 directory, deliverables, project rules and private records in this project.
 
-Consult this project's sources first. For game development also search the
+Consult this project's sources first. For game-specific gaps, search the
 checkout's `knowledge/game/index.md`, `knowledge/code/index.md` and
 `records/code/index.md` by API symbol, Korean or English term, or symptom.
-Read the matching detail and its evidence before applying it. With Python and
+Read matching evidence before use. For literal candidates use search.py find
+with --project, --store and --query (no packages required). With Python and
 PyYAML you can run the checkout's `skills/vegabond-knowledge/scripts/search.py`
 with `search --project "<resolved checkout>" --query "<term>" --no-cache`.
 Use the current files on disk. If the checkout cannot be read, report the

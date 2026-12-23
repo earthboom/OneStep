@@ -40,6 +40,6 @@
 
 대조군은 직전 최종본과 바이트 단위로 동일하다. 두 원고 모두 단이가 화덕에서 산의 빵을 꺼내고, 화자가 따뜻한 껍질을 만지며 선물이기를 바란다. 단이가 가르면 단이 쪽에만 김이 나고, 화자는 빌린 빵이라 봄 첫 빵이 산 몫임을 안다. 겨울 빵은 둘이 반씩 먹으며 같은 문장으로 끝난다. 봄 빵을 실제로 돌려주는 사건이나 응답하는 청자를 추가하지 않았다. 달라진 것은 서술 말씨, 청자에게 묻는 내용과 풀이 순서다.
 
-[설계 스킬](../../../../skills/vegabond-fiction-design/SKILL.md#design-a-consequential-turn) · [집필 스킬](../../../../skills/vegabond-fiction/SKILL.md#write-the-reason-a-turn-holds) · [사전 평가 기준·배정](protocol.md) · [원응답](answers/) · [주 채점](primary.json) · [독립 재채점](secondary.json)
+[설계 스킬](../../../../skills/vegabond-fiction-design/references/techniques.md#design-a-consequential-turn) · [집필 스킬](../../../../skills/vegabond-fiction/references/techniques.md#write-the-reason-a-turn-holds) · [사전 평가 기준·배정](protocol.md) · [원응답](answers/) · [주 채점](primary.json) · [독립 재채점](secondary.json)
 
 완독 집단은 장르명 후보나 풀이 질문 없이 작품 전체의 성격을 먼저 말했다. 풀이 집단에는 양쪽 반쪽의 관찰까지 각 판본의 원문을 보여 주되 최종 해설과 끝문장을 주지 않았다. 두 버전 모두 풍습의 규칙은 이미 들려준다. 즉 풀이가 재는 것은 주어진 규칙을 현재의 증거에 적용하는 능력이다.

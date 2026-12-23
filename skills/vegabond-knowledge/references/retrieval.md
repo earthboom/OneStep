@@ -83,7 +83,7 @@ Search adds a separate one-hop relationship result by default; `--depth 0` disab
 
 ## Assemble and check the information brief
 
-Use the shared [information-needs judgment](../../vegabond-scout/references/information-needs.md) before fixing the question set and before applying consequential results. It owns question completeness and adoption decisions; this reference owns finding and assembling evidence for those questions.
+Consult current project originals. Search only when the result could change a decision or check.
 
 1. Split broad requests into answerable questions, recording required context/evidence in the existing brief.
 2. Search each question across relevant stores. Begin with a few details; expand for unanswered questions, prerequisites, conflicts, replacements or failures. The initial three-detail allowance is not a completion limit.

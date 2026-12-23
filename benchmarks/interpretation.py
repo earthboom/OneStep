@@ -12,7 +12,10 @@ import report
 import run
 
 sys.path.insert(0, str(run.ROOT / "tools"))
-import codex_cli
+try:
+    import codex_cli
+finally:
+    sys.path.pop(0)
 
 MODEL = "gpt-6-sol"
 SOURCE = run.HERE / "interpretation.json"
@@ -37,13 +40,10 @@ Compare complete responses first. Report all rounds and costs. Ties or inconsist
 
 
 def guides():
-    previous = subprocess.check_output(["git", "show", PREVIOUS + ":" + GUIDE], cwd=run.ROOT).decode()
-    current = (run.ROOT / GUIDE).read_text(encoding="utf8")
-    # Isolate only the lead-in. The bidirectional and revision rules must stay identical.
-    def intro(body):
-        return body.split("## Completion evidence for any deliverable", 1)[1].split(" For creation and revision,", 1)[0].strip()
-    old, new = intro(previous), intro(current)
-    if old == new or "trace intent" not in new:
+    # Use the recorded treatments rather than parsing retired live headings.
+    old = report.read(BASELINE)["guides"]["old"]
+    new = report.read(run.HERE / "results/2026-12-15-scope-recheck.json")["guide"]
+    if not old or not new or old == new:
         raise ValueError("Expected distinct preflight rules")
     return {"old": old, "new": new}
 
