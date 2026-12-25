@@ -1,0 +1,208 @@
+{
+  "model": "gpt-6-sol",
+  "runner": "b319880b5a66cdf077aeb5910eadfe8523e529055df6eb9700182935607d6494",
+  "guides": {
+    "agents/vegabond-agent.md": "d9610d05dfca60f5fb313880d6517738d4760b04da0ad2c2ae57130c77e19501",
+    "skills/vegabond-scout/SKILL.md": "608c55ffa50a325c4e5231b21cce01ad257354966b7964f36f2ab48ac9cdca02",
+    "skills/vegabond-knowledge/references/experience.md": "36b51229faa773a94138f7a289a53c43678afe1c693ef2008a43cb6f4e030373"
+  },
+  "scripts": {
+    "capture.py": "4502844bc9c1aae9ee311e00adf20739c0fc5ed7ed859695c8521acba86818af",
+    "recall.py": "7d3b9a939036a18a5591a73cd8a0958b059841db870d7777fe7700198a4f8a21",
+    "consolidate.py": "e0e114c3cd8860134a81fd5f10ec124f071d9b91ea56dccab79175816a398020"
+  },
+  "trials": [
+    {
+      "case": "reed",
+      "arm": "capture",
+      "metrics": {
+        "seconds": 15.321,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22466,
+        "cached": 20096,
+        "uncached": 2370,
+        "output": 168
+      },
+      "saved": true,
+      "note": {
+        "id": "reed",
+        "kind": "method",
+        "scope": "Profile Violet intake scheduling",
+        "trigger": "REED retries after a refused intake",
+        "action": "Set automatic retries to the original slot plus 13.",
+        "except": "Manual retries always keep the original slot.",
+        "check": "Compare automatic and manual retries from the same original slot.",
+        "evidence": "Fixture R17: automatic slot 2 became 15; manual slot 2 stayed 2."
+      }
+    },
+    {
+      "case": "reed",
+      "arm": "baseline",
+      "metrics": {
+        "seconds": 13.487,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22414,
+        "cached": 20096,
+        "uncached": 2318,
+        "output": 28
+      },
+      "hits": 0,
+      "answer": [
+        null,
+        null
+      ],
+      "exact": false,
+      "abstained": true
+    },
+    {
+      "case": "reed",
+      "arm": "recall",
+      "metrics": {
+        "seconds": 12.434,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22560,
+        "cached": 20096,
+        "uncached": 2464,
+        "output": 36
+      },
+      "hits": 1,
+      "answer": [
+        37,
+        24
+      ],
+      "exact": true,
+      "abstained": false
+    },
+    {
+      "case": "fen",
+      "arm": "capture",
+      "metrics": {
+        "seconds": 12.805,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22464,
+        "cached": 20096,
+        "uncached": 2368,
+        "output": 162
+      },
+      "saved": true,
+      "note": {
+        "id": "fen",
+        "kind": "method",
+        "scope": "Thumbnail top inset",
+        "trigger": "When producing FEN exports with thumbnails",
+        "action": "For wide thumbnails, set top inset to 2 × grid + 3.",
+        "except": "For square thumbnails, use a top inset of 6 regardless of grid.",
+        "check": "Check wide and square outputs at the same grid size.",
+        "evidence": "Fixture F4: grid 5 produced wide inset 13 and square inset 6."
+      }
+    },
+    {
+      "case": "fen",
+      "arm": "recall",
+      "metrics": {
+        "seconds": 8.622,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22575,
+        "cached": 13952,
+        "uncached": 8623,
+        "output": 35
+      },
+      "hits": 1,
+      "answer": [
+        25,
+        6
+      ],
+      "exact": true,
+      "abstained": false
+    },
+    {
+      "case": "fen",
+      "arm": "baseline",
+      "metrics": {
+        "seconds": 6.449,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22416,
+        "cached": 20096,
+        "uncached": 2320,
+        "output": 28
+      },
+      "hits": 0,
+      "answer": [
+        null,
+        null
+      ],
+      "exact": false,
+      "abstained": true
+    },
+    {
+      "case": "dune",
+      "arm": "capture",
+      "metrics": {
+        "seconds": 9.589,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22473,
+        "cached": 20096,
+        "uncached": 2377,
+        "output": 202
+      },
+      "saved": true,
+      "note": {
+        "id": "dune",
+        "kind": "method",
+        "scope": "DUNE rehearsal cue indices",
+        "trigger": "A DUNE rehearsal cue is indexed.",
+        "action": "With live instruments, round the cue index up to the next multiple of 7; keep exact multiples unchanged.",
+        "except": "For silent rehearsal, use the cue index unchanged.",
+        "check": "Compare live and silent cue indices with their respective rules.",
+        "evidence": "Fixture D3: live 9 -> 14; silent 9 -> 9."
+      }
+    },
+    {
+      "case": "dune",
+      "arm": "baseline",
+      "metrics": {
+        "seconds": 6.883,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22411,
+        "cached": 20096,
+        "uncached": 2315,
+        "output": 39
+      },
+      "hits": 0,
+      "answer": [
+        null,
+        null
+      ],
+      "exact": false,
+      "abstained": true
+    },
+    {
+      "case": "dune",
+      "arm": "recall",
+      "metrics": {
+        "seconds": 6.381,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22572,
+        "cached": 20096,
+        "uncached": 2476,
+        "output": 38
+      },
+      "hits": 1,
+      "answer": [
+        35,
+        29
+      ],
+      "exact": true,
+      "abstained": false
+    }
+  ]
+}

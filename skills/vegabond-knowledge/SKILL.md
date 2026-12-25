@@ -9,6 +9,8 @@ Start with [project originals](references/project-sources.md). Stop when they se
 
 ## Find and synthesize
 
+For a configured project use [automatic experience](references/automatic-experience.md). Run `recall.py --project . --query "symptom or decision"` from the same scripts directory as the lookup helper below, using the absolute script path. Check relevant originals. If needed retry with the component and technical terms. Hooks can suggest candidates. Follow this path even without a hook.
+
 From the working project use the checkout's script with Python 3.9+. Use its absolute path when linked.
 
 ```sh
@@ -26,3 +28,5 @@ Distinguish access failure, absent stores and empty results. Try a focused alter
 ## Save and maintain
 
 Keep private facts local. Within authorized scope use [experience criteria](references/experience.md) and [storage](references/storage.md) for confirmed choices, reusable experiments or failures with reproducible checks. Skip routine logs and speculative user profiles.
+
+Close pending assessments and record meaningful reuse outcomes through [capture](references/automatic-experience.md). Keep canonical sources authoritative.

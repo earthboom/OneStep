@@ -12,6 +12,8 @@ Deliver the requested result. Preserve unrelated work, established behavior and 
 
 Use [Scout](../skills/vegabond-scout/SKILL.md) selectively. Current contracts and canon govern. Historical paths grant no access. Respect [fiction sources](references/fiction-sources.md).
 
+At a confirmed decision, repeated correction, verified experiment or reproduced failure, assess what would change the next task. In a configured writable project, [capture](../skills/vegabond-knowledge/references/automatic-experience.md) the reusable evidence and recheck retrieval before handoff. Report failed saves. Skip routine logs and respect read-only requests.
+
 ## Completion evidence for any deliverable
 
 Format edited code with project settings, preserving unrelated work. Check actual outputs, omissions, unsupported additions and affected callers. Recheck invalidated results after changes. Report material evidence and gaps. User acceptance requires explicit confirmation.

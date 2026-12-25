@@ -1,5 +1,7 @@
 # OneStep performance benchmark
 
+The [experience pilot](memory.md) tests saving, finding and applying a decision across fresh sessions. Replay the nine saved synthetic observations offline with `python -B benchmarks/evaluate_memory.py`.
+
 The [five-condition pilot](transfer.md) separates solving the task, using specialist guidance, finding a scoped record and receiving the same record directly. See the [15 answers and usage](results/2026-12-25-transfer.json). The [case file](suites/transfer.json) contains the grading keys and stays outside trial projects.
 
 ## Run
@@ -13,7 +15,7 @@ python -B -m unittest discover -s skills/vegabond-knowledge/tests
 python -B portable/test_link_project.py
 ```
 
-The full offline command is `python -B -m unittest discover -s benchmarks -v`. On Windows use a Visual Studio developer shell for compiled coverage. Live tests require a separate explicit `--live` invocation, an authenticated [CLI](../tools/codex_cli.md), approved inputs and budget. Each repeat of the current suite starts 15 sessions.
+The full offline command is `python -B -m unittest discover -s benchmarks -v`. On Windows use a Visual Studio developer shell for compiled coverage. Live tests require a separate explicit `--live` invocation, an authenticated [CLI](../tools/codex_cli.md), approved inputs and budget. Each five-condition repeat starts 15 sessions. A new experience pilot starts nine.
 
 ## Rate and report
 

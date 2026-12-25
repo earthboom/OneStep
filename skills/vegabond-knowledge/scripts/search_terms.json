@@ -1,5 +1,9 @@
 {
   "groups": [
+    ["server corrections", "maxwalkspeed", "서버 보정"],
+    ["multiline prompt", "accidental submit"],
+    ["same-speaker", "동일 화자", "같은 화자"],
+    ["병합", "merge"],
     ["camera-relative rendering", "카메라 상대 렌더링"],
     ["work brief"],
     ["복셀", "voxel", "voxels"],
@@ -72,7 +76,6 @@
     ["논리", "logic", "logical"],
     ["합리성", "합리적", "비합리적", "rationality", "rational"],
     ["논문", "paper", "papers"],
-    ["동일 화자", "same-speaker"],
     ["현지화", "localization"],
     ["카탈로그", "지식 목록", "지식목록", "catalog", "catalogs"],
     ["부트스트랩", "최초 생성", "첫 생성", "처음 생성", "처음 만드는", "bootstrap", "first-build", "initial build"],
@@ -87,6 +90,10 @@
     ["오디오 믹싱", "audio mixing", "loudness"]
   ],
   "concepts": [
+    {"id": "movement-pullback", "all": [["달리", "달릴", "달려", "뛰", "이동"], ["뒤로", "뒤쪽", "제자리"], ["끌려", "당겨", "되돌", "튕"]], "exclude": ["벽", "충돌", "넉백", "피격", "카메라"], "expand": ["server corrections", "MaxWalkSpeed"]},
+    {"id": "origin-precision", "all": [["원점", "월드 원점", "좌표"], ["멀어", "멀리", "멀수", "원거리"], ["떨", "흔들", "지터"]], "exclude": ["스키닝", "애니메이션", "그림자", "LOD"], "expand": ["camera-relative rendering"]},
+    {"id": "repeated-submit", "all": [["프롬프트", "영상", "생성", "입력창"], ["줄바꿈", "엔터", "여러 줄"], ["두 번", "두번", "중복", "또", "생성", "제출"]], "exclude": ["자막", "두 개 설정", "출력 개수"], "expand": ["multiline prompt", "accidental submit"]},
+    {"id": "same-speaker-edit", "all": [["같은 인물", "같은 사람", "동일 화자", "같은 화자", "한 명"], ["대사", "말을"], ["합", "병합", "이어", "붙"]], "exclude": ["두 사람", "서로 다른", "다른 화자"], "expand": ["same-speaker", "대사", "병합"]},
     {"id": "distant-vertex-jitter", "all": [["정점", "버텍스"], ["멀어", "멀리", "원거리", "큰 좌표", "대규모 월드"], ["떨", "흔들", "지터"]], "exclude": ["애니메이션", "스키닝", "그림자", "LOD", "모프"], "expand": ["camera-relative rendering"]},
     {"id": "agent-brief-order", "all": [["브리프", "작업 요약"], ["도구 호출", "에이전트", "검색부터", "실행", "마지막 보고", "도구부터"], ["생략", "건너뛰", "완료 처리", "도구 호출 전", "마지막 보고", "도구부터", "빠뜨"]], "exclude": ["이미지", "광고", "디자인 브리프", "제작 브리프"], "expand": ["work brief"]},
     {"id": "editable-chunk-surface", "all": [["청크", "chunk"], ["굴착", "복셀", "이음새", "seam"]], "expand": ["voxel"]},

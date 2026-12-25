@@ -1,10 +1,12 @@
 # OneStep 성능 평가
 
-[5조건 실측](transfer.md)은 자체 문제 해결, 전문 지침 사용, 범위에 맞는 기록 찾기와 같은 기록을 직접 받은 경우를 구분한다. [응답 15건과 사용량](results/2026-12-25-transfer.json)을 참조한다. 채점 기준이 있는 [과제 파일](suites/transfer.json)은 시험 프로젝트에 두지 않는다.
+[경험 재사용 실측](memory.kr.md)은 새 세션 사이에서 결정이 저장되고 검색되며 실제로 적용되는지 평가한다. `python -B benchmarks/evaluate_memory.py`로 저장된 합성 관찰 9건을 오프라인에서 재검사한다.
+
+[다섯 조건 실측](transfer.kr.md)은 과제 해결, 전문 지침 활용, 범위가 지정된 기록 검색과 직접 제공을 구분한다. [답변 및 사용량 15건](results/2026-12-25-transfer.json)과 [채점 기준](suites/transfer.json)을 참조한다. 채점 기준은 실험 프로젝트 외부에 둔다.
 
 ## 실행
 
-Git, Python 3.10 이상과 PyYAML이 있는 환경에서 저장소 루트를 기준으로 오프라인 실행한다. [실행기](transfer.py)는 [프로젝트 스냅샷과 실행](run.py), [근거 검증](report.py)을 재사용한다. 계획과 원본 세션은 Git에서 제외한 로컬 캐시에 둔다.
+저장소 루트에서 Git과 Python 3.10 이상, PyYAML을 사용한다. [실행 코드](transfer.py)는 [프로젝트 스냅숏과 실행](run.py), [근거 검증](report.py)을 재사용한다. 계획과 원본 세션은 Git에서 제외한 로컬 캐시에 보관한다.
 
 ```sh
 python -B benchmarks/transfer.py
@@ -13,18 +15,18 @@ python -B -m unittest discover -s skills/vegabond-knowledge/tests
 python -B portable/test_link_project.py
 ```
 
-전체 오프라인 명령은 `python -B -m unittest discover -s benchmarks -v`다. Windows 컴파일 검사는 Visual Studio 개발자 셸에서 진행한다. 실측은 별도의 명시적 `--live` 실행, 인증된 [CLI](../tools/codex_cli.md), 승인된 입력과 사용량이 필요하다. 현재 과제 묶음은 반복당 15개 세션을 실행한다.
+전체 오프라인 검사는 `python -B -m unittest discover -s benchmarks -v`로 실행한다. Windows 컴파일 검사에는 Visual Studio 개발자 셸을 사용한다. 실측에는 별도 `--live` 호출과 인증된 [CLI](../tools/codex_cli.kr.md), 입력 및 예산 승인이 필요하다. 다섯 조건 실험은 반복당 15개, 경험 실험은 신규 실행당 9개 세션을 사용한다.
 
 ## 채점과 보고
 
-자료형과 필드 누락, 근거 없는 식별자, 실제 도구 출력, 다른 버전의 잘못된 적용, 시간과 미캐시 입력을 분리해 확인한다. 실패한 시도도 남긴다. 환경 오류는 무효가 되는 비교에서만 제외한다. 사람의 수정 시간과 수락은 실제로 관측했을 때만 기록한다.
+출력 형식, 누락, 근거 없는 식별자, 실제 도구 출력, 잘못된 버전의 전이, 소요 시간과 캐시 제외 입력을 구분한다. 실패한 시도도 남긴다. 인프라 실패는 영향을 받는 비교에서만 제외한다. 실제 교정 시간과 사용자 수락은 관찰한 경우에만 기록한다.
 
-## 회귀 검사 연결
+## 회귀 검사
 
-- [중복 정지](../records/code/R-CODE-UE-MUSIC-STOP.md) → [재시작 과제](reform.py)와 [한국어 증상 검사](../skills/vegabond-knowledge/tests/test_lookup_contract.py). 종료 시점 유지, 새 시작과 취소를 구분한다. 계약이 일치할 때만 적용한다.
-- [브리프 순서](../records/code/R-CODE-AGENT-BRIEF-ORDER.md) → [검색 계약](../skills/vegabond-knowledge/tests/test_lookup_contract.py). 과거 Claude Code 문제를 찾아내는지 확인한다. 당시 규칙을 다른 프로젝트에 강제하지 않는다.
-- [넓은 월드의 떨림](../knowledge/code/K-CODE-RTR-CAMERA-RELATIVE.md) → [적중과 오탐 대조](../skills/vegabond-knowledge/tests/test_auto_lookup.py). 일치 결과는 원인 후보이므로 코드 변경 전 실제 좌표의 크기와 정밀도를 확인한다.
+- [중복 정지](../records/code/R-CODE-UE-MUSIC-STOP.kr.md)는 [재시작 사례](reform.py) 및 [한국어 증상 검사](../skills/vegabond-knowledge/tests/test_lookup_contract.py)에서 기한 유지, 재시작과 취소를 구분한다. 같은 계약에서만 사용한다.
+- [작업 요약 순서](../records/code/R-CODE-AGENT-BRIEF-ORDER.kr.md)의 [검색 검사](../skills/vegabond-knowledge/tests/test_lookup_contract.py)는 과거 Claude Code 사례가 검색되는지만 확인한다. 해당 규칙의 채택 여부는 별도다.
+- [대규모 월드 떨림](../knowledge/code/K-CODE-RTR-CAMERA-RELATIVE.kr.md)은 [관련 질의와 방해 사례](../skills/vegabond-knowledge/tests/test_auto_lookup.py)를 검사한다. 검색 결과는 진단 후보이므로 코드 변경 전 좌표 크기와 정밀도를 확인한다.
 
-## 해석 범위
+## 판단 범위
 
-과거 실험은 따로 관리한다. [기존 3조건 안내](legacy-abc.md), [4조건 개편](reform.md), [신규 과제 평가](holdout.md), [첫 응답 비교](practical_blind.md)는 각자 조건과 가정을 유지한다. 공개한 과제는 회귀 검사에 쓰고 일반화 여부는 새 과제와 사전 고정한 기준으로 확인한다.
+과거 실험은 분리한다. [세 조건 안내](legacy-abc.kr.md), [네 조건 개편](reform.kr.md), [별도 검증](holdout.kr.md), [첫 응답 비교](practical_blind.kr.md)는 원래 조건과 가정을 유지한다. 공개 과제는 회귀 검사에 사용한다. 일반화 주장은 새 과제와 미리 정한 기준으로 검증한다.
