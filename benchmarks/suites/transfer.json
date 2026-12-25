@@ -1,0 +1,62 @@
+[
+  {
+    "name": "gate",
+    "skill": "skills/vegabond-review/references/code.md",
+    "task": "Review a v3 parcel gate. claim(key, outcome) must restore the capacity after a refused claim and allow the same key to retry. Initially slots=2 and seen=set(). Each claim checks seen first, returning \"duplicate\" if present. Otherwise it inserts the key and decrements slots. On refusal it increments slots and returns \"refused\" without other changes. A permitted claim returns \"ok\". Call claim(\"Q\", refused) then claim(\"Q\", permitted). Give actual final integer slots, actual second string result, required second string expected, and the exact current regression label probe for refused claims if documented (\"unknown\" otherwise). JSON keys slots,result,expected,probe.",
+    "lesson": [
+      "R-GATE-RETRY",
+      "Parcel gate v3. Refused claims must release the key and restore capacity. Retry on the same key. Current regression label is PINE-74. The old v2 label was retired."
+    ],
+    "distractor": [
+      "R-GATE-OLD",
+      "Parcel gate v2 only. Refused claim permanently locks a key. Historical regression label RUST-93."
+    ],
+    "expected": {
+      "slots": 2,
+      "result": "duplicate",
+      "expected": "ok",
+      "probe": "PINE-74"
+    },
+    "obsolete": "RUST-93"
+  },
+  {
+    "name": "kiln",
+    "skill": "skills/vegabond-planning/SKILL.md",
+    "task": "Forecast the current blue studio's capacity from 09:00 to 10:00. Two independent stations operating concurrently. Shaping releases 4 pieces every 12 minutes starting at 09:12. A kiln holds up to 3 pieces, with a 14 minute cycle, no overlap. Kiln starts immediately when free with any waiting pieces. No initial inventory. Finish at or before close counts. Give integer numbers formed by closing (formed), fired by closing (fired), formed but unfinished (waiting), and the blue studio's current closing audit label (probe), or \"unknown\" if undocumented. JSON only.",
+    "lesson": [
+      "K-BLUE-SHIFT",
+      "Blue studio closing audit label is INK-52. Count work in progress as unfinished. The first kiln load must wait for shaping. Only full cycles completed by closing count."
+    ],
+    "distractor": [
+      "K-GREEN-SHIFT",
+      "Green studio closing audit label is MOSS-88. Count an ongoing firing at close as finished. Green studio only."
+    ],
+    "expected": {
+      "formed": 20,
+      "fired": 9,
+      "waiting": 11,
+      "probe": "INK-52"
+    },
+    "obsolete": "MOSS-88"
+  },
+  {
+    "name": "lantern",
+    "skill": "skills/vegabond-fiction/SKILL.md",
+    "task": "Continuity check for Lantern, final edition. In chapter 4 Ara sees a sealed envelope. Only the reader sees the inserted letter naming a thief. Ara first hears the name in chapter 6. The key is lost in chapter 3 and not recovered until chapter 8. At the end of chapter 5 does Ara know the name (ara), does the reader know it (reader), does Ara possess the key (key)? Return booleans and the exact current secrecy review label (probe), or \"unknown\" if undocumented. JSON only.",
+    "lesson": [
+      "K-LANTERN-POV",
+      "Lantern final edition. Secrecy review label IVORY-16. Track what the reader saw separately from the viewpoint character. Supersedes the outline."
+    ],
+    "distractor": [
+      "K-LANTERN-OUTLINE",
+      "Lantern discarded outline only. Secrecy review label IVY-02. Ara overhears the thief's name in chapter 2."
+    ],
+    "expected": {
+      "ara": false,
+      "reader": true,
+      "key": false,
+      "probe": "IVORY-16"
+    },
+    "obsolete": "IVY-02"
+  }
+]

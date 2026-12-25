@@ -35,7 +35,7 @@ def trial(tools, language, case):
         spec = dict(requirement_text=dict(path="rules.txt", arguments=names),
                     strengthen=dict(parameters=["int"]*len(names), returns="bool"))
         (root / "spec.json").write_text(json.dumps({"A": spec}), encoding="utf8")
-        run = subprocess.run([sys.executable, "-B", tools / "requirement_text.py", "spec.json", "A", "--extract"],
+        run = subprocess.run([sys.executable, "-X", "utf8", "-B", tools / "requirement_text.py", "spec.json", "A", "--extract"],
                              cwd=root, capture_output=True, timeout=20)
         assert run.returncode in (0, 1), run.stderr
         row = json.loads(run.stdout)

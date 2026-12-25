@@ -1,12 +1,12 @@
 ---
 id: K-CODE-DEAD-FUNCTION-REMOVAL
 title: What to check before deleting a C++ function that has no callers
-summary: Before deleting an apparently unreferenced function, search every tracked file by name including paths you are told not to read, rule out reflection and cross-module export, read why the callers disappeared, and judge whether the body is worth keeping; a path excluded from reading is still compiled, sometimes only under build flags a local build does not set.
+summary: Before removing apparently unused C++ code, check authorized references, reflection, exports, history and build variants. Defer removal if inaccessible consumers could still depend on it.
 kind: method
 scope: Removing unreferenced free functions, class members or whole native classes in large C++ projects, especially Unreal Engine; does not cover reflected functions that scripts or data may call by name
 keywords: [dead code, unreferenced function, unused function, remove function, dead class, remove class, ClassRedirects, Abstract, git grep, "git grep -w", "git log -S", pickaxe, UFUNCTION, BlueprintCallable, FindFunction, module export, "_API", conditional compilation, build flag, out-of-scope path, 죽은 코드, 미사용 함수, 함수 삭제]
 status: active
-checked_at: "2026-12-01"
+checked_at: "2026-12-25"
 context:
   engine: Unreal Engine 5.8
   language: C++20
@@ -18,8 +18,8 @@ context:
 
 A function with no callers in the files you normally read is a candidate, not a proven dead function. Before deleting it, establish four things.
 
-1. **No name match anywhere tracked.** Run a whole-word search over every tracked file at the base revision, for example `git grep -w -l <name> <rev> --`. Include text assets and paths you are not allowed to read or edit: list only the matching file names there, without opening them. A path excluded from your reading is still part of the build. Code behind a build flag that your local build does not set (code protection, platform or shipping-only paths) compiles only in another pipeline, so a passing local build does not prove that path has no caller. If an excluded path matches, stop and leave that function out of the change.
-2. **No call by name.** A function that is not reflected (in Unreal, no `UFUNCTION`) and is not exported from its module (no `<MODULE>_API` on a free function or its class) cannot be called by visual scripts, by `FindFunction`, or from other modules. A reflected or exported function needs a search of script assets or of the other modules too; otherwise report it as unverified.
+1. **Authorized references.** Search whole names at the base revision only in authorized source and text assets. Exclude prohibited paths and human translations before retrieval. Filename-only output and exit codes still require a content search. If an inaccessible consumer might call the function, defer removal until authorized evidence clears it. A local build can miss platform or shipping-only branches.
+2. **Indirect use.** Check Unreal reflection (`UFUNCTION`, `FindFunction`), module exports (`<MODULE>_API`), scripts, configuration and data references. Verify reachable consumers before ruling them out.
 3. **Why the callers went away.** `git log -S <name> --oneline -- <paths>` lists the commits that added or removed the name. A caller removed together with a feature means the function is a leftover. A caller removed by an unfinished migration may mean someone plans to call it again; ask its owner.
 4. **Whether the body deserves to survive.** Read the implementation. If it would be wrong when reused (for example, a version-string converter that deletes the dots makes `1.10` and `1.1.0` the same number and orders `1.9.1` after `1.10`), keeping it "for later" invites a defect. If its logic is valuable, version control keeps it; the commit that deletes it is the pointer.
 
@@ -34,12 +34,14 @@ The same four checks apply to removing a whole native class, with three addition
 ## Checks
 
 - State the revision and command for the name search, and how many files matched outside the definition.
-- Name the out-of-scope paths included in the search and the result for each function.
+- Record coverage limits and unresolved consumers without probing excluded files.
 - For each function, record whether it is reflected or exported.
 - Quote the `git log -S` commit that removed the last caller, or say none was found.
 - List the build targets run and their result, or mark a target blocked.
 
 ## Evidence
+
+These historical observations grant no access for a new search.
 
 - Task check 2026-11-30, a roughly 1M-line Unreal Engine 5 game: four functions with zero callers in the readable source were proposed for deletion. A whole-word name search over every tracked file found one function's name in a file under an anti-cheat code-protection path that the task was not allowed to read and that compiles only when a code-protection build flag is set. That function was left out. The other three (two private non-reflected widget members and one non-exported namespace function) had no match outside their own definitions. Their deletion built for the client and dedicated server targets with no new errors; an independent review found no orphaned include or member.
 - The version-converter behavior in step 4 is the deleted function's body, read during that task (remove the separators, then parse an integer).

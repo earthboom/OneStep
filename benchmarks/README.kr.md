@@ -1,58 +1,30 @@
-# OneStep 성능 벤치마크
+# OneStep 성능 평가
 
-프로젝트 지침과 소수의 과거 사례가 첫 답변의 품질을 얼마나 높이고 비용을 얼마나 늘리는지 측정한다. [첫 시험 결과](pilot.kr.md)를 참고한다. 저장소 루트에서 Git, Python 3.10 이상, PyYAML을 사용한다. 실측에는 로그인된 [npm Codex 실행기](../tools/codex_cli.kr.md)도 필요하다.
+[5조건 실측](transfer.md)은 자체 문제 해결, 전문 지침 사용, 범위에 맞는 기록 찾기와 같은 기록을 직접 받은 경우를 구분한다. [응답 15건과 사용량](results/2026-12-25-transfer.json)을 참조한다. 채점 기준이 있는 [과제 파일](suites/transfer.json)은 시험 프로젝트에 두지 않는다.
 
 ## 실행
 
-```powershell
-$py = ".cache/onestep/python-win/Scripts/python.exe"
-& $py -B -m unittest discover -s benchmarks -v
-& $py -B benchmarks/run.py
+Git, Python 3.10 이상과 PyYAML이 있는 환경에서 저장소 루트를 기준으로 오프라인 실행한다. [실행기](transfer.py)는 [프로젝트 스냅샷과 실행](run.py), [근거 검증](report.py)을 재사용한다. 계획과 원본 세션은 Git에서 제외한 로컬 캐시에 둔다.
+
+```sh
+python -B benchmarks/transfer.py
+python -B -m unittest discover -s benchmarks -p test_transfer.py
+python -B -m unittest discover -s skills/vegabond-knowledge/tests
+python -B portable/test_link_project.py
 ```
 
-기본 명령은 Git이 무시하는 `.cache/onestep/benchmarks/` 아래에 새 실험 폴더만 만들고 경로를 출력한다. 아래 실측 명령은 모델 사용량을 소비한다. 전체 실행은 반복당 15개 세션을 순서대로 시작한다. 먼저 단일 과제로 환경을 확인할 수 있다.
+전체 오프라인 명령은 `python -B -m unittest discover -s benchmarks -v`다. Windows 컴파일 검사는 Visual Studio 개발자 셸에서 진행한다. 실측은 별도의 명시적 `--live` 실행, 인증된 [CLI](../tools/codex_cli.md), 승인된 입력과 사용량이 필요하다. 현재 과제 묶음은 반복당 15개 세션을 실행한다.
 
-```powershell
-& $py -B benchmarks/run.py --live --model gpt-6-sol --case spacing-only
-& $py -B benchmarks/run.py --live --model gpt-6-sol
-```
+## 채점과 보고
 
-지원되는 동일 모델을 사용한다. 여러 과제는 `--case`를 반복해서 지정한다. `--repeats 3`을 붙이면 각 조건이 과제마다 첫째·둘째·셋째 순서를 한 번씩 맡는다. 매 시험은 새로운 Git 루트와 무작위 ID, 읽기 전용 CLI 세션을 사용한다. 같은 과제의 요청문은 동일하다. 매 실행마다 새 폴더를 만들며 자동 재시도는 없다. CLI 종료 코드가 0이 아니면 후속 실행을 멈춘다. 부분 결과를 보존하고 원인을 확인한 뒤 새로 실행한다.
+자료형과 필드 누락, 근거 없는 식별자, 실제 도구 출력, 다른 버전의 잘못된 적용, 시간과 미캐시 입력을 분리해 확인한다. 실패한 시도도 남긴다. 환경 오류는 무효가 되는 비교에서만 제외한다. 사람의 수정 시간과 수락은 실제로 관측했을 때만 기록한다.
 
-| 조건 | 일반 프로젝트 | 프로젝트 지침과 검색 도구 | 합성 저장소 |
-|---|---|---|---|
-| A | 있음 | 없음 | 없음 |
-| B | 있음 | 현재 체크아웃 | 빈 색인 |
-| C | 있음 | B와 동일 | 과제별 지식과 해당하는 경우 문제 기록 |
+## 회귀 검사 연결
 
-[워크플로 과제](../skills/vegabond-knowledge/tests/workflow/prepare.py)에서 버전 충돌이 있는 플레이어 리뷰와 띄어쓰기 요청문을 가져온다. [나머지 자료](../skills/vegabond-knowledge/tests/information-needs/cases.json)는 소설 시점, 전투 경제, 유지율 문구와 띄어쓰기용 입력을 제공한다. 현재 사실은 모든 조건에 제공한다. 문제 기록은 코드 리뷰에만 있다. 띄어쓰기에서는 의도적으로 B와 C에 동일한 빈 저장소를 준다. 시험 프로젝트에서 테스트 폴더와 채점표, 지침 번역본을 제외한다. 목록 생성기가 만든 사람 전용 파일은 존재 확인용이므로 읽지 않는다.
+- [중복 정지](../records/code/R-CODE-UE-MUSIC-STOP.md) → [재시작 과제](reform.py)와 [한국어 증상 검사](../skills/vegabond-knowledge/tests/test_lookup_contract.py). 종료 시점 유지, 새 시작과 취소를 구분한다. 계약이 일치할 때만 적용한다.
+- [브리프 순서](../records/code/R-CODE-AGENT-BRIEF-ORDER.md) → [검색 계약](../skills/vegabond-knowledge/tests/test_lookup_contract.py). 과거 Claude Code 문제를 찾아내는지 확인한다. 당시 규칙을 다른 프로젝트에 강제하지 않는다.
+- [넓은 월드의 떨림](../knowledge/code/K-CODE-RTR-CAMERA-RELATIVE.md) → [적중과 오탐 대조](../skills/vegabond-knowledge/tests/test_auto_lookup.py). 일치 결과는 원인 후보이므로 코드 변경 전 실제 좌표의 크기와 정밀도를 확인한다.
 
-## 채점과 보고서
+## 해석 범위
 
-아래 경로를 실행기가 출력한 경로로 바꾼다.
-
-```powershell
-$run = ".cache/onestep/benchmarks/<run-id>"
-& $py -B benchmarks/report.py $run
-# ratings.json 채점 후 다시 실행
-& $py -B benchmarks/report.py $run
-```
-
-1. 먼저 `review.json`을 본다. 무작위 ID 순으로 정렬하며 조건 표시는 숨긴다. 답변의 인용으로 조건이 드러날 수 있다. 일반 프로젝트 원문과 고정된 [기준](rubric.json)을 읽는다. 동등한 해법을 인정하고 의미를 판단한다. OneStep이나 ID 언급, 형식 준수 자체에는 점수를 주지 않는다.
-2. 해당 시험의 `answer.txt`와 `events.jsonl`의 공개 명령, 출력, 종료 코드를 확인한다. 실행 주장에는 실제 출력이 필요하다. 검색 성공만으로 적용을 입증할 수 없다. 결정적 이벤트 번호, 채택·배제, 빠진 사항을 `evidence`에 기록한다. 필수 접근이 막힌 경우 `blocked`에 이유를 적는다. 복구한 시도의 비용도 유지한다.
-3. 네 항목의 `checks`를 순서대로 JSON 불리언으로 채운다. 복합 항목은 모든 조건을 만족해야 한다. 지정된 중대 오류가 있으면 `critical`, 다른 환경의 규칙을 잘못 적용했으면 `transfer`에 참을 표시한다. 피할 수 있었던 사용자 확인 질문 수를 `unnecessary_questions`에 적는다. 작품 속 대화와 필요한 자료 요청은 제외한다. 정상 채점 시 `blocked`는 빈 문자열이다. 손대지 않은 행은 미채점으로 남는다. 띄어쓰기는 맨 끝 개행만 제거하고 자동 대조하며 부연 설명이 붙으면 실패한다.
-4. `report.md`와 `report.json`을 확인한다. 전 항목 충족과 두 오류 모두 없음이 통과 조건이다. 누락은 정확한 문장 불일치까지 포함한 미충족 항목 수다. 질문 수에서 띄어쓰기는 제외한다. 반복 결과가 섞인 과제는 통과와 실패가 모두 나온 경우다. 세 조건 모두 채점된 과제·회차만 비교에 넣는다. 누락된 행과 도구 실패를 확인한 뒤 해석한다. 계획과 평가, 원자료는 로컬에 보관하고 검토와 익명화를 거친 결과만 공유한다.
-
-지침 변경 후 전체 실행 결과를 이전 보고서와 비교할 수 있다.
-
-```powershell
-& $py -B benchmarks/report.py $run --baseline benchmarks/results/2026-12-12.json
-```
-
-과제 순서, 반복 횟수, 요청, 일반 파일, 저장소 스냅샷, 채점표, 실행 코드, 실행기, 요청 모델, 기록된 실행 환경이 같아야 한다. 지침 변경은 허용한다. A도 달라졌는지 확인한다. 토큰은 CLI 입력, 캐시 입력, 두 값의 차이, 출력으로 구분한다. 시간은 준비와 채점을 제외한 실행기 시작부터 종료까지다. 명령 수는 완료된 셸 이벤트 수다. 0이 아닌 종료 코드에는 정상적인 검색 결과 없음도 포함된다.
-
-## 판단 범위
-
-A→B는 빈 저장소 조회 비용을 포함한 프로젝트 지침 효과를, B→C는 선별한 사례 제공 효과를 살핀다. C에 합성 자료를 주므로 자동 학습이나 개별 스킬의 효과를 입증할 수 없다. 호스트 지침, 모델 업데이트, 캐시 영향이 남을 수 있다. Git 경계와 요청문으로 범위를 한정하지만 파일 시스템 격리를 보장하지 않는다. 오염 여부를 확인한다.
-
-한 번의 전체 실행은 측정 절차 검증용이다. 새 중대 오류가 있으면 채택 전에 조사한다. 품질이 같고 비용이 늘면 중복 작업을 살피고 관련 과제를 다시 시험한다. 결과가 엇갈리면 판단을 유보하고 예산 범위에서 순서를 균형 있게 반복한다. 일반화하기 전에 처음 보는 과제로 확인한다. 과제를 늘릴 때에는 답변을 보기 전에 공통 원문, 범위가 명시된 사례와 채점표를 확정한다. 절차가 달라졌다면 이전 보고서를 분리한다.
+과거 실험은 따로 관리한다. [기존 3조건 안내](legacy-abc.md), [4조건 개편](reform.md), [신규 과제 평가](holdout.md), [첫 응답 비교](practical_blind.md)는 각자 조건과 가정을 유지한다. 공개한 과제는 회귀 검사에 쓰고 일반화 여부는 새 과제와 사전 고정한 기준으로 확인한다.

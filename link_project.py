@@ -31,6 +31,18 @@ END = "<!-- onestep:checkout:end -->"
 RULE = f"""{START}
 ## OneStep
 
+For substantive work read `{POINTER}` in this project root.
+Resolve `checkout` from this root, using `../OneStep` only if the file is absent.
+Follow that checkout's `agents/vegabond-agent.md` and
+`skills/vegabond-scout/SKILL.md`. Resolve links from their source documents.
+Keep the working directory, instructions, sources and private records here.
+Use current files. Report the path and access problem if unavailable.
+{END}"""
+
+# Exact previous template, used only for conservative bulk migration.
+PREVIOUS_RULE = f"""{START}
+## OneStep
+
 For each new substantive task, read `{POINTER}` in this project root.
 Its `checkout` value locates the OneStep folder. Resolve relative values from
 this project root. If the file is absent, use the sibling folder `../OneStep`.
@@ -380,16 +392,142 @@ def connect(project, check, local=False):
     # Preflight all inputs first. Replace one file atomically and retry safely if interrupted.
     if changes:
         pointer.parent.mkdir(exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=project) as scratch:
-            for index, (path, before, after) in enumerate(changes):
-                if read_file(path) != before:
-                    raise ValueError(f"File changed during setup. Rerun after checking {path}.")
-                staged = Path(scratch) / str(index)
-                staged.write_bytes(after)
-                if path.exists():
-                    shutil.copymode(path, staged)
-                os.replace(staged, path)
+        replace_files(project, changes)
     print(f"Connected: {project} -> {CHECKOUT} ({len(changes)} files updated)")
+
+
+def replace_files(project, changes):
+    """Only replace the exact bytes checked in preflight."""
+    with tempfile.TemporaryDirectory(dir=project) as scratch:
+        for index, (path, before, after) in enumerate(changes):
+            if read_file(path) != before:
+                raise ValueError(f"File changed during setup. Rerun after checking {path}.")
+            staged = Path(scratch) / str(index)
+            staged.write_bytes(after)
+            if path.exists():
+                shutil.copymode(path, staged)
+            os.replace(staged, path)
+
+
+ENTRY_FILES = ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "AGENTS.override.md")
+MODES = ("shared", "personal", "direct", "junction")
+
+
+def registry_path():
+    return Path(os.environ.get("ONESTEP_HOME") or Path.home() / ".onestep").expanduser().absolute() / "projects.json"
+
+
+def registered():
+    path = registry_path()
+    raw = read_file(path)
+    data = json.loads(raw.decode("utf-8")) if path.exists() else {}
+    if not isinstance(data, dict) or any(not Path(k).is_absolute() or v not in MODES
+                                         for k, v in data.items()):
+        raise ValueError(f"Invalid project list: {path}")
+    return raw, data
+
+
+def remember(project, mode):
+    path = registry_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    before, projects = registered()
+    projects[str(project)] = mode
+    after = (json.dumps(projects, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
+    if before == after:
+        return
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        staged = Path(tmp) / "projects.json"
+        staged.write_bytes(after)
+        if read_file(path) != before:
+            raise ValueError(f"Project list changed, retry: {path}")
+        os.replace(staged, path)
+
+
+def inspect_link(project, expected=None, update=False):
+    if not project.is_dir() or project.resolve() != project or project == CHECKOUT or CHECKOUT in project.parents:
+        raise ValueError("Missing, relocated or invalid project root")
+    marker = personal_marker(project, False)
+    personal = marker and (marker.exists() or marker.is_symlink())
+    originals = {name: read_file(project / name) for name in ENTRY_FILES}
+    docs = {name: raw.decode("utf-8-sig").replace("\r\n", "\n")
+            for name, raw in originals.items()}
+    shared = any(START in t or END in t for t in docs.values())
+    mode = "personal" if personal else "shared" if shared else "direct"
+    if mode == "direct":
+        t = docs["AGENTS.override.md"].strip() or docs["AGENTS.md"]
+        for rel in ("agents/vegabond-agent.md", "skills/vegabond-scout/SKILL.md"):
+            refs = re.findall(r'[\x60(]([^\x60()\r\n]*?' + re.escape(rel) + r')[\x60)]', t)
+            if not refs or any((project / ref).resolve() != CHECKOUT / rel for ref in refs):
+                raise ValueError(f"Missing or conflicting direct reference to {rel}")
+        links = [project / ".agents" / name for name in ("agents", "skills")]
+        if any(link.resolve() != link for link in links):
+            if not all(link.resolve() == CHECKOUT / link.name for link in links):
+                raise ValueError("Incomplete or conflicting .agents links")
+            mode = "junction"
+    if expected and mode != expected:
+        raise ValueError(f"Connection type changed to {mode}. Review before tracking again.")
+    if personal:
+        # The existing personal setup supports a co-located team link. Keep it read-only.
+        connect(project, True, True)
+    changes = []
+    for name, t in docs.items():
+        if ZIP_RULE in t or re.search(r'vegabond-(create|revise|research)\b|create/revise/research|single/staged', t):
+            raise ValueError(f"{name} contains portable or retired instructions. Review manually.")
+        if not shared or (name == "AGENTS.override.md" and not t.strip()):
+            continue
+        if t.count(START) != 1 or t.count(END) != 1 or t.index(START) > t.index(END):
+            raise ValueError(f"Missing or invalid managed block in {name}")
+        current = t[t.index(START):t.index(END) + len(END)]
+        if current not in (RULE, PREVIOUS_RULE):
+            raise ValueError(f"Custom managed block in {name}. Review manually.")
+        if current == PREVIOUS_RULE:
+            before = originals[name]
+            changes.append((project / name, before, merge_rule(before)))
+    if mode == "shared":
+        pointer = project / POINTER
+        if shared_checkout(project, pointer, read_file(pointer)) != CHECKOUT:
+            raise ValueError("Shared checkout differs")
+        if changes and update:
+            replace_files(project, changes)
+            return inspect_link(project, mode)
+    elif changes:
+        raise ValueError("Team block needs a separate shared update. Personal connection is read-only.")
+    return mode, "outdated" if changes else "current"
+
+
+def manage(args):
+    if args.list:
+        print(json.dumps(registered()[1], ensure_ascii=True, indent=2))
+        return 0
+    verify_checkout()
+    if args.track:
+        project = args.track.resolve(strict=True)
+        mode, status = inspect_link(project)
+        remember(project, mode)
+        print(f"{mode} {status} {project}")
+        return 0
+    failed = False
+    if args.doctor:
+        import importlib.util
+        print(f"Python {sys.version.split()[0]} | registry {registry_path()}")
+        print("Ranked search requires Python 3.9+ and PyYAML. PyYAML detected:",
+              importlib.util.find_spec("yaml") is not None)
+        for host, path in zip(("Codex", "Claude Code", "Gemini CLI"), discovery_files()):
+            text = read_file(path).replace(b"\r\n", b"\n")
+            ok = gemini_registered(path, text) if host == "Gemini CLI" else PERSONAL_STARTUP.encode() in text
+            print(host, "registered" if ok else "not registered", path)
+    projects = registered()[1]
+    if not projects:
+        print("No tracked projects. Use --track with an existing linked root.")
+    for path, expected in projects.items():
+        try:
+            mode, status = inspect_link(Path(path), expected, args.update_all)
+            failed |= status != "current"
+            print(f"{mode} {status} {path}")
+        except (OSError, ValueError, RuntimeError) as exc:
+            failed = True
+            print(f"{expected} error {path}: {exc}")
+    return int(failed)
 
 
 if __name__ == "__main__":
@@ -399,10 +537,19 @@ if __name__ == "__main__":
     target.add_argument("--register", action="store_true",
                         help="Make this checkout discoverable on request in local Codex, Claude Code and Gemini CLI sessions")
     target.add_argument("--gemini-session-start", action="store_true", help=argparse.SUPPRESS)
+    target.add_argument("--track", type=Path, help="Register a verified existing connection without editing it")
+    target.add_argument("--list", action="store_true", help="List machine-local connections")
+    target.add_argument("--doctor", action="store_true", help="Inspect registration, runtime and known projects")
+    target.add_argument("--check-all", action="store_true", help="Validate all known links without writing")
+    target.add_argument("--update-all", action="store_true", help="Refresh only recognized shared templates")
     parser.add_argument("--check", action="store_true", help="Verify the connection without writing")
     parser.add_argument("--local", action="store_true", help="Use a personal binding in this Git worktree")
     args = parser.parse_args()
     try:
+        if args.list or args.doctor or args.track or args.check_all or args.update_all:
+            if args.check or args.local:
+                parser.error("--check and --local do not apply to project management")
+            sys.exit(manage(args))
         if args.gemini_session_start:
             print(json.dumps(gemini_session_start(), ensure_ascii=True))
         elif args.register:
@@ -411,5 +558,9 @@ if __name__ == "__main__":
             register(args.check)
         else:
             connect(args.project, args.check, args.local)
+            if not args.check:
+                project = args.project.resolve()
+                marker = personal_marker(project, False)
+                remember(project, "personal" if marker and marker.is_file() else "shared")
     except (OSError, ValueError) as error:
         parser.exit(1, f"OneStep: {error}\n")

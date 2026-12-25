@@ -904,6 +904,66 @@ def search_session(defaults):
     return 0
 
 
+def literal_pages(args, *, exact_id=False):
+    query = normalized(args.query[0].strip())
+    project = args.project.resolve()
+    stores = ("knowledge", "records") if args.store == "both" else (args.store,)
+    if not project.is_dir():
+        raise ValueError("missing project")
+    pages = []
+    for store in stores:
+        paths = []
+        base = project / store
+        safe_path(project, base)
+        try:
+            base.stat()
+        except FileNotFoundError:
+            pages.append(dict(store=store, missing=True, paths=[]))
+            continue
+        for relative, (_, domain, _) in canonical_files(project, (store,)):
+            if args.domain and domain not in args.domain:
+                continue
+            path = project / relative
+            if exact_id:
+                if query == normalized(path.stem):
+                    paths.append(relative)
+            elif query in normalized(path.stem) or query in normalized(path.read_text(encoding="utf-8")):
+                paths.append(relative)
+        paths.sort(key=lambda name: (query != normalized(Path(name).stem), name))
+        pages.append(dict(store=store, missing=False, total=len(paths), paths=paths[:args.limit]))
+    return pages
+
+
+def route_lookup(args):
+    """Fast ID/API path, ranked prose, and explicit degradation without PyYAML."""
+    if not args.query or any(not q.strip() for q in args.query):
+        raise ValueError("lookup requires a nonempty --query")
+    if not args.project.is_dir() or not 1 <= args.limit <= 100:
+        raise ValueError("supply an existing project and limit of 1..100")
+    if args.cases or args.id:
+        raise ValueError("lookup takes --query, not --cases or --id")
+    query = args.query[0].strip()
+    advanced = (len(args.query) > 1 or args.context or args.scope or args.status or
+                args.view or args.offset or args.store == "each" or args.verify_sources or
+                args.source_root or args.include_superseded or args.all_variants or
+                args.depth != 1 or args.refresh or args.portable_library)
+    identifier = re.fullmatch(r"[KR]-[A-Z0-9_-]+", query, re.I)
+    symbol = re.fullmatch(r"[A-Za-z_][\w:]*", query) and re.search(r"[a-z][A-Z]|::|_", query)
+    if not advanced and (identifier or symbol or yaml is None):
+        pages = literal_pages(args, exact_id=bool(identifier))
+        if yaml is None or any(page.get("paths") for page in pages):
+            result = dict(ok=True, command="lookup", route="id" if identifier else "literal",
+                          candidates_only=True, stores=pages, ranked_available=yaml is not None,
+                          warning="Paths only. Check current status, scope and evidence in the original.")
+            if yaml is None:
+                result["fallback"] = "PyYAML unavailable. Only literal matches were checked."
+            return result, 0
+    options = argparse.Namespace(**dict(vars(args), command="search"))
+    result, code = execute(options)
+    result.update(command="lookup", route="ranked")
+    return result, code
+
+
 def find_paths(argv):
     """Read only the requested canonical trees. Never infer metadata from raw text."""
     parser = argparse.ArgumentParser(description="Find a literal phrase or ID without PyYAML.")
@@ -916,29 +976,9 @@ def find_paths(argv):
     query = normalized(args.query.strip())
     if not query or not 1 <= args.limit <= 100:
         parser.error("supply a nonempty query and a limit of 1..100")
-    project = args.project.resolve()
-    stores = ("knowledge", "records") if args.store == "both" else (args.store,)
     try:
-        if not project.is_dir():
-            raise ValueError("missing project")
-        pages = []
-        for store in stores:
-            paths = []
-            base = project / store
-            safe_path(project, base)
-            try:
-                base.stat()
-            except FileNotFoundError:
-                pages.append(dict(store=store, missing=True, paths=[]))
-                continue
-            for relative, (_, domain, _) in canonical_files(project, (store,)):
-                if args.domain and domain not in args.domain:
-                    continue
-                path = project / relative
-                if query in normalized(path.stem) or query in normalized(path.read_text(encoding="utf-8")):
-                    paths.append(relative)
-            paths.sort(key=lambda name: (query != normalized(Path(name).stem), name))
-            pages.append(dict(store=store, missing=False, total=len(paths), paths=paths[:args.limit]))
+        args.query = [args.query]
+        pages = literal_pages(args)
         print(json.dumps(dict(ok=True, command="find", candidates_only=True, stores=pages)))
         return 0
     except (OSError, ValueError) as exc:
@@ -954,7 +994,7 @@ def main():
         epilog="Use find --help for dependency-free literal lookup. "
                "session reads one search at a time from standard input.",
     )
-    parser.add_argument("command", choices=("search", "related", "evaluate", "session"))
+    parser.add_argument("command", choices=("lookup", "search", "related", "evaluate", "session"))
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--id", action="append", default=[])
     parser.add_argument("--cases", type=Path)
@@ -965,7 +1005,13 @@ def main():
             parser.error("session requires an existing project and reads its queries from standard input")
         args.project = args.project.resolve()
         return search_session(args)
-    response, code = execute(args)
+    if args.command == "lookup":
+        try:
+            response, code = route_lookup(args)
+        except SEARCH_ERRORS as exc:
+            response, code = dict(ok=False, command="lookup", error=str(exc)), 2
+    else:
+        response, code = execute(args)
     if args.view:
         print(json.dumps(response, ensure_ascii=True, separators=(",", ":")))
     else:

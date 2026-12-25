@@ -33,7 +33,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def observe(folder):
+def observe(folder, *, allow_tool_failure=False):
     execution = read(folder / "execution.json")
     if execution["exit"] or not execution["unchanged"]:
         raise ValueError("CLI error or modified inputs")
@@ -63,7 +63,7 @@ def observe(folder):
     if not all(type(v) is int and v >= 0 for v in values) or values[0] < values[1]:
         raise ValueError("Invalid token usage")
     failed = sum(item["exit_code"] != 0 for item in commands)
-    if commands and failed == len(commands):
+    if commands and failed == len(commands) and not allow_tool_failure:
         raise ValueError("No successful command. Inspect tool availability")
     metrics = dict(seconds=execution["seconds"], commands=len(commands), nonzero=failed,
                    input=values[0], cached=values[1], uncached=values[0] - values[1], output=values[2])

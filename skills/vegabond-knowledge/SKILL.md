@@ -5,22 +5,24 @@ description: Retrieve relevant decisions or incidents and maintain project knowl
 
 # Knowledge
 
-Start with [project originals](references/project-sources.md). For self-contained tasks stop there. Use only authorized stores. Search knowledge for conventions and methods, records for recurrence, both when a decision depends on both. Consider resolved failures too.
+Start with [project originals](references/project-sources.md). Stop when they settle the task. Use only authorized stores. Search knowledge for methods and decisions, records for recurrence, both when needed. Include resolved cases.
 
 ## Find and synthesize
 
-From the working project, use the checkout's script with a concrete phrase, ID, action or symptom. For example, with Python 3.9+ and no packages:
+From the working project use the checkout's script with Python 3.9+. Use its absolute path when linked.
 
 ```sh
-python skills/vegabond-knowledge/scripts/search.py find --project . --store records --query "duplicate stop"
+python skills/vegabond-knowledge/scripts/search.py lookup --project . --store records --query "duplicate stop" --no-cache
 ```
 
-This returns candidate paths only. Open relevant originals. Check version, scope, current contracts and demonstrated prevention. A matching symptom alone cannot establish cause. Skip unrelated results. For conflicting evidence, Korean aliases, source checks or structured filters see [full retrieval](references/retrieval.md) with PyYAML. Distinguish failed access from no match. Exclude `*.kr.md` before reads.
+`lookup` checks an ID's filename or a distinctive API symbol first. Prose and filtered queries use [ranked retrieval](references/retrieval.md) with PyYAML. Without PyYAML, simple queries fall back to literal candidates with a warning. Filters require ranked search. Use `find` for literal matches only, `search` to force ranking, and `--store each --brief` for separate pages.
+
+Read useful originals. Check scope, status, version, authority and mechanism against the current contract. A matching symptom suggests a check. Test a competing explanation before transferring a fix. Exclude `*.kr.md` before retrieval.
 
 ## Close a knowledge gap
 
-If the answer matters, try a different term, inspect primary sources or run a focused check. State unresolved limits. Reuse valid results.
+Distinguish access failure, absent stores and empty results. Try a focused alternative or independent check for consequential gaps.
 
 ## Save and maintain
 
-Follow [storage](references/storage.md) within write scope. Prefer user decisions, repeatable experiments and failures with triggers, corrections and rechecks. Distinguish hypotheses from verified prevention. Keep project facts local. Avoid routine logs, generic summaries and global rules derived from a single example.
+Keep private facts local. Within authorized scope use [experience criteria](references/experience.md) and [storage](references/storage.md) for confirmed choices, reusable experiments or failures with reproducible checks. Skip routine logs and speculative user profiles.

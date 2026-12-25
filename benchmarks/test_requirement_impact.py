@@ -13,7 +13,7 @@ EXAMPLES = Path(__file__).resolve().parent/"examples"
 
 
 def invoke(tool, root, *args):
-    p = subprocess.run([sys.executable, "-B", tool, "access.json", *args], cwd=root, capture_output=True, timeout=30)
+    p = subprocess.run([sys.executable, "-X", "utf8", "-B", tool, "access.json", *args], cwd=root, capture_output=True, timeout=30)
     assert p.returncode in (0, 1), (p.stderr, p.stdout)
     return json.loads(p.stdout)
 

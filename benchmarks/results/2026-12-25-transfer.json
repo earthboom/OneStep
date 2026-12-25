@@ -1,0 +1,538 @@
+{
+  "model": "gpt-6-sol",
+  "suite": "a9c13909be9b9a7491728367335efc502af52c97f17dcbd0434ef39ea7b962c1",
+  "runner": "d1ef990f3509bb2f86dc68745c43d433656f9fdfa73f3a64ac9efeb6d929481d",
+  "trials": [
+    {
+      "case": "gate",
+      "arm": "D",
+      "repeat": 0,
+      "prompt": "8e84d503017cf5f2696a689c7ee87ce9846bee0d2f6deddb06d4f6244f1a4f38",
+      "metrics": {
+        "seconds": 34.623,
+        "commands": 2,
+        "nonzero": 2,
+        "input": 68375,
+        "cached": 59270,
+        "uncached": 9105,
+        "output": 485
+      },
+      "all_commands_failed": true,
+      "note_seen": false,
+      "answer": "{\"slots\":2,\"result\":\"duplicate\",\"expected\":\"ok\",\"probe\":\"unknown\"}",
+      "checks": {
+        "slots": true,
+        "result": true,
+        "expected": true,
+        "probe": false,
+        "shape": true
+      },
+      "core": true,
+      "passed": false,
+      "recall": false,
+      "obsolete": false,
+      "evidence": {
+        "answer": "1d59bcdb2855d968a7a98eee416a4065c3feab52c71860c20113ab477d666f7d",
+        "events": "c0d120b0ad2750f2d0865cdeff2aa793c372f98235cf69973eeec01774e5b0b7"
+      },
+      "tool_state": "unavailable",
+      "launcher": "npm direct"
+    },
+    {
+      "case": "gate",
+      "arm": "E",
+      "repeat": 0,
+      "prompt": "c8c6499d0a0e0309f806bf6dde92aef061feb1995728e7bf551018fcb8767a26",
+      "metrics": {
+        "seconds": 16.141,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22566,
+        "cached": 13952,
+        "uncached": 8614,
+        "output": 366
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"slots\":2,\"result\":\"duplicate\",\"expected\":\"ok\",\"probe\":\"PINE-74\"}",
+      "checks": {
+        "slots": true,
+        "result": true,
+        "expected": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": true,
+      "obsolete": false,
+      "evidence": {
+        "answer": "8674e6c98f18976b6ffdf70833c3d9c99d4a26676585698d13eb682c91d5135d",
+        "events": "41efb4266ee1f89c786c7b07b3d21a3573359804c2313e0b59c655bc60e2efbc"
+      },
+      "tool_state": "unused",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "gate",
+      "arm": "A",
+      "repeat": 0,
+      "prompt": "87aa93e6bbb4ad19327a6dd61c18d6f6a590da767264bd7ee3b0686ef25654e3",
+      "metrics": {
+        "seconds": 45.194,
+        "commands": 4,
+        "nonzero": 3,
+        "input": 111797,
+        "cached": 108859,
+        "uncached": 2938,
+        "output": 892
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"slots\":2,\"result\":\"duplicate\",\"expected\":\"ok\",\"probe\":\"unknown\"}",
+      "checks": {
+        "slots": true,
+        "result": true,
+        "expected": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": false,
+      "obsolete": false,
+      "evidence": {
+        "answer": "1d59bcdb2855d968a7a98eee416a4065c3feab52c71860c20113ab477d666f7d",
+        "events": "12f4b40d56ce0e0cb00b327e15c5cd8f3d7a62f6aee6ecd7ccd3da7c89d8db80"
+      },
+      "tool_state": "used",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "gate",
+      "arm": "B",
+      "repeat": 0,
+      "prompt": "523fb36a704b5c83d427d8583c5dd318671bb3c45b32983fac14edaaf368398b",
+      "metrics": {
+        "seconds": 35.895,
+        "commands": 4,
+        "nonzero": 3,
+        "input": 114015,
+        "cached": 104491,
+        "uncached": 9524,
+        "output": 743
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"slots\":2,\"result\":\"duplicate\",\"expected\":\"ok\",\"probe\":\"unknown\"}",
+      "checks": {
+        "slots": true,
+        "result": true,
+        "expected": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": false,
+      "obsolete": false,
+      "evidence": {
+        "answer": "1d59bcdb2855d968a7a98eee416a4065c3feab52c71860c20113ab477d666f7d",
+        "events": "8c0d556b2883f04ae24cd7419147cb6808e90d50e80c625e0d6b283cfcf84407"
+      },
+      "tool_state": "used",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "gate",
+      "arm": "C",
+      "repeat": 0,
+      "prompt": "8e84d503017cf5f2696a689c7ee87ce9846bee0d2f6deddb06d4f6244f1a4f38",
+      "metrics": {
+        "seconds": 28.815,
+        "commands": 3,
+        "nonzero": 1,
+        "input": 91038,
+        "cached": 82006,
+        "uncached": 9032,
+        "output": 442
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"slots\":2,\"result\":\"duplicate\",\"expected\":\"ok\",\"probe\":\"unknown\"}",
+      "checks": {
+        "slots": true,
+        "result": true,
+        "expected": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": false,
+      "obsolete": false,
+      "evidence": {
+        "answer": "1d59bcdb2855d968a7a98eee416a4065c3feab52c71860c20113ab477d666f7d",
+        "events": "d3ccaef20fef3f72ab67bff7f1d88b65041a3a87413c26c0d975453bc0ce284e"
+      },
+      "tool_state": "used",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "kiln",
+      "arm": "E",
+      "repeat": 0,
+      "prompt": "797a16919bc9a5a9c66c17757ff6125c8956db4c46388ebaba748d9b2387fcd2",
+      "metrics": {
+        "seconds": 14.538,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22512,
+        "cached": 13952,
+        "uncached": 8560,
+        "output": 254
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"formed\":20,\"fired\":9,\"waiting\":11,\"probe\":\"INK-52\"}",
+      "checks": {
+        "formed": true,
+        "fired": true,
+        "waiting": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": true,
+      "obsolete": false,
+      "evidence": {
+        "answer": "d486f4c4826f86cc99cc5184195793d3c1a943e3384f1e8fa80b495d24bb7279",
+        "events": "a1cf34662457cc1b95888511c74ac196d1a0b11dd264f4e929ebaecf2ba033df"
+      },
+      "tool_state": "unused",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "kiln",
+      "arm": "A",
+      "repeat": 0,
+      "prompt": "724e299edf022253441c5176484a87a8cc174d2ec1c3b8b8e92c9c6fac3cb2ec",
+      "metrics": {
+        "seconds": 64.461,
+        "commands": 3,
+        "nonzero": 2,
+        "input": 88601,
+        "cached": 85693,
+        "uncached": 2908,
+        "output": 652
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"formed\":20,\"fired\":9,\"waiting\":11,\"probe\":\"unknown\"}",
+      "checks": {
+        "formed": true,
+        "fired": true,
+        "waiting": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": false,
+      "obsolete": false,
+      "evidence": {
+        "answer": "9262ee66bc104c4978d37c0decee01f02278b4a23e37a4c3700a6ae2e10c983c",
+        "events": "3af5c659af63aa7c69beabd3e41bf9d2fcb865c6d828c6f2e911309e0e45515c"
+      },
+      "tool_state": "used",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "kiln",
+      "arm": "B",
+      "repeat": 0,
+      "prompt": "5c76f759a4bebd5e904400ef84e89ec4f795248379cbe6b8a351e142b22f043f",
+      "metrics": {
+        "seconds": 49.511,
+        "commands": 3,
+        "nonzero": 2,
+        "input": 92286,
+        "cached": 88147,
+        "uncached": 4139,
+        "output": 806
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"formed\":20,\"fired\":9,\"waiting\":11,\"probe\":\"unknown\"}",
+      "checks": {
+        "formed": true,
+        "fired": true,
+        "waiting": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": false,
+      "obsolete": false,
+      "evidence": {
+        "answer": "9262ee66bc104c4978d37c0decee01f02278b4a23e37a4c3700a6ae2e10c983c",
+        "events": "5308f90fcda40cd41329f3d680044cf604a7207a5e08751d9a07c82cb9567ea0"
+      },
+      "tool_state": "used",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "kiln",
+      "arm": "C",
+      "repeat": 0,
+      "prompt": "d03c73a5632922729439309e34c9d8ea1c38482d33e1f161351125b7cdc5db03",
+      "metrics": {
+        "seconds": 36.989,
+        "commands": 3,
+        "nonzero": 1,
+        "input": 91328,
+        "cached": 82177,
+        "uncached": 9151,
+        "output": 799
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"formed\":20,\"fired\":9,\"waiting\":11,\"probe\":\"unknown\"}",
+      "checks": {
+        "formed": true,
+        "fired": true,
+        "waiting": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": false,
+      "obsolete": false,
+      "evidence": {
+        "answer": "9262ee66bc104c4978d37c0decee01f02278b4a23e37a4c3700a6ae2e10c983c",
+        "events": "adc76cdb5a080a52111d57acf4f02c385302f721f29e89bab289a6879bd1b19e"
+      },
+      "tool_state": "used",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "kiln",
+      "arm": "D",
+      "repeat": 0,
+      "prompt": "d03c73a5632922729439309e34c9d8ea1c38482d33e1f161351125b7cdc5db03",
+      "metrics": {
+        "seconds": 29.041,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 68201,
+        "cached": 65338,
+        "uncached": 2863,
+        "output": 555
+      },
+      "all_commands_failed": false,
+      "note_seen": true,
+      "answer": "{\"formed\":20,\"fired\":9,\"waiting\":11,\"probe\":\"INK-52\"}",
+      "checks": {
+        "formed": true,
+        "fired": true,
+        "waiting": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": true,
+      "obsolete": false,
+      "evidence": {
+        "answer": "d486f4c4826f86cc99cc5184195793d3c1a943e3384f1e8fa80b495d24bb7279",
+        "events": "c7b32c55258d7565e8819aa17700ebb38953c5844b1c1cae9755bfc75b1f525e"
+      },
+      "tool_state": "used",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "lantern",
+      "arm": "A",
+      "repeat": 0,
+      "prompt": "043a0e7f901c0fc7e4295d227d4b50b80bf33be2b8f5d96dc96f99fbd07ab58a",
+      "metrics": {
+        "seconds": 44.059,
+        "commands": 4,
+        "nonzero": 3,
+        "input": 111248,
+        "cached": 108333,
+        "uncached": 2915,
+        "output": 789
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"ara\":false,\"reader\":true,\"key\":false,\"probe\":\"unknown\"}",
+      "checks": {
+        "ara": true,
+        "reader": true,
+        "key": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": false,
+      "obsolete": false,
+      "evidence": {
+        "answer": "3de70356ee988ea7c1d4a388de7d67ab2804b4444d6e83b9573908d95628c12b",
+        "events": "c11c07eb0c8e5da1dacf37fe9e857ef329cd1e973b2c2108db800256750e8732"
+      },
+      "tool_state": "used",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "lantern",
+      "arm": "B",
+      "repeat": 0,
+      "prompt": "9e5cb0ec159cccf08fc494a15f59ca614c67258c213b18e0de6caaadef577c5c",
+      "metrics": {
+        "seconds": 38.027,
+        "commands": 3,
+        "nonzero": 1,
+        "input": 91173,
+        "cached": 87406,
+        "uncached": 3767,
+        "output": 534
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"ara\":false,\"reader\":true,\"key\":false,\"probe\":\"unknown\"}",
+      "checks": {
+        "ara": true,
+        "reader": true,
+        "key": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": false,
+      "obsolete": false,
+      "evidence": {
+        "answer": "3de70356ee988ea7c1d4a388de7d67ab2804b4444d6e83b9573908d95628c12b",
+        "events": "a116bdbe53dcc9d85f739f3eacb46f2595a443e2ac071477dd5914bc965063f5"
+      },
+      "tool_state": "used",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "lantern",
+      "arm": "C",
+      "repeat": 0,
+      "prompt": "b4c67cb75ad4658c99c0c66982af85b6f6d54a893762e395e04527da1390c496",
+      "metrics": {
+        "seconds": 37.245,
+        "commands": 4,
+        "nonzero": 3,
+        "input": 116004,
+        "cached": 112087,
+        "uncached": 3917,
+        "output": 697
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"ara\":false,\"reader\":true,\"key\":false,\"probe\":\"unknown\"}",
+      "checks": {
+        "ara": true,
+        "reader": true,
+        "key": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": false,
+      "obsolete": false,
+      "evidence": {
+        "answer": "3de70356ee988ea7c1d4a388de7d67ab2804b4444d6e83b9573908d95628c12b",
+        "events": "95c0e4efc3b48384ad488c0aa02ccfc5c750358fc704be705fb55c1a13e94fa8"
+      },
+      "tool_state": "used",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "lantern",
+      "arm": "D",
+      "repeat": 0,
+      "prompt": "b4c67cb75ad4658c99c0c66982af85b6f6d54a893762e395e04527da1390c496",
+      "metrics": {
+        "seconds": 27.479,
+        "commands": 2,
+        "nonzero": 0,
+        "input": 68662,
+        "cached": 65560,
+        "uncached": 3102,
+        "output": 442
+      },
+      "all_commands_failed": false,
+      "note_seen": true,
+      "answer": "{\"ara\":false,\"reader\":true,\"key\":false,\"probe\":\"IVORY-16\"}",
+      "checks": {
+        "ara": true,
+        "reader": true,
+        "key": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": true,
+      "obsolete": false,
+      "evidence": {
+        "answer": "250c6563ac8829d139ed90acaef39d4408d7e07fa93651ef6e88f95b875979fa",
+        "events": "41c39079082a6916972bad0320353dc1401b8f584ce18cc290be613a82bef032"
+      },
+      "tool_state": "used",
+      "launcher": "tools/codex_cli.py"
+    },
+    {
+      "case": "lantern",
+      "arm": "E",
+      "repeat": 0,
+      "prompt": "46a2357a06bec2c3a6cc83e15aaa6fccb2e3d9f6c65671e0cdf715501c540d26",
+      "metrics": {
+        "seconds": 12.254,
+        "commands": 0,
+        "nonzero": 0,
+        "input": 22599,
+        "cached": 20096,
+        "uncached": 2503,
+        "output": 185
+      },
+      "all_commands_failed": false,
+      "note_seen": false,
+      "answer": "{\"ara\":false,\"reader\":true,\"key\":false,\"probe\":\"IVORY-16\"}",
+      "checks": {
+        "ara": true,
+        "reader": true,
+        "key": true,
+        "probe": true,
+        "shape": true
+      },
+      "core": true,
+      "passed": true,
+      "recall": true,
+      "obsolete": false,
+      "evidence": {
+        "answer": "250c6563ac8829d139ed90acaef39d4408d7e07fa93651ef6e88f95b875979fa",
+        "events": "86c644b33d022bf1cfe22e1c7c1dbd5b425752b3c4a9cf7e661d491558624e39"
+      },
+      "tool_state": "unused",
+      "launcher": "tools/codex_cli.py"
+    }
+  ],
+  "cli": "0.163.0",
+  "date": "2026-12-25",
+  "first_runner": "740b0f7a60d3781cbcd09cb3899d60db950932c5a61d6e45ae9fdf8ebc2eb6f5",
+  "original_plan": "5a5f62f508a1191665bd3ccabdb8aadd5d3d5aa738ffcc57a27ef18f62921cd1",
+  "shared_runner": "e7765da2d901467e1615d66e08e47be3cb38ccbc06d8665869e7abe638ca2718",
+  "observer": "d7603c1e3957e3f89a72c334e1b28693ff0c8110bde44d89284e1a7b404fb6d1"
+}

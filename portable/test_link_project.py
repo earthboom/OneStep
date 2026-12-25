@@ -38,7 +38,8 @@ class LinkedProjectTests(unittest.TestCase):
         self.project.mkdir()
         self.user_env = dict(os.environ, CODEX_HOME=str(self.base / "codex"),
                              CLAUDE_CONFIG_DIR=str(self.base / "claude"),
-                             GEMINI_CLI_HOME=str(self.base / "gemini"))
+                             GEMINI_CLI_HOME=str(self.base / "gemini"),
+                             ONESTEP_HOME=str(self.base / "private"))
 
     def git(self, cwd, *args):
         return subprocess.run(["git", *args], cwd=cwd, capture_output=True, check=True)
@@ -52,6 +53,50 @@ class LinkedProjectTests(unittest.TestCase):
                              cwd=self.base, env=self.user_env, capture_output=True)
         self.assertEqual(run.returncode == 0, ok, run.stdout + run.stderr)
         return run.stdout
+
+    def test_bulk_only_updates_stock_and_preserves_unrelated_text(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("linker", self.checkout / "link_project.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self.link(self.project)
+        legacy = self.project / "AGENTS.md"
+        before = b"\xef\xbb\xbfLocal\r\n" + mod.PREVIOUS_RULE.replace("\n", "\r\n").encode() + b"\r\nTail"
+        legacy.write_bytes(before)
+        self.link("--check-all", ok=False)
+        self.assertEqual(legacy.read_bytes(), before)
+        self.link("--update-all")
+        self.assertEqual(legacy.read_bytes(), mod.merge_rule(before))
+        self.link("--check-all")
+        self.link("--doctor")
+        self.assertEqual(json.loads(self.link("--list"))[str(self.project.resolve())], "shared")
+        changed = before.replace(b"## OneStep", b"## Customized")
+        legacy.write_bytes(changed)
+        self.link("--update-all", ok=False)
+        self.assertEqual(legacy.read_bytes(), changed)
+        self.link("--update-all", "--check", ok=False)
+
+    def test_direct_tracking_and_conflict(self):
+        target = self.project / "AGENTS.md"
+        text = "\n".join(f"`{self.checkout.as_posix()}/{path}`" for path in
+                         ("agents/vegabond-agent.md", "skills/vegabond-scout/SKILL.md"))
+        target.write_text(text, encoding="utf-8")
+        self.link("--track", self.project)
+        self.link("--update-all")
+        self.assertEqual(target.read_text(encoding="utf-8"), text)
+        self.assertFalse((self.project / POINTER).exists())
+        target.write_text(text + "\nvegabond-create", encoding="utf-8")
+        self.link("--check-all", ok=False)
+        self.link("--update-all", ok=False)
+        self.assertIn("vegabond-create", target.read_text(encoding="utf-8"))
+
+    def test_unknown_and_removed_links_are_not_recreated(self):
+        self.link("--track", self.project, ok=False)
+        self.assertFalse((self.project / "AGENTS.md").exists())
+        self.link(self.project)
+        (self.project / "CLAUDE.md").unlink()
+        self.link("--update-all", ok=False)
+        self.assertFalse((self.project / "CLAUDE.md").exists())
 
     def test_shared_pull_across_projects_and_new_pc(self):
         sibling = self.base / "소설"
@@ -161,6 +206,9 @@ class LinkedProjectTests(unittest.TestCase):
         subprocess.run([sys.executable, str(self.checkout / "link_project.py"), "--register"],
                        env=self.user_env, check=True, capture_output=True)
         self.link(self.project, "--local")
+        before = (self.project / "AGENTS.md").read_bytes()
+        self.link("--update-all")
+        self.assertEqual((self.project / "AGENTS.md").read_bytes(), before)
         codex = self.base / "codex/AGENTS.md"
         codex.write_text("# Test profile", encoding="utf-8")
         self.assertIn(b"Missing startup rule: Codex", self.link(self.project, "--check"))
